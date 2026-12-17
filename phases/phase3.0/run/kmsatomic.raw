@@ -1,0 +1,42 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __KMSATOMIC__
+__KMSATOMIC__
+root@yupei:/# kill 6585 2>/dev/null
+root@yupei:/# sleep 0.5
+root@yupei:/# <55 /usr/local/bin/kmsatomic-archpad && echo WGET_OK
+WGET_OK
+root@yupei:/# <rchpad 3600 2 </dev/null >/run/kmsatomic.log 2>&1 &
+[1] 7990
+root@yupei:/# sleep 4
+[1]+  Done                    setsid /usr/local/bin/kmsatomic-archpad 3600 2 < /dev/null > /run/kmsatomic.log 2>&1
+root@yupei:/# cat /run/kmsatomic.log
+panel connector 68, 3200x2136x120vid 3200x2136@120, crtc 181
+  plane 96: max_linewidth=5120
+  plane 96: max_per_pipe_bw=5100000000
+  plane 96: max_per_pipe_bw_high=5100000000
+  plane 96: pipe_idx=0
+  plane 128: max_linewidth=5120
+  plane 128: max_per_pipe_bw=5100000000
+  plane 128: max_per_pipe_bw_high=5100000000
+  plane 128: pipe_idx=1
+atomic commit OK with 2 plane(s) 96 and 128, showing for 3600 s
+root@yupei:/# <yupei-drm-test*) echo ${p#/proc/} "$c";; esac; done
+7992 /usr/local/bin/kmsatomic-archpad 3600 2 
+root@yupei:/# < "underrun|commit done|atomic|sde error" | tail -10
+[  557.213989] [      C0] [drm:sde_encoder_underrun_callback:4752] [sde error]DSI-67 underrun count 44797!
+[  557.214003] [      C0] [drm:sde_encoder_underrun_callback:4752] [sde error]DSI-67 underrun count 44797!
+[  557.314576] [   T6076] [drm:_disp_cache_state_set:4982] [sde error]llcc disp slice state = 0
+[  557.315654] [   T6076] [sde_cesta:_sde_cesta_check_mode2_entry_status:136]: [sde error cesta]cesata:0 mode2 entry failed, trial:10, status:0x0
+[  557.315713] [   T6076] [sde_cesta:sde_cesta_resource_disable:867]: [sde error cesta]mode2 entry failed ret:-16
+[  557.316387] [   T6076] [drm:_disp_cache_state_set:4982] [sde error]llcc disp slice state = 1
+[  557.316688] [   T6076] [drm:_disp_cache_state_set:4982] [sde error]llcc disp slice state = 0
+[  557.317574] [   T6076] [sde_cesta:_sde_cesta_check_mode2_entry_status:136]: [sde error cesta]cesata:0 mode2 entry failed, trial:10, status:0x0
+[  557.317631] [   T6076] [sde_cesta:sde_cesta_resource_disable:867]: [sde error cesta]mode2 entry failed ret:-16
+[  557.772956] [   T6076] [drm:_disp_cache_state_set:4982] [sde error]llcc disp slice state = 1
+root@yupei:/# echo __END_KMSATOMIC__
+__END_KMSATOMIC__
+root@yupei:/# Connection closed by foreign host.

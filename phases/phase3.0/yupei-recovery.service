@@ -1,0 +1,14 @@
+[Unit]
+Description=yupei USB NCM recovery telnet shell
+DefaultDependencies=no
+After=systemd-udevd.service
+Wants=systemd-udevd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/yupei-recovery.sh
+TimeoutStartSec=30
+
+[Install]
+WantedBy=sysinit.target multi-user.target

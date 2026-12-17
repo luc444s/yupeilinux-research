@@ -1,0 +1,254 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __START_SYSTEMD__
+__START_SYSTEMD__
+root@yupei:/# cat /proc/1/comm
+systemd
+root@yupei:/# readlink /proc/1/exe
+/usr/lib/systemd/systemd
+root@yupei:/# cat /proc/1/cgroup
+0::/init.scope
+root@yupei:/# cat /proc/cmdline
+console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 yupeilinux.marker=phase3.0.native yupei.root=ram root=/dev/nbd0 rw msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff firmware_class.path=/lib/firmware log_buf_len=4M panic=20 systemd.log_target=kmsg systemd.log_level=info debug_ext.initrd_size=39167 bootinfo.pureason=0x40011 bootinfo.pdreason=0x2 hwid.hwid_value=1638400 hwid.project=10 hwid.build_adc=51328 hwid.project_adc=13177 msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff log_buf_len=2M loglevel=6 console=ttynull block2mtd.block2mtd=/dev/block/by-name/oops,2097152,0 mtdoops.mtddev=0 mtdoops.record_size=2097152 mtdoops.dump_oops=1 printk.always_kmsg_dump=1 mtdoops.boot_mode=0 mtdoops.boot_index=207 mca_log.charge_boot_mode=0 bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001 
+root@yupei:/# echo __MOUNTS__
+__MOUNTS__
+root@yupei:/# cat /proc/mounts
+tmpfs /dev tmpfs rw,nosuid,relatime,size=3847844k,nr_inodes=961961,mode=755 0 0
+tmpfs /run tmpfs rw,relatime,size=3847844k,nr_inodes=961961,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+configfs /sys/kernel/config configfs rw,relatime 0 0
+pstore /sys/fs/pstore pstore rw,relatime 0 0
+none /sys/fs/cgroup cgroup2 rw,relatime 0 0
+tmpfs / tmpfs rw,relatime,size=3145728k,mode=755 0 0
+securityfs /sys/kernel/security securityfs rw,nosuid,nodev,noexec,relatime 0 0
+selinuxfs /sys/fs/selinux selinuxfs rw,nosuid,noexec,relatime 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev 0 0
+bpf /sys/fs/bpf bpf rw,nosuid,nodev,noexec,relatime,mode=700 0 0
+mqueue /dev/mqueue mqueue rw,nosuid,nodev,noexec,relatime 0 0
+debugfs /sys/kernel/debug debugfs rw,nosuid,nodev,noexec,relatime 0 0
+tracefs /sys/kernel/tracing tracefs rw,nosuid,nodev,noexec,relatime 0 0
+tmpfs /tmp tmpfs rw,nosuid,nodev,nr_inodes=1048576 0 0
+tmpfs /run/lock tmpfs rw,nosuid,nodev,noexec,relatime,size=5120k 0 0
+tmpfs /run/credentials/systemd-journald.service tmpfs ro,nosuid,nodev,noexec,relatime,nosymfollow,size=1024k,nr_inodes=1024,mode=700,noswap 0 0
+fusectl /sys/fs/fuse/connections fusectl rw,nosuid,nodev,noexec,relatime 0 0
+root@yupei:/# echo __SYSTEMCTL__
+__SYSTEMCTL__
+root@yupei:/# systemctl is-system-running
+degraded
+root@yupei:/# systemctl --failed --no-pager
+  UNIT         LOAD   ACTIVE SUB    DESCRIPTION
+● dbus.service loaded failed failed D-Bus System Message Bus
+● dbus.socket  loaded failed failed D-Bus System Message Bus Socket
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+2 loaded units listed.
+root@yupei:/# <-type=service --state=running --no-pager | head -30
+  UNIT                     LOAD   ACTIVE SUB     DESCRIPTION
+  systemd-journald.service loaded active running Journal Service
+  systemd-logind.service   loaded active running User Login Management
+  systemd-udevd.service    loaded active running Rule-based Manager for Device Events and Files
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+3 loaded units listed.
+root@yupei:/# echo __UDEV__
+__UDEV__
+root@yupei:/# ls -l /dev/dri /dev/input /dev/block /dev/pts 2>&1 | head -40
+ls: cannot access '/dev/dri': No such file or directory
+ls: cannot access '/dev/input': No such file or directory
+/dev/block:
+total 0
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:0 -> ../ram0
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:1 -> ../ram1
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 1:10 -> ../ram10
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 1:11 -> ../ram11
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 1:12 -> ../ram12
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 1:13 -> ../ram13
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 1:14 -> ../ram14
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 1:15 -> ../ram15
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:2 -> ../ram2
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:3 -> ../ram3
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:4 -> ../ram4
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:5 -> ../ram5
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:6 -> ../ram6
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:7 -> ../ram7
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:8 -> ../ram8
+lrwxrwxrwx 1 root root    7 Apr 13 19:38 1:9 -> ../ram9
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 253:0 -> ../zram0
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:0 -> ../sde16
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:1 -> ../sde17
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:10 -> ../sde26
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:11 -> ../sde27
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:12 -> ../sde28
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:13 -> ../sde29
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:14 -> ../sde30
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:15 -> ../sde31
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:16 -> ../sde32
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:17 -> ../sde33
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:18 -> ../sde34
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:19 -> ../sde35
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:2 -> ../sde18
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:20 -> ../sde36
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:21 -> ../sde37
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:22 -> ../sde38
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:23 -> ../sde39
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:24 -> ../sde40
+lrwxrwxrwx 1 root root    8 Apr 13 19:38 259:25 -> ../sde41
+root@yupei:/# ls -l /sys/class/udc /sys/class/net 2>&1
+/sys/class/net:
+total 0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 dummy0 -> ../../devices/virtual/net/dummy0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 erspan0 -> ../../devices/virtual/net/erspan0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 gre0 -> ../../devices/virtual/net/gre0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 gretap0 -> ../../devices/virtual/net/gretap0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 ifb0 -> ../../devices/virtual/net/ifb0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 ifb1 -> ../../devices/virtual/net/ifb1
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 ip6_vti0 -> ../../devices/virtual/net/ip6_vti0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 ip6gre0 -> ../../devices/virtual/net/ip6gre0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 ip6tnl0 -> ../../devices/virtual/net/ip6tnl0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 ip_vti0 -> ../../devices/virtual/net/ip_vti0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 lo -> ../../devices/virtual/net/lo
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 sit0 -> ../../devices/virtual/net/sit0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 tunl0 -> ../../devices/virtual/net/tunl0
+lrwxrwxrwx 1 root root 0 Sep  8  1970 usb0 -> ../../devices/platform/soc/a600000.ssusb/a600000.dwc3/gadget.0/net/usb0
+
+/sys/class/udc:
+total 0
+lrwxrwxrwx 1 root root 0 Sep  8  1970 a600000.dwc3 -> ../../devices/platform/soc/a600000.ssusb/a600000.dwc3/udc/a600000.dwc3
+root@yupei:/# echo __NET__
+__NET__
+root@yupei:/# ip -br addr
+[36mlo               [0mUNKNOWN        [35m127.0.0.1[0m/8 [34m::1[0m/128 
+[36mdummy0           [0m[31mDOWN           [0m
+[36mifb0             [0m[31mDOWN           [0m
+[36mifb1             [0m[31mDOWN           [0m
+[36mtunl0@NONE       [0m[31mDOWN           [0m
+[36mgre0@NONE        [0m[31mDOWN           [0m
+[36mgretap0@NONE     [0m[31mDOWN           [0m
+[36merspan0@NONE     [0m[31mDOWN           [0m
+[36mip_vti0@NONE     [0m[31mDOWN           [0m
+[36mip6_vti0@NONE    [0m[31mDOWN           [0m
+[36msit0@NONE        [0m[31mDOWN           [0m
+[36mip6tnl0@NONE     [0m[31mDOWN           [0m
+[36mip6gre0@NONE     [0m[31mDOWN           [0m
+[36musb0             [0m[32mUP             [0m[35m172.16.42.1[0m/24 [34mfe80::f05e:c0ff:fee2:b328[0m/64 
+root@yupei:/# ss -ltn 2>/dev/null || netstat -ltn 2>/dev/null
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      1        172.16.42.1:23        0.0.0.0:*   
+root@yupei:/# echo __RECOVERY_LOG__
+__RECOVERY_LOG__
+root@yupei:/# cat /run/yupei-recovery.log 2>&1
+=== yupei-recovery start 2026-04-13T19:38:05Z ===
+telnet ready on 172.16.42.1:23 (bind usb0 only)
+usb0             UP             172.16.42.1/24 fe80::f05e:c0ff:fee2:b328/64 
+watchdog disarmed
+root@yupei:/# echo __INITRAMFS_LOG_TAIL__
+__INITRAMFS_LOG_TAIL__
+root@yupei:/# tail -40 /var/log/yupei-initramfs.log 2>&1
+loaded millet_core
+loaded binder_gki
+loaded millet_pkg
+loaded millet_hs
+loaded millet_binder
+loaded millet_sig
+loaded millet_oem_cgroup
+loaded rt_mod
+loaded qrtr
+loaded qrtr-gunyah
+loaded bootinfo
+loaded debug_ext
+loaded ipclite
+loading USB gadget module closure
+loaded repeater
+loaded qmi_helpers
+loaded qcom_smd
+loaded qcom_glink
+loaded qcom_glink_smem
+loaded rproc_qcom_common
+loaded pdr_interface
+loaded qti_pmic_glink
+loaded ucsi_qti_glink
+loaded wcd_usbss_i2c
+loaded redriver
+loaded mca_sysfs
+loaded phy-generic
+loaded phy-msm-ssusb-qmp
+loaded eud
+loaded dwc3-msm
+loaded phy-msm-m31-eusb2
+loaded phy-msm-snps-eusb2
+loaded repeater-qti-pmic-eusb2
+loaded pmic-glink-debug
+loaded nb7vpq904m
+USB NCM shell ready: telnet 172.16.42.1 (udc=a600000.dwc3 shell=/yupei/bin/sh)
+root mode requested: ram
+downloading Debian rootfs tarball over USB NCM
+ram rootfs ready at /newroot
+preparing switch_root (root mode=ram)
+root@yupei:/# tail -20 /run/initramfs.log 2>&1
+loaded qti_pmic_glink
+loaded ucsi_qti_glink
+loaded wcd_usbss_i2c
+loaded redriver
+loaded mca_sysfs
+loaded phy-generic
+loaded phy-msm-ssusb-qmp
+loaded eud
+loaded dwc3-msm
+loaded phy-msm-m31-eusb2
+loaded phy-msm-snps-eusb2
+loaded repeater-qti-pmic-eusb2
+loaded pmic-glink-debug
+loaded nb7vpq904m
+USB NCM shell ready: telnet 172.16.42.1 (udc=a600000.dwc3 shell=/yupei/bin/sh)
+root mode requested: ram
+downloading Debian rootfs tarball over USB NCM
+ram rootfs ready at /newroot
+preparing switch_root (root mode=ram)
+started yupei-watchdog pid=4504 timeout=150s
+root@yupei:/# echo __JOURNAL_ERR__
+__JOURNAL_ERR__
+root@yupei:/# journalctl -b -p err --no-pager 2>&1 | tail -30
+Apr 13 19:38:05 yupei kernel: pmic_glink soc:qcom,pmic_glink: Failed to create device link (0x180) with a600000.ssusb
+Apr 13 19:38:05 yupei kernel: cur_role:NONE new_role:DEVICE refcnt:0
+Apr 13 19:38:05 yupei kernel: cur_role:DEVICE new_role:DEVICE refcnt:0
+Apr 13 19:38:05 yupei kernel: new_role 0  , last_role0
+Apr 13 19:38:05 yupei kernel: phy_check_role_event done!
+Apr 13 19:38:05 yupei kernel: new_role 0  , last_role0
+Apr 13 19:38:05 yupei kernel: phy_check_role_event done!
+Apr 13 19:38:05 yupei kernel: msm-usb-ssphy-qmp 88e8000.ssphy: USB3 PHY CFG TXMGN_V0 is 0x00 TXDEEMPH_M3P5DB is 0x00; reading the reg respectively is 0x1f1f1f1f 0x17171717.
+Apr 13 19:38:05 yupei kernel: new_role 0  , last_role0
+Apr 13 19:38:05 yupei kernel: phy_check_role_event done!
+Apr 13 19:38:05 yupei kernel: new_role 0  , last_role0
+Apr 13 19:38:05 yupei kernel: phy_check_role_event done!
+Apr 13 19:38:05 yupei kernel: msm-usb-ssphy-qmp 88e8000.ssphy: USB3 PHY CFG TXMGN_V0 is 0x00 TXDEEMPH_M3P5DB is 0x00; reading the reg respectively is 0x1f1f1f1f 0x17171717.
+Apr 13 19:38:05 yupei kernel: msm_eusb2_phy 88e3000.hsphy: Could not get usb psy
+Apr 13 19:38:05 yupei kernel: msm_eusb2_phy 88e3000.hsphy: Could not get usb psy
+Apr 13 19:38:05 yupei kernel: msm_eusb2_phy 88e3000.hsphy: Could not get usb psy
+Apr 13 19:38:05 yupei systemd[1]: Failed to find module 'autofs4'
+Apr 13 19:38:05 yupei systemd[1]: Failed to start dbus.service - D-Bus System Message Bus.
+Apr 13 19:38:05 yupei systemd[1]: Failed to start dbus.service - D-Bus System Message Bus.
+Apr 13 19:38:05 yupei systemd[1]: Failed to start dbus.service - D-Bus System Message Bus.
+Apr 13 19:38:05 yupei systemd[1]: Failed to start dbus.service - D-Bus System Message Bus.
+Apr 13 19:38:05 yupei systemd[1]: Failed to start dbus.service - D-Bus System Message Bus.
+Apr 13 19:38:05 yupei systemd[1]: Failed to start dbus.service - D-Bus System Message Bus.
+Apr 13 19:38:05 yupei (udev-worker)[4615]: udmabuf: Failed to apply ACL: Operation not supported
+Apr 13 19:38:05 yupei (udev-worker)[4607]: timer: Failed to apply ACL: Operation not supported
+Apr 13 19:38:05 yupei udhcpd[5162]: max_leases=235 is too big, setting to 1
+Apr 13 19:38:05 yupei udhcpd[5162]: can't open '/var/lib/misc/udhcpd.leases': No such file or directory
+Apr 13 19:38:14 yupei kernel: regulator regulator.68: cam_cc_titan_top_gdsc cannot disable GDSC while parent is disabled
+Apr 13 19:38:14 yupei kernel: cam_cc_titan_top_gdsc: couldn't disable: -EIO
+Apr 13 19:38:16 yupei kernel: [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+root@yupei:/# echo __END_SYSTEMD__
+__END_SYSTEMD__
+root@yupei:/# Connection closed by foreign host.

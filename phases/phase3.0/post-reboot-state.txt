@@ -1,0 +1,10 @@
+Thu Dec 17 20:32:56 UTC 2026
+1
+CP2A.260605.016
+_b
+orange
+0
+unlocked
+6.6.118-android15-8-g0908354dac1b-ab16143355-4k
+      mCurrentFocusedWindow = com.android.systemui
+  mCurrentFocus=Window{90ec0d8 u0 NotificationShade}

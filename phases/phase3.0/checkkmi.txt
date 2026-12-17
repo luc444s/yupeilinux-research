@@ -1,0 +1,1 @@
+checked 852 stock modules against 4274 exported symbols: OK
