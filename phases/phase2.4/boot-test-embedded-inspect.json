@@ -1,0 +1,32 @@
+{
+  "file_size": 37330944,
+  "sha256": "697eca19cc4105520c5938cc43cac62850bd5c2dc111d7b100cc673871d5204a",
+  "magic": "ANDROID!",
+  "kernel_size": 37325312,
+  "ramdisk_size": 0,
+  "os_version": 0,
+  "header_size": 1584,
+  "reserved": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "header_version": 4,
+  "cmdline": "rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 yupeilinux.marker=phase2.4.embedded",
+  "signature_size": 0,
+  "header_sha256": "d8ede39c5a87d3c35f5c0c7fd4df432e55ab6a624434f0429a63cd7294a921e1",
+  "page_size": 4096,
+  "kernel_offset": 4096,
+  "kernel_end": 37329408,
+  "kernel_sha256": "1556a327d964a2f1a743125612945172e33eb62d4bad5ab1fb283472f560e7aa",
+  "kernel_pad_bytes": 1536,
+  "ramdisk_offset": 37330944,
+  "ramdisk_sha256": null,
+  "ramdisk_pad_bytes": 0,
+  "signature_offset": 37330944,
+  "image_payload_end": 37330944,
+  "avb0_offsets": [],
+  "avb0_count": 0,
+  "avbf_footer_offset": null
+}

@@ -1,0 +1,8 @@
+# Large extracted ROM/rootfs dumps and binaries (keep reports/sources only)
+research/yupeilinux/
+*.bin
+*.img
+*.cpio
+*.cpio.gz
+*.lz4
+*.tar.gz
