@@ -1,0 +1,241 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __KMS_STATE__
+__KMS_STATE__
+root@yupei:/# <l/debug/dri/0/state 2>/dev/null | head -200 || true
+plane[96]: plane-0
+        crtc=crtc-0
+        fb=77
+                allocated by = mutter
+                refcount=3
+                format=XR24 little-endian (0x34325258)
+                modifier=0x0
+                size=3200x2136
+                layers:
+                        size[0]=3200x2136
+                        pitch[0]=12800
+                        offset[0]=0
+                        obj[0]:
+                                name=0
+                                refcount=2
+                                start=00000000
+                                size=27340800
+                                imported=yes
+        crtc-pos=1600x2136+0+0
+        src-pos=1600.000000x2136.000000+0.000000+0.000000
+        rotation=1
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[128]: plane-1
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[132]: plane-2
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[136]: plane-3
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[140]: plane-4
+        crtc=crtc-0
+        fb=77
+                allocated by = mutter
+                refcount=3
+                format=XR24 little-endian (0x34325258)
+                modifier=0x0
+                size=3200x2136
+                layers:
+                        size[0]=3200x2136
+                        pitch[0]=12800
+                        offset[0]=0
+                        obj[0]:
+                                name=0
+                                refcount=2
+                                start=00000000
+                                size=27340800
+                                imported=yes
+        crtc-pos=1600x2136+1600+0
+        src-pos=1600.000000x2136.000000+1600.000000+0.000000
+        rotation=1
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[144]: plane-5
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[148]: plane-6
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[152]: plane-7
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[157]: plane-8
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[161]: plane-9
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[165]: plane-10
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[169]: plane-11
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[173]: plane-12
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[177]: plane-13
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+crtc[181]: crtc-0
+        enable=1
+        active=1
+        self_refresh_active=0
+        planes_changed=1
+        mode_changed=0
+        active_changed=0
+        connectors_changed=0
+        color_mgmt_changed=0
+        plane_mask=11
+        connector_mask=4
+        encoder_mask=4
+        mode: "3200x2136x120vid": 120 969645 3200 3434 3466 3498 2136 2204 2206 2310 0x8 0x0
+crtc[247]: crtc-1
+        enable=0
+        active=0
+        self_refresh_active=0
+        planes_changed=0
+        mode_changed=0
+        active_changed=0
+        connectors_changed=0
+        color_mgmt_changed=0
+        plane_mask=0
+        connector_mask=0
+        encoder_mask=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+crtc[256]: crtc-2
+        enable=0
+        active=0
+        self_refresh_active=0
+        planes_changed=0
+        mode_changed=0
+        active_changed=0
+        connectors_changed=0
+        color_mgmt_changed=0
+        plane_mask=0
+        connector_mask=0
+        encoder_mask=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+crtc[265]: crtc-3
+        enable=0
+        active=0
+        self_refresh_active=0
+        planes_changed=0
+root@yupei:/# echo __MUTTER_STATUS__
+__MUTTER_STATUS__
+root@yupei:/# systemctl is-active yupei-mutter-test.service
+active
+root@yupei:/# <-test.service -p MainPID -p ActiveState -p SubState
+MainPID=9595
+ActiveState=active
+SubState=running
+root@yupei:/# echo __FOOT__
+__FOOT__
+root@yupei:/# <-mutter/foot.pid)/fd 2>/dev/null | head -20 || true
+total 0
+lr-x------ 1 root root 64 Apr 13 19:42 0 -> /dev/null
+l-wx------ 1 root root 64 Apr 13 19:42 1 -> /tmp/yupei-foot.log
+lrwx------ 1 root root 64 Apr 13 19:42 10 -> anon_inode:[timerfd]
+lrwx------ 1 root root 64 Apr 13 19:42 11 -> anon_inode:[timerfd]
+lrwx------ 1 root root 64 Apr 13 19:42 12 -> anon_inode:[timerfd]
+lrwx------ 1 root root 64 Apr 13 19:42 13 -> anon_inode:[timerfd]
+lrwx------ 1 root root 64 Apr 13 19:42 14 -> /memfd:foot-wayland-shm-buffer-pool (deleted)
+l-wx------ 1 root root 64 Apr 13 19:42 2 -> /tmp/yupei-foot.log
+lrwx------ 1 root root 64 Apr 13 19:42 3 -> anon_inode:[eventpoll]
+lrwx------ 1 root root 64 Apr 13 19:42 4 -> socket:[36625]
+lrwx------ 1 root root 64 Apr 13 19:42 5 -> anon_inode:[timerfd]
+lrwx------ 1 root root 64 Apr 13 19:42 6 -> /dev/ptmx
+lrwx------ 1 root root 64 Apr 13 19:42 7 -> anon_inode:[timerfd]
+lrwx------ 1 root root 64 Apr 13 19:42 8 -> anon_inode:[timerfd]
+lrwx------ 1 root root 64 Apr 13 19:42 9 -> anon_inode:[timerfd]
+root@yupei:/# cat /tmp/yupei-foot.log 2>/dev/null || true
+warn: wayland.c:1734: compositor does not implement the XDG toplevel icon protocol
+warn: wayland.c:2003: no decoration manager available - using CSDs unconditionally
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

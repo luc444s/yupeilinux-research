@@ -1,0 +1,54 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __GNOME_FINAL__
+__GNOME_FINAL__
+root@yupei:/# systemctl is-active yupei-gnome-shell.service
+active
+root@yupei:/# <ctive yupei-mutter-test.service 2>/dev/null || true
+inactive
+root@yupei:/# <'gnome-shell|foot|mutter' | grep -v grep | head -20
+yupei      19010       1  0 19:57 ?        00:00:00 dbus-run-session -- gnome-shell --wayland --mode=user
+yupei      19018   19010  1 19:57 ?        00:00:02 gnome-shell --wayland --mode=user
+yupei      19086       1  0 19:57 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+root       19181       1  0 19:57 ?        00:00:00 runuser -u yupei -- env HOME=/home/yupei XDG_RUNTIME_DIR=/run/yupei-desktop WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME LANG=C.UTF-8 LC_ALL=C.UTF-8 TERM=foot foot -T YUPEILINUX -W 100x24 /bin/bash -lc echo "GNOME Shell + Mutter 48.4 parcheado (Yupei)"; echo "Adreno 825: Turnip/Zink"; echo "Prueba el teclado Xiaomi escribiendo aqui."; exec /bin/bash
+yupei      19183   19181  0 19:57 ?        00:00:00 foot -T YUPEILINUX -W 100x24 /bin/bash -lc echo "GNOME Shell + Mutter 48.4 parcheado (Yupei)"; echo "Adreno 825: Turnip/Zink"; echo "Prueba el teclado Xiaomi escribiendo aqui."; exec /bin/bash
+root@yupei:/# echo __KMS__
+__KMS__
+root@yupei:/# <rep -E 'plane\[|crtc-pos=|mode:|active=' | head -25
+plane[96]: plane-0
+        crtc-pos=1600x2136+0+0
+plane[128]: plane-1
+        crtc-pos=0x0+0+0
+plane[132]: plane-2
+        crtc-pos=0x0+0+0
+plane[136]: plane-3
+        crtc-pos=0x0+0+0
+plane[140]: plane-4
+        crtc-pos=1600x2136+1600+0
+plane[144]: plane-5
+        crtc-pos=0x0+0+0
+plane[148]: plane-6
+        crtc-pos=0x0+0+0
+plane[152]: plane-7
+        crtc-pos=0x0+0+0
+plane[157]: plane-8
+        crtc-pos=0x0+0+0
+plane[161]: plane-9
+        crtc-pos=0x0+0+0
+plane[165]: plane-10
+        crtc-pos=0x0+0+0
+plane[169]: plane-11
+        crtc-pos=0x0+0+0
+plane[173]: plane-12
+root@yupei:/# echo __KB__
+__KB__
+root@yupei:/# ls -l /dev/input/event5 /dev/input/event6 /dev/input/event7
+crw-rw---- 1 root input 13, 69 Apr 13 19:38 /dev/input/event5
+crw-rw---- 1 root input 13, 70 Apr 13 19:38 /dev/input/event6
+crw-rw---- 1 root input 13, 71 Apr 13 19:38 /dev/input/event7
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

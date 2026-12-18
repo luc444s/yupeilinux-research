@@ -1,0 +1,186 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# set -e
+root@yupei:/# <yupei-desktop http://172.16.42.2:8000/yupei-desktop
+root@yupei:/# <e http://172.16.42.2:8000/yupei-mutter-test.service
+root@yupei:/# <tter-test http://172.16.42.2:8000/yupei-mutter-test
+root@yupei:/# chmod 0755 /usr/local/bin/yupei-mutter-test
+root@yupei:/# systemctl daemon-reload
+root@yupei:/# systemctl start yupei-mutter-test.service
+root@yupei:/# sleep 8
+root@yupei:/# echo __MUTTER_UNIT__
+__MUTTER_UNIT__
+root@yupei:/# <tus yupei-mutter-test.service --no-pager -l || true
+● yupei-mutter-test.service - Yupei native Wayland Mutter smoke session
+     Loaded: loaded (/etc/systemd/system/yupei-mutter-test.service; disabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:41:48 UTC; 8s ago
+ Invocation: 7925ebf6ad6b4806b2ab0ac1bd330525
+   Main PID: 9595 (yupei-mutter-te)
+     Memory: 1.5M (peak: 1.8M)
+        CPU: 4ms
+     CGroup: /system.slice/yupei-mutter-test.service
+             ‣ 9595 /bin/sh /usr/local/bin/yupei-mutter-test
+root@yupei:/# echo __LOGINCTL__
+__LOGINCTL__
+root@yupei:/# loginctl list-sessions --no-pager || true
+SESSION UID USER SEAT  LEADER CLASS         TTY IDLE SINCE
+      1   0 root seat0 9595   user          -   no   -
+      2   0 root -     9601   manager-early -   no   -
+
+2 sessions listed.
+root@yupei:/# loginctl list-seats --no-pager || true
+SEAT
+seat0
+
+1 seats listed.
+root@yupei:/# echo __MUTTER_LOG__
+__MUTTER_LOG__
+root@yupei:/# cat /tmp/yupei-mutter.log 2>/dev/null || true
+libmutter-Message: 19:41:49.231: Running Mutter (using mutter 48.4) as a Wayland display server
+
+(mutter:9613): libmutter-WARNING **: 19:41:49.254: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(mutter:9613): libmutter-WARNING **: 19:41:49.254: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:41:49.254: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:41:49.348: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:41:49.352: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:41:49.352: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libmutter-Message: 19:41:49.423: Using Wayland display name 'wayland-0'
+
+(mutter:9613): libmutter-WARNING **: 19:41:49.468: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+
+(mutter:9613): libmutter-WARNING **: 19:41:49.545: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(mutter:9613): libmutter-WARNING **: 19:41:49.550: There is no colord server available
+
+(mutter:9613): libmutter-WARNING **: 19:41:52.471: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(mutter:9613): libmutter-WARNING **: 19:41:52.472: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(mutter:9613): libmutter-WARNING **: 19:41:52.477: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(mutter:9613): libmutter-WARNING **: 19:41:52.484: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+root@yupei:/# echo __FOOT_LOG__
+__FOOT_LOG__
+root@yupei:/# cat /tmp/yupei-foot.log 2>/dev/null || true
+warn: wayland.c:1734: compositor does not implement the XDG toplevel icon protocol
+warn: wayland.c:2003: no decoration manager available - using CSDs unconditionally
+root@yupei:/# echo __PROCS__
+__PROCS__
+root@yupei:/# ps -ef | grep -E 'mutter|foot' | grep -v grep || true
+root        9595       1  0 19:41 ?        00:00:00 /bin/sh /usr/local/bin/yupei-mutter-test
+root        9613    9595  3 19:41 ?        00:00:00 /opt/yupei/graphics/mutter/bin/mutter --wayland --display-server --wayland-display=wayland-0
+root        9648    9595  0 19:41 ?        00:00:00 foot -m -T YUPEILINUX -W 100x30 /bin/bash -lc printf "\n  YUPEILINUX - Wayland nativo + Adreno 825 (Turnip/Zink)\n  Mesa 27.0.0-devel / Mutter 48.4 (Yupei Arch patches)\n\n"; echo "Primeras letras en la pantalla fisica."; exec /bin/bash
+root@yupei:/# echo __RUNTIME__
+__RUNTIME__
+root@yupei:/# ls -la /run/yupei-mutter 2>/dev/null || true
+total 8
+drwx------  3 root root 140 Apr 13 19:41 .
+drwxr-xr-x 15 root root 480 Apr 13 19:40 ..
+drwx------  2 root root  60 Apr 13 19:41 dconf
+-rw-r--r--  1 root root   5 Apr 13 19:41 foot.pid
+-rw-r--r--  1 root root   5 Apr 13 19:41 mutter.pid
+srwxr-xr-x  1 root root   0 Apr 13 19:41 wayland-0
+-rw-r-----  1 root root   0 Apr 13 19:41 wayland-0.lock
+root@yupei:/# echo __KGSL__
+__KGSL__
+root@yupei:/# <sl/kgsl-3d0/gpu_busy_percentage 2>/dev/null || true
+0 %
+root@yupei:/# cat /sys/class/kgsl/kgsl-3d0/reset_count 2>/dev/null || true
+4
+root@yupei:/# echo __DRM__
+__DRM__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/status 2>/dev/null || true
+connected
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+enabled
+root@yupei:/# echo __DMESG__
+__DMESG__
+root@yupei:/# dmesg | tail -80
+[  221.919071] [     T29] PowerDet:active wake lock: a600000.ssusb, active_since: 219329 ms , active_count: 1
+[  231.903072] [     T29] PowerDet:start 
+[  231.903078] [     T29] PowerDet:active wake lock: a600000.ssusb, active_since: 229313 ms , active_count: 1
+[  231.903133] [     T29] PowerDet:dump_top5_task:2026-04-13 19:41:34.598667(android time)
+[  231.903136] [     T29] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7560, pcomm:irq/230-xiaomi_, ppid:7560
+[  231.903138] [     T29] PowerDet:Cpu usage:1% user + 5% kernel, comm:yupei-touchd, pid:9528, pcomm:yupei-touchd, ppid:9528
+[  231.903140] [     T29] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  231.903141] [     T29] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  231.903143] [     T29] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  241.887066] [     T29] PowerDet:start 
+[  241.887071] [     T29] PowerDet:active wake lock: a600000.ssusb, active_since: 239297 ms , active_count: 1
+[  242.654828] [     T77] INFO: task adci_thread:7082 blocked for more than 120 seconds.
+[  242.654834] [     T77]       Tainted: G        WC O       6.6.118-4k #20
+[  242.654836] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  242.654838] [     T77] task:adci_thread     state:D stack:0     pid:7082  ppid:2      flags:0x00000008
+[  242.654841] [     T77] Call trace:
+[  242.654842] [     T77]  __switch_to+0x15c/0x2cc
+[  242.654847] [     T77]  __schedule+0x568/0xb10
+[  242.654848] [     T77]  schedule+0x7c/0xe8
+[  242.654849] [     T77]  schedule_timeout+0x44/0x1cc
+[  242.654852] [     T77]  wait_for_common+0xd8/0x1c4
+[  242.654853] [     T77]  wait_for_completion+0x18/0x24
+[  242.654855] [     T77]  __scm_smc_call+0x27c/0x58c [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  242.654870] [     T77]  qcom_scm_invoke_smc+0xac/0x130 [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  242.654879] [     T77]  si_object_invoke_ctx_invoke+0x54/0xd0 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.654887] [     T77]  si_object_do_invoke+0x818/0x1068 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.654891] [     T77]  adci_fn+0x48/0xf8 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.654896] [     T77]  kthread+0x11c/0x1c4
+[  242.654900] [     T77]  ret_from_fork+0x10/0x20
+[  245.506591] [      T1] systemd[1]: Reload requested from client PID 9573 ('systemctl') (unit yupei-recovery.service)...
+[  245.506607] [      T1] systemd[1]: Reloading...
+[  245.940641] [      T1] systemd[1]: Reloading finished in 433 ms.
+[  245.948800] [      T1] systemd[1]: Created slice system-systemd\x2dbacklight.slice - Slice /system/systemd-backlight.
+[  245.948850] [      T1] systemd[1]: Reached target usb-gadget.target - Hardware activated USB gadget.
+[  245.949470] [      T1] systemd[1]: Starting systemd-backlight@backlight:panel0-backlight.service - Load/Save Screen Backlight Brightness of backlight:panel0-backlight...
+[  245.957043] [      T1] systemd[1]: Started yupei-mutter-test.service - Yupei native Wayland Mutter smoke session.
+[  245.958996] [      T1] systemd[1]: Finished systemd-backlight@backlight:panel0-backlight.service - Load/Save Screen Backlight Brightness of backlight:panel0-backlight.
+[  245.967716] [      T1] systemd[1]: Created slice user-0.slice - User Slice of UID 0.
+[  245.968170] [      T1] systemd[1]: Starting user-runtime-dir@0.service - User Runtime Directory /run/user/0...
+[  245.977493] [      T1] systemd[1]: Finished user-runtime-dir@0.service - User Runtime Directory /run/user/0.
+[  245.978536] [      T1] systemd[1]: Starting user@0.service - User Manager for UID 0...
+[  246.510078] [   T9601] systemd[9601]: Queued start job for default target default.target.
+[  246.510634] [   T9601] systemd[9601]: Created slice app.slice - User Application Slice.
+[  246.510644] [   T9601] systemd[9601]: Reached target paths.target - Paths.
+[  246.510746] [   T9601] systemd[9601]: Reached target timers.target - Timers.
+[  246.511341] [   T9601] systemd[9601]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[  246.521576] [   T9601] systemd[9601]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[  246.521608] [   T9601] systemd[9601]: Reached target sockets.target - Sockets.
+[  246.521717] [   T9601] systemd[9601]: Reached target basic.target - Basic System.
+[  246.521821] [   T9601] systemd[9601]: Reached target default.target - Main User Target.
+[  246.521840] [   T9601] systemd[9601]: Startup finished in 532ms.
+[  246.521869] [      T1] systemd[1]: Started user@0.service - User Manager for UID 0.
+[  246.523034] [      T1] systemd[1]: Started session-1.scope - Session 1 of User root.
+[  246.540755] [   T9601] systemd[9601]: Created slice session.slice - User Core Session Slice.
+[  246.541150] [   T9601] systemd[9601]: Starting dbus.service - D-Bus User Message Bus...
+[  246.547406] [   T9601] systemd[9601]: Started dbus.service - D-Bus User Message Bus.
+[  246.653939] [   T9597] (udev-worker)[9597]: card0: Failed to apply ACL: Operation not supported
+[  246.653953] [   T9597] (udev-worker)[9597]: card0: Failed to apply ACL: Operation not supported
+[  246.738883] [      T1] systemd[1]: Starting systemd-localed.service - Locale Service...
+[  246.765061] [      T1] systemd[1]: Started systemd-localed.service - Locale Service.
+[  246.786901] [   T7281] tag mismatch entry->tag:1 tag:2
+[  246.786912] [   T7281] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:41:49.482446] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->120) - 0.10(ms)
+[  246.787723] [   T7281] [drm:dsi_display_set_mode [msm_drm]] [msm-dsi-info]: mdp_transfer_time=0, clk_rate=1197500000, hactive=3200, vactive=2136, fps=120,ddic_mode=normal, sf_fps=120, ddic_min_fps=120
+[  246.787992] [   T7281] [mi_disp:_sde_connector_update_dirty_properties [msm_drm]] [I]bl_scale = 1024, bl_scale_sv = 65535, bl_level = 2047,c_conn->bl_scale_sv=65535, c_conn->bl_scale=1024
+[  246.788919] [   T7281] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[  246.814024] [   T7274] [mi_disp:mi_disp_set_dimming_delayed_work_handler [msm_drm]] [I][primary] panel set backlight dimming on
+[  246.814126] [   T7281] [drm:dsi_panel_set_backlight [msm_drm]] [msm-dsi-info]: disable insert black , esd on and cabc dimming after none zero backlight
+[  246.814338] [   T7274] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:41:49.509872] [I][primary] feature: dimming, value: 1
+[  246.830929] [   T7274] [mi_disp:mi_disp_set_dimming_delayed_work_handler [msm_drm]] [I][primary] panel set backlight dimming on
+[  246.831142] [   T7274] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:41:49.526676] [I][primary] feature: dimming, value: 1
+[  246.848164] [   T7281] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[  246.848383] [   T7281] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq second is enable
+[  246.848603] [   T7281] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+[  246.848605] [   T7281] [MI_TP_I][xiaomi_drm_panel_notifier_callback:801]: TDDI_FB_BLANK_UNBLAN
+[  246.848624] [   T7281] [MI_TP_I][xiaomi_drm_panel_notifier_callback:839]: notification complete
+[  246.849429] [     T93] [MI_TP_I][xiaomi_touch_resume_work:629]: touch id 0 enter
+[  246.849432] [     T93] [MI_TP_E][xiaomi_touch_resume_work:633]: touch id 0 is resume, stop resume
+[  248.798828] [     T36] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  251.871082] [     T29] PowerDet:start 
+[  251.871090] [     T29] PowerDet:active wake lock: a600000.ssusb, active_since: 249281 ms , active_count: 1
+root@yupei:/# Connection closed by foreign host.

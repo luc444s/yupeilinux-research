@@ -1,0 +1,49 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __MUTTER_TEST_BEGIN__
+__MUTTER_TEST_BEGIN__
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# /usr/local/bin/yupei-mutter-test
+mutter did not create /run/yupei-mutter/wayland-0
+libmutter-Message: 19:40:04.342: Running Mutter (using mutter 48.4) as a Wayland display server
+Failed to setup: Failed to find any matching session
+root@yupei:/# sleep 5
+root@yupei:/# echo __MUTTER_LOG__
+__MUTTER_LOG__
+root@yupei:/# cat /tmp/yupei-mutter.log
+libmutter-Message: 19:40:04.342: Running Mutter (using mutter 48.4) as a Wayland display server
+Failed to setup: Failed to find any matching session
+root@yupei:/# echo __FOOT_LOG__
+__FOOT_LOG__
+root@yupei:/# cat /tmp/yupei-foot.log 2>/dev/null || true
+root@yupei:/# echo __PROCS__
+__PROCS__
+root@yupei:/# ps -ef | grep -E 'mutter|foot|bash -lc' | grep -v grep
+root@yupei:/# echo __WAYLAND__
+__WAYLAND__
+root@yupei:/# ls -l /run/yupei-mutter
+total 4
+-rw-r--r-- 1 root root 5 Apr 13 19:40 mutter.pid
+root@yupei:/# echo __KGSL__
+__KGSL__
+root@yupei:/# <sl/kgsl-3d0/gpu_busy_percentage 2>/dev/null || true
+0 %
+root@yupei:/# echo __DRM__
+__DRM__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/status 2>/dev/null || true
+connected
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+disabled
+root@yupei:/# echo __MUTTER_TEST_END__
+__MUTTER_TEST_END__
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

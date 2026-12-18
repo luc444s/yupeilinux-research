@@ -1,0 +1,292 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ome-shell http://172.16.42.2:8000/yupei-gnome-shell
+root@yupei:/# chmod 0755 /usr/local/bin/yupei-gnome-shell
+root@yupei:/# systemctl reset-failed yupei-gnome-shell.service || true
+root@yupei:/# rm -f /tmp/yupei-gnome.log
+root@yupei:/# systemctl start yupei-gnome-shell.service
+root@yupei:/# sleep 20
+root@yupei:/# echo __UNIT__
+__UNIT__
+root@yupei:/# <tus yupei-gnome-shell.service --no-pager -l || true
+● yupei-gnome-shell.service - Yupei GNOME Shell desktop on native Wayland
+     Loaded: loaded (/etc/systemd/system/yupei-gnome-shell.service; disabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Mon 2026-04-13 19:48:33 UTC; 2s ago
+ Invocation: 64cc40a7e1e04a0dbf864ed763574f62
+    Process: 11505 ExecStart=/usr/local/bin/yupei-gnome-shell (code=exited, status=134)
+   Main PID: 11505 (code=exited, status=134)
+   Mem peak: 1.7M
+        CPU: 5ms
+root@yupei:/# echo __LOG__
+__LOG__
+root@yupei:/# cat /tmp/yupei-gnome.log 2>/dev/null || true
+dbus-daemon[11204]: [session uid=1000 pid=11204 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=11205 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[11204]: [session uid=1000 pid=11204 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:48:15.769: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+
+(gnome-shell:11205): libmutter-WARNING **: 19:48:15.784: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:11205): libmutter-WARNING **: 19:48:15.784: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:48:15.785: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:48:15.889: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:48:15.893: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:48:15.893: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:11205): dbind-WARNING **: 19:48:15.983: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:48:15.985: Using Wayland display name 'wayland-0'
+
+(gnome-shell:11205): libmutter-WARNING **: 19:48:15.986: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+
+(gnome-shell:11205): GLib-GObject-CRITICAL **: 19:48:16.090: g_boxed_type_register_static: assertion 'g_type_from_name (name) == 0' failed
+
+(gnome-shell:11205): GLib-CRITICAL **: 19:48:16.090: g_once_init_leave_pointer: assertion 'result != 0' failed
+**
+Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+Bail out! Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+== Stack trace for context 0x5570f9d260 ==
+#0     557109e7e8 i   resource:///org/gnome/shell/ui/background.js:109 (7f263ebec0 @ 5)
+#1     557109e758 i   resource:///org/gnome/shell/ui/init.js:21 (7f26370c90 @ 48)
+A connection to the bus can't be made
+dbus-daemon[11283]: [session uid=1000 pid=11283 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=11284 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[11283]: [session uid=1000 pid=11283 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:48:19.234: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+
+(gnome-shell:11284): libmutter-WARNING **: 19:48:19.251: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:11284): libmutter-WARNING **: 19:48:19.251: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:48:19.251: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:48:19.276: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:48:19.279: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:48:19.279: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:11284): dbind-WARNING **: 19:48:19.373: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:48:19.375: Using Wayland display name 'wayland-0'
+
+(gnome-shell:11284): libmutter-WARNING **: 19:48:19.376: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+
+(gnome-shell:11284): GLib-GObject-CRITICAL **: 19:48:19.469: g_boxed_type_register_static: assertion 'g_type_from_name (name) == 0' failed
+
+(gnome-shell:11284): GLib-CRITICAL **: 19:48:19.469: g_once_init_leave_pointer: assertion 'result != 0' failed
+**
+Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+Bail out! Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+== Stack trace for context 0x558ccf8260 ==
+#0     558cdf8d08 i   resource:///org/gnome/shell/ui/background.js:109 (7facfebec0 @ 5)
+#1     558cdf8c78 i   resource:///org/gnome/shell/ui/init.js:21 (7facf70c90 @ 48)
+A connection to the bus can't be made
+dbus-daemon[11339]: [session uid=1000 pid=11339 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=11340 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[11339]: [session uid=1000 pid=11339 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:48:22.734: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+
+(gnome-shell:11340): libmutter-WARNING **: 19:48:22.751: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:11340): libmutter-WARNING **: 19:48:22.751: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:48:22.751: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:48:22.776: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:48:22.779: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:48:22.779: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:11340): dbind-WARNING **: 19:48:22.872: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:48:22.873: Using Wayland display name 'wayland-0'
+
+(gnome-shell:11340): libmutter-WARNING **: 19:48:22.875: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+
+(gnome-shell:11340): GLib-GObject-CRITICAL **: 19:48:22.968: g_boxed_type_register_static: assertion 'g_type_from_name (name) == 0' failed
+
+(gnome-shell:11340): GLib-CRITICAL **: 19:48:22.968: g_once_init_leave_pointer: assertion 'result != 0' failed
+**
+Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+Bail out! Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+== Stack trace for context 0x55a5f36230 ==
+#0     55a60382b8 i   resource:///org/gnome/shell/ui/background.js:109 (7f2c1ebec0 @ 5)
+#1     55a6038228 i   resource:///org/gnome/shell/ui/init.js:21 (7f2c170c90 @ 48)
+A connection to the bus can't be made
+dbus-daemon[11397]: [session uid=1000 pid=11397 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=11398 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[11397]: [session uid=1000 pid=11397 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:48:26.231: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+
+(gnome-shell:11398): libmutter-WARNING **: 19:48:26.250: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:11398): libmutter-WARNING **: 19:48:26.251: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:48:26.251: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:48:26.279: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:48:26.282: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:48:26.282: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:11398): dbind-WARNING **: 19:48:26.374: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:48:26.375: Using Wayland display name 'wayland-0'
+
+(gnome-shell:11398): libmutter-WARNING **: 19:48:26.376: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+
+(gnome-shell:11398): GLib-GObject-CRITICAL **: 19:48:26.470: g_boxed_type_register_static: assertion 'g_type_from_name (name) == 0' failed
+
+(gnome-shell:11398): GLib-CRITICAL **: 19:48:26.471: g_once_init_leave_pointer: assertion 'result != 0' failed
+**
+Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+Bail out! Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+== Stack trace for context 0x559ae53260 ==
+#0     559af539f8 i   resource:///org/gnome/shell/ui/background.js:109 (7f055ebec0 @ 5)
+#1     559af53968 i   resource:///org/gnome/shell/ui/init.js:21 (7f05570c90 @ 48)
+A connection to the bus can't be made
+dbus-daemon[11453]: [session uid=1000 pid=11453 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=11454 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[11453]: [session uid=1000 pid=11453 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:48:29.738: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+
+(gnome-shell:11454): libmutter-WARNING **: 19:48:29.757: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:11454): libmutter-WARNING **: 19:48:29.757: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:48:29.757: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:48:29.788: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:48:29.791: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:48:29.791: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:11454): dbind-WARNING **: 19:48:29.890: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:48:29.891: Using Wayland display name 'wayland-0'
+
+(gnome-shell:11454): libmutter-WARNING **: 19:48:29.892: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+
+(gnome-shell:11454): GLib-GObject-CRITICAL **: 19:48:29.987: g_boxed_type_register_static: assertion 'g_type_from_name (name) == 0' failed
+
+(gnome-shell:11454): GLib-CRITICAL **: 19:48:29.987: g_once_init_leave_pointer: assertion 'result != 0' failed
+**
+Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+Bail out! Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+== Stack trace for context 0x558d978260 ==
+#0     558da79748 i   resource:///org/gnome/shell/ui/background.js:109 (7f0b9ebec0 @ 5)
+#1     558da796b8 i   resource:///org/gnome/shell/ui/init.js:21 (7f0b970c90 @ 48)
+A connection to the bus can't be made
+dbus-daemon[11509]: [session uid=1000 pid=11509 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=11510 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[11509]: [session uid=1000 pid=11509 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:48:33.231: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+
+(gnome-shell:11510): libmutter-WARNING **: 19:48:33.247: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:11510): libmutter-WARNING **: 19:48:33.247: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:48:33.247: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:48:33.276: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:48:33.280: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:48:33.280: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:11510): dbind-WARNING **: 19:48:33.379: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:48:33.380: Using Wayland display name 'wayland-0'
+
+(gnome-shell:11510): libmutter-WARNING **: 19:48:33.382: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+
+(gnome-shell:11510): GLib-GObject-CRITICAL **: 19:48:33.475: g_boxed_type_register_static: assertion 'g_type_from_name (name) == 0' failed
+
+(gnome-shell:11510): GLib-CRITICAL **: 19:48:33.475: g_once_init_leave_pointer: assertion 'result != 0' failed
+**
+Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+Bail out! Gjs:ERROR:../gi/wrapperutils.h:848:static Prototype* GIWrapperPrototype<Base, Prototype, Instance, Info>::create_prototype(Info*, GType) [with Base = BoxedBase; Prototype = BoxedPrototype; Instance = BoxedInstance; Info = _GIBaseInfoStub; GType = long unsigned int]: assertion failed: (gtype != G_TYPE_INVALID)
+== Stack trace for context 0x556fcab230 ==
+#0     556fdac568 i   resource:///org/gnome/shell/ui/background.js:109 (7f2c1ebec0 @ 5)
+#1     556fdac4d8 i   resource:///org/gnome/shell/ui/init.js:21 (7f2c170c90 @ 48)
+A connection to the bus can't be made
+root@yupei:/# echo __JOURNAL__
+__JOURNAL__
+root@yupei:/# <yupei-gnome-shell.service --no-pager -n 120 || true
+Apr 13 19:40:26 yupei yupei-gnome-shell[9943]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:40:42 yupei yupei-gnome-shell[9991]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:40:45 yupei yupei-gnome-shell[9999]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:40:52 yupei yupei-gnome-shell[10015]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:40:58 yupei yupei-gnome-shell[10031]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:41:47 yupei yupei-gnome-shell[10151]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:42:07 yupei yupei-gnome-shell[10199]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:42:33 yupei yupei-gnome-shell[10263]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:42:39 yupei yupei-gnome-shell[10279]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:42:59 yupei yupei-gnome-shell[10327]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:43:18 yupei yupei-gnome-shell[10378]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:43:21 yupei yupei-gnome-shell[10386]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:44:43 yupei yupei-gnome-shell[10586]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:45:02 yupei yupei-gnome-shell[10635]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:45:05 yupei yupei-gnome-shell[10643]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:45:09 yupei yupei-gnome-shell[10651]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:45:57 yupei yupei-gnome-shell[10771]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:46:01 yupei yupei-gnome-shell[10779]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:46:27 yupei yupei-gnome-shell[10843]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:46:49 yupei yupei-gnome-shell[10899]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+root@yupei:/# echo __PROCS__
+__PROCS__
+root@yupei:/# <hell|gsd-|mutter' | grep -v grep | head -50 || true
+root@yupei:/# echo __SESSIONS__
+__SESSIONS__
+root@yupei:/# loginctl list-sessions --no-pager || true
+SESSION  UID USER  SEAT LEADER CLASS   TTY IDLE SINCE
+      2 1000 yupei -    9854   manager -   no   -
+
+1 sessions listed.
+root@yupei:/# echo __DRM__
+__DRM__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+disabled
+root@yupei:/# <[|crtc-pos=|size=|active=|mode:' | head -50 || true
+plane[96]: plane-0
+        crtc-pos=0x0+0+0
+plane[128]: plane-1
+        crtc-pos=0x0+0+0
+plane[132]: plane-2
+        crtc-pos=0x0+0+0
+plane[136]: plane-3
+        crtc-pos=0x0+0+0
+plane[140]: plane-4
+        crtc-pos=0x0+0+0
+plane[144]: plane-5
+        crtc-pos=0x0+0+0
+plane[148]: plane-6
+        crtc-pos=0x0+0+0
+plane[152]: plane-7
+        crtc-pos=0x0+0+0
+plane[157]: plane-8
+        crtc-pos=0x0+0+0
+plane[161]: plane-9
+        crtc-pos=0x0+0+0
+plane[165]: plane-10
+        crtc-pos=0x0+0+0
+plane[169]: plane-11
+        crtc-pos=0x0+0+0
+plane[173]: plane-12
+        crtc-pos=0x0+0+0
+plane[177]: plane-13
+        crtc-pos=0x0+0+0
+        active=1
+        self_refresh_active=0
+        mode: "3200x2136x120vid": 120 969645 3200 3434 3466 3498 2136 2204 2206 2310 0x8 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

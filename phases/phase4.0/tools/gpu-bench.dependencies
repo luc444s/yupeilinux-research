@@ -1,0 +1,6 @@
+	linux-vdso.so.1 (0x0000400000810000)
+	libEGL.so.1 => /lib/aarch64-linux-gnu/libEGL.so.1 (0x0000400000850000)
+	libGLESv2.so.2 => /lib/aarch64-linux-gnu/libGLESv2.so.2 (0x0000400000890000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x00004000008e0000)
+	/lib/ld-linux-aarch64.so.1 => /tmp/opencode/phase4/sysroot-arm64/lib/ld-linux-aarch64.so.1 (0x00007db4f79b0000)
+	libGLdispatch.so.0 => /lib/aarch64-linux-gnu/libGLdispatch.so.0 (0x0000400000ab0000)

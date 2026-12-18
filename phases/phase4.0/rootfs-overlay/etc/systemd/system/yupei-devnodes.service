@@ -1,0 +1,13 @@
+[Unit]
+Description=Create Yupei device nodes from sysfs
+DefaultDependencies=no
+After=systemd-udevd.service
+Before=systemd-udev-settle.service systemd-logind.service dbus.socket dbus.service yupei-vendor-modules.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/yupei-devnode scan
+
+[Install]
+WantedBy=sysinit.target

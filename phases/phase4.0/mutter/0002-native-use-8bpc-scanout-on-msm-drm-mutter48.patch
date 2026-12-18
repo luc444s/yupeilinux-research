@@ -1,0 +1,27 @@
+--- a/src/backends/native/meta-onscreen-native.c	2026-12-17 17:45:00.112541638 -0500
++++ b/src/backends/native/meta-onscreen-native.c	2026-12-17 17:44:57.484631846 -0500
+@@ -2466,6 +2466,24 @@
+   cogl_display_egl_determine_attributes (cogl_display,
+                                          attrs);
+ 
++  /* Qualcomm SDE (msm_drm) advertises 10 bpc planes but rejects their
++   * framebuffers with ENXIO, leaving the panel unlit. Backport of Yupei
++   * Arch's Mutter 51 patch: default to 8 bpc scanout on msm_drm. */
++  if (g_strcmp0 (meta_kms_device_get_driver_name (
++                   meta_kms_crtc_get_device (
++                     meta_crtc_kms_get_kms_crtc (crtc_kms))),
++                 "msm_drm") == 0 &&
++      g_strcmp0 (g_getenv ("MUTTER_DISABLE_10BPC"), "0") != 0)
++    return meta_renderer_native_choose_gbm_format (kms_plane,
++                                                   egl,
++                                                   egl_display,
++                                                   attrs,
++                                                   default_formats + 4,
++                                                   G_N_ELEMENTS (default_formats) - 4,
++                                                   "surface",
++                                                   out_config,
++                                                   error);
++
+   /* Secondary GPU contexts use GLES3, which doesn't guarantee that 10 bpc
+    * formats without alpha are renderable
+    */

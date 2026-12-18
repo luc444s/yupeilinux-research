@@ -1,0 +1,17 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <yupei-devnode http://172.16.42.2:8000/yupei-devnode
+root@yupei:/# chmod 0755 /usr/local/sbin/yupei-devnode
+root@yupei:/# rm -f /dev/input/event4
+root@yupei:/# udevadm trigger --action=change /sys/class/input/event4
+root@yupei:/# udevadm settle
+root@yupei:/# ls -l /dev/input/event4
+crw-rw---- 1 root input 13, 68 Apr 13 19:41 /dev/input/event4
+root@yupei:/# stat -c '%n %t:%T %U:%G %a' /dev/input/event4
+/dev/input/event4 d:44 root:input 660
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

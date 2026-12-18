@@ -1,0 +1,20 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <-O /tmp/kgsl-info http://172.16.42.2:8000/kgsl-info
+root@yupei:/# chmod 0755 /tmp/kgsl-info
+root@yupei:/# sha256sum /tmp/kgsl-info
+4e520e160e24892b4b732ac4a9c67a306fc3c9aeb977291d2a9ec2da1b373eb2  /tmp/kgsl-info
+root@yupei:/# /tmp/kgsl-info
+device_id=1 chip_id=0x44030000 gpu_id=0 gmem=2432 KiB gmem_base=0x0
+highest_bank_bit=16
+ubwc_mode=5
+uche_gmem_vaddr=0x4000000
+root@yupei:/# cat /sys/class/kgsl/kgsl-3d0/gpu_model 2>/dev/null || true
+Adreno825root@yupei:/# <sl/kgsl-3d0/gpu_busy_percentage 2>/dev/null || true
+0 %
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

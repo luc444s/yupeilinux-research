@@ -1,0 +1,16 @@
+[Unit]
+Description=Yupei native Wayland Mutter smoke session
+After=systemd-user-sessions.service dbus.service yupei-vendor-modules.service yupei-display-quirks.service
+Requires=yupei-vendor-modules.service
+
+[Service]
+Type=simple
+PAMName=yupei-desktop
+Environment=XDG_SESSION_TYPE=wayland XDG_SESSION_CLASS=user XDG_SEAT=seat0 XDG_SESSION_DESKTOP=wayland
+ExecStart=/usr/local/bin/yupei-mutter-test
+Restart=no
+KillMode=control-group
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,494 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <hare/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+root@yupei:/# export LD_LIBRARY_PATH=/opt/yupei/graphics/mesa/lib
+root@yupei:/# export GALLIUM_DRIVER=zink
+root@yupei:/# export MESA_LOADER_DRIVER_OVERRIDE=zink
+root@yupei:/# <ES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+root@yupei:/# echo __DMESG_AFTER_LOSS__
+__DMESG_AFTER_LOSS__
+root@yupei:/# dmesg | tail -250
+[   19.585359] [   T7566] [MI_TP_I][parse_u32_array_param_dt:434]: mi_tp,report-rate-array:  3,  0,  0,  0,  0, 
+[   19.585360] [   T7566] [MI_TP_I][parse_u32_array_param_dt:434]: mi_tp,expert-mode-array:  3,  1,  1,  1,  1, 
+[   19.585361] [   T7566] [MI_TP_E][parse_u32_array_param_dt:418]: Can't find mi_tp,cornerzone-filter-hor1-array property
+[   19.585363] [   T7566] [MI_TP_E][parse_u32_array_param_dt:418]: Can't find mi_tp,cornerzone-filter-hor2-array property
+[   19.585364] [   T7566] [MI_TP_E][parse_u32_array_param_dt:418]: Can't find mi_tp,cornerzone-filter-ver-array property
+[   19.585365] [   T7566] [MI_TP_E][parse_u32_array_param_dt:418]: Can't find mi_tp,deadzone-filter-hor-array property
+[   19.585365] [   T7566] [MI_TP_E][parse_u32_array_param_dt:418]: Can't find mi_tp,deadzone-filter-ver-array property
+[   19.585366] [   T7566] [MI_TP_E][parse_u32_array_param_dt:418]: Can't find mi_tp,edgezone-filter-hor-array property
+[   19.585367] [   T7566] [MI_TP_E][parse_u32_array_param_dt:418]: Can't find mi_tp,edgezone-filter-ver-array property
+[   19.585368] [   T7566] [MI_TP_E][parse_u32_array_param_dt:418]: Can't find mi_tp,cornerfilter-area-step-array property
+[   19.585372] [   T7566] [MI_TP_I][register_touch_panel:539]: current panel_register_mask is 1
+[   19.585406] [   T7566] [19:38:06.656] [NVT-ts] nvt_irq_enable 701: enable=1, desc->depth=0
+[   19.585419] [   T7566] [mi_disp:mi_dsi_panel_lockdown_info_read [msm_drm]] [I]lockdown data size= 8
+[   19.585618] [   T7566] [19:38:06.657] [NVT-ts] nvt_ts_probe 5412: Lockdown:0x53,0x42,0x32,0x91,0x50,0x81,0x32,0x00
+[   19.585621] [   T7566] [19:38:06.657] [NVT-ts] nvt_ts_probe 5414: READ LOCKDOWN!!!
+[   19.585622] [   T7566] [19:38:06.657] [NVT-ts] nvt_ts_probe 5419: end
+[   19.585736] [     T36] [MI_TP_I][xiaomi_register_panel_notifier_work:858]: Start register panel notifier
+[   19.586901] [   T7566] [19:38:06.658] [NVT-ts] nvt_driver_init 6072: finished
+[   19.586919] [   T7566] BOOTTIME:     19586.918704:initcall: init_module [nt36532_touch]    28.724531ms
+[   19.649793] [   T7683] perfmgr_policy: perfmgr_policy_init max_freq_limit_level_limit 27
+[   19.660327] [   T7699] registered sysstats version 2
+[   19.671159] [   T7714] BPF: [141977] Invalid name_offset:2548690
+[   19.683061] [   T7730]  cs_system_cfg: CoreSight Configuration manager initialised
+[   19.692984] [   T7733] boot_kpi: M - DRIVER KGSL Init
+[   19.698594] [   T7733] boot_kpi: M - DRIVER KGSL Ready
+[   19.700115] [   T7733] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_user: Adding to iommu group 8
+[   19.702067] [   T7733] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_lpac: Adding to iommu group 9
+[   19.703906] [   T7733] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_secure: Adding to iommu group 10
+[   19.705857] [   T7733] adreno-gen8-gmu 3d37000.qcom,gmu: Adding to iommu group 11
+[   19.707275] [   T7733] boot_kpi: M - DRIVER GPU Init
+[   19.709385] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu (ops kgsl_mmu_component_ops [msm_kgsl])
+[   19.709671] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   19.709815] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_lpac (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   19.709939] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_secure (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   19.711629] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d37000.qcom,gmu (ops gen8_gmu_component_ops [msm_kgsl])
+[   19.717961] [   T4573] (udev-worker)[4573]: kgsl-3d0: Failed to apply ACL: Operation not supported
+[   19.718412] [   T7733] mist-gflt: mist_gflt_start start
+[   19.718605] [   T7733] boot_kpi: M - DRIVER GPU Ready
+[   19.719103] [   T7733] kgsl_hwsched thread created: thread_pid=7748
+[   19.719181] [   T7733] mist-gflt: mi_soc_register_freq_adjhook GPU governor 1 register
+[   19.719712] [   T7733] BOOTTIME:     19719.711725:initcall: init_module [msm_kgsl]    26.605989ms
+[   20.054351] [      T1] systemd[1]: Finished yupei-vendor-modules.service - Load Yupei display, GPU and touch modules in stock order.
+[   20.058722] [      T1] systemd[1]: Starting yupei-touchd.service - Xiaomi THP frames to standard multi-touch input...
+[   20.059493] [      T1] systemd[1]: Starting yupei-display-quirks.service - Hide SDE writeback connectors from the compositor...
+[   20.065020] [      T1] systemd[1]: Finished yupei-display-quirks.service - Hide SDE writeback connectors from the compositor.
+[   20.065904] [   T4573] (udev-worker)[4573]: card0: Failed to apply ACL: Operation not supported
+[   20.122282] [      T1] systemd[1]: Finished yupei-recovery.service - yupei USB NCM recovery telnet shell.
+[   20.391048] [      T1] systemd[1]: Started yupei-touchd.service - Xiaomi THP frames to standard multi-touch input.
+[   20.391643] [      T1] systemd[1]: Reached target multi-user.target - Multi-User System.
+[   20.391720] [      T1] systemd[1]: Reached target graphical.target - Graphical Interface.
+[   20.392218] [      T1] systemd[1]: Startup finished in 17.925s (kernel) + 2.464s (userspace) = 20.389s.
+[   20.394122] [   T9529] [MI_TP_I][xiaomi_touch_dev_ioctl:276]: select touch id 0
+[   20.394124] [   T9529] [MI_TP_I][xiaomi_touch_dev_ioctl:282]: start frame data buf index is 0
+[   20.394125] [   T9529] [MI_TP_I][xiaomi_touch_dev_ioctl:284]: start raw data buf index is 0
+[   20.394126] [   T9529] [MI_TP_I][xiaomi_touch_dev_ioctl:264]: select mmap area 1
+[   20.394128] [   T9529] [MI_TP_I][xiaomi_touch_dev_mmap:184]: select mmap area 1
+[   20.394129] [   T9529] [MI_TP_I][xiaomi_touch_dev_mmap:186]: mmap frame data mmap
+[   20.394130] [   T9529] [MI_TP_I][xiaomi_touch_dev_mmap:209]: remap_pfn_range 579424, size:81920, success
+[   20.394192] [   T9529] input: yupei-thp-touch as /devices/virtual/input/input4
+[   21.983097] [     T90] PowerDet:start 
+[   21.983102] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 19339 ms , active_count: 1
+[   22.751284] [   T2322] [19:38:09.822] [NVT-ts] update_firmware_request 333: filename is novatek_nt36532_yupei_fw_csot.bin
+[   22.751346] [   T2322] [19:38:09.822] [NVT-ts] nvt_get_fw_need_write_size 54: fw_need_write_size = 245760(0x3c000), NVT end flag
+[   22.751350] [   T2322] [19:38:09.822] [NVT-ts] nvt_bin_header_parser 165: cascade_2nd_header_info = 1
+[   22.751352] [   T2322] [19:38:09.822] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[   22.758308] [   T2322] [19:38:09.829] [NVT-ts] nvt_bootloader_reset 1610: end
+[   22.762618] [   T2322] [19:38:09.834] [NVT-ts] nvt_tx_auto_copy_mode 1439: tx auto copy mode 2 enable
+[   22.869226] [   T2322] [19:38:09.940] [NVT-ts] nvt_update_firmware 922: Update firmware success! <117867 us>
+[   22.870067] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1820: nvt-ts: frame_len = 5192  Xiaomi Host Touch Polling Info 
+[   22.870070] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 61  
+[   22.870071] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870073] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 48  
+[   22.870075] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 14  
+[   22.870077] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 07  
+[   22.870079] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870081] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870083] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 00  
+[   22.870085] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870087] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870089] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870091] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870093] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 2F  
+[   22.870095] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 32  
+[   22.870096] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 3C  
+[   22.870098] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 28  
+[   22.870100] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870102] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870104] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870106] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870107] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 58  
+[   22.870109] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 08  
+[   22.870111] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 80  
+[   22.870112] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 0C  
+[   22.870114] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870116] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870118] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870119] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870121] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870123] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870125] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870127] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 00  
+[   22.870129] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 03  
+[   22.870131] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: C0  
+[   22.870133] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 12  
+[   22.870134] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870136] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870138] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870140] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870142] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1827: 
+[   22.871333] [   T2322] [19:38:09.942] [NVT-ts] nvt_get_fw_info 1780: fw_ver=0x07, fw_type=0x01, PID=0x59DE
+[   22.871346] [   T2322] [19:38:09.942] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:-1
+[   22.871349] [   T2322] [19:38:09.942] [NVT-ts] nvt_xm_htc_set_stylus_enable 1450: ++, set stylus_enable: 0
+[   22.871352] [   T2322] [19:38:09.942] [NVT-ts] nvt_set_extend_custom_cmd 1016: ++, cmd: 0xBF, sub_cmd: 0x04, value: 0
+[   22.883486] [   T2322] [19:38:09.954] [NVT-ts] nvt_xm_htc_set_stylus_enable 1459: --
+[   22.883489] [   T2322] [19:38:09.954] [NVT-ts] update_pen_status 3839: --
+[   23.041713] [   T7567] [19:38:10.113] [NVT-ts] nvt_ts_work_func 3127: touch_irq_thread prio improve to 99
+[   23.041733] [   T7567] [19:38:10.113] [NVT-ts] nvt_ts_work_func 3135: touch_irq_thread CPU affinity 3
+[   29.662959] [   T1793] [19:38:16:734-E][ 1793][mca_wireless_revchg]mca_wireless_rev_update_fw_version:402 Fail get battery info!
+[   30.907343] [    T830] Mi-task world init suc 256, fai 0 tcost 122
+[   31.711263] [   T4530] cam_cc_titan_top_gdsc: disabling
+[   31.711268] [   T4530] regulator regulator.68: cam_cc_titan_top_gdsc cannot disable GDSC while parent is disabled
+[   31.711274] [   T4530] cam_cc_titan_top_gdsc: couldn't disable: -EIO
+[   31.967060] [     T90] PowerDet:start 
+[   31.967064] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 29323 ms , active_count: 1
+[   33.759714] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[   41.951063] [     T90] PowerDet:start 
+[   41.951067] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 39307 ms , active_count: 1
+[   51.935720] [     T90] PowerDet:start 
+[   51.935723] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 49291 ms , active_count: 1
+[   51.935816] [     T90] PowerDet:dump_top5_task:2026-04-13 19:38:39.7273(android time)
+[   51.935818] [     T90] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[   51.935820] [     T90] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[   51.935821] [     T90] PowerDet:Cpu usage:0% user + 1% kernel, comm:systemd, pid:1, pcomm:systemd, ppid:1
+[   51.935823] [     T90] PowerDet:Cpu usage:0% user + 1% kernel, comm:irq/210-dwc3, pid:4051, pcomm:irq/210-dwc3, ppid:4051
+[   51.935824] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[   61.919722] [     T90] PowerDet:start 
+[   61.919725] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 59275 ms , active_count: 1
+[   64.479218] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[   71.903058] [     T90] PowerDet:start 
+[   71.903062] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 69259 ms , active_count: 1
+[   81.887723] [     T90] PowerDet:start 
+[   81.887726] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 79243 ms , active_count: 1
+[   81.887762] [     T90] PowerDet:dump_top5_task:2026-04-13 19:39:08.959219(android time)
+[   81.887764] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[   81.887765] [     T90] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[   81.887767] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[   81.887768] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[   81.887769] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[   91.871066] [     T90] PowerDet:start 
+[   91.871070] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 89227 ms , active_count: 1
+[   95.199204] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  101.855064] [     T90] PowerDet:start 
+[  101.855068] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 99211 ms , active_count: 1
+[  111.839066] [     T90] PowerDet:start 
+[  111.839070] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 109195 ms , active_count: 1
+[  111.839109] [     T90] PowerDet:dump_top5_task:2026-04-13 19:39:38.910567(android time)
+[  111.839111] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  111.839113] [     T90] PowerDet:Cpu usage:1% user + 5% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  111.839114] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  111.839116] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  111.839117] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  121.823081] [     T90] PowerDet:start 
+[  121.823084] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 119179 ms , active_count: 1
+[  125.919711] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  131.807066] [     T90] PowerDet:start 
+[  131.807070] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 129163 ms , active_count: 1
+[  141.791730] [     T90] PowerDet:start 
+[  141.791735] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 139147 ms , active_count: 1
+[  141.791780] [     T90] PowerDet:dump_top5_task:2026-04-13 19:40:08.863237(android time)
+[  141.791782] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  141.791784] [     T90] PowerDet:Cpu usage:1% user + 5% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  141.791785] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  141.791786] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  141.791788] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  151.775066] [     T90] PowerDet:start 
+[  151.775071] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 149131 ms , active_count: 1
+[  156.639325] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  162.015068] [     T90] PowerDet:start 
+[  162.015074] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 159371 ms , active_count: 1
+[  162.015148] [     T90] PowerDet:dump_top5_task:2026-04-13 19:40:29.86605(android time)
+[  162.015150] [     T90] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  162.015152] [     T90] PowerDet:Cpu usage:1% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  162.015153] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  162.015154] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  162.015155] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  172.767067] [     T90] PowerDet:start 
+[  172.767071] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 170123 ms , active_count: 1
+[  183.007726] [     T90] PowerDet:start 
+[  183.007730] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 180363 ms , active_count: 1
+[  183.007765] [     T90] PowerDet:dump_top5_task:2026-04-13 19:40:50.79222(android time)
+[  183.007767] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  183.007769] [     T90] PowerDet:Cpu usage:1% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  183.007770] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  183.007771] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  183.007772] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  187.359717] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  192.991071] [     T90] PowerDet:start 
+[  192.991075] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 190347 ms , active_count: 1
+[  202.975079] [     T90] PowerDet:start 
+[  202.975086] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 200331 ms , active_count: 1
+[  204.457135] [   T9541] adreno-gen8-gmu 3d37000.qcom,gmu: gpu timeout ctx 1 ts 1
+[  204.457242] [   T7748] kgsl kgsl-3d0: Fault id:2 and GX is ON, counted 1 times
+[  204.457250] [   T7748] kgsl kgsl-3d0: gpu-bench[9569]: ctx 1 ctx_type ANY ts 1 policy 2
+[  204.457254] [   T7748] kgsl kgsl-3d0: gpu-bench[9569]: cmdline: /usr/local/bin/gpu-bench 3000
+[  204.457277] [   T7748] kgsl kgsl-3d0: status 00FE17A7 gfx_status 00FC7326 gfx_br_status 00FC5346 gfx_bv_status 00880004
+[  204.457280] [   T7748] kgsl kgsl-3d0: BR: rb 0060/0097 ib1 000000000426C000/0000 ib2 000000400236E000/19c0 ib3 0000000000000000/0000
+[  204.457284] [   T7748] kgsl kgsl-3d0: BV: rb 0064/0097 ib1 000000000426C000/0000 ib2 0001FF8000C22190/0000 ib3 0000000000000000/0000
+[  205.656208] [   T7748] kgsl kgsl-3d0: GPU snapshot froze 4Kb of GPU buffers
+[  205.656223] [   T7748] kgsl kgsl-3d0: GPU snapshot created at pa f1700000++0x4bd478
+[  205.657386] [   T7748] adreno-gen8-gmu 3d37000.qcom,gmu: Suspended GMU
+[  212.959067] [     T90] PowerDet:start 
+[  212.959072] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 210315 ms , active_count: 1
+[  212.959148] [     T90] PowerDet:dump_top5_task:2026-04-13 19:41:20.30605(android time)
+[  212.959151] [     T90] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  212.959152] [     T90] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  212.959153] [     T90] PowerDet:Cpu usage:0% user + 2% kernel, comm:kgsl_hwsched, pid:7748, pcomm:kgsl_hwsched, ppid:7748
+[  212.959154] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  212.959155] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  218.079197] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  222.943059] [     T90] PowerDet:start 
+[  222.943062] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 220299 ms , active_count: 1
+[  232.927724] [     T90] PowerDet:start 
+[  232.927728] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 230283 ms , active_count: 1
+[  242.654967] [     T77] INFO: task adci_thread:7090 blocked for more than 120 seconds.
+[  242.654972] [     T77]       Tainted: G        WC O       6.6.118-4k #20
+[  242.654974] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  242.654976] [     T77] task:adci_thread     state:D stack:0     pid:7090  ppid:2      flags:0x00000008
+[  242.654979] [     T77] Call trace:
+[  242.654980] [     T77]  __switch_to+0x15c/0x2cc
+[  242.654985] [     T77]  __schedule+0x568/0xb10
+[  242.654986] [     T77]  schedule+0x7c/0xe8
+[  242.654987] [     T77]  schedule_timeout+0x44/0x1cc
+[  242.654990] [     T77]  wait_for_common+0xd8/0x1c4
+[  242.654991] [     T77]  wait_for_completion+0x18/0x24
+[  242.654993] [     T77]  __scm_smc_call+0x27c/0x58c [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  242.655008] [     T77]  qcom_scm_invoke_smc+0xac/0x130 [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  242.655017] [     T77]  si_object_invoke_ctx_invoke+0x54/0xd0 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.655025] [     T77]  si_object_do_invoke+0x818/0x1068 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.655029] [     T77]  adci_fn+0x48/0xf8 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.655033] [     T77]  kthread+0x11c/0x1c4
+[  242.655037] [     T77]  ret_from_fork+0x10/0x20
+[  242.911723] [     T90] PowerDet:start 
+[  242.911728] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 240267 ms , active_count: 1
+[  242.911765] [     T90] PowerDet:dump_top5_task:2026-04-13 19:41:49.983221(android time)
+[  242.911767] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  242.911768] [     T90] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  242.911770] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  242.911771] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  242.911772] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  248.799220] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+root@yupei:/# echo __KGSL_SYSFS__
+__KGSL_SYSFS__
+root@yupei:/# <rail_on}; do [ -r $f ] && echo "$f=$(cat $f)"; done
+/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage=0 %
+/sys/class/kgsl/kgsl-3d0/reset_count=6
+/sys/class/kgsl/kgsl-3d0/force_bus_on=0
+/sys/class/kgsl/kgsl-3d0/force_clk_on=0
+/sys/class/kgsl/kgsl-3d0/force_rail_on=0
+root@yupei:/# < /usr/local/bin/gpu-bench $n 2>&1; echo rc=$?; done
+__BENCH_
+renderer: zink Vulkan 1.4(Turnip Adreno (TM) 825 (MESA_TURNIP))
+120 full-screen passes at 3200x2136 in 0.25 s = 484.6 fps; centre pixel 64,128,191 (correct)
+rc=0
+__BENCH_
+renderer: zink Vulkan 1.4(Turnip Adreno (TM) 825 (MESA_TURNIP))
+300 full-screen passes at 3200x2136 in 0.51 s = 593.7 fps; centre pixel 64,128,191 (correct)
+rc=0
+__BENCH_
+renderer: zink Vulkan 1.4(Turnip Adreno (TM) 825 (MESA_TURNIP))
+600 full-screen passes at 3200x2136 in 0.94 s = 640.0 fps; centre pixel 64,127,191 (correct)
+rc=0
+__BENCH_
+renderer: zink Vulkan 1.4(Turnip Adreno (TM) 825 (MESA_TURNIP))
+1200 full-screen passes at 3200x2136 in 1.81 s = 664.1 fps; centre pixel 64,127,191 (correct)
+rc=0
+root@yupei:/# echo __DMESG_FINAL__
+__DMESG_FINAL__
+root@yupei:/# dmesg | tail -200
+[   20.394124] [   T9529] [MI_TP_I][xiaomi_touch_dev_ioctl:282]: start frame data buf index is 0
+[   20.394125] [   T9529] [MI_TP_I][xiaomi_touch_dev_ioctl:284]: start raw data buf index is 0
+[   20.394126] [   T9529] [MI_TP_I][xiaomi_touch_dev_ioctl:264]: select mmap area 1
+[   20.394128] [   T9529] [MI_TP_I][xiaomi_touch_dev_mmap:184]: select mmap area 1
+[   20.394129] [   T9529] [MI_TP_I][xiaomi_touch_dev_mmap:186]: mmap frame data mmap
+[   20.394130] [   T9529] [MI_TP_I][xiaomi_touch_dev_mmap:209]: remap_pfn_range 579424, size:81920, success
+[   20.394192] [   T9529] input: yupei-thp-touch as /devices/virtual/input/input4
+[   21.983097] [     T90] PowerDet:start 
+[   21.983102] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 19339 ms , active_count: 1
+[   22.751284] [   T2322] [19:38:09.822] [NVT-ts] update_firmware_request 333: filename is novatek_nt36532_yupei_fw_csot.bin
+[   22.751346] [   T2322] [19:38:09.822] [NVT-ts] nvt_get_fw_need_write_size 54: fw_need_write_size = 245760(0x3c000), NVT end flag
+[   22.751350] [   T2322] [19:38:09.822] [NVT-ts] nvt_bin_header_parser 165: cascade_2nd_header_info = 1
+[   22.751352] [   T2322] [19:38:09.822] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[   22.758308] [   T2322] [19:38:09.829] [NVT-ts] nvt_bootloader_reset 1610: end
+[   22.762618] [   T2322] [19:38:09.834] [NVT-ts] nvt_tx_auto_copy_mode 1439: tx auto copy mode 2 enable
+[   22.869226] [   T2322] [19:38:09.940] [NVT-ts] nvt_update_firmware 922: Update firmware success! <117867 us>
+[   22.870067] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1820: nvt-ts: frame_len = 5192  Xiaomi Host Touch Polling Info 
+[   22.870070] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 61  
+[   22.870071] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870073] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 48  
+[   22.870075] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 14  
+[   22.870077] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 07  
+[   22.870079] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870081] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870083] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 00  
+[   22.870085] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870087] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870089] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870091] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870093] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 2F  
+[   22.870095] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 32  
+[   22.870096] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 3C  
+[   22.870098] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 28  
+[   22.870100] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870102] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870104] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870106] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870107] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 58  
+[   22.870109] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 08  
+[   22.870111] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 80  
+[   22.870112] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 0C  
+[   22.870114] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870116] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870118] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870119] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870121] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870123] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870125] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870127] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 00  
+[   22.870129] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 03  
+[   22.870131] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: C0  
+[   22.870133] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 12  
+[   22.870134] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870136] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870138] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870140] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   22.870142] [   T2322] [19:38:09.941] [NVT-ts] nvt_get_xm_htc_poll_info 1827: 
+[   22.871333] [   T2322] [19:38:09.942] [NVT-ts] nvt_get_fw_info 1780: fw_ver=0x07, fw_type=0x01, PID=0x59DE
+[   22.871346] [   T2322] [19:38:09.942] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:-1
+[   22.871349] [   T2322] [19:38:09.942] [NVT-ts] nvt_xm_htc_set_stylus_enable 1450: ++, set stylus_enable: 0
+[   22.871352] [   T2322] [19:38:09.942] [NVT-ts] nvt_set_extend_custom_cmd 1016: ++, cmd: 0xBF, sub_cmd: 0x04, value: 0
+[   22.883486] [   T2322] [19:38:09.954] [NVT-ts] nvt_xm_htc_set_stylus_enable 1459: --
+[   22.883489] [   T2322] [19:38:09.954] [NVT-ts] update_pen_status 3839: --
+[   23.041713] [   T7567] [19:38:10.113] [NVT-ts] nvt_ts_work_func 3127: touch_irq_thread prio improve to 99
+[   23.041733] [   T7567] [19:38:10.113] [NVT-ts] nvt_ts_work_func 3135: touch_irq_thread CPU affinity 3
+[   29.662959] [   T1793] [19:38:16:734-E][ 1793][mca_wireless_revchg]mca_wireless_rev_update_fw_version:402 Fail get battery info!
+[   30.907343] [    T830] Mi-task world init suc 256, fai 0 tcost 122
+[   31.711263] [   T4530] cam_cc_titan_top_gdsc: disabling
+[   31.711268] [   T4530] regulator regulator.68: cam_cc_titan_top_gdsc cannot disable GDSC while parent is disabled
+[   31.711274] [   T4530] cam_cc_titan_top_gdsc: couldn't disable: -EIO
+[   31.967060] [     T90] PowerDet:start 
+[   31.967064] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 29323 ms , active_count: 1
+[   33.759714] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[   41.951063] [     T90] PowerDet:start 
+[   41.951067] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 39307 ms , active_count: 1
+[   51.935720] [     T90] PowerDet:start 
+[   51.935723] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 49291 ms , active_count: 1
+[   51.935816] [     T90] PowerDet:dump_top5_task:2026-04-13 19:38:39.7273(android time)
+[   51.935818] [     T90] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[   51.935820] [     T90] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[   51.935821] [     T90] PowerDet:Cpu usage:0% user + 1% kernel, comm:systemd, pid:1, pcomm:systemd, ppid:1
+[   51.935823] [     T90] PowerDet:Cpu usage:0% user + 1% kernel, comm:irq/210-dwc3, pid:4051, pcomm:irq/210-dwc3, ppid:4051
+[   51.935824] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[   61.919722] [     T90] PowerDet:start 
+[   61.919725] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 59275 ms , active_count: 1
+[   64.479218] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[   71.903058] [     T90] PowerDet:start 
+[   71.903062] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 69259 ms , active_count: 1
+[   81.887723] [     T90] PowerDet:start 
+[   81.887726] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 79243 ms , active_count: 1
+[   81.887762] [     T90] PowerDet:dump_top5_task:2026-04-13 19:39:08.959219(android time)
+[   81.887764] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[   81.887765] [     T90] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[   81.887767] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[   81.887768] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[   81.887769] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[   91.871066] [     T90] PowerDet:start 
+[   91.871070] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 89227 ms , active_count: 1
+[   95.199204] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  101.855064] [     T90] PowerDet:start 
+[  101.855068] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 99211 ms , active_count: 1
+[  111.839066] [     T90] PowerDet:start 
+[  111.839070] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 109195 ms , active_count: 1
+[  111.839109] [     T90] PowerDet:dump_top5_task:2026-04-13 19:39:38.910567(android time)
+[  111.839111] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  111.839113] [     T90] PowerDet:Cpu usage:1% user + 5% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  111.839114] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  111.839116] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  111.839117] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  121.823081] [     T90] PowerDet:start 
+[  121.823084] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 119179 ms , active_count: 1
+[  125.919711] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  131.807066] [     T90] PowerDet:start 
+[  131.807070] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 129163 ms , active_count: 1
+[  141.791730] [     T90] PowerDet:start 
+[  141.791735] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 139147 ms , active_count: 1
+[  141.791780] [     T90] PowerDet:dump_top5_task:2026-04-13 19:40:08.863237(android time)
+[  141.791782] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  141.791784] [     T90] PowerDet:Cpu usage:1% user + 5% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  141.791785] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  141.791786] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  141.791788] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  151.775066] [     T90] PowerDet:start 
+[  151.775071] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 149131 ms , active_count: 1
+[  156.639325] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  162.015068] [     T90] PowerDet:start 
+[  162.015074] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 159371 ms , active_count: 1
+[  162.015148] [     T90] PowerDet:dump_top5_task:2026-04-13 19:40:29.86605(android time)
+[  162.015150] [     T90] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  162.015152] [     T90] PowerDet:Cpu usage:1% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  162.015153] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  162.015154] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  162.015155] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  172.767067] [     T90] PowerDet:start 
+[  172.767071] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 170123 ms , active_count: 1
+[  183.007726] [     T90] PowerDet:start 
+[  183.007730] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 180363 ms , active_count: 1
+[  183.007765] [     T90] PowerDet:dump_top5_task:2026-04-13 19:40:50.79222(android time)
+[  183.007767] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  183.007769] [     T90] PowerDet:Cpu usage:1% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  183.007770] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  183.007771] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  183.007772] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  187.359717] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  192.991071] [     T90] PowerDet:start 
+[  192.991075] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 190347 ms , active_count: 1
+[  202.975079] [     T90] PowerDet:start 
+[  202.975086] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 200331 ms , active_count: 1
+[  204.457135] [   T9541] adreno-gen8-gmu 3d37000.qcom,gmu: gpu timeout ctx 1 ts 1
+[  204.457242] [   T7748] kgsl kgsl-3d0: Fault id:2 and GX is ON, counted 1 times
+[  204.457250] [   T7748] kgsl kgsl-3d0: gpu-bench[9569]: ctx 1 ctx_type ANY ts 1 policy 2
+[  204.457254] [   T7748] kgsl kgsl-3d0: gpu-bench[9569]: cmdline: /usr/local/bin/gpu-bench 3000
+[  204.457277] [   T7748] kgsl kgsl-3d0: status 00FE17A7 gfx_status 00FC7326 gfx_br_status 00FC5346 gfx_bv_status 00880004
+[  204.457280] [   T7748] kgsl kgsl-3d0: BR: rb 0060/0097 ib1 000000000426C000/0000 ib2 000000400236E000/19c0 ib3 0000000000000000/0000
+[  204.457284] [   T7748] kgsl kgsl-3d0: BV: rb 0064/0097 ib1 000000000426C000/0000 ib2 0001FF8000C22190/0000 ib3 0000000000000000/0000
+[  205.656208] [   T7748] kgsl kgsl-3d0: GPU snapshot froze 4Kb of GPU buffers
+[  205.656223] [   T7748] kgsl kgsl-3d0: GPU snapshot created at pa f1700000++0x4bd478
+[  205.657386] [   T7748] adreno-gen8-gmu 3d37000.qcom,gmu: Suspended GMU
+[  212.959067] [     T90] PowerDet:start 
+[  212.959072] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 210315 ms , active_count: 1
+[  212.959148] [     T90] PowerDet:dump_top5_task:2026-04-13 19:41:20.30605(android time)
+[  212.959151] [     T90] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  212.959152] [     T90] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  212.959153] [     T90] PowerDet:Cpu usage:0% user + 2% kernel, comm:kgsl_hwsched, pid:7748, pcomm:kgsl_hwsched, ppid:7748
+[  212.959154] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  212.959155] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  218.079197] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  222.943059] [     T90] PowerDet:start 
+[  222.943062] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 220299 ms , active_count: 1
+[  232.927724] [     T90] PowerDet:start 
+[  232.927728] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 230283 ms , active_count: 1
+[  242.654967] [     T77] INFO: task adci_thread:7090 blocked for more than 120 seconds.
+[  242.654972] [     T77]       Tainted: G        WC O       6.6.118-4k #20
+[  242.654974] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  242.654976] [     T77] task:adci_thread     state:D stack:0     pid:7090  ppid:2      flags:0x00000008
+[  242.654979] [     T77] Call trace:
+[  242.654980] [     T77]  __switch_to+0x15c/0x2cc
+[  242.654985] [     T77]  __schedule+0x568/0xb10
+[  242.654986] [     T77]  schedule+0x7c/0xe8
+[  242.654987] [     T77]  schedule_timeout+0x44/0x1cc
+[  242.654990] [     T77]  wait_for_common+0xd8/0x1c4
+[  242.654991] [     T77]  wait_for_completion+0x18/0x24
+[  242.654993] [     T77]  __scm_smc_call+0x27c/0x58c [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  242.655008] [     T77]  qcom_scm_invoke_smc+0xac/0x130 [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  242.655017] [     T77]  si_object_invoke_ctx_invoke+0x54/0xd0 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.655025] [     T77]  si_object_do_invoke+0x818/0x1068 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.655029] [     T77]  adci_fn+0x48/0xf8 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  242.655033] [     T77]  kthread+0x11c/0x1c4
+[  242.655037] [     T77]  ret_from_fork+0x10/0x20
+[  242.911723] [     T90] PowerDet:start 
+[  242.911728] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 240267 ms , active_count: 1
+[  242.911765] [     T90] PowerDet:dump_top5_task:2026-04-13 19:41:49.983221(android time)
+[  242.911767] [     T90] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/230-xiaomi_, pid:7567, pcomm:irq/230-xiaomi_, ppid:7567
+[  242.911768] [     T90] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:9529, pcomm:yupei-touchd, ppid:9529
+[  242.911770] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  242.911771] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  242.911772] [     T90] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  248.799220] [     T65] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  252.895090] [     T90] PowerDet:start 
+[  252.895097] [     T90] PowerDet:active wake lock: a600000.ssusb, active_since: 250251 ms , active_count: 1
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

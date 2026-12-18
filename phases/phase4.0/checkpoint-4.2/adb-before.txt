@@ -1,0 +1,3 @@
+List of devices attached
+33449f2c               device usb:1-2 product:yupei_global model:25097RP43G device:yupei transport_id:136971
+

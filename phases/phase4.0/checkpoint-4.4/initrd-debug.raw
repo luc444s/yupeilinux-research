@@ -1,0 +1,86 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+
+
+BusyBox v1.37.0 (Debian 1:1.37.0-6+b9) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+~ # [6necho __INITRD_DEBUG__
+__INITRD_DEBUG__
+~ # cat /proc/1/cmdline | tr '\0' ' '; echo
+/yupei/bin/busybox sh /deb-init 
+~ # cat /proc/uptime
+13.15 99.81
+~ # cat /run/initramfs.log | tail -30
+loaded qrtr
+loaded qrtr-gunyah
+loaded bootinfo
+loaded debug_ext
+loaded ipclite
+loading USB gadget module closure
+loaded repeater
+loaded qmi_helpers
+loaded qcom_smd
+loaded qcom_glink
+loaded qcom_glink_smem
+loaded rproc_qcom_common
+loaded pdr_interface
+loaded qti_pmic_glink
+loaded ucsi_qti_glink
+loaded wcd_usbss_i2c
+loaded redriver
+loaded mca_sysfs
+loaded phy-generic
+loaded phy-msm-ssusb-qmp
+loaded eud
+loaded dwc3-msm
+loaded phy-msm-m31-eusb2
+loaded phy-msm-snps-eusb2
+loaded repeater-qti-pmic-eusb2
+loaded pmic-glink-debug
+loaded nb7vpq904m
+USB NCM shell ready: telnet 172.16.42.1 (udc=a600000.dwc3 shell=/yupei/bin/sh)
+root mode requested: ram
+downloading Debian rootfs tarball over USB NCM
+~ # ls -la /newroot | head
+total 0
+drwxr-xr-x    2 0        0               40 Sep  9 04:26 .
+drwxr-xr-x   18 0        0                0 Jan  1  1970 ..
+~ # cat /proc/mounts | grep -E 'newroot| / ' | head -20
+rootfs / rootfs rw 0 0
+tmpfs /newroot tmpfs rw,relatime,size=3145728k,mode=755 0 0
+~ # ps -ef | head -30
+PID   USER     COMMAND
+    1 0        {deb-init} /yupei/bin/busybox sh /deb-init
+    2 0        [kthreadd]
+    3 0        [pool_workqueue_]
+    4 0        [kworker/R-rcu_g]
+    5 0        [kworker/R-slub_]
+    6 0        [kworker/R-netns]
+    7 0        [kworker/0:0-mm_]
+    8 0        [kworker/0:1-rcu]
+    9 0        [kworker/0:0H-ev]
+   10 0        [kworker/u16:0-e]
+   11 0        [kworker/u16:1-e]
+   12 0        [kworker/R-mm_pe]
+   13 0        [rcu_tasks_kthre]
+   14 0        [rcu_tasks_trace]
+   15 0        [ksoftirqd/0]
+   16 0        [rcu_preempt]
+   17 0        [rcuog/0]
+   18 0        [rcuop/0]
+   19 0        [rcub/0]
+   20 0        [rcu_exp_gp_kthr]
+   21 0        [rcu_exp_par_gp_]
+   22 0        [migration/0]
+   23 0        [idle_inject/0]
+   24 0        [cpuhp/0]
+   25 0        [cpuhp/1]
+   26 0        [idle_inject/1]
+   27 0        [migration/1]
+   28 0        [ksoftirqd/1]
+   29 0        [kworker/1:0-eve]
+~ # exit
+Connection closed by foreign host.

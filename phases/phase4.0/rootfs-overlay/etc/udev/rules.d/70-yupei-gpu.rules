@@ -1,0 +1,4 @@
+KERNEL=="kgsl-3d0", GROUP="render", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="dma_heap", GROUP="render", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="drm", KERNEL=="card*", GROUP="video", MODE="0660", TAG+="seat", TAG+="uaccess"
+SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="render", MODE="0660", TAG+="uaccess"

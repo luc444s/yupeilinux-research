@@ -1,0 +1,9 @@
+0:999 /tmp/opencode/phase4/rootfs/var/log/journal
+0:999 /tmp/opencode/phase4/rootfs/var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52
+0:999 /tmp/opencode/phase4/rootfs/var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/system@beb49171884140899a58261e56797755-000000000000c8d6-00064f5cb252f125.journal
+0:999 /tmp/opencode/phase4/rootfs/var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/system@beb49171884140899a58261e56797755-00000000000025f0-00064f5c9f19a28f.journal
+0:999 /tmp/opencode/phase4/rootfs/var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/system@beb49171884140899a58261e56797755-0000000000011aba-00064f5cb78423f2.journal
+0:999 /tmp/opencode/phase4/rootfs/var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/system.journal
+0:999 /tmp/opencode/phase4/rootfs/var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/system@00064f5c9f1a70c3-94200fa9486ebe73.journal~
+0:999 /tmp/opencode/phase4/rootfs/var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/system@beb49171884140899a58261e56797755-00000000000076ed-00064f5cad203b1c.journal
+998:998 /tmp/opencode/phase4/rootfs/var/lib/systemd/network

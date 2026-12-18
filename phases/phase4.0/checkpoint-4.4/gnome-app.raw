@@ -1,0 +1,45 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <aqui."; exec /bin/bash' >/tmp/gnome-foot.log 2>&1 &
+[1] 19181
+root@yupei:/# sleep 3
+root@yupei:/# echo __FOOT__
+__FOOT__
+root@yupei:/# ps -ef | grep -E 'foot|gnome-terminal' | grep -v grep || true
+root       19181   19177  0 19:57 pts/0    00:00:00 runuser -u yupei -- env HOME=/home/yupei XDG_RUNTIME_DIR=/run/yupei-desktop WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME LANG=C.UTF-8 LC_ALL=C.UTF-8 TERM=foot foot -T YUPEILINUX -W 100x24 /bin/bash -lc echo "GNOME Shell + Mutter 48.4 parcheado (Yupei)"; echo "Adreno 825: Turnip/Zink"; echo "Prueba el teclado Xiaomi escribiendo aqui."; exec /bin/bash
+yupei      19183   19181  0 19:57 pts/0    00:00:00 foot -T YUPEILINUX -W 100x24 /bin/bash -lc echo "GNOME Shell + Mutter 48.4 parcheado (Yupei)"; echo "Adreno 825: Turnip/Zink"; echo "Prueba el teclado Xiaomi escribiendo aqui."; exec /bin/bash
+root@yupei:/# cat /tmp/gnome-foot.log 2>/dev/null || true
+warn: wayland.c:1734: compositor does not implement the XDG toplevel icon protocol
+warn: wayland.c:2003: no decoration manager available - using CSDs unconditionally
+root@yupei:/# <ll | grep -E 'plane\[|crtc-pos=' | head -25 || true
+plane[96]: plane-0
+        crtc-pos=1600x2136+0+0
+plane[128]: plane-1
+        crtc-pos=0x0+0+0
+plane[132]: plane-2
+        crtc-pos=0x0+0+0
+plane[136]: plane-3
+        crtc-pos=0x0+0+0
+plane[140]: plane-4
+        crtc-pos=1600x2136+1600+0
+plane[144]: plane-5
+        crtc-pos=0x0+0+0
+plane[148]: plane-6
+        crtc-pos=0x0+0+0
+plane[152]: plane-7
+        crtc-pos=0x0+0+0
+plane[157]: plane-8
+        crtc-pos=0x0+0+0
+plane[161]: plane-9
+        crtc-pos=0x0+0+0
+plane[165]: plane-10
+        crtc-pos=0x0+0+0
+plane[169]: plane-11
+        crtc-pos=0x0+0+0
+plane[173]: plane-12
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

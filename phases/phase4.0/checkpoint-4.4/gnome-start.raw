@@ -1,0 +1,92 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __STATUS__
+__STATUS__
+root@yupei:/# cat /proc/uptime
+157.43 1231.46
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# systemctl start yupei-gnome-shell.service
+root@yupei:/# sleep 15
+root@yupei:/# echo __GNOME_UNIT__
+__GNOME_UNIT__
+root@yupei:/# <tus yupei-gnome-shell.service --no-pager -l || true
+● yupei-gnome-shell.service - Yupei GNOME Shell desktop on native Wayland
+     Loaded: loaded (/etc/systemd/system/yupei-gnome-shell.service; disabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Mon 2026-04-13 19:40:23 UTC; 1s ago
+ Invocation: ac406b0c381f4f149440a3893e51fe7a
+    Process: 9919 ExecStart=/usr/local/bin/yupei-gnome-shell (code=exited, status=127)
+   Main PID: 9919 (code=exited, status=127)
+   Mem peak: 1.8M
+        CPU: 5ms
+root@yupei:/# echo __JOURNAL__
+__JOURNAL__
+root@yupei:/# <yupei-gnome-shell.service --no-pager -n 200 || true
+-- No entries --
+root@yupei:/# echo __SESSIONS__
+__SESSIONS__
+root@yupei:/# loginctl list-sessions --no-pager || true
+SESSION  UID USER  SEAT LEADER CLASS   TTY IDLE SINCE
+      2 1000 yupei -    9854   manager -   no   -
+
+1 sessions listed.
+root@yupei:/# echo __PROCS__
+__PROCS__
+root@yupei:/# <|gsd-|dbus-daemon|mutter' | grep -v grep | head -40
+message+    6365       1  0 19:38 ?        00:00:00 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+yupei       9872    9854  0 19:40 ?        00:00:00 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+root@yupei:/# echo __DRM__
+__DRM__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+disabled
+root@yupei:/# < 'plane\[|crtc-pos=|size=|active=|mode:' | head -60
+plane[96]: plane-0
+        crtc-pos=0x0+0+0
+plane[128]: plane-1
+        crtc-pos=0x0+0+0
+plane[132]: plane-2
+        crtc-pos=0x0+0+0
+plane[136]: plane-3
+        crtc-pos=0x0+0+0
+plane[140]: plane-4
+        crtc-pos=0x0+0+0
+plane[144]: plane-5
+        crtc-pos=0x0+0+0
+plane[148]: plane-6
+        crtc-pos=0x0+0+0
+plane[152]: plane-7
+        crtc-pos=0x0+0+0
+plane[157]: plane-8
+        crtc-pos=0x0+0+0
+plane[161]: plane-9
+        crtc-pos=0x0+0+0
+plane[165]: plane-10
+        crtc-pos=0x0+0+0
+plane[169]: plane-11
+        crtc-pos=0x0+0+0
+plane[173]: plane-12
+        crtc-pos=0x0+0+0
+plane[177]: plane-13
+        crtc-pos=0x0+0+0
+        active=1
+        self_refresh_active=0
+        mode: "3200x2136x120vid": 120 969645 3200 3434 3466 3498 2136 2204 2206 2310 0x8 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

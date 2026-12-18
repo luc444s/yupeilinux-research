@@ -1,0 +1,202 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __KBD_BEFORE__
+__KBD_BEFORE__
+root@yupei:/# lsmod | grep -E 'i2c_msm|xiaomi_keyboard|nanosic' || true
+root@yupei:/# ls /sys/bus/i2c/devices 2>/dev/null || true
+i2c-16
+root@yupei:/# < i2c-msm-geni xiaomi_keyboard_driver nanosic_driver
+already loaded: msm_gpi
+loaded: i2c-msm-geni (/opt/yupei/mods/vendor_dlkm/i2c-msm-geni.ko)
+loaded: xiaomi_keyboard_driver (/opt/yupei/mods/vendor_dlkm/xiaomi_keyboard_driver.ko)
+already loaded: panel_event_notifier
+loaded: nanosic_driver (/opt/yupei/mods/vendor_dlkm/nanosic_driver.ko)
+root@yupei:/# /usr/local/sbin/yupei-devnode scan
+root@yupei:/# echo __KBD_AFTER__
+__KBD_AFTER__
+root@yupei:/# lsmod | grep -E 'i2c_msm|xiaomi_keyboard|nanosic' || true
+nanosic_driver        159744  0
+xiaomi_keyboard_driver    40960  1 nanosic_driver
+i2c_msm_geni           69632  0
+panel_event_notifier    16384  3 nanosic_driver,xiaomi_touch,msm_drm
+msm_gpi                81920  3 i2c_msm_geni
+qcom_ipc_logging       36864  23 qcom_aoss,ufs_qcom,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,bam_dma,bcl_pmic5,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+root@yupei:/# ls /sys/bus/i2c/devices 2>/dev/null || true
+11-003f  15-0034  15-0037  15-006e  3-0042  8-0038  i2c-15  i2c-3  i2c-8
+11-0065  15-0035  15-006c  15-006f  5-004c  9-0057  i2c-16  i2c-5  i2c-9
+11-006a  15-0036  15-006d  2-0011   6-0011  i2c-11  i2c-2   i2c-6
+root@yupei:/# </name 2>/dev/null) $(cat $d/dev 2>/dev/null)"; done
+/sys/class/input/event0 NVTCapacitiveTouchScreen 13:64
+/sys/class/input/event1 NVTCapacitivePenM80p 13:65
+/sys/class/input/event2 NVTCapacitivePenP81c 13:66
+/sys/class/input/event3 NVTCapacitivePenQ83c 13:67
+/sys/class/input/event4 yupei-thp-touch 13:68
+/sys/class/input/event5 Xiaomi Keyboard 13:69
+/sys/class/input/event6 Xiaomi Mouse 13:70
+/sys/class/input/event7 Xiaomi Touch 13:71
+/sys/class/input/event8 Xiaomi Consumer 13:72
+/sys/class/input/event9 xiaomi keyboard WakeUp 13:73
+root@yupei:/# ls -l /dev/input
+total 0
+crw-rw---- 1 root input 13, 64 Apr 13 19:38 event0
+crw-rw---- 1 root input 13, 65 Apr 13 19:38 event1
+crw-rw---- 1 root input 13, 66 Apr 13 19:38 event2
+crw-rw---- 1 root input 13, 67 Apr 13 19:38 event3
+crw-rw---- 1 root input 13, 68 Apr 13 19:38 event4
+crw-rw---- 1 root input 13, 69 Apr 13 23:48 event5
+crw-rw---- 1 root input 13, 70 Apr 13 23:48 event6
+crw-rw---- 1 root input 13, 71 Apr 13 23:48 event7
+crw-rw---- 1 root input 13, 72 Apr 13 23:48 event8
+crw-rw---- 1 root input 13, 73 Apr 13 23:48 event9
+root@yupei:/# echo __KBD_DMESG__
+__KBD_DMESG__
+root@yupei:/# <osic|keyboard|keypad|pogo|i2c|touchpad' | tail -120
+[15045.350671] [   T9775] i2c_geni a8c000.i2c: Bus frequency is set to 400000Hz.
+[15045.352235] [   T9775] boot_kpi: M - DRIVER GENI_I2C_3 Ready
+[15045.352237] [   T9775] i2c_geni a8c000.i2c: I2C probed
+[15045.352586] [   T9775] boot_kpi: M - DRIVER GENI_I2C Init
+[15045.352591] [   T9775] i2c_geni a94000.i2c: Bus frequency is set to 1000000Hz.
+[15045.352619] [   T9775] i2c_geni a94000.i2c: Multi-EE usecase
+[15045.354253] [   T9775] boot_kpi: M - DRIVER GENI_I2C_5 Ready
+[15045.354257] [   T9775] i2c_geni a94000.i2c: I2C probed
+[15045.354441] [   T9775] boot_kpi: M - DRIVER GENI_I2C Init
+[15045.354451] [   T9775] i2c_geni a98000.i2c: Bus frequency is set to 400000Hz.
+[15045.356343] [   T9775] boot_kpi: M - DRIVER GENI_I2C_6 Ready
+[15045.356344] [   T9775] i2c_geni a98000.i2c: I2C probed
+[15045.356908] [   T9775] boot_kpi: M - DRIVER GENI_I2C Init
+[15045.356914] [   T9775] i2c_geni 880000.i2c: Bus frequency is set to 400000Hz.
+[15045.358034] [   T9775] boot_kpi: M - DRIVER GENI_I2C_8 Ready
+[15045.358036] [   T9775] i2c_geni 880000.i2c: I2C probed
+[15045.358282] [   T9775] boot_kpi: M - DRIVER GENI_I2C Init
+[15045.358289] [   T9775] i2c_geni 884000.i2c: Bus frequency is set to 400000Hz.
+[15045.359058] [   T9775] boot_kpi: M - DRIVER GENI_I2C_9 Ready
+[15045.359060] [   T9775] i2c_geni 884000.i2c: I2C probed
+[15045.359752] [   T9775] boot_kpi: M - DRIVER GENI_I2C Init
+[15045.359758] [   T9775] i2c_geni 88c000.i2c: Bus frequency is set to 400000Hz.
+[15045.361584] [   T9775] boot_kpi: M - DRIVER GENI_I2C_11 Ready
+[15045.361585] [   T9775] i2c_geni 88c000.i2c: I2C probed
+[15045.362290] [   T9775] boot_kpi: M - DRIVER GENI_I2C Init
+[15045.362296] [   T9775] i2c_geni 89c000.i2c: Bus frequency is set to 400000Hz.
+[15045.363929] [   T9775] boot_kpi: M - DRIVER GENI_I2C_15 Ready
+[15045.363930] [   T9775] i2c_geni 89c000.i2c: I2C probed
+[15045.366158] [   T9775] BOOTTIME:  15045366.157996:initcall: init_module [i2c_msm_geni]    19.994375ms
+[15045.376299] [   T9806] [23:48:28.071] [xiaomi-keyboard] xiaomi_keyboard_init 45: xiaomi_keyboard_probe!
+[15045.376986] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_keypad_sysfs_init 38: xiaomi_keypad_sysfs_init success!
+[15045.376989] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_keypad_init 46: xiaomi_keypad_init success!
+[15045.377385] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_touchpad_sysfs_init 178: xiaomi_touchpad_sysfs_init success!
+[15045.377387] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_touchpad_init 250: xiaomi_touchpad_init success!
+[15045.377393] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitiveTouchScreen
+[15045.377394] [   T9806] input: failed to attach handler xiaomi_keyboard to device input0, error: -22
+[15045.377399] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenM80p
+[15045.377400] [   T9806] input: failed to attach handler xiaomi_keyboard to device input1, error: -22
+[15045.377402] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenP81c
+[15045.377403] [   T9806] input: failed to attach handler xiaomi_keyboard to device input2, error: -22
+[15045.377405] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenQ83c
+[15045.377406] [   T9806] input: failed to attach handler xiaomi_keyboard to device input3, error: -22
+[15045.377409] [   T9806] [23:48:28.072] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: yupei-thp-touch
+[15045.377409] [   T9806] input: failed to attach handler xiaomi_keyboard to device input4, error: -22
+[15045.390400] [   T9825] [23:48:28.085] <5> [nanodev] nanosic_803_probe 272: probe adapter nr 5, addr 0x4c
+[15045.390406] [   T9825] [23:48:28.085] <5> [nanodev] keyboard_check_panel 161: panel count=3
+[15045.390567] [   T9825] [23:48:28.086] <5> [nanodev] keyboard_check_panel 175: check panel ok
+[15045.390570] [   T9825] [23:48:28.086] <5> [nanodev] Nanosic_regulator_init 98: get vdd-name vdd
+[15045.390882] [   T9825] [23:48:28.086] <5> [nanodev] Nanosic_regulator_init 120: get dvdd-name dvdd
+[15045.390912] [   T9825] [23:48:28.086] <5> [nanodev] Nanosic_regulator_init 139: set vdd 3300000-3300000
+[15045.390918] [   T9825] [23:48:28.086] <5> [nanodev] Nanosic_regulator_init 147: set dvdd 1800000-1800000
+[15045.391199] [   T9825] [23:48:28.086] <5> [nanodev] Nanosic_regulator_init 174: regulator init success!
+[15045.391201] [   T9825] [23:48:28.086] <5> [nanodev] Nanosic_switch_regulator 197: enable vdd start!
+[15045.391735] [   T9825] [23:48:28.087] <5> [nanodev] Nanosic_switch_regulator 204: enable vdd success!
+[15045.391737] [   T9825] [23:48:28.087] <5> [nanodev] Nanosic_switch_regulator 208: enable dvdd start!
+[15045.392263] [   T9825] [23:48:28.087] <5> [nanodev] Nanosic_switch_regulator 215: enable dvdd success!
+[15045.392265] [   T9825] [23:48:28.087] <5> [nanodev] Nanosic_switch_regulator 217: regulator enable success!
+[15045.392271] [   T9825] [23:48:28.087] <5> [nanodev] nanosic_803_probe 312: irq_pin=682,irq_flags=0
+[15045.392274] [   T9825] [23:48:28.087] <5> [nanodev] nanosic_803_probe 314: reset_pin=701
+[15045.392277] [   T9825] [23:48:28.087] <5> [nanodev] nanosic_803_probe 316: status_pin=681
+[15045.392280] [   T9825] [23:48:28.087] <5> [nanodev] nanosic_803_probe 318: sleep_pin=638
+[15045.392439] [   T9825] [23:48:28.087] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[15045.392442] [   T9825] [23:48:28.087] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[15045.392884] [   T9825] [23:48:28.088] <5> [nanodev] Nanosic_chardev_register 601: chardev create ok!
+[15045.393214] [   T9825] input: Xiaomi Keyboard as /devices/0006:15D9:00A3.0001/input/input5
+[15045.393799] [   T9825] [23:48:28.089] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Keyboard!
+[15045.393815] [   T9825] hid-generic 0006:15D9:00A3.0001: input,hidraw0: VIRTUAL HID v0.00 Keyboard [Xiaomi Keyboard] on 
+[15045.393915] [   T9825] [23:48:28.089] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Xiaomi Mouse
+[15045.393916] [   T9825] input: failed to attach handler xiaomi_keyboard to device input6, error: -22
+[15045.394061] [   T9825] [23:48:28.089] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Touch!
+[15045.394172] [   T9825] [23:48:28.089] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Consumer!
+[15045.394191] [   T9825] [23:48:28.089] <5> [nanodev] Nanosic_GPIO_register 138: Nanosic_GPIO_register :gpio_reset_pin:701,gpio_status_pin:681,gpio_irq_pin:682
+[15045.975026] [   T9825] [23:48:28.670] <5> [nanodev] Nanosic_GPIO_register 219: register gpio succeed
+[15045.975094] [   T9825] [23:48:28.670] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 0000000082043aef -> 50732
+[15045.984230] [   T9825] [23:48:28.679] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID c8
+[15045.991625] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x0
+[15045.991632] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 210: write Header Command Default Length 512
+[15045.991634] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 228: Chip ID: 40 81
+[15045.991636] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 235: RAM CODE SOURCE: 45 23 0 0
+[15045.991638] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 242: RAM CODE DEST: 40 0 0 0
+[15045.991640] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 250: RAM CODE SIZE: EC C5 0 0
+[15045.991642] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 258: APP ENTRY ADDRESS: 44 0 FF 1F
+[15045.991644] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 263: PID: 94 12
+[15045.991646] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 268: VID: 6 32
+[15045.991647] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 274: VERSION: 6.2
+[15045.991649] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 281: IMAGE SIZE: 0 0 0 0
+[15045.991651] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 284: RamCodeSize 50668
+[15045.991656] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 286: RamCodeSum 427631177
+[15045.991658] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 293: RAM CODE SUM: 49 22 7D 19
+[15045.991660] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 300: IMAGE SUM: 0 0 0 0
+[15045.991662] [   T9825] [23:48:28.687] <5> [nanodev] Nanosic_firmware_write_header 310: HEADER SUM: 3B
+[15046.007923] [   T9825] [23:48:28.703] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x1
+[15046.007925] [   T9825] [23:48:28.703] <5> [nanodev] Nanosic_firmware_upgrade 415: ImageSize 50668
+[15046.007928] [   T9825] [23:48:28.703] <5> [nanodev] Nanosic_firmware_write_bin 337: AppImageSize 50668 , offset 0
+[15047.222878] [   T9825] [23:48:29.918] <5> [nanodev] Nanosic_firmware_write_start 182: write Start Command
+[15047.241587] [   T9825] [23:48:29.937] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x3
+[15047.245285] [   T9860] [23:48:29.940] <5> [nanodev] Nanosic_wakeup_irq 66: Nanosic_wakeup_irq prio improve to 99
+[15047.245298] [   T9860] [23:48:29.940] <5> [nanodev] Nanosic_wakeup_irq 74: Nanosic_wakeup_irq CPU affinity 3 
+[15047.246870] [   T9825] [23:48:29.942] <5> [nanodev] Nanosic_firmware_upgrade 431: upgrade fw end
+[15047.447084] [   T9825] input: xiaomi keyboard WakeUp as /devices/virtual/input/input9
+[15047.447105] [   T9825] [23:48:30.142] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi keyboard WakeUp
+[15047.447106] [   T9825] input: failed to attach handler xiaomi_keyboard to device input9, error: -22
+[15047.447109] [   T9825] [23:48:30.142] <5> [nanodev] Nanosic_i2c_register 825: irq-gpio:682 irq-no:244 irq_flags:0 
+[15047.447853] [   T9825] [23:48:30.143] <5> [nanodev] xiaomi_keyboard_init 523: enter
+[15047.447859] [   T9825] [23:48:30.143] <5> [nanodev] xiaomi_keyboard_init 529: irq:244
+[15047.448063] [   T9825] [23:48:30.143] <5> [nanodev] xiaomi_keyboard_init 560: success. 
+[15047.448078] [   T9825] [23:48:30.143] <5> [nanodev] Nanosic_cache_init 227: cache init ok
+[15047.448091] [   T9825] [23:48:30.143] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[15047.448795] [   T9825] [23:48:30.144] <5> [nanodev] nanosic_803_probe 407: probe nanosic driver
+[15047.448883] [   T9825] BOOTTIME:  15047448.883315:initcall: init_module [nanosic_driver]  2058.616205ms
+[15047.449592] [   T9861] [23:48:30.145] <5> [nanodev] Nanosic_i2c_irq 647: Nanosic_i2c_irq prio improve to 99
+[15047.449603] [   T9861] [23:48:30.145] <5> [nanodev] Nanosic_i2c_irq 655: Nanosic_i2c_irq CPU affinity 3 
+[15047.450389] [   T9861] [23:48:30.145] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[15047.464503] [   T9861] [23:48:30.159] <5> [nanodev] Nanosic_i2c_specified_packets_detect 80: version803x=XM_P81_V206-0828
+[15047.584050] [  T10179] [23:48:30.279] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[15047.584059] [  T10179] [23:48:30.279] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[15047.697221] [   T9861] [23:48:30.392] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[0]
+[15047.697231] [   T9861] [23:48:30.392] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[15047.782577] [   T9861] [23:48:30.478] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[15047.782588] [   T9861] [23:48:30.478] <5> [nanodev] Nanosic_i2c_specified_packets_detect 106: Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0]
+root@yupei:/# echo __KBD_SYSFS__
+__KBD_SYSFS__
+root@yupei:/# <oard*' -o -iname '*nanosic*' 2>/dev/null | head -80
+/sys/kernel/tracing/events/nanosic
+/sys/class/keyboard
+/sys/devices/virtual/keyboard
+/sys/bus/i2c/drivers/nanosic,803
+/sys/module/nanosic_driver
+/sys/module/nanosic_driver/drivers/i2c:nanosic,803
+/sys/module/panel_event_notifier/holders/nanosic_driver
+/sys/module/xiaomi_keyboard_driver
+/sys/module/xiaomi_keyboard_driver/holders/nanosic_driver
+root@yupei:/# cat /sys/class/input/event*/device/name 2>/dev/null | nl -ba
+     1  NVTCapacitiveTouchScreen
+     2  NVTCapacitivePenM80p
+     3  NVTCapacitivePenP81c
+     4  NVTCapacitivePenQ83c
+     5  yupei-thp-touch
+     6  Xiaomi Keyboard
+     7  Xiaomi Mouse
+     8  Xiaomi Touch
+     9  Xiaomi Consumer
+    10  xiaomi keyboard WakeUp
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -1,0 +1,98 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl stop yupei-gnome-shell.service || true
+root@yupei:/# sleep 2
+root@yupei:/# pkill -u yupei -x gnome-shell 2>/dev/null || true
+root@yupei:/# <bus-run-session -- gnome-shell' 2>/dev/null || true
+root@yupei:/# sleep 2
+root@yupei:/# <ome-shell http://172.16.42.2:8000/yupei-gnome-shell
+root@yupei:/# chmod 0755 /usr/local/bin/yupei-gnome-shell
+root@yupei:/# <ailed yupei-gnome-shell.service 2>/dev/null || true
+root@yupei:/# rm -f /tmp/yupei-gnome.log
+root@yupei:/# systemctl start yupei-gnome-shell.service
+root@yupei:/# sleep 12
+root@yupei:/# echo __UNIT__
+__UNIT__
+root@yupei:/# systemctl is-active yupei-gnome-shell.service || true
+active
+root@yupei:/# echo __PROCS__
+__PROCS__
+root@yupei:/# ps -ef | grep -E 'gnome-shell|mutter' | grep -v grep || true
+yupei      19010       1  0 19:57 ?        00:00:00 dbus-run-session -- gnome-shell --wayland --mode=user
+yupei      19018   19010  6 19:57 ?        00:00:00 gnome-shell --wayland --mode=user
+yupei      19086       1  0 19:57 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+root@yupei:/# echo __LOGTAIL__
+__LOGTAIL__
+root@yupei:/# tail -25 /tmp/yupei-gnome.log 2>/dev/null || true
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.0' (uid=1000 pid=19018 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.0' (uid=1000 pid=19018 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.0' (uid=1000 pid=19018 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.9' (uid=1000 pid=19132 comm="/usr/libexec/gvfs-goa-volume-monitor" label="kernel")
+goa-daemon-Message: 19:57:28.688: goa-daemon version 3.54.5 starting
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.10' (uid=1000 pid=19137 comm="/usr/libexec/goa-daemon" label="kernel")
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.0' (uid=1000 pid=19018 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[19017]: [session uid=1000 pid=19017 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+GNOME Shell-Message: 19:57:28.781: No permission to control network connections: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.NetworkManager.network-control is not registered
+** Message: 19:57:28.800: Failed to start camera monitor
+GNOME Shell-Message: 19:57:28.825: Failed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered
+GNOME Shell-Message: 19:57:28.836: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+MESA: warning: zink: PERF WARNING! > 100 copy boxes detected for 0x55ad13f1c0
+
+(gnome-shell:19018): libmutter-WARNING **: 19:57:29.111: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+GNOME Shell-Message: 19:57:29.353: GNOME Shell started at Mon Apr 13 2026 19:57:28 GMT+0000 (Coordinated Universal Time)
+GNOME Shell-Message: 19:57:29.354: Registering session with GDM
+GNOME Shell-Message: 19:57:29.354: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+root@yupei:/# echo __DRM__
+__DRM__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+enabled
+root@yupei:/# < 'plane\[|crtc-pos=|size=|mode:' | head -40 || true
+plane[96]: plane-0
+                size=3200x2136
+                                size=27340800
+        crtc-pos=1600x2136+0+0
+plane[128]: plane-1
+        crtc-pos=0x0+0+0
+plane[132]: plane-2
+        crtc-pos=0x0+0+0
+plane[136]: plane-3
+        crtc-pos=0x0+0+0
+plane[140]: plane-4
+                size=3200x2136
+                                size=27340800
+        crtc-pos=1600x2136+1600+0
+plane[144]: plane-5
+        crtc-pos=0x0+0+0
+plane[148]: plane-6
+        crtc-pos=0x0+0+0
+plane[152]: plane-7
+        crtc-pos=0x0+0+0
+plane[157]: plane-8
+        crtc-pos=0x0+0+0
+plane[161]: plane-9
+        crtc-pos=0x0+0+0
+plane[165]: plane-10
+        crtc-pos=0x0+0+0
+plane[169]: plane-11
+        crtc-pos=0x0+0+0
+plane[173]: plane-12
+        crtc-pos=0x0+0+0
+plane[177]: plane-13
+        crtc-pos=0x0+0+0
+        mode: "3200x2136x120vid": 120 969645 3200 3434 3466 3498 2136 2204 2206 2310 0x8 0x0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

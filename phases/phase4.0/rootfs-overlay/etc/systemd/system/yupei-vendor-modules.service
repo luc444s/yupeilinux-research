@@ -1,0 +1,16 @@
+[Unit]
+Description=Load Yupei display, GPU and touch modules in stock order
+After=systemd-udevd.service yupei-devnodes.service
+Requires=yupei-devnodes.service
+Before=yupei-touchd.service graphical.target yupei-display-quirks.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Filtered from stock vendor_boot/vendor_dlkm modules.load, preserving order.
+# yupei-modload resolves the same modules.dep and modules.softdep closure.
+ExecStart=/usr/local/sbin/yupei-modload.sh qcom_dma_heaps i2c-msm-geni bam_dma msm_gpi spi-msm-geni nt36532_touch xiaomi_touch msm_drm sync_fence msm_hw_fence msm_kgsl xiaomi_keyboard_driver nanosic_driver
+ExecStartPost=/usr/local/sbin/yupei-devnode scan
+
+[Install]
+WantedBy=multi-user.target

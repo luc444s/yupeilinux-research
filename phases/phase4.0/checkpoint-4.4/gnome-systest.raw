@@ -1,0 +1,73 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# cp /usr/local/bin/yupei-gnome-shell /tmp/yupei-gnome-shell.orig
+root@yupei:/# <raphics/mesa/lib#' /usr/local/bin/yupei-gnome-shell
+root@yupei:/# <girepository-1.0#' /usr/local/bin/yupei-gnome-shell
+root@yupei:/# <glib-2.0/schemas#' /usr/local/bin/yupei-gnome-shell
+root@yupei:/# systemctl reset-failed yupei-gnome-shell.service || true
+root@yupei:/# rm -f /tmp/yupei-gnome.log
+root@yupei:/# systemctl start yupei-gnome-shell.service
+root@yupei:/# sleep 15
+root@yupei:/# echo __UNIT__
+__UNIT__
+root@yupei:/# systemctl is-active yupei-gnome-shell.service || true
+active
+root@yupei:/# echo __LOG__
+__LOG__
+root@yupei:/# tail -40 /tmp/yupei-gnome.log 2>/dev/null || true
+
+(gnome-shell:18641): libmutter-CRITICAL **: 19:55:46.145: Failed to init X11 display: Failed to execute child process “/usr/bin/Xwayland” (No such file or directory)
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gnome.Shell.CalendarServer' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Sources5' requested by ':1.4' (uid=1000 pid=18700 comm="/usr/libexec/gnome-shell-calendar-server" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activated service 'org.gnome.evolution.dataserver.Sources5' failed: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+
+(gnome-shell-calendar-server:18700): ShellCalendarServer-WARNING **: 19:55:46.330: Failed to start evolution-source-registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activated service 'org.gnome.Shell.CalendarServer' failed: Process org.gnome.Shell.CalendarServer exited with status 1
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+GNOME Shell-Message: 19:55:46.376: Error loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1
+GNOME Shell-Message: 19:55:46.380: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.10' (uid=1000 pid=18757 comm="/usr/libexec/gvfs-goa-volume-monitor" label="kernel")
+goa-daemon-Message: 19:55:46.461: goa-daemon version 3.54.5 starting
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.11' (uid=1000 pid=18762 comm="/usr/libexec/goa-daemon" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.0' (uid=1000 pid=18641 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18640]: [session uid=1000 pid=18640 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+GNOME Shell-Message: 19:55:46.549: No permission to control network connections: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.NetworkManager.network-control is not registered
+** Message: 19:55:46.568: Failed to start camera monitor
+GNOME Shell-Message: 19:55:46.593: Failed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered
+GNOME Shell-Message: 19:55:46.604: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+MESA: warning: zink: PERF WARNING! > 100 copy boxes detected for 0x55b3eff380
+
+(gnome-shell:18641): libmutter-WARNING **: 19:55:46.691: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+GNOME Shell-Message: 19:55:46.934: GNOME Shell started at Mon Apr 13 2026 19:55:46 GMT+0000 (Coordinated Universal Time)
+GNOME Shell-Message: 19:55:46.936: Registering session with GDM
+GNOME Shell-Message: 19:55:46.943: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+root@yupei:/# echo __PROCS__
+__PROCS__
+root@yupei:/# <hell|gsd-|mutter' | grep -v grep | head -30 || true
+yupei      18636       1  0 19:55 ?        00:00:00 dbus-run-session -- gnome-shell --wayland --mode=user
+yupei      18641   18636  8 19:55 ?        00:00:00 gnome-shell --wayland --mode=user
+yupei      18718       1  0 19:55 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+root@yupei:/# echo __DRM__
+__DRM__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+enabled
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

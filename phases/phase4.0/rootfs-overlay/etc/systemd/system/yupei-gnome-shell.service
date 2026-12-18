@@ -1,0 +1,22 @@
+[Unit]
+Description=Yupei GNOME Shell desktop on native Wayland
+After=systemd-user-sessions.service dbus.service yupei-vendor-modules.service yupei-display-quirks.service
+Requires=yupei-vendor-modules.service
+Conflicts=yupei-mutter-test.service
+Wants=yupei-display-quirks.service
+
+[Service]
+Type=simple
+PAMName=yupei-desktop
+User=yupei
+RuntimeDirectory=yupei-desktop
+RuntimeDirectoryMode=0700
+Environment=XDG_SESSION_TYPE=wayland XDG_SESSION_CLASS=user XDG_SEAT=seat0 XDG_SESSION_DESKTOP=gnome XDG_CURRENT_DESKTOP=GNOME
+ExecStart=/usr/local/bin/yupei-gnome-shell
+Restart=on-failure
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical.target

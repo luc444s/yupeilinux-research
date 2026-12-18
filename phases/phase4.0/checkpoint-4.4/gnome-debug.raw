@@ -1,0 +1,66 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __PATHS__
+__PATHS__
+root@yupei:/# <shell /usr/local/bin/yupei-gnome-shell 2>&1 || true
+-rwxr-xr-x 1 root root 67744 Mar  8  2025 /usr/bin/dbus-run-session
+-rwxr-xr-x 1 root root 68168 Feb  7 11:16 /usr/bin/gnome-shell
+-rwxr-xr-x 1 root root  1211 Dec 18  2026 /usr/local/bin/yupei-gnome-shell
+root@yupei:/# command -v dbus-run-session || true
+/usr/bin/dbus-run-session
+root@yupei:/# echo __SCRIPT__
+__SCRIPT__
+root@yupei:/# cat /usr/local/bin/yupei-gnome-shell
+#!/bin/sh
+# Native GNOME Shell Wayland session on Yupei, using the patched Mutter/Zink stack.
+set -eu
+
+export XDG_RUNTIME_DIR=/run/yupei-desktop
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=gnome
+export XDG_CURRENT_DESKTOP=GNOME
+export LD_LIBRARY_PATH=/opt/yupei/graphics/mutter/lib:/opt/yupei/graphics/mutter/lib/mutter-16:/opt/yupei/graphics/mesa/lib
+export PATH=/opt/yupei/graphics/mutter/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export GI_TYPELIB_PATH=/opt/yupei/graphics/mutter/lib/mutter-16:/usr/lib/aarch64-linux-gnu/mutter-16:/usr/lib/aarch64-linux-gnu/girepository-1.0
+export GALLIUM_DRIVER=zink
+export MESA_LOADER_DRIVER_OVERRIDE=zink
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+export GSETTINGS_SCHEMA_DIR=/opt/yupei/graphics/mutter/share/glib-2.0/schemas:/usr/share/glib-2.0/schemas
+export GLYCIN_DISABLE_SANDBOX=1
+export MESA_SHADER_CACHE_DIR="${HOME:-/tmp}/.cache/yupei-mesa"
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+mkdir -p "$MESA_SHADER_CACHE_DIR" "${HOME:-/tmp}/.cache/dconf"
+
+exec dbus-run-session -- gnome-shell --wayland --no-x11 --mode=user
+root@yupei:/# echo __RUN_DEBUG__
+__RUN_DEBUG__
+root@yupei:/# <-x /usr/local/bin/yupei-gnome-shell 2>&1 | head -80
++ set -eu
++ export XDG_RUNTIME_DIR=/run/yupei-desktop
++ export XDG_SESSION_TYPE=wayland
++ export XDG_SESSION_DESKTOP=gnome
++ export XDG_CURRENT_DESKTOP=GNOME
++ export LD_LIBRARY_PATH=/opt/yupei/graphics/mutter/lib:/opt/yupei/graphics/mutter/lib/mutter-16:/opt/yupei/graphics/mesa/lib
++ export PATH=/opt/yupei/graphics/mutter/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
++ export GI_TYPELIB_PATH=/opt/yupei/graphics/mutter/lib/mutter-16:/usr/lib/aarch64-linux-gnu/mutter-16:/usr/lib/aarch64-linux-gnu/girepository-1.0
++ export GALLIUM_DRIVER=zink
++ export MESA_LOADER_DRIVER_OVERRIDE=zink
++ export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
++ export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
++ export GSETTINGS_SCHEMA_DIR=/opt/yupei/graphics/mutter/share/glib-2.0/schemas:/usr/share/glib-2.0/schemas
++ export GLYCIN_DISABLE_SANDBOX=1
++ export MESA_SHADER_CACHE_DIR=/home/yupei/.cache/yupei-mesa
++ export LANG=C.UTF-8
++ export LC_ALL=C.UTF-8
++ mkdir -p /home/yupei/.cache/yupei-mesa /home/yupei/.cache/dconf
++ exec dbus-run-session -- gnome-shell --wayland --no-x11 --mode=user
+dbus[9984]: Unable to set up transient service directory: XDG_RUNTIME_DIR "/run/yupei-desktop" not available: No such file or directory
+gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

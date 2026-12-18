@@ -1,0 +1,4 @@
+# CONFIG_DEVTMPFS is intentionally unchanged to preserve the Phase 3 KMI.
+# Create only the explicitly permitted desktop nodes from kernel uevent data.
+ACTION=="add|change", ENV{DEVNAME}!="", SUBSYSTEM=="block", RUN+="/usr/local/sbin/yupei-devnode one $env{DEVNAME} $major $minor b"
+ACTION=="add|change", ENV{DEVNAME}!="", SUBSYSTEM!="block", RUN+="/usr/local/sbin/yupei-devnode one $env{DEVNAME} $major $minor c"

@@ -1,0 +1,23 @@
+[binaries]
+c = '@CC_WRAPPER@'
+cpp = '@CXX_WRAPPER@'
+ar = 'aarch64-linux-gnu-gcc-ar'
+strip = 'aarch64-linux-gnu-strip'
+pkg-config = '@PKG_CONFIG_WRAPPER@'
+
+[built-in options]
+c_args = ['--sysroot=@SYSROOT@']
+cpp_args = ['--sysroot=@SYSROOT@']
+c_link_args = ['--sysroot=@SYSROOT@', '-Wl,-rpath-link,@SYSROOT@/usr/lib/aarch64-linux-gnu']
+cpp_link_args = ['--sysroot=@SYSROOT@', '-Wl,-rpath-link,@SYSROOT@/usr/lib/aarch64-linux-gnu']
+
+[host_machine]
+system = 'linux'
+cpu_family = 'aarch64'
+cpu = 'aarch64'
+endian = 'little'
+
+[properties]
+sys_root = '@SYSROOT@'
+pkg_config_libdir = ['@SYSROOT@/usr/lib/aarch64-linux-gnu/pkgconfig', '@SYSROOT@/usr/share/pkgconfig']
+needs_exe_wrapper = true

@@ -1,0 +1,13 @@
+[Unit]
+Description=Hide SDE writeback connectors from the compositor
+Requires=yupei-vendor-modules.service
+After=yupei-vendor-modules.service
+Before=graphical.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yupei/display-quirks
+
+[Install]
+WantedBy=graphical.target

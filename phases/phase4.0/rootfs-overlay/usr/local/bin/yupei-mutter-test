@@ -1,0 +1,46 @@
+#!/bin/sh
+# First native Wayland compositor smoke test on the Xiaomi Pad 8.
+set -eu
+
+RUNTIME=/run/yupei-mutter
+export XDG_RUNTIME_DIR=$RUNTIME
+mkdir -p "$RUNTIME"
+chmod 700 "$RUNTIME"
+rm -f "$RUNTIME/wayland-0" "$RUNTIME/wayland-0.lock"
+
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=wayland
+export XDG_CURRENT_DESKTOP=yupei
+export LD_LIBRARY_PATH=/opt/yupei/graphics/mutter/lib:/opt/yupei/graphics/mutter/lib/mutter-16:/opt/yupei/graphics/mesa/lib
+export PATH=/opt/yupei/graphics/mutter/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export GALLIUM_DRIVER=zink
+export MESA_LOADER_DRIVER_OVERRIDE=zink
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+export GSETTINGS_SCHEMA_DIR=/opt/yupei/graphics/mutter/share/glib-2.0/schemas:/usr/share/glib-2.0/schemas
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
+
+/opt/yupei/graphics/mutter/bin/mutter --wayland --display-server \
+  --wayland-display=wayland-0 >/tmp/yupei-mutter.log 2>&1 &
+echo $! > "$RUNTIME/mutter.pid"
+
+i=0
+while [ ! -S "$RUNTIME/wayland-0" ] && [ "$i" -lt 150 ]; do
+  kill -0 "$(cat "$RUNTIME/mutter.pid")" 2>/dev/null || break
+  sleep 0.1
+  i=$((i + 1))
+done
+
+if [ ! -S "$RUNTIME/wayland-0" ]; then
+  echo "mutter did not create $RUNTIME/wayland-0" >&2
+  cat /tmp/yupei-mutter.log >&2 || true
+  exit 1
+fi
+
+export WAYLAND_DISPLAY=wayland-0
+foot -m -T YUPEILINUX -W 100x30 /bin/bash -lc \
+  'printf "\n  YUPEILINUX - Wayland nativo + Adreno 825 (Turnip/Zink)\n  Mesa 27.0.0-devel / Mutter 48.4 (Yupei Arch patches)\n\n"; echo "Primeras letras en la pantalla fisica."; exec /bin/bash' \
+  >/tmp/yupei-foot.log 2>&1 &
+echo $! > "$RUNTIME/foot.pid"
+echo "started mutter pid=$(cat "$RUNTIME/mutter.pid") foot pid=$(cat "$RUNTIME/foot.pid")"
+wait "$(cat "$RUNTIME/foot.pid")"

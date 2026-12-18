@@ -1,0 +1,4 @@
+8e35b14bf55d57feb944a93f03570264432ad9a4eb0ac712c68224222ef10be3  /home/lucas/yupeilinux_research/phases/phase4.0/mesa/0001-freedreno-add-Adreno-825.patch.py
+eb3a787671c917d437757412024f616d737aba153205704ce7f1bfb71cce19b3  /home/lucas/yupeilinux_research/phases/phase4.0/mutter/0001-native-split-primary-plane-for-dual-mixer-panels.patch
+917a943361b4d0c45de8df7fa5ec8f2ab4e59cd3536e82ab87848ad839005f86  /home/lucas/yupeilinux_research/phases/phase4.0/mutter/0002-native-use-8bpc-scanout-on-msm-drm.patch
+165e2b83522b44102ab9825d8541425fd7861969ff7e1516129a65f08d55b312  /home/lucas/yupeilinux_research/phases/phase4.0/mutter/0003-backlight-sysfs-perceptual-curve-for-raw-backlights.patch

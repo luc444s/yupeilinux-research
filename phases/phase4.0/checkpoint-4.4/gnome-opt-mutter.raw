@@ -1,0 +1,142 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl stop yupei-gnome-shell.service || true
+root@yupei:/# sleep 2
+root@yupei:/# <raphics/mesa/lib#' /usr/local/bin/yupei-gnome-shell
+root@yupei:/# <girepository-1.0#' /usr/local/bin/yupei-gnome-shell
+root@yupei:/# <glib-2.0/schemas#' /usr/local/bin/yupei-gnome-shell
+root@yupei:/# systemctl reset-failed yupei-gnome-shell.service || true
+Failed to reset failed state of unit yupei-gnome-shell.service: Unit yupei-gnome-shell.service not loaded.
+root@yupei:/# rm -f /tmp/yupei-gnome.log
+root@yupei:/# systemctl start yupei-gnome-shell.service
+root@yupei:/# sleep 15
+root@yupei:/# echo __UNIT__
+__UNIT__
+root@yupei:/# systemctl is-active yupei-gnome-shell.service || true
+active
+root@yupei:/# echo __LOG__
+__LOG__
+root@yupei:/# tail -80 /tmp/yupei-gnome.log 2>/dev/null || true
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:56:20.498: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+libmutter-Message: 19:56:20.501: Enabling experimental feature 'scale-monitor-framebuffer'
+libmutter-Message: 19:56:20.501: Enabling experimental feature 'xwayland-native-scaling'
+
+(gnome-shell:18827): libmutter-WARNING **: 19:56:20.513: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:18827): libmutter-WARNING **: 19:56:20.513: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:56:20.513: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:56:20.528: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:56:20.531: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:56:20.531: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:18827): dbind-WARNING **: 19:56:20.618: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:56:20.619: Using Wayland display name 'wayland-0'
+
+(gnome-shell:18827): libmutter-WARNING **: 19:56:20.621: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gnome.Shell.CalendarServer' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Sources5' requested by ':1.4' (uid=1000 pid=18882 comm="/usr/libexec/gnome-shell-calendar-server" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activated service 'org.gnome.evolution.dataserver.Sources5' failed: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+
+(gnome-shell-calendar-server:18882): ShellCalendarServer-WARNING **: 19:56:20.824: Failed to start evolution-source-registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activated service 'org.gnome.Shell.CalendarServer' failed: Process org.gnome.Shell.CalendarServer exited with status 1
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+GNOME Shell-Message: 19:56:20.869: Error loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1
+GNOME Shell-Message: 19:56:20.874: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+
+(gnome-shell:18827): libmutter-WARNING **: 19:56:20.875: Failed to create colord device for 'xrandr-QCM-0x0001-0x00000001': device id 'xrandr-QCM-0x0001-0x00000001' already exists
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.9' (uid=1000 pid=18937 comm="/usr/libexec/gvfs-goa-volume-monitor" label="kernel")
+goa-daemon-Message: 19:56:20.954: goa-daemon version 3.54.5 starting
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.10' (uid=1000 pid=18942 comm="/usr/libexec/goa-daemon" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.0' (uid=1000 pid=18827 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[18826]: [session uid=1000 pid=18826 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+GNOME Shell-Message: 19:56:21.062: No permission to control network connections: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.NetworkManager.network-control is not registered
+** Message: 19:56:21.080: Failed to start camera monitor
+GNOME Shell-Message: 19:56:21.098: Failed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered
+MESA: warning: zink: PERF WARNING! > 100 copy boxes detected for 0x55a98f8b00
+
+(gnome-shell:18827): libmutter-WARNING **: 19:56:21.139: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+GNOME Shell-Message: 19:56:21.142: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+GNOME Shell-Message: 19:56:21.385: GNOME Shell started at Mon Apr 13 2026 19:56:20 GMT+0000 (Coordinated Universal Time)
+GNOME Shell-Message: 19:56:21.385: Registering session with GDM
+GNOME Shell-Message: 19:56:21.386: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+root@yupei:/# echo __PROCS__
+__PROCS__
+root@yupei:/# <hell|gsd-|mutter' | grep -v grep | head -30 || true
+yupei      18641       1  2 19:55 ?        00:00:01 gnome-shell --wayland --mode=user
+yupei      18718       1  0 19:55 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+yupei      18812       1  0 19:56 ?        00:00:00 dbus-run-session -- gnome-shell --wayland --mode=user
+yupei      18827   18812  5 19:56 ?        00:00:00 gnome-shell --wayland --mode=user
+yupei      18896       1  0 19:56 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+root@yupei:/# echo __DRM__
+__DRM__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+enabled
+root@yupei:/# <[|crtc-pos=|size=|active=|mode:' | head -50 || true
+plane[96]: plane-0
+                size=3200x2136
+                                size=27340800
+        crtc-pos=1600x2136+0+0
+plane[128]: plane-1
+        crtc-pos=0x0+0+0
+plane[132]: plane-2
+        crtc-pos=0x0+0+0
+plane[136]: plane-3
+        crtc-pos=0x0+0+0
+plane[140]: plane-4
+                size=3200x2136
+                                size=27340800
+        crtc-pos=1600x2136+1600+0
+plane[144]: plane-5
+        crtc-pos=0x0+0+0
+plane[148]: plane-6
+        crtc-pos=0x0+0+0
+plane[152]: plane-7
+        crtc-pos=0x0+0+0
+plane[157]: plane-8
+        crtc-pos=0x0+0+0
+plane[161]: plane-9
+        crtc-pos=0x0+0+0
+plane[165]: plane-10
+        crtc-pos=0x0+0+0
+plane[169]: plane-11
+        crtc-pos=0x0+0+0
+plane[173]: plane-12
+        crtc-pos=0x0+0+0
+plane[177]: plane-13
+        crtc-pos=0x0+0+0
+        active=1
+        self_refresh_active=0
+        mode: "3200x2136x120vid": 120 969645 3200 3434 3466 3498 2136 2204 2206 2310 0x8 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

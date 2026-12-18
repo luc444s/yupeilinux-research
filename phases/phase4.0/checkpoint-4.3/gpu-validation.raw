@@ -1,0 +1,179 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __GPU43_BEGIN__
+__GPU43_BEGIN__
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# /usr/local/bin/kgsl-info
+device_id=1 chip_id=0x44030000 gpu_id=0 gmem=2432 KiB gmem_base=0x0
+highest_bank_bit=16
+ubwc_mode=5
+uche_gmem_vaddr=0x4000000
+root@yupei:/# <libgallium-27.0.0-devel.so /usr/local/bin/gpu-bench
+3608e62a863f2d419006e077635aa0494b7c84e8ed5256a7a090efd4df4f9ca8  /opt/yupei/graphics/mesa/lib/libvulkan_freedreno.so
+332e8f9e7924ae090f30940efad4e096a19c4034df42332818c73530d355ae2b  /opt/yupei/graphics/mesa/lib/libgallium-27.0.0-devel.so
+0e7f8a472c7afb6f2072b525d23d405c2b0b795440d0c3d1a7c1683ccfc5edd1  /usr/local/bin/gpu-bench
+root@yupei:/# </mesa/lib/*.so* /usr/local/bin/gpu-bench | head -30
+/opt/yupei/graphics/mesa/lib/libEGL_mesa.so:             symbolic link to libEGL_mesa.so.0
+/opt/yupei/graphics/mesa/lib/libEGL_mesa.so.0:           symbolic link to libEGL_mesa.so.0.0.0
+/opt/yupei/graphics/mesa/lib/libEGL_mesa.so.0.0.0:       ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=19b42c93da4cdc020503b094365a057d943f06c2, not stripped
+/opt/yupei/graphics/mesa/lib/libgallium-27.0.0-devel.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=a8d60ffbded9e377aa6992c850eeaec939cc9997, not stripped
+/opt/yupei/graphics/mesa/lib/libgbm.so:                  symbolic link to libgbm.so.1
+/opt/yupei/graphics/mesa/lib/libgbm.so.1:                symbolic link to libgbm.so.1.0.0
+/opt/yupei/graphics/mesa/lib/libgbm.so.1.0.0:            ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=ccde0073d53989f3d9ab3f4c20937c5c5785b588, not stripped
+/opt/yupei/graphics/mesa/lib/libvulkan_freedreno.so:     ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=c127a2e8e0f523b49a7702a0018b4f5ee282f8f3, not stripped
+/usr/local/bin/gpu-bench:                                ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=dcecadbf2c96d01cf790fb1a37e54194a5af61ed, for GNU/Linux 3.7.0, not stripped
+root@yupei:/# < grep -E 'libEGL_mesa|libgallium|libgbm.so' || true
+        libgbm.so.1 (libc6,AArch64) => /opt/yupei/graphics/mesa/lib/libgbm.so.1
+        libgbm.so.1 (libc6,AArch64) => /lib/aarch64-linux-gnu/libgbm.so.1
+        libgbm.so (libc6,AArch64) => /opt/yupei/graphics/mesa/lib/libgbm.so
+        libgallium-27.0.0-devel.so (libc6,AArch64) => /opt/yupei/graphics/mesa/lib/libgallium-27.0.0-devel.so
+        libgallium-25.0.7-2+deb13u1.so (libc6,AArch64) => /lib/aarch64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+        libEGL_mesa.so.0 (libc6,AArch64) => /opt/yupei/graphics/mesa/lib/libEGL_mesa.so.0
+        libEGL_mesa.so.0 (libc6,AArch64) => /lib/aarch64-linux-gnu/libEGL_mesa.so.0
+        libEGL_mesa.so (libc6,AArch64) => /opt/yupei/graphics/mesa/lib/libEGL_mesa.so
+root@yupei:/# <hare/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+root@yupei:/# export LD_LIBRARY_PATH=/opt/yupei/graphics/mesa/lib
+root@yupei:/# export GALLIUM_DRIVER=zink
+root@yupei:/# export MESA_LOADER_DRIVER_OVERRIDE=zink
+root@yupei:/# <ES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+root@yupei:/# echo __VULKANINFO__
+__VULKANINFO__
+root@yupei:/# vulkaninfo --summary 2>&1 || true
+'DISPLAY' environment variable not set... skipping surface info
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.4.309
+
+
+Instance Extensions: count = 21
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_headless_surface                : extension revision 1
+VK_EXT_surface_maintenance1            : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+VK_KHR_external_semaphore_capabilities : extension revision 1
+VK_KHR_get_display_properties2         : extension revision 1
+VK_KHR_get_physical_device_properties2 : extension revision 2
+VK_KHR_get_surface_capabilities2       : extension revision 1
+VK_KHR_portability_enumeration         : extension revision 1
+VK_KHR_surface                         : extension revision 25
+VK_KHR_surface_protected_capabilities  : extension revision 1
+VK_KHR_wayland_surface                 : extension revision 6
+VK_LUNARG_direct_driver_loading        : extension revision 1
+
+Instance Layers:
+----------------
+
+Devices:
+========
+GPU0:
+        apiVersion         = 1.4.370
+        driverVersion      = 26.99.99
+        vendorID           = 0x5143
+        deviceID           = 0x44030000
+        deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+        deviceName         = Turnip Adreno (TM) 825
+        driverID           = DRIVER_ID_MESA_TURNIP
+        driverName         = turnip Mesa driver
+        driverInfo         = Mesa 27.0.0-devel (git-b5ba6d998c)
+        conformanceVersion = 1.4.6.1
+        deviceUUID         = faae25e1-d2c2-67b5-4330-d33f8de042b1
+        driverUUID         = 3afcd3cf-34f6-e31c-c686-767389310590
+root@yupei:/# echo __BUSY_BEFORE__
+__BUSY_BEFORE__
+root@yupei:/# <sl/kgsl-3d0/gpu_busy_percentage 2>/dev/null || true
+0 %
+root@yupei:/# echo __GPU_BENCH__
+__GPU_BENCH__
+root@yupei:/# /usr/local/bin/gpu-bench 30 2>&1
+renderer: zink Vulkan 1.4(Turnip Adreno (TM) 825 (MESA_TURNIP))
+30 full-screen passes at 3200x2136 in 0.12 s = 253.7 fps; centre pixel 64,128,191 (correct)
+root@yupei:/# bench_rc=$?
+root@yupei:/# echo gpu_bench_rc=$bench_rc
+gpu_bench_rc=0
+root@yupei:/# echo __BUSY_AFTER__
+__BUSY_AFTER__
+root@yupei:/# <sl/kgsl-3d0/gpu_busy_percentage 2>/dev/null || true
+0 %
+root@yupei:/# dmesg | grep -iE 'kgsl|adreno|turnip|fault|gpu|gmu' | tail -120
+[    0.000000] [      T0] OF: reserved mem: 0x0000000094e9a000..0x0000000094e9bfff (8 KiB) nomap non-reusable gpu_microcode_region@94e9a000
+[    0.000000] [      T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 \
+[    0.002101] [      T0] pid_max: default: 32768 minimum: 301
+[    0.118276] [      T1] iommu: Default domain type: Translated
+[    0.120463] [      T1] PCI: CLS 0 bytes, default 64
+[    0.524906] [    T509] qtee shmbridge registered default bridge with size 4194304 bytes
+[    1.123676] [      T1] yupei-init: loaded gpucc-tuna
+[    1.132246] [      T1] yupei-init: loaded gpucc-kera
+[    1.210105] [      T1] yupei-init: loaded gpucc-sun
+[    1.428667] [     T11] gpu_cc-tuna 3d90000.clock-controller: Registered GPU CC clocks
+[    1.560209] [     T11] /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800: Fixed dependency cycle(s) with /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default
+[    1.561812] [     T11] Modules linked in: spmi_pmic_arb sg qcom_spmi_pmic mi_sw_sync hwid perf_helper mi_power zram qti_regmap_debugfs arm_smmu iommu_logger qcom_iommu_util stub_regulator rpmh_regulator pmic_pon_log qcom_cpu_vendor_hooks mem_buf mem_buf_msgq cpucp_fast qcom_ice gic_intr_routing qcom_logbuf_boot_log qcom_logbuf_vendor_hooks memory_dump_v2 llcc_qcom qcom_wdt_core dcc_v2 mdt_loader qcom_aoss videocc_sun tcsrcc_sun cambistmclkcc_sun dispcc_sun gpucc_sun evacc_sun camcc_sun camcc_kera tcsrcc_tuna camcc_tuna cambistmclkcc_tuna gpucc_kera gpucc_tuna gcc_tuna gcc_kera gcc_sun dispcc_tuna clk_rpmh clk_dummy pinctrl_sun pinctrl_kera pinctrl_tuna pinctrl_msm phy_qcom_ufs_qrbtc_sdm845 phy_qcom_ufs_qmp_v4_sun phy_qcom_ufs_qmp_v4_niobe phy_qcom_ufs qcom_pdc cpq dynamic_readahead zsmalloc sched_penalty mi_game sched_walt mist qcom_dcvs dcvs_fp qcom_rpmh cmd_db qcom_pmu_lib qcom_llcc_pmu socinfo clk_qcom gdsc_regulator debug_regulator proxy_consumer crm_v2 qcom_ipc_logging minidump qcom_dma_heaps msm_dma_iommu_mapping
+[    1.916639] [     T10] arm-smmu 3da0000.kgsl-smmu: probing hardware configuration...
+[    1.916641] [     T10] arm-smmu 3da0000.kgsl-smmu: SMMUv2 with:
+[    1.916671] [     T10] arm-smmu 3da0000.kgsl-smmu:   stage 1 translation
+[    1.916673] [     T10] arm-smmu 3da0000.kgsl-smmu:   coherent table walk
+[    1.916675] [     T10] arm-smmu 3da0000.kgsl-smmu:   stream matching with 24 register groups
+[    1.916697] [     T10] arm-smmu 3da0000.kgsl-smmu:   22 context banks (0 stage-2 only)
+[    1.916783] [     T10] arm-smmu 3da0000.kgsl-smmu:   Supported page sizes: 0x61311000
+[    1.916785] [     T10] arm-smmu 3da0000.kgsl-smmu:   Stage-1: 48-bit VA -> 36-bit IPA
+[    1.916980] [     T10] arm-smmu 3da0000.kgsl-smmu:   preserved 0 boot mappings
+[   12.767222] [   T1793] gcc-tuna 100000.clock-controller: sync_state() pending due to 3d00000.qcom,kgsl-3d0
+[   12.767225] [   T1793] gpu_cc-tuna 3d90000.clock-controller: sync_state() pending due to 3d00000.qcom,kgsl-3d0
+[   12.767229] [   T1793] gpu_cc-tuna 3d90000.clock-controller: sync_state() pending due to soc:clock-controller@0
+[   12.767243] [   T1793] qnoc-tuna soc:interconnect@1: sync_state() pending due to 3d00000.qcom,kgsl-3d0
+[   12.767248] [   T1793] qnoc-tuna 24100000.interconnect: sync_state() pending due to 3d00000.qcom,kgsl-3d0
+[   12.767453] [   T1793] gpu_cc-tuna 3d90000.clock-controller: sync_state() pending due to 3da0000.qcom,kgsl-iommu
+[   12.767455] [   T1793] gcc-tuna 100000.clock-controller: sync_state() pending due to 3d37000.qcom,gmu
+[   12.767456] [   T1793] gpu_cc-tuna 3d90000.clock-controller: sync_state() pending due to 3d37000.qcom,gmu
+[   17.994661] [      T1] systemd[1]: Queued start job for default target graphical.target.
+[   18.279933] [   T4561] systemd-udevd[4561]: Using default interface naming scheme 'v257'.
+[   18.875955] [      T1] systemd[1]: Starting yupei-vendor-modules.service - Load Yupei display, GPU and touch modules in stock order...
+[   19.358138] [   T7274] [drm] [msm-dsi-warn]: [xiaomi p82 42 02 0a vid mode dualdsi dsc panel] fallback to default te-pin-select
+[   19.358146] [   T7274] [xiaomi p82 42 02 0a vid mode dualdsi dsc panel] deemph eq_strength default value = 0
+[   19.373902] [   T7274] [drm:dsi_panel_get_mode [msm_drm]] [msm-dsi-info]: default topology: lm: 2 comp_enc:2 intf: 2
+[   19.374708] [   T7274] [drm:dsi_panel_get_mode [msm_drm]] [msm-dsi-info]: default topology: lm: 2 comp_enc:2 intf: 2
+[   19.375840] [   T7274] [drm:dsi_panel_get_mode [msm_drm]] [msm-dsi-info]: default topology: lm: 2 comp_enc:2 intf: 2
+[   19.692984] [   T7733] boot_kpi: M - DRIVER KGSL Init
+[   19.698594] [   T7733] boot_kpi: M - DRIVER KGSL Ready
+[   19.700115] [   T7733] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_user: Adding to iommu group 8
+[   19.702067] [   T7733] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_lpac: Adding to iommu group 9
+[   19.703906] [   T7733] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_secure: Adding to iommu group 10
+[   19.705857] [   T7733] adreno-gen8-gmu 3d37000.qcom,gmu: Adding to iommu group 11
+[   19.707275] [   T7733] boot_kpi: M - DRIVER GPU Init
+[   19.709385] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu (ops kgsl_mmu_component_ops [msm_kgsl])
+[   19.709671] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   19.709815] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_lpac (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   19.709939] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_secure (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   19.711629] [   T7733] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d37000.qcom,gmu (ops gen8_gmu_component_ops [msm_kgsl])
+[   19.717961] [   T4573] (udev-worker)[4573]: kgsl-3d0: Failed to apply ACL: Operation not supported
+[   19.718605] [   T7733] boot_kpi: M - DRIVER GPU Ready
+[   19.719103] [   T7733] kgsl_hwsched thread created: thread_pid=7748
+[   19.719181] [   T7733] mist-gflt: mi_soc_register_freq_adjhook GPU governor 1 register
+[   19.719712] [   T7733] BOOTTIME:     19719.711725:initcall: init_module [msm_kgsl]    26.605989ms
+[   20.054351] [      T1] systemd[1]: Finished yupei-vendor-modules.service - Load Yupei display, GPU and touch modules in stock order.
+root@yupei:/# <_DETECTED; else echo NO_SOFTWARE_RENDERER_NAMES; fi
+NO_SOFTWARE_RENDERER_NAMES
+root@yupei:/# echo __GPU43_END__
+__GPU43_END__
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

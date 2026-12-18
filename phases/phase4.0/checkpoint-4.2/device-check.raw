@@ -1,0 +1,411 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __CHECK42_BEGIN__
+__CHECK42_BEGIN__
+root@yupei:/# uname -a
+Linux yupei 6.6.118-4k #20 SMP PREEMPT Thu Dec 17 15:06:36 -05 2026 aarch64 GNU/Linux
+root@yupei:/# cat /proc/1/comm
+systemd
+root@yupei:/# systemctl is-system-running || true
+degraded
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT                        LOAD   ACTIVE SUB    DESCRIPTION
+● dbus.service                loaded failed failed D-Bus System Message Bus
+● yupei-devnodes.service      loaded failed failed Create Yupei device nodes fr…
+● yupei-graphics.service      loaded failed failed Load Yupei DRM and Adreno KG…
+● yupei-touch-modules.service loaded failed failed Load Yupei SPI touchscreen m…
+● dbus.socket                 loaded failed failed D-Bus System Message Bus Soc…
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+5 loaded units listed.
+root@yupei:/# <.service yupei-touchd.service --no-pager -l || true
+× dbus.socket - D-Bus System Message Bus Socket
+     Loaded: loaded (/usr/lib/systemd/system/dbus.socket; static)
+     Active: failed (Result: service-start-limit-hit) since Mon 2026-04-13 19:38:05 UTC; 3s ago
+   Duration: 155ms
+ Invocation: 37420ff974bc4e45ba740df5a7dd758a
+   Triggers: ● dbus.service
+     Listen: /run/dbus/system_bus_socket (Stream)
+
+× dbus.service - D-Bus System Message Bus
+     Loaded: loaded (/usr/lib/systemd/system/dbus.service; static)
+     Active: failed (Result: exit-code) since Mon 2026-04-13 19:38:05 UTC; 3s ago
+ Invocation: ddc9ee339910428a8a70c33693888b10
+TriggeredBy: × dbus.socket
+       Docs: man:dbus-daemon(1)
+    Process: 4835 ExecStart=/usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only (code=exited, status=1/FAILURE)
+   Main PID: 4835 (code=exited, status=1/FAILURE)
+
+Apr 13 19:38:05 yupei dbus-daemon[4835]: dbus-daemon: fatal error setting up standard fds: Failed to open /dev/null: Permission denied
+
+× yupei-devnodes.service - Create Yupei device nodes from sysfs
+     Loaded: loaded (/etc/systemd/system/yupei-devnodes.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-04-13 19:38:05 UTC; 3s ago
+ Invocation: 10d3c5244b5d42c0af43950b9d14a215
+    Process: 4560 ExecStart=/usr/local/sbin/yupei-devnode scan (code=exited, status=1/FAILURE)
+   Main PID: 4560 (code=exited, status=1/FAILURE)
+   Mem peak: 1.5M
+        CPU: 6ms
+
+Apr 13 19:38:05 yupei yupei-devnode[4572]: link: extra operand ‘numbers’
+Apr 13 19:38:05 yupei yupei-devnode[4572]: Try 'link --help' for more information.
+
+× yupei-graphics.service - Load Yupei DRM and Adreno KGSL modules
+     Loaded: loaded (/etc/systemd/system/yupei-graphics.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-04-13 19:38:06 UTC; 2s ago
+ Invocation: 2aa330d288944d7aacf3915b2210bacb
+    Process: 4591 ExecStart=/usr/local/sbin/yupei-modload.sh qcom_dma_heaps msm_drm sync_fence msm_hw_fence msm_kgsl (code=exited, status=0/SUCCESS)
+    Process: 7064 ExecStartPost=/usr/local/sbin/yupei-devnode scan (code=exited, status=1/FAILURE)
+   Main PID: 4591 (code=exited, status=0/SUCCESS)
+   Mem peak: 2.9M
+        CPU: 675ms
+
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: already loaded: socinfo
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: governor_msm_adreno_tz (/opt/yupei/mods/vendor_dlkm/governor_msm_adreno_tz.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: governor_gpubw_mon (/opt/yupei/mods/vendor_dlkm/governor_gpubw_mon.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: perfmgr (/opt/yupei/mods/vendor_dlkm/perfmgr.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: msm_sysstats (/opt/yupei/mods/vendor_dlkm/msm_sysstats.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: msm_performance (/opt/yupei/mods/vendor_dlkm/msm_performance.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: coresight (/opt/yupei/mods/vendor_dlkm/coresight.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: msm_kgsl (/opt/yupei/mods/vendor_dlkm/msm_kgsl.ko)
+Apr 13 19:38:06 yupei yupei-devnode[7078]: link: extra operand ‘numbers’
+Apr 13 19:38:06 yupei yupei-devnode[7078]: Try 'link --help' for more information.
+
+× yupei-touch-modules.service - Load Yupei SPI touchscreen modules
+     Loaded: loaded (/etc/systemd/system/yupei-touch-modules.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-04-13 19:38:06 UTC; 2s ago
+ Invocation: 2d27b366f23942f0afbe32ba03387e40
+    Process: 4593 ExecStart=/usr/local/sbin/yupei-modload.sh bam_dma msm_gpi spi-msm-geni nt36532_touch xiaomi_touch (code=exited, status=0/SUCCESS)
+    Process: 7225 ExecStartPost=/usr/local/sbin/yupei-devnode scan (code=exited, status=1/FAILURE)
+   Main PID: 4593 (code=exited, status=0/SUCCESS)
+   Mem peak: 2.2M
+        CPU: 702ms
+
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_charge_mievent (/opt/yupei/mods/vendor_dlkm/mca_charge_mievent.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_parse_dts (/opt/yupei/mods/vendor_dlkm/mca_parse_dts.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_platform_cp_class (/opt/yupei/mods/vendor_dlkm/mca_platform_cp_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_strategy_fg_class (/opt/yupei/mods/vendor_dlkm/mca_strategy_fg_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_platform_buckchg_class (/opt/yupei/mods/vendor_dlkm/mca_platform_buckchg_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_platform_wireless_class (/opt/yupei/mods/vendor_dlkm/mca_platform_wireless_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_wireless_revchg (/opt/yupei/mods/vendor_dlkm/mca_wireless_revchg.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: nt36532_touch (/opt/yupei/mods/vendor_dlkm/nt36532_touch.ko)
+Apr 13 19:38:06 yupei yupei-devnode[7228]: link: extra operand ‘numbers’
+Apr 13 19:38:06 yupei yupei-devnode[7228]: Try 'link --help' for more information.
+
+○ yupei-touchd.service - Xiaomi THP frames to standard multi-touch input
+     Loaded: loaded (/etc/systemd/system/yupei-touchd.service; enabled; preset: enabled)
+     Active: inactive (dead)
+root@yupei:/# <mi-touch /dev/uinput /dev/input/event* 2>&1 || true
+ls: cannot access '/dev/kgsl-3d0': No such file or directory
+ls: cannot access '/dev/xiaomi-touch': No such file or directory
+ls: cannot access '/dev/input/event*': No such file or directory
+crw-rw---- 1 root root 10, 223 Apr 13 19:38  /dev/uinput
+
+/dev/dma_heap:
+total 0
+crw-rw---- 1 root render 248, 5 Apr 13 19:38 qcom,cma-secure-cdsp
+crw-rw---- 1 root render 248, 4 Apr 13 19:38 qcom,display
+crw-rw---- 1 root render 248, 6 Apr 13 19:38 qcom,qseecom
+crw-rw---- 1 root render 248, 7 Apr 13 19:38 qcom,qseecom-ta
+crw-rw---- 1 root render 248, 3 Apr 13 19:38 qcom,secure-non-pixel
+crw-rw---- 1 root render 248, 2 Apr 13 19:38 qcom,secure-pixel
+crw-rw---- 1 root render 248, 0 Apr 13 19:38 qcom,system
+crw-rw---- 1 root render 248, 1 Apr 13 19:38 system
+
+/dev/dri:
+total 0
+drwxr-xr-x 2 root root 80 Apr 13 19:38 by-path
+root@yupei:/# <mi-touch /dev/uinput /dev/input/event* 2>&1 || true
+stat: cannot statx '/dev/dri/card0': No such file or directory
+stat: cannot statx '/dev/dri/renderD128': No such file or directory
+stat: cannot statx '/dev/kgsl-3d0': No such file or directory
+stat: cannot statx '/dev/xiaomi-touch': No such file or directory
+/dev/uinput a:df root:root 660
+stat: cannot statx '/dev/input/event*': No such file or directory
+root@yupei:/# <i|bam_dma|qcom_dma|sync_fence|msm_hw_fence' || true
+nt36532_touch         536576  0
+mca_wireless_revchg    53248  1 nt36532_touch
+msm_kgsl             2068480  0
+coresight              98304  1 msm_kgsl
+msm_performance        45056  1 msm_kgsl
+msm_sysstats           32768  1 msm_kgsl
+perfmgr                65536  1 msm_kgsl
+xiaomi_touch          172032  1 nt36532_touch
+msm_drm              3293184  6 nt36532_touch
+msm_ext_display        20480  1 msm_drm
+fsa4480_i2c            20480  1 msm_drm
+gh_mem_notifier        16384  1 msm_drm
+msm_mmrm               57344  1 msm_drm
+panel_event_notifier    16384  2 xiaomi_touch,msm_drm
+drm_display_helper    176128  1 msm_drm
+hdcp_qseecom_dlkm      49152  1 msm_drm
+gh_irq_lend            20480  1 msm_drm
+altmode_glink          24576  1 msm_drm
+sync_fence             24576  1 msm_drm
+smmu_proxy_dlkm        24576  1 msm_drm
+qcom_va_minidump       24576  2 msm_kgsl,msm_drm
+synx_driver           139264  2 msm_kgsl,msm_drm
+msm_hw_fence          180224  2 msm_drm,synx_driver
+qcom_q6v5_pas          65536  2 msm_kgsl,msm_hw_fence
+spi_msm_geni           61440  0
+msm_gpi                81920  2
+bam_dma                40960  0
+dwc3_msm              110592  1 msm_drm
+wcd_usbss_i2c          53248  2 dwc3_msm,msm_drm
+rproc_qcom_common      45056  7 qcom_sysmon,msm_hw_fence,qti_pmic_glink,qcom_q6v5_pas,qcom_q6v5,pdr_interface,synx_driver
+miev                   24576  6 ufs_qcom,xiaomi_touch,msm_kgsl,mca_charge_mievent,msm_drm,wcd_usbss_i2c
+spmi_pmic_arb          36864  1 msm_drm
+hwid                   20480  6 ufs_qcom,repeater_qti_pmic_eusb2,dwc3_msm,msm_drm,phy_msm_ssusb_qmp,wcd_usbss_i2c
+qcom_iommu_util        86016  3 msm_kgsl,msm_drm,arm_smmu
+llcc_qcom              49152  2 msm_kgsl,msm_drm
+mdt_loader             16384  3 msm_kgsl,qcom_q6v5_pas,gunyah_loader
+qcom_aoss              24576  3 msm_qmp,msm_kgsl,qcom_q6v5
+pinctrl_msm            40960  29 pinctrl_sun,pinctrl_kera,pinctrl_tuna,mi_power,msm_drm,sdhci_msm
+mist                  106496  4 msm_kgsl,sched_walt,governor_msm_adreno_tz,mi_game
+qcom_dcvs              77824  3 perfmgr,mist,msm_kgsl
+cmd_db                 20480  6 dcvs_fp,msm_kgsl,rpmh_regulator,clk_rpmh,icc_rpmh,qcom_rpmh
+socinfo                53248  4 msm_kgsl,sched_walt,icc_rpmh,hwid
+clk_qcom              249856  27 gpucc_sun,ufs_qcom,gpucc_kera,dispcc_sun,clk_dummy,dwc3_msm,gcc_tuna,camcc_kera,mist,gpucc_tuna,camcc_sun,msm_mmrm,msm_kgsl,cambistmclkcc_tuna,gcc_sun,camcc_tuna,cambistmclkcc_sun,videocc_sun,tcsrcc_sun,clk_rpmh,evacc_sun,mi_power,msm_drm,sdhci_msm,tcsrcc_tuna,dispcc_tuna,gcc_kera
+crm_v2                 53248  4 clk_qcom,msm_drm,qcom_rpmh,icc_bcm_voter
+qcom_ipc_logging       36864  22 qcom_aoss,ufs_qcom,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,bam_dma,bcl_pmic5,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+minidump             1134592  10 ufs_qcom,qcom_va_minidump,qcom_logbuf_vendor_hooks,qcom_ipc_logging,msm_kgsl,qcom_dload_mode,dcc_v2,qcom_wdt_core,memory_dump_v2,qcom_logbuf_boot_log
+qcom_dma_heaps        118784  4 smmu_proxy_dlkm,debug_ext,msm_sysstats,minidump
+msm_dma_iommu_mapping    20480  2 msm_drm,qcom_dma_heaps
+mem_buf_dev           114688  7 mem_buf,smmu_proxy_dlkm,msm_kgsl,mem_buf_msgq,msm_drm,mem_object,qcom_dma_heaps
+secure_buffer          40960  4 msm_kgsl,gunyah_loader,qcom_dma_heaps,mem_buf_dev
+debug_symbol           16384  4 qcom_logbuf_vendor_hooks,qcom_dma_heaps,debug_ext,minidump
+smem                   24576  9 msm_qmp,rproc_qcom_common,qcom_glink_smem,socinfo,qcom_q6v5,qcom_smd,mi_power,msm_drm,minidump
+qcom_scm               98304  26 si_core_module,smcinvoke_dlkm,qrtr_gunyah,hdcp_qseecom_dlkm,qcom_iommu_util,mdt_loader,qcom_pdc,msm_kgsl,msm_hw_fence,qcom_q6v5_pas,qcom_dload_mode,eud,governor_msm_adreno_tz,gunyah_loader,phy_msm_m31_eusb2,secure_buffer,qcom_ice,qcom_wdt_core,memory_dump_v2,mi_power,msm_drm,mem_object,qcom_dma_heaps,pinctrl_msm,arm_smmu,phy_msm_snps_eusb2
+gh_rm_drv             118784  10 qcom_scm,qrtr_gunyah,gh_irq_lend,msm_hw_fence,gunyah_loader,gh_mem_notifier,secure_buffer,msm_drm,mem_buf_dev,minidump
+gh_dbl                 20480  3 qrtr_gunyah,gh_rm_drv,msm_hw_fence
+gh_msgq                24576  4 gh_rm_drv,smmu_proxy_dlkm,mem_buf_msgq,msm_drm
+xr_qi                 258048  6 xr_qs,mi_wq_dynamic_priority,msm_kgsl,sched_walt,cpq,msm_drm
+pm8941_pwrkey          20480  2 mtdoops,msm_drm
+root@yupei:/# <e -u yupei-touchd.service --no-pager -n 200 || true
+Apr 13 19:38:05 yupei dbus-daemon[4544]: dbus-daemon: fatal error setting up standard fds: Failed to open /dev/null: Permission denied
+Apr 13 19:38:05 yupei yupei-devnode[4572]: link: extra operand ‘numbers’
+Apr 13 19:38:05 yupei yupei-devnode[4572]: Try 'link --help' for more information.
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: qcom_dma_heaps
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: bam_dma (/opt/yupei/mods/vendor_dlkm/bam_dma.ko)
+Apr 13 19:38:05 yupei dbus-daemon[4700]: dbus-daemon: fatal error setting up standard fds: Failed to open /dev/null: Permission denied
+Apr 13 19:38:05 yupei dbus-daemon[4768]: dbus-daemon: fatal error setting up standard fds: Failed to open /dev/null: Permission denied
+Apr 13 19:38:05 yupei dbus-daemon[4785]: dbus-daemon: fatal error setting up standard fds: Failed to open /dev/null: Permission denied
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: pm8941-pwrkey
+Apr 13 19:38:05 yupei dbus-daemon[4835]: dbus-daemon: fatal error setting up standard fds: Failed to open /dev/null: Permission denied
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: msm_gpi (/opt/yupei/mods/vendor_dlkm/msm_gpi.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: spi-msm-geni (/opt/yupei/mods/vendor_dlkm/spi-msm-geni.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: qcom_pil_info (/opt/yupei/mods/vendor_dlkm/qcom_pil_info.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: qcom_ramdump (/opt/yupei/mods/vendor_dlkm/qcom_ramdump.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: qmi_helpers
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: rproc_qcom_common
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: qcom_smd
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: qcom_glink_smem
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: qcom_glink
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: qcom_sysmon (/opt/yupei/mods/vendor_dlkm/qcom_sysmon.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: pm8941-pwrkey
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: qcom_q6v5 (/opt/yupei/mods/vendor_dlkm/qcom_q6v5.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: qcom_q6v5_pas (/opt/yupei/mods/vendor_dlkm/qcom_q6v5_pas.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: msm_hw_fence
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qcom_q6v5_pas
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qcom_pil_info
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qcom_ramdump
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qcom_q6v5
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qcom_sysmon
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qmi_helpers
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: rproc_qcom_common
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qcom_smd
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: msm_hw_fence (/opt/yupei/mods/vendor_dlkm/msm_hw_fence.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qcom_glink_smem
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qcom_glink
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: synx-driver (/opt/yupei/mods/vendor_dlkm/synx-driver.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: synx-driver (/opt/yupei/mods/vendor_dlkm/synx-driver.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: qcom_va_minidump (/opt/yupei/mods/vendor_dlkm/qcom_va_minidump.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: qcom_va_minidump (/opt/yupei/mods/vendor_dlkm/qcom_va_minidump.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: qseecom_proxy (/opt/yupei/mods/vendor_dlkm/qseecom_proxy.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: si_core_module (/opt/yupei/mods/vendor_dlkm/si_core_module.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: insmod FAILED: qseecom_proxy (/opt/yupei/mods/vendor_dlkm/qseecom_proxy.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/qseecom_proxy.ko: File exists
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: mem_object (/opt/yupei/mods/vendor_dlkm/mem_object.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: insmod FAILED: si_core_module (/opt/yupei/mods/vendor_dlkm/si_core_module.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/si_core_module.ko: File exists
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: smcinvoke_dlkm (/opt/yupei/mods/vendor_dlkm/smcinvoke_dlkm.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: insmod FAILED: mem_object (/opt/yupei/mods/vendor_dlkm/mem_object.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/mem_object.ko: File exists
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: insmod FAILED: smcinvoke_dlkm (/opt/yupei/mods/vendor_dlkm/smcinvoke_dlkm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/smcinvoke_dlkm.ko: File exists
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: smmu_proxy_dlkm (/opt/yupei/mods/vendor_dlkm/smmu_proxy_dlkm.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: insmod FAILED: smmu_proxy_dlkm (/opt/yupei/mods/vendor_dlkm/smmu_proxy_dlkm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/smmu_proxy_dlkm.ko: File exists
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: sync_fence (/opt/yupei/mods/vendor_dlkm/sync_fence.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: sync_fence (/opt/yupei/mods/vendor_dlkm/sync_fence.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: dwc3-msm
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: repeater
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: redriver
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: dwc3-msm
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: repeater
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: redriver
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: qti_pmic_glink
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: pdr_interface
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: qti_pmic_glink
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: pdr_interface
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: altmode-glink (/opt/yupei/mods/vendor_dlkm/altmode-glink.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: altmode-glink (/opt/yupei/mods/vendor_dlkm/altmode-glink.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: gh_irq_lend (/opt/yupei/mods/vendor_dlkm/gh_irq_lend.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: gh_irq_lend (/opt/yupei/mods/vendor_dlkm/gh_irq_lend.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: hdcp_qseecom_dlkm (/opt/yupei/mods/vendor_dlkm/hdcp_qseecom_dlkm.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: hdcp_qseecom_dlkm (/opt/yupei/mods/vendor_dlkm/hdcp_qseecom_dlkm.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: drm_display_helper (/opt/yupei/mods/vendor_dlkm/drm_display_helper.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: drm_display_helper (/opt/yupei/mods/vendor_dlkm/drm_display_helper.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: panel_event_notifier (/opt/yupei/mods/vendor_dlkm/panel_event_notifier.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: loaded: panel_event_notifier (/opt/yupei/mods/vendor_dlkm/panel_event_notifier.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: msm-mmrm (/opt/yupei/mods/vendor_dlkm/msm-mmrm.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: insmod FAILED: msm-mmrm (/opt/yupei/mods/vendor_dlkm/msm-mmrm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/msm-mmrm.ko: File exists
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: loaded: gh_mem_notifier (/opt/yupei/mods/vendor_dlkm/gh_mem_notifier.ko)
+Apr 13 19:38:05 yupei yupei-modload.sh[4591]: already loaded: wcd_usbss_i2c
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: insmod FAILED: gh_mem_notifier (/opt/yupei/mods/vendor_dlkm/gh_mem_notifier.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/gh_mem_notifier.ko: File exists
+Apr 13 19:38:05 yupei yupei-modload.sh[4593]: already loaded: wcd_usbss_i2c
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: already loaded: ucsi_qti_glink
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: already loaded: ucsi_qti_glink
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: fsa4480-i2c (/opt/yupei/mods/vendor_dlkm/fsa4480-i2c.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: already loaded: mca_sysfs
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: insmod FAILED: fsa4480-i2c (/opt/yupei/mods/vendor_dlkm/fsa4480-i2c.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/fsa4480-i2c.ko: File exists
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: already loaded: mca_sysfs
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: msm_ext_display (/opt/yupei/mods/vendor_dlkm/msm_ext_display.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: insmod FAILED: msm_ext_display (/opt/yupei/mods/vendor_dlkm/msm_ext_display.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/msm_ext_display.ko: File exists
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: msm_drm (/opt/yupei/mods/vendor_dlkm/msm_drm.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: msm_drm (/opt/yupei/mods/vendor_dlkm/msm_drm.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: already loaded: arm_smmu
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: xiaomi_touch (/opt/yupei/mods/vendor_dlkm/xiaomi_touch.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: nvmem_qfprom (/opt/yupei/mods/vendor_dlkm/nvmem_qfprom.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: already loaded: socinfo
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: governor_msm_adreno_tz (/opt/yupei/mods/vendor_dlkm/governor_msm_adreno_tz.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: governor_gpubw_mon (/opt/yupei/mods/vendor_dlkm/governor_gpubw_mon.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_protocol_class (/opt/yupei/mods/vendor_dlkm/mca_protocol_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: perfmgr (/opt/yupei/mods/vendor_dlkm/perfmgr.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_event (/opt/yupei/mods/vendor_dlkm/mca_event.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_log (/opt/yupei/mods/vendor_dlkm/mca_log.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: msm_sysstats (/opt/yupei/mods/vendor_dlkm/msm_sysstats.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_common (/opt/yupei/mods/vendor_dlkm/mca_common.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: msm_performance (/opt/yupei/mods/vendor_dlkm/msm_performance.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_strategy_class (/opt/yupei/mods/vendor_dlkm/mca_strategy_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: coresight (/opt/yupei/mods/vendor_dlkm/coresight.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_charge_mievent (/opt/yupei/mods/vendor_dlkm/mca_charge_mievent.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_parse_dts (/opt/yupei/mods/vendor_dlkm/mca_parse_dts.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4591]: loaded: msm_kgsl (/opt/yupei/mods/vendor_dlkm/msm_kgsl.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_platform_cp_class (/opt/yupei/mods/vendor_dlkm/mca_platform_cp_class.ko)
+Apr 13 19:38:06 yupei yupei-devnode[7078]: link: extra operand ‘numbers’
+Apr 13 19:38:06 yupei yupei-devnode[7078]: Try 'link --help' for more information.
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_strategy_fg_class (/opt/yupei/mods/vendor_dlkm/mca_strategy_fg_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_platform_buckchg_class (/opt/yupei/mods/vendor_dlkm/mca_platform_buckchg_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_platform_wireless_class (/opt/yupei/mods/vendor_dlkm/mca_platform_wireless_class.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: mca_wireless_revchg (/opt/yupei/mods/vendor_dlkm/mca_wireless_revchg.ko)
+Apr 13 19:38:06 yupei yupei-modload.sh[4593]: loaded: nt36532_touch (/opt/yupei/mods/vendor_dlkm/nt36532_touch.ko)
+Apr 13 19:38:06 yupei yupei-devnode[7228]: link: extra operand ‘numbers’
+Apr 13 19:38:06 yupei yupei-devnode[7228]: Try 'link --help' for more information.
+root@yupei:/# <|nt36532|xiaomi.touch|firmware' | tail -100 || true
+[   12.768147] [   T1788] qnoc-tuna 24100000.interconnect: sync_state() pending due to 3d00000.qcom,kgsl-3d0
+[   12.768358] [   T1788] gpu_cc-tuna 3d90000.clock-controller: sync_state() pending due to 3da0000.qcom,kgsl-iommu
+[   12.768359] [   T1788] gcc-tuna 100000.clock-controller: sync_state() pending due to 3d37000.qcom,gmu
+[   12.768361] [   T1788] gpu_cc-tuna 3d90000.clock-controller: sync_state() pending due to 3d37000.qcom,gmu
+[   14.253814] [      T1] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   14.592001] [      T1] systemd[1]: Starting yupei-graphics.service - Load Yupei DRM and Adreno KGSL modules...
+[   15.230484] [   T6418] [mi_disp:mi_disp_core_init [msm_drm]] [I]mi disp_core driver initialized!
+[   15.230720] [   T6418] [mi_disp:mi_disp_cdev_register [msm_drm]] [I]cdev name = disp_log, dev_id = (492:0)
+[   15.230888] [   T6418] [mi_disp:mi_disp_log_init [msm_drm]] [I]mi disp_log driver initialized!
+[   15.231011] [   T6418] [mi_disp:mi_disp_cdev_register [msm_drm]] [I]cdev name = disp_feature, dev_id = (491:0)
+[   15.231156] [   T6418] [mi_disp:mi_disp_feature_init [msm_drm]] [I]mi disp_feature driver initialized!
+[   15.231490] [   T6418] [drm:dsi_pll_init [msm_drm]] [msm-dsi-info]: DSI_PLL_0: DSI pll label = dsi_pll_4nm
+[   15.231749] [   T6418] [drm:dsi_pll_clock_register_4nm [msm_drm]] [msm-dsi-info]: DSI_PLL_0: Registered clocks successfully
+[   15.231846] [   T6418] [drm:dsi_phy_driver_probe [msm_drm]] [msm-dsi-info]: DSI_0: Probe successful
+[   15.232022] [   T6418] [drm:dsi_pll_init [msm_drm]] [msm-dsi-info]: DSI_PLL_0: DSI pll label = dsi_pll_4nm
+[   15.232173] [   T6418] [drm:dsi_pll_clock_register_4nm [msm_drm]] [msm-dsi-info]: DSI_PLL_1: Registered clocks successfully
+[   15.232264] [   T6418] [drm:dsi_phy_driver_probe [msm_drm]] [msm-dsi-info]: DSI_1: Probe successful
+[   15.232682] [   T6418] [drm:dsi_ctrl_dev_probe [msm_drm]] [msm-dsi-info]: dsi-ctrl-0: Probe successful
+[   15.232856] [   T6418] [drm:dsi_ctrl_dev_probe [msm_drm]] [msm-dsi-info]: dsi-ctrl-1: Probe successful
+[   15.236285] [   T6418] [mi_disp:mi_dsi_panel_parse_multi_timing_config [msm_drm]] [I]mi-video-mode-multi-timing: 1 
+[   15.236626] [   T6418] [drm:dsi_panel_get_mode_count [msm_drm]] [msm-dsi-info]: mi-video-mode-multi-timing num_video_modes:3,  func:dsi_panel_get_mode_count , line: 5201
+[   15.237242] [   T6418] [mi_disp:dsi_panel_parse_cell_id_read_config [msm_drm]] [E]cell_id_info read command parsing failed
+[   15.237478] [   T6418] [drm:mi_dsi_panel_parse_config [msm_drm]] *ERROR* [msm-dsi-error]: [xiaomi p82 42 02 0a vid mode dualdsi dsc panel] failed to get panel cell id read infos, rc=-22
+[   15.237717] [   T6418] [mi_disp:mi_dsi_panel_parse_config [msm_drm]] [I]local hbm ui_ready delay 0 frame
+[   15.237941] [   T6418] [mi_disp:mi_dsi_panel_parse_config [msm_drm]] [I]local hbm lhbm_hbm_mode_bl_value is 2047 
+[   15.238162] [   T6418] [mi_disp:mi_dsi_panel_parse_config [msm_drm]] [I]local hbm lhbm_lbl_mode_threshold  is 0 
+[   15.238388] [   T6418] [mi_disp:mi_dsi_panel_parse_config [msm_drm]] [I]bl_normal_max=0
+[   15.238622] [   T6418] [drm:mi_dsi_panel_parse_config [msm_drm]] [msm-dsi-info]: panel type is 0
+[   15.244937] [   T6418] [drm:dsi_display_init [msm_drm]] [msm-dsi-info]: component add success: qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid
+[   15.245089] [   T6418] [mi_disp:mi_vsync_monitor_record_init [msm_drm]] [I]Vsync info record init success display_type: 0
+[   15.247191] [   T6418] [drm:dsi_display_bind [msm_drm]] [msm-dsi-info]: Successfully bind display panel 'qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid '
+[   15.247573] [   T6418] [mi_disp:mi_disp_feature_attach_display [msm_drm]] [I]create disp_feature:0 kthread success
+[   15.247816] [   T6418] [mi_disp:mi_disp_lhbm_fod_thread_create [msm_drm]] [I]primary panel is not local hbm
+[   15.248072] [   T6418] [mi_disp:mi_disp_procfs_init [msm_drm]] [I]create procfs mipi_rw_prim success!
+[   15.248193] [   T6418] [mi_disp:mi_disp_procfs_init [msm_drm]] [I]create procfs tx_cmd_set_prim success!
+[   15.248290] [   T6418] [mi_disp:mi_disp_procfs_init [msm_drm]] [I]create procfs dsi0_phy_rw success!
+[   15.248383] [   T6418] [mi_disp:mi_disp_procfs_init [msm_drm]] [I]create procfs dsi0_porch_rw success!
+[   15.248473] [   T6418] [mi_disp:mi_disp_procfs_init [msm_drm]] [I]create procfs pps0_rw success!
+[   15.248567] [   T6418] [mi_disp:mi_disp_debugfs_init [msm_drm]] [I]create debugfs debug_log success!
+[   15.248658] [   T6418] [mi_disp:mi_disp_debugfs_init [msm_drm]] [I]create debugfs backlight_log success!
+[   15.248748] [   T6418] [mi_disp:mi_disp_debugfs_init [msm_drm]] [I]create debugfs esd_sw_prim success!
+[   15.248839] [   T6418] [mi_disp:mi_disp_debugfs_init [msm_drm]] [I]create debugfs register_log success!
+[   15.248927] [   T6418] [mi_disp:mi_disp_feature_attach_display [msm_drm]] [I]attach primary display(DSI intf) success
+[   15.249017] [   T6418] msm_drm ae00000.qcom,mdss_mdp: bound soc:qcom,dsi-display-primary (ops dsi_display_comp_ops [msm_drm])
+[   15.249107] [   T6418] msm_drm ae00000.qcom,mdss_mdp: bound soc:qcom,smmu_sde_unsec_cb (ops msm_smmu_comp_ops [msm_drm])
+[   15.249207] [   T6418] msm_drm ae00000.qcom,mdss_mdp: bound soc:qcom,smmu_sde_sec_cb (ops msm_smmu_comp_ops [msm_drm])
+[   15.249420] [   T6418] msm_drm ae00000.qcom,mdss_mdp: bound soc:qcom,wb-display@1 (ops sde_wb_comp_ops [msm_drm])
+[   15.249539] [   T6418] msm_drm ae00000.qcom,mdss_mdp: bound soc:qcom,wb-display@2 (ops sde_wb_comp_ops [msm_drm])
+[   15.249658] [   T6418] msm_drm ae00000.qcom,mdss_mdp: bound af54000.qcom,dp_display (ops dp_display_comp_ops [msm_drm])
+[   15.253677] [   T6418] [drm:dsi_panel_get_mode [msm_drm]] [msm-dsi-info]: default topology: lm: 2 comp_enc:2 intf: 2
+[   15.253876] [   T6418] [mi_disp:mi_dsi_panel_parse_sub_timing [msm_drm]] [I]ddic_mode:normal, sf_refresh_rate:120, ddic_min_refresh_rate:120
+[   15.253994] [   T6418] [mi_disp:mi_dsi_panel_peakoffset_info_read [msm_drm]] [I]panel is not surrported  
+[   15.254093] [   T6418] [mi_disp:mi_dsi_update_peakoffset_mode_on_cmd [msm_drm]] [I]panel is not surrported  
+[   15.254188] [   T6418] [mi_disp:mi_dsi_update_peakoffset_mode_off_cmd [msm_drm]] [I]panel is not surrported  
+[   15.254280] [   T6418] [drm:dsi_display_get_modes_helper [msm_drm]] [msm-dsi-info]: dfps_list[0]=120 , multi timing :mi_dpfs_array[0]=120 
+[   15.254408] [   T6418] [drm:dsi_display_get_modes_helper [msm_drm]] [msm-dsi-info]: dfps_list[3]=60 , multi timing :mi_dpfs_array[1]=60 
+[   15.254523] [   T6418] [drm:dsi_panel_get_mode [msm_drm]] [msm-dsi-info]: default topology: lm: 2 comp_enc:2 intf: 2
+[   15.254668] [   T6418] [mi_disp:mi_dsi_panel_parse_sub_timing [msm_drm]] [I]ddic_mode:normal, sf_refresh_rate:144, ddic_min_refresh_rate:144
+[   15.254776] [   T6418] [mi_disp:mi_dsi_panel_peakoffset_info_read [msm_drm]] [I]panel is not surrported  
+[   15.254877] [   T6418] [mi_disp:mi_dsi_update_peakoffset_mode_on_cmd [msm_drm]] [I]panel is not surrported  
+[   15.254975] [   T6418] [mi_disp:mi_dsi_update_peakoffset_mode_off_cmd [msm_drm]] [I]panel is not surrported  
+[   15.255094] [   T6418] [drm:dsi_display_get_modes_helper [msm_drm]] [msm-dsi-info]: dfps_list[1]=144 , multi timing :mi_dpfs_array[0]=144 
+[   15.255210] [   T6418] [drm:dsi_panel_get_mode [msm_drm]] [msm-dsi-info]: default topology: lm: 2 comp_enc:2 intf: 2
+[   15.255365] [   T6418] [mi_disp:mi_dsi_panel_parse_sub_timing [msm_drm]] [I]ddic_mode:normal, sf_refresh_rate:90, ddic_min_refresh_rate:90
+[   15.255478] [   T6418] [mi_disp:mi_dsi_panel_peakoffset_info_read [msm_drm]] [I]panel is not surrported  
+[   15.255583] [   T6418] [mi_disp:mi_dsi_update_peakoffset_mode_on_cmd [msm_drm]] [I]panel is not surrported  
+[   15.255688] [   T6418] [mi_disp:mi_dsi_update_peakoffset_mode_off_cmd [msm_drm]] [I]panel is not surrported  
+[   15.255794] [   T6418] [drm:dsi_display_get_modes_helper [msm_drm]] [msm-dsi-info]: dfps_list[2]=90 , multi timing :mi_dpfs_array[0]=90 
+[   15.255899] [   T6418] [drm:dsi_display_get_modes_helper [msm_drm]] [msm-dsi-info]: dfps_list[4]=50 , multi timing :mi_dpfs_array[1]=50 
+[   15.256006] [   T6418] [drm:dsi_display_get_modes_helper [msm_drm]] [msm-dsi-info]: dfps_list[5]=48 , multi timing :mi_dpfs_array[2]=48 
+[   15.256112] [   T6418] [drm:dsi_display_get_modes_helper [msm_drm]] [msm-dsi-info]: dfps_list[6]=30 , multi timing :mi_dpfs_array[3]=30 
+[   15.256393] [   T6418] [mi_disp:mi_sde_connector_register_esd_irq [msm_drm]] [I]primary display register esd irq success
+[   15.256594] [   T6418] [mi_disp:mi_sde_connector_register_esd_irq [msm_drm]] [I]primary display register esd irq second success
+[   15.258493] [   T6418] [mi_disp:mi_frame_monitor_init [msm_drm]] [I]frame monitor init success, crtc_num=4
+[   15.259913] [   T6418] [drm:dsi_ctrl_isr_configure [msm_drm]] [msm-dsi-info]: dsi-ctrl-0: IRQ 228 registered
+[   15.260036] [   T6418] [drm:dsi_ctrl_isr_configure [msm_drm]] [msm-dsi-info]: dsi-ctrl-1: IRQ 229 registered
+[   15.260659] [   T6418] [drm] Initialized msm_drm 1.4.0 20130625 for ae00000.qcom,mdss_mdp on minor 0
+[   15.261176] [   T6418] BOOTTIME:     15261.175566:initcall: init_module [msm_drm]    35.759531ms
+[   15.278101] [   T6567] [MI_TP_A][xiaomi_touch_probe:1123]: xiaomi_touch ver: 2024.08.30-01
+[   15.278107] [   T6567] [MI_TP_A][xiaomi_touch_sys_init:641]: enter
+[   15.278229] [   T6567] [MI_TP_A][xiaomi_touch_evdev_init:378]: enter
+[   15.278238] [   T6567] [MI_TP_I][xiaomi_touch_probe:1133]: over
+[   15.396554] [   T6967] boot_kpi: M - DRIVER KGSL Init
+[   15.403032] [   T6967] boot_kpi: M - DRIVER KGSL Ready
+[   15.404700] [   T6967] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_user: Adding to iommu group 8
+[   15.405044] [   T6967] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_lpac: Adding to iommu group 9
+[   15.405328] [   T6967] kgsl-iommu 3da0000.qcom,kgsl-iommu:gfx3d_secure: Adding to iommu group 10
+[   15.408186] [   T6967] adreno-gen8-gmu 3d37000.qcom,gmu: Adding to iommu group 11
+[   15.411289] [   T6967] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu (ops kgsl_mmu_component_ops [msm_kgsl])
+[   15.411612] [   T6967] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   15.411867] [   T6967] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_lpac (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   15.412112] [   T6967] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_secure (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   15.413207] [   T6967] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d37000.qcom,gmu (ops gen8_gmu_component_ops [msm_kgsl])
+[   15.426396] [   T6967] kgsl_hwsched thread created: thread_pid=7056
+[   15.427733] [   T6967] BOOTTIME:     15427.732546:initcall: init_module [msm_kgsl]    30.986667ms
+[   15.437038] [      T1] systemd[1]: Failed to start yupei-graphics.service - Load Yupei DRM and Adreno KGSL modules.
+[   15.520120] [   T7206] [mi_disp:mi_dsi_panel_lockdown_info_read [msm_drm]] [I]lockdown data size= 8
+[   15.520491] [   T7206] [MI_TP_I][xiaomi_touch_init_touch_mode:444]: touch id = 0 enter
+[   15.520566] [   T7206] [mi_disp:mi_dsi_panel_lockdown_info_read [msm_drm]] [I]lockdown data size= 8
+[   15.520870] [   T7206] BOOTTIME:     15520.870359:initcall: init_module [nt36532_touch]    27.741354ms
+root@yupei:/# echo __CHECK42_END__
+__CHECK42_END__
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

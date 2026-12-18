@@ -1,0 +1,7 @@
+#!/bin/sh
+# Qualcomm SDE exposes connected writeback connectors which must not be used as
+# physical outputs. The real dual-DSI panel remains untouched.
+for connector in /sys/class/drm/card*-Virtual-*; do
+    [ -w "$connector/status" ] && echo off > "$connector/status"
+done
+exit 0

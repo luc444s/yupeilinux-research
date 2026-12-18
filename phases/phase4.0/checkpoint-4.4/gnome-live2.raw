@@ -1,0 +1,678 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# set -e
+root@yupei:/# <mutter.tar.gz http://172.16.42.2:8000/mutter.tar.gz
+root@yupei:/# tar -xzf /tmp/mutter.tar.gz -C /
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-content.h: time stamp 2026-12-17 22:42:24 is 21437701.032007036 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-keyval.h: time stamp 2026-12-17 22:42:24 is 21437701.031941984 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-click-action.h: time stamp 2026-12-17 22:42:24 is 21437701.031906099 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-align-constraint.h: time stamp 2026-12-17 22:42:24 is 21437701.031886932 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-constraint.h: time stamp 2026-12-17 22:42:24 is 21437701.031864849 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-main.h: time stamp 2026-12-17 22:42:24 is 21437701.031845578 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-virtual-input-device.h: time stamp 2026-12-17 22:42:24 is 21437701.031823807 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-property-transition.h: time stamp 2026-12-17 22:42:24 is 21437701.03180412 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-timeline.h: time stamp 2026-12-17 22:42:24 is 21437701.031780995 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-texture-content.h: time stamp 2026-12-17 22:42:24 is 21437701.031758182 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-marshal.h: time stamp 2026-12-18 04:08:19 is 21457256.03146787 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-macros.h: time stamp 2026-12-17 22:42:24 is 21437701.03144787 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-context.h: time stamp 2026-12-17 22:42:24 is 21437701.031429484 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-color-state.h: time stamp 2026-12-17 22:42:24 is 21437701.031410734 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-event.h: time stamp 2026-12-17 22:42:24 is 21437701.031389745 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-swipe-action.h: time stamp 2026-12-17 22:42:24 is 21437701.031065318 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-flow-layout.h: time stamp 2026-12-17 22:42:24 is 21437701.031046307 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-bind-constraint.h: time stamp 2026-12-17 22:42:24 is 21437701.03102964 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-bin-layout.h: time stamp 2026-12-17 22:42:24 is 21437701.031010734 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-grab.h: time stamp 2026-12-17 22:42:24 is 21437701.030994224 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/pango/clutter-text-node.h: time stamp 2026-12-17 22:42:24 is 21437701.030972297 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/pango/clutter-actor-pango.h: time stamp 2026-12-17 22:42:24 is 21437701.030955682 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/pango/clutter-text.h: time stamp 2026-12-17 22:42:24 is 21437701.030933443 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/pango/clutter-text-buffer.h: time stamp 2026-12-17 22:42:24 is 21437701.030913703 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/pango: time stamp 2026-12-18 04:13:14 is 21457551.030903703 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-stage-view.h: time stamp 2026-12-17 22:42:24 is 21437701.030885838 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-input-method.h: time stamp 2026-12-17 22:42:24 is 21437701.030869588 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-frame-clock.h: time stamp 2026-12-17 22:42:24 is 21437701.030849901 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-keysyms.h: time stamp 2026-12-17 22:42:24 is 21437701.030504849 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-types.h: time stamp 2026-12-17 22:42:24 is 21437701.030353026 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-paint-nodes.h: time stamp 2026-12-17 22:42:24 is 21437701.030332036 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter.h: time stamp 2026-12-17 22:42:24 is 21437701.030313547 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-snap-constraint.h: time stamp 2026-12-17 22:42:24 is 21437701.030296203 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-seat.h: time stamp 2026-12-17 22:42:24 is 21437701.030258182 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-transition-group.h: time stamp 2026-12-17 22:42:24 is 21437701.030240734 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-fixed-layout.h: time stamp 2026-12-17 22:42:24 is 21437701.030223859 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-enum-types.h: time stamp 2026-12-18 04:07:30 is 21457207.029849276 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-colorize-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.029831724 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.029810578 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-brightness-contrast-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.029791411 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-grid-layout.h: time stamp 2026-12-17 22:42:24 is 21437701.029772349 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-settings.h: time stamp 2026-12-17 22:42:24 is 21437701.029755109 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-animatable.h: time stamp 2026-12-17 22:42:24 is 21437701.029726724 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-input-device-tool.h: time stamp 2026-12-17 22:42:24 is 21437701.029710318 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-pick-context.h: time stamp 2026-12-17 22:42:24 is 21437701.029693547 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-gesture-action.h: time stamp 2026-12-17 22:42:24 is 21437701.029674432 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-pango.h: time stamp 2026-12-17 22:42:24 is 21437701.029656672 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-desaturate-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.029637505 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-input-device.h: time stamp 2026-12-17 22:42:24 is 21437701.02961839 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-rotate-action.h: time stamp 2026-12-17 22:42:24 is 21437701.029598859 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-tap-action.h: time stamp 2026-12-17 22:42:24 is 21437701.029280213 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-keyframe-transition.h: time stamp 2026-12-17 22:42:24 is 21437701.029261359 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-color-state-params.h: time stamp 2026-12-17 22:42:24 is 21437701.029239328 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-action.h: time stamp 2026-12-17 22:42:24 is 21437701.02922214 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-pipeline-cache.h: time stamp 2026-12-17 22:42:24 is 21437701.029197297 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-deform-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.029180734 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-layout-meta.h: time stamp 2026-12-17 22:42:24 is 21437701.029164745 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-color-manager.h: time stamp 2026-12-17 22:42:24 is 21437701.029148338 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-shader-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.02913089 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-frame.h: time stamp 2026-12-17 22:42:24 is 21437701.029115161 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-binding-pool.h: time stamp 2026-12-17 22:42:24 is 21437701.029096828 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-gesture.h: time stamp 2026-12-17 22:42:24 is 21437701.029079068 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-input-focus.h: time stamp 2026-12-17 22:42:24 is 21437701.029061203 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-enums.h: time stamp 2026-12-17 22:42:24 is 21437701.028791099 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-blur-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.028768182 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-keymap.h: time stamp 2026-12-17 22:42:24 is 21437701.028751672 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-shader-types.h: time stamp 2026-12-17 22:42:24 is 21437701.028735578 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-actor-accessible.h: time stamp 2026-12-17 22:42:24 is 21437701.02871839 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-paint-node.h: time stamp 2026-12-17 22:42:24 is 21437701.028701672 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-interval.h: time stamp 2026-12-17 22:42:24 is 21437701.028681463 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-stage.h: time stamp 2026-12-17 22:42:24 is 21437701.028662088 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-transition.h: time stamp 2026-12-17 22:42:24 is 21437701.028645109 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-box-layout.h: time stamp 2026-12-17 22:42:24 is 21437701.028332974 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-actor-meta.h: time stamp 2026-12-17 22:42:24 is 21437701.028316203 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-layout-manager.h: time stamp 2026-12-17 22:42:24 is 21437701.028294901 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-page-turn-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.028277401 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-zoom-action.h: time stamp 2026-12-17 22:42:24 is 21437701.028259849 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-backend.h: time stamp 2026-12-17 22:42:24 is 21437701.02824412 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-actor.h: time stamp 2026-12-17 22:42:24 is 21437701.028200838 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-offscreen-effect.h: time stamp 2026-12-17 22:42:24 is 21437701.028183807 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-clone.h: time stamp 2026-12-17 22:42:24 is 21437701.028035265 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-pan-action.h: time stamp 2026-12-17 22:42:24 is 21437701.028017557 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter/clutter-paint-context.h: time stamp 2026-12-17 22:42:24 is 21437701.028000265 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter/clutter: time stamp 2026-12-18 04:13:14 is 21457551.02798964 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/clutter: time stamp 2026-12-18 04:13:14 is 21457551.027981359 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk/mtk-x11-errors.h: time stamp 2026-12-17 22:42:24 is 21437701.027966828 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk/mtk-utils.h: time stamp 2026-12-17 22:42:24 is 21437701.027950786 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk/mtk-region.h: time stamp 2026-12-17 22:42:24 is 21437701.027930161 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk/mtk.h: time stamp 2026-12-17 22:42:24 is 21437701.027914172 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk/mtk-x11.h: time stamp 2026-12-17 22:42:24 is 21437701.02790313 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk/mtk-rectangle.h: time stamp 2026-12-17 22:42:24 is 21437701.027884328 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk/mtk-macros.h: time stamp 2026-12-17 22:42:24 is 21437701.027866776 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk/mtk-monitor-transform.h: time stamp 2026-12-17 22:42:24 is 21437701.027849849 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk/mtk: time stamp 2026-12-18 04:13:14 is 21457551.027840213 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/mtk: time stamp 2026-12-18 04:13:14 is 21457551.027830838 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-background-actor.h: time stamp 2026-12-17 22:42:24 is 21437701.027417765 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-background.h: time stamp 2026-12-17 22:42:24 is 21437701.027401255 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-sound-player.h: time stamp 2026-12-17 22:42:24 is 21437701.027385474 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-x11-group.h: time stamp 2026-12-17 22:42:24 is 21437701.027373963 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/barrier.h: time stamp 2026-12-17 22:42:24 is 21437701.027356568 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-shaped-texture.h: time stamp 2026-12-17 22:42:24 is 21437701.027340474 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-multi-texture-format.h: time stamp 2026-12-17 22:42:24 is 21437701.027315578 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-selection-source.h: time stamp 2026-12-17 22:42:24 is 21437701.027297818 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-base.h: time stamp 2026-12-17 22:42:24 is 21437701.02728214 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-backend.h: time stamp 2026-12-17 22:42:24 is 21437701.027266047 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-enum-types.h: time stamp 2026-12-18 04:09:27 is 21457324.027247505 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/main.h: time stamp 2026-12-17 22:42:24 is 21437701.027231724 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-debug-control.h: time stamp 2026-12-17 22:42:24 is 21437701.027215734 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-selection.h: time stamp 2026-12-17 22:42:24 is 21437701.027198911 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-wayland-surface.h: time stamp 2026-12-17 22:42:24 is 21437701.027182349 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/display.h: time stamp 2026-12-17 22:42:24 is 21437701.02715313 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-workspace-manager.h: time stamp 2026-12-17 22:42:24 is 21437701.027137193 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/util.h: time stamp 2026-12-17 22:42:24 is 21437701.02712089 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-inhibit-shortcuts-dialog.h: time stamp 2026-12-17 22:42:24 is 21437701.026829588 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-orientation-manager.h: time stamp 2026-12-17 22:42:24 is 21437701.02681287 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-multi-texture.h: time stamp 2026-12-17 22:42:24 is 21437701.026787453 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-x11-types.h: time stamp 2026-12-17 22:42:24 is 21437701.026776151 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-debug.h: time stamp 2026-12-17 22:42:24 is 21437701.026750682 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-background-content.h: time stamp 2026-12-17 22:42:24 is 21437701.026734068 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/common.h: time stamp 2026-12-17 22:42:24 is 21437701.026716047 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/window.h: time stamp 2026-12-17 22:42:24 is 21437701.026695109 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-stage.h: time stamp 2026-12-17 22:42:24 is 21437701.02667938 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/compositor.h: time stamp 2026-12-17 22:42:24 is 21437701.026661828 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-startup-notification.h: time stamp 2026-12-17 22:42:24 is 21437701.026645474 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-plugin.h: time stamp 2026-12-17 22:42:24 is 21437701.026626359 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-background-image.h: time stamp 2026-12-17 22:42:24 is 21437701.026324588 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-dnd.h: time stamp 2026-12-17 22:42:24 is 21437701.026307974 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-later.h: time stamp 2026-12-17 22:42:24 is 21437701.026290161 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-wayland-client.h: time stamp 2026-12-17 22:42:24 is 21437701.026274536 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-launch-context.h: time stamp 2026-12-17 22:42:24 is 21437701.02625787 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-monitor-manager.h: time stamp 2026-12-17 22:42:24 is 21437701.026242036 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-settings.h: time stamp 2026-12-17 22:42:24 is 21437701.026226307 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-selection-source-memory.h: time stamp 2026-12-17 22:42:24 is 21437701.026209901 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/boxes.h: time stamp 2026-12-17 22:42:24 is 21437701.026193703 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-window-group.h: time stamp 2026-12-17 22:42:24 is 21437701.026176984 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/keybindings.h: time stamp 2026-12-17 22:42:24 is 21437701.026161099 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-remote-access-controller.h: time stamp 2026-12-17 22:42:24 is 21437701.026145318 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-cursor-tracker.h: time stamp 2026-12-17 22:42:24 is 21437701.026129172 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-window-actor.h: time stamp 2026-12-17 22:42:24 is 21437701.026112713 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-enums.h: time stamp 2026-12-17 22:42:24 is 21437701.026091828 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-context.h: time stamp 2026-12-17 22:42:24 is 21437701.026074432 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-close-dialog.h: time stamp 2026-12-17 22:42:24 is 21437701.026041047 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-window-config.h: time stamp 2026-12-17 22:42:24 is 21437701.026024172 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/workspace.h: time stamp 2026-12-17 22:42:24 is 21437701.026007974 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/types.h: time stamp 2026-12-17 22:42:24 is 21437701.025991463 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-background-group.h: time stamp 2026-12-17 22:42:24 is 21437701.025976255 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-idle-monitor.h: time stamp 2026-12-17 22:42:24 is 21437701.025959484 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-wayland-compositor.h: time stamp 2026-12-17 22:42:24 is 21437701.025943547 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/prefs.h: time stamp 2026-12-17 22:42:24 is 21437701.025615422 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta/meta-x11-display.h: time stamp 2026-12-17 22:42:24 is 21437701.025603026 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/meta: time stamp 2026-12-18 04:13:14 is 21457551.025593963 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-pipeline.h: time stamp 2026-12-17 22:42:24 is 21437701.025570109 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-onscreen.h: time stamp 2026-12-17 22:42:24 is 21437701.025547505 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-framebuffer.h: time stamp 2026-12-17 22:42:24 is 21437701.025510213 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-macros.h: time stamp 2026-12-17 22:42:24 is 21437701.025493182 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-bitmap.h: time stamp 2026-12-17 22:42:24 is 21437701.025322713 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-pixel-format.h: time stamp 2026-12-17 22:42:24 is 21437701.025300422 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-dma-buf-handle.h: time stamp 2026-12-17 22:42:24 is 21437701.025281047 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-texture-pixmap-x11.h: time stamp 2026-12-17 22:42:24 is 21437701.025266203 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-graphene.h: time stamp 2026-12-17 22:42:24 is 21437701.024806932 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/deprecated/cogl-program.h: time stamp 2026-12-17 22:42:24 is 21437701.024785057 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/deprecated/cogl-shader.h: time stamp 2026-12-17 22:42:24 is 21437701.024745005 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/deprecated: time stamp 2026-12-18 04:13:14 is 21457551.024734797 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-display.h: time stamp 2026-12-17 22:42:24 is 21437701.024718963 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-trace.h: time stamp 2026-12-17 22:42:24 is 21437701.024700005 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-indices.h: time stamp 2026-12-17 22:42:24 is 21437701.024682401 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl.h: time stamp 2026-12-17 22:42:24 is 21437701.024661828 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-renderer.h: time stamp 2026-12-17 22:42:24 is 21437701.024642453 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-matrix-stack.h: time stamp 2026-12-17 22:42:24 is 21437701.024601151 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-atlas-texture.h: time stamp 2026-12-17 22:42:24 is 21437701.024583338 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-glib-source.h: time stamp 2026-12-17 22:42:24 is 21437701.024566099 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-context.h: time stamp 2026-12-17 22:42:24 is 21437701.024121463 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-enum-types.h: time stamp 2026-12-18 04:07:30 is 21457207.024103859 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-offscreen.h: time stamp 2026-12-17 22:42:24 is 21437701.024086411 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-types.h: time stamp 2026-12-17 22:42:24 is 21437701.024066515 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-primitive.h: time stamp 2026-12-17 22:42:24 is 21437701.02404412 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-color.h: time stamp 2026-12-17 22:42:24 is 21437701.024023026 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-meta-texture.h: time stamp 2026-12-17 22:42:24 is 21437701.024000526 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-xlib-renderer.h: time stamp 2026-12-17 22:42:24 is 21437701.023988755 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-frame-info.h: time stamp 2026-12-17 22:42:24 is 21437701.023953547 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-scanout.h: time stamp 2026-12-17 22:42:24 is 21437701.023936984 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-snippet.h: time stamp 2026-12-17 22:42:24 is 21437701.023786203 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-attribute-buffer.h: time stamp 2026-12-17 22:42:24 is 21437701.02376787 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/gl-prototypes/cogl-glsl-functions.h: time stamp 2026-12-17 22:42:24 is 21437701.023743338 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/gl-prototypes/cogl-in-gles-core-functions.h: time stamp 2026-12-17 22:42:24 is 21437701.023725161 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/gl-prototypes/cogl-gles2-functions.h: time stamp 2026-12-17 22:42:24 is 21437701.023708651 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/gl-prototypes/cogl-core-functions.h: time stamp 2026-12-17 22:42:24 is 21437701.023253755 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/gl-prototypes/cogl-in-gles2-core-functions.h: time stamp 2026-12-17 22:42:24 is 21437701.023235057 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/gl-prototypes: time stamp 2026-12-18 04:13:14 is 21457551.023225995 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-buffer.h: time stamp 2026-12-17 22:42:24 is 21437701.023206568 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-texture-2d-sliced.h: time stamp 2026-12-17 22:42:24 is 21437701.023187505 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-pixel-buffer.h: time stamp 2026-12-17 22:42:24 is 21437701.023170161 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-sub-texture.h: time stamp 2026-12-17 22:42:24 is 21437701.02315313 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-pipeline-state.h: time stamp 2026-12-17 22:42:24 is 21437701.023121151 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-atlas.h: time stamp 2026-12-17 22:42:24 is 21437701.023104797 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-depth-state.h: time stamp 2026-12-17 22:42:24 is 21437701.023086359 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-texture-2d.h: time stamp 2026-12-17 22:42:24 is 21437701.023064745 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-pipeline-layer-state.h: time stamp 2026-12-17 22:42:24 is 21437701.022890057 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-texture.h: time stamp 2026-12-17 22:42:24 is 21437701.022868807 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-index-buffer.h: time stamp 2026-12-17 22:42:24 is 21437701.022850734 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl/cogl-attribute.h: time stamp 2026-12-17 22:42:24 is 21437701.022832713 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl/cogl: time stamp 2026-12-18 04:13:14 is 21457551.022815265 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16/cogl: time stamp 2026-12-18 04:13:14 is 21457551.02280938 s in the future
+tar: opt/yupei/graphics/mutter/include/mutter-16: time stamp 2026-12-18 04:13:14 is 21457551.022802193 s in the future
+tar: opt/yupei/graphics/mutter/include: time stamp 2026-12-18 04:13:14 is 21457551.02279714 s in the future
+tar: opt/yupei/graphics/mutter/libexec/mutter-restart-helper: time stamp 2026-12-18 04:09:27 is 21457324.022248911 s in the future
+tar: opt/yupei/graphics/mutter/libexec/mutter-x11-frames: time stamp 2026-12-18 04:13:12 is 21457549.021869015 s in the future
+tar: opt/yupei/graphics/mutter/libexec: time stamp 2026-12-18 04:13:14 is 21457551.021859484 s in the future
+tar: opt/yupei/graphics/mutter/lib/libmutter-16.so.0: time stamp 2026-12-18 04:13:14 is 21457551.021834172 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-clutter-16.so: time stamp 2026-12-18 04:13:14 is 21457551.021816411 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-clutter-16.so.0.0.0: time stamp 2026-12-18 04:13:14 is 21457551.01280162 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/Cogl-16.gir: time stamp 2026-12-18 04:08:25 is 21457262.00977563 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/Mtk-16.gir: time stamp 2026-12-18 04:07:33 is 21457210.009163911 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/Meta-16.gir: time stamp 2026-12-18 04:13:12 is 21457549.006083026 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-mtk-16.so.0.0.0: time stamp 2026-12-18 04:13:14 is 21457551.00600589 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-mtk-16.so: time stamp 2026-12-18 04:13:14 is 21457551.005987505 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-mtk-16.so.0: time stamp 2026-12-18 04:13:14 is 21457551.005966099 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-clutter-16.so.0: time stamp 2026-12-18 04:13:14 is 21457551.005941307 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-cogl-16.so.0: time stamp 2026-12-18 04:13:14 is 21457551.005917505 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-cogl-16.so: time stamp 2026-12-18 04:13:14 is 21457551.005901984 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/plugins/libdefault.so: time stamp 2026-12-18 04:13:14 is 21457551.005422401 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/plugins: time stamp 2026-12-18 04:13:14 is 21457551.005411515 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/Cogl-16.typelib: time stamp 2026-12-18 04:08:26 is 21457263.004903495 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/Clutter-16.gir: time stamp 2026-12-18 04:09:38 is 21457334.994191411 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/libmutter-cogl-16.so.0.0.0: time stamp 2026-12-18 04:13:14 is 21457550.988533078 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/Mtk-16.typelib: time stamp 2026-12-18 04:07:34 is 21457210.987939276 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/Meta-16.typelib: time stamp 2026-12-18 04:13:13 is 21457549.987495161 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16/Clutter-16.typelib: time stamp 2026-12-18 04:09:40 is 21457336.985882453 s in the future
+tar: opt/yupei/graphics/mutter/lib/mutter-16: time stamp 2026-12-18 04:13:14 is 21457550.985868859 s in the future
+tar: opt/yupei/graphics/mutter/lib/libmutter-16.so: time stamp 2026-12-18 04:13:14 is 21457550.985840005 s in the future
+tar: opt/yupei/graphics/mutter/lib/libmutter-16.so.0.0.0: time stamp 2026-12-18 04:13:14 is 21457550.962812193 s in the future
+tar: opt/yupei/graphics/mutter/lib/pkgconfig/libmutter-16.pc: time stamp 2026-12-18 04:07:26 is 21457202.962769745 s in the future
+tar: opt/yupei/graphics/mutter/lib/pkgconfig/mutter-clutter-16.pc: time stamp 2026-12-18 04:07:25 is 21457201.962750265 s in the future
+tar: opt/yupei/graphics/mutter/lib/pkgconfig/mutter-cogl-16.pc: time stamp 2026-12-18 04:07:25 is 21457201.962732245 s in the future
+tar: opt/yupei/graphics/mutter/lib/pkgconfig/mutter-mtk-16.pc: time stamp 2026-12-18 04:07:24 is 21457200.962696255 s in the future
+tar: opt/yupei/graphics/mutter/lib/pkgconfig: time stamp 2026-12-18 04:13:14 is 21457550.962686099 s in the future
+tar: opt/yupei/graphics/mutter/lib: time stamp 2026-12-18 04:13:14 is 21457550.96267464 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gu/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.962180682 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gu/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.962167349 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gu: time stamp 2026-12-18 04:13:14 is 21457550.962159224 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hy/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.962120318 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hy/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.96211063 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hy: time stamp 2026-12-18 04:13:14 is 21457550.962101724 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nn/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.961459172 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nn/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.961448755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nn: time stamp 2026-12-18 04:13:14 is 21457550.96143964 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pt_BR/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.960858599 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pt_BR/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.960848703 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pt_BR: time stamp 2026-12-18 04:13:14 is 21457550.960840838 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mn/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.960776932 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mn/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.960767245 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mn: time stamp 2026-12-18 04:13:14 is 21457550.960758651 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hr/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.96072563 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hr/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.960715682 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hr: time stamp 2026-12-18 04:13:14 is 21457550.960710161 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/el/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.960216515 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/el/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.96020662 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/el: time stamp 2026-12-18 04:13:14 is 21457550.960191672 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ka/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.960152036 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ka/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.960142713 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ka: time stamp 2026-12-18 04:13:14 is 21457550.960129276 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/cy/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.959600578 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/cy/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.959590474 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/cy: time stamp 2026-12-18 04:13:14 is 21457550.959579328 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/da/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.959410318 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/da/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.959400838 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/da: time stamp 2026-12-18 04:13:14 is 21457550.95939313 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ne/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.959167245 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ne/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.959157765 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ne: time stamp 2026-12-18 04:13:14 is 21457550.959146568 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ha/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.958917193 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ha/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.958907922 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ha: time stamp 2026-12-18 04:13:14 is 21457550.958896672 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/vi/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.958329484 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/vi/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.958319797 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/vi: time stamp 2026-12-18 04:13:14 is 21457550.958308755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sv/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.958274693 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sv/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.958265318 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sv: time stamp 2026-12-18 04:13:14 is 21457550.958257661 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/yo/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.958211515 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/yo/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.958200943 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/yo: time stamp 2026-12-18 04:13:14 is 21457550.958193338 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/dz/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.957199328 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/dz/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.957188651 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/dz: time stamp 2026-12-18 04:13:14 is 21457550.957180578 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ug/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.956775682 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ug/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.956765109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ug: time stamp 2026-12-18 04:13:14 is 21457550.956753703 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/th/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.956722401 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/th/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.956713182 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/th: time stamp 2026-12-18 04:13:14 is 21457550.956699015 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_CN/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.956174797 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_CN/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.956164953 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_CN: time stamp 2026-12-18 04:13:14 is 21457550.956154068 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/id/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.956126463 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/id/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.956117297 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/id: time stamp 2026-12-18 04:13:14 is 21457550.956106672 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ar/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.956081672 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ar/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.956072818 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ar: time stamp 2026-12-18 04:13:14 is 21457550.956061932 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sq/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.955549536 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sq/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.955539797 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sq: time stamp 2026-12-18 04:13:14 is 21457550.955528703 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bn_IN/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.95532287 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bn_IN/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.955313286 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bn_IN: time stamp 2026-12-18 04:13:14 is 21457550.955299068 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/si/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.955279953 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/si/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.955270943 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/si: time stamp 2026-12-18 04:13:14 is 21457550.955257401 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hu/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.954678651 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hu/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.954667036 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hu: time stamp 2026-12-18 04:13:14 is 21457550.95465839 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/be/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.954625422 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/be/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.954615109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/be: time stamp 2026-12-18 04:13:14 is 21457550.954609745 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hi/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.954566672 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hi/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.954557088 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/hi: time stamp 2026-12-18 04:13:14 is 21457550.95454938 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bg/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.954350109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bg/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.954340578 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bg: time stamp 2026-12-18 04:13:14 is 21457550.954329693 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bs/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.954134224 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bs/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.954124797 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bs: time stamp 2026-12-18 04:13:14 is 21457550.954117349 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pl/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.95408688 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pl/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.954077505 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pl: time stamp 2026-12-18 04:13:14 is 21457550.954059015 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/rw/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.953582245 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/rw/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.953525057 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/rw: time stamp 2026-12-18 04:13:14 is 21457550.953467818 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/cs/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.95336162 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/cs/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.953320943 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/cs: time stamp 2026-12-18 04:13:14 is 21457550.953291047 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/br/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.953203807 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/br/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.953144536 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/br: time stamp 2026-12-18 04:13:14 is 21457550.953121203 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ab/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.95306688 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ab/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.953002036 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ab: time stamp 2026-12-18 04:13:14 is 21457550.952972453 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fi/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.952891047 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fi/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.952848703 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fi: time stamp 2026-12-18 04:13:14 is 21457550.952782349 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ca@valencia/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.952680213 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ca@valencia/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.952632245 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ca@valencia: time stamp 2026-12-18 04:13:14 is 21457550.952603963 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tr/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.952523599 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tr/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.952459901 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tr: time stamp 2026-12-18 04:13:14 is 21457550.952431255 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ja/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.95235214 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ja/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.952301568 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ja: time stamp 2026-12-18 04:13:14 is 21457550.952279328 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tg/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.952222453 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tg/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.952159745 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tg: time stamp 2026-12-18 04:13:14 is 21457550.952130109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/en_GB/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.952035318 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/en_GB/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.951986463 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/en_GB: time stamp 2026-12-18 04:13:14 is 21457550.951965318 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ko/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.951899484 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ko/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.951846984 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ko: time stamp 2026-12-18 04:13:14 is 21457550.95182714 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/oc/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.951758286 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/oc/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.95171063 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/oc: time stamp 2026-12-18 04:13:14 is 21457550.951690682 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/es/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.951624849 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/es/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.951576047 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/es: time stamp 2026-12-18 04:13:14 is 21457550.951555161 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tk/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.95148688 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tk/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.951426984 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/tk: time stamp 2026-12-18 04:13:14 is 21457550.951399172 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/wa/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.951318755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/wa/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.951267453 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/wa: time stamp 2026-12-18 04:13:14 is 21457550.951246099 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ku/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.951182713 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ku/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.951140213 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ku: time stamp 2026-12-18 04:13:14 is 21457550.951091568 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gd/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.95100938 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gd/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.950955057 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gd: time stamp 2026-12-18 04:13:14 is 21457550.95093162 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/eo/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.950871463 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/eo/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.950823651 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/eo: time stamp 2026-12-18 04:13:14 is 21457550.950772193 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pa/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.950668495 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pa/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.950622088 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pa: time stamp 2026-12-18 04:13:14 is 21457550.950602088 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/uk/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.950531515 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/uk/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.950477505 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/uk: time stamp 2026-12-18 04:13:14 is 21457550.950457193 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ast/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.950382088 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ast/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.950333807 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ast: time stamp 2026-12-18 04:13:14 is 21457550.950313026 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fa/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.950240682 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fa/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.950195109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fa: time stamp 2026-12-18 04:13:14 is 21457550.950175682 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nb/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.950110943 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nb/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.950064432 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nb: time stamp 2026-12-18 04:13:14 is 21457550.950044536 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ga/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.949986359 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ga/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.949940943 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ga: time stamp 2026-12-18 04:13:14 is 21457550.94992037 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pt/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.949853443 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pt/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.949818234 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/pt: time stamp 2026-12-18 04:13:14 is 21457550.949789276 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gl/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.94971964 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gl/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.949671568 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/gl: time stamp 2026-12-18 04:13:14 is 21457550.949651672 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kab/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.94958714 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kab/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.949539536 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kab: time stamp 2026-12-18 04:13:14 is 21457550.949520213 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/de/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.94945188 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/de/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.949404484 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/de: time stamp 2026-12-18 04:13:14 is 21457550.949384953 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kn/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.949292193 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kn/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.949247245 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kn: time stamp 2026-12-18 04:13:14 is 21457550.949228495 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/xh/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.94878412 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/xh/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.948763755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/xh: time stamp 2026-12-18 04:13:14 is 21457550.948752765 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ig/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.948382349 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ig/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.948371672 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ig: time stamp 2026-12-18 04:13:14 is 21457550.948356099 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fr/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.948325161 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fr/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.948315109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fr: time stamp 2026-12-18 04:13:14 is 21457550.948306047 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kk/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.947711724 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kk/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.947697818 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/kk: time stamp 2026-12-18 04:13:14 is 21457550.947687401 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mai/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.947633911 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mai/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.947623338 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mai: time stamp 2026-12-18 04:13:14 is 21457550.947613599 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/uz/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.947405005 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/uz/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.947395786 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/uz: time stamp 2026-12-18 04:13:14 is 21457550.947384797 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_TW/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.947355213 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_TW/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.947346151 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_TW: time stamp 2026-12-18 04:13:14 is 21457550.947332349 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/en_CA/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.946655578 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/en_CA/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.946645786 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/en_CA: time stamp 2026-12-18 04:13:14 is 21457550.946635005 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/eu/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.946430734 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/eu/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.946421515 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/eu: time stamp 2026-12-18 04:13:14 is 21457550.946413755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/is/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.946388078 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/is/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.946377609 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/is: time stamp 2026-12-18 04:13:14 is 21457550.946370109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/it/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.945776776 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/it/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.945767453 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/it: time stamp 2026-12-18 04:13:14 is 21457550.945759328 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/be@latin/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.945711463 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/be@latin/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.945701932 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/be@latin: time stamp 2026-12-18 04:13:14 is 21457550.945683182 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_HK/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:12 is 21457548.945469172 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_HK/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.945459588 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/zh_HK: time stamp 2026-12-18 04:13:14 is 21457550.945448495 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ru/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.945217505 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ru/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.945208182 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ru: time stamp 2026-12-18 04:13:14 is 21457550.945197245 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/az/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.944667297 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/az/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.944656568 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/az: time stamp 2026-12-18 04:13:14 is 21457550.944645422 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sk/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.944116568 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sk/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.944106932 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sk: time stamp 2026-12-18 04:13:14 is 21457550.94409589 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mr/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.944060109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mr/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.944051099 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mr: time stamp 2026-12-18 04:13:14 is 21457550.944037193 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/la/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.944015995 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/la/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.94400714 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/la: time stamp 2026-12-18 04:13:14 is 21457550.943993286 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mk/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.943358755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mk/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.943348755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mk: time stamp 2026-12-18 04:13:14 is 21457550.943337609 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/et/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.943311463 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/et/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.943302557 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/et: time stamp 2026-12-18 04:13:14 is 21457550.943293755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/lv/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.94307839 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/lv/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.943068026 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/lv: time stamp 2026-12-18 04:13:14 is 21457550.943060474 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/te/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.942506463 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/te/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.942496515 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/te: time stamp 2026-12-18 04:13:14 is 21457550.942485526 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/he/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.942457765 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/he/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.942448703 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/he: time stamp 2026-12-18 04:13:14 is 21457550.942433651 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/am/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.942405265 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/am/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.942396255 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/am: time stamp 2026-12-18 04:13:14 is 21457550.942385422 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mg/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.941906515 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mg/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.941896724 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/mg: time stamp 2026-12-18 04:13:14 is 21457550.941885838 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ca/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.941665005 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ca/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.941655578 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ca: time stamp 2026-12-18 04:13:14 is 21457550.941645109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ta/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.941270786 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ta/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.941261411 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ta: time stamp 2026-12-18 04:13:14 is 21457550.941250682 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sl/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.941221203 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sl/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.941211932 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sl: time stamp 2026-12-18 04:13:14 is 21457550.941198026 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ms/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.940805786 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ms/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.940794276 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ms: time stamp 2026-12-18 04:13:14 is 21457550.940785005 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nl/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.940730109 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nl/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.940720734 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nl: time stamp 2026-12-18 04:13:14 is 21457550.94070938 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ml/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.940165213 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ml/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.940155734 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ml: time stamp 2026-12-18 04:13:14 is 21457550.940147922 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/or/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.940111463 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/or/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.940102297 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/or: time stamp 2026-12-18 04:13:14 is 21457550.940091203 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sr/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.940051255 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sr/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.940041776 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sr: time stamp 2026-12-18 04:13:14 is 21457550.940030682 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nds/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.940006307 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nds/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.939997245 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/nds: time stamp 2026-12-18 04:13:14 is 21457550.939986307 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ro/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.93979662 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ro/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.939787453 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/ro: time stamp 2026-12-18 04:13:14 is 21457550.939776724 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/lt/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.939536828 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/lt/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.939527557 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/lt: time stamp 2026-12-18 04:13:14 is 21457550.939513286 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bn/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.938889536 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bn/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.938879224 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/bn: time stamp 2026-12-18 04:13:14 is 21457550.938868182 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sr@latin/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.938652974 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sr@latin/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.938643755 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/sr@latin: time stamp 2026-12-18 04:13:14 is 21457550.938632505 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fur/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:11 is 21457547.938598547 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fur/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.938589588 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/fur: time stamp 2026-12-18 04:13:14 is 21457550.938578651 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/as/LC_MESSAGES/mutter.mo: time stamp 2026-12-18 04:13:10 is 21457546.93824813 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/as/LC_MESSAGES: time stamp 2026-12-18 04:13:14 is 21457550.938238443 s in the future
+tar: opt/yupei/graphics/mutter/share/locale/as: time stamp 2026-12-18 04:13:14 is 21457550.938227245 s in the future
+tar: opt/yupei/graphics/mutter/share/locale: time stamp 2026-12-18 04:13:14 is 21457550.938215422 s in the future
+tar: opt/yupei/graphics/mutter/share/glib-2.0/schemas/org.gnome.mutter.gschema.xml: time stamp 2026-12-18 04:07:25 is 21457201.93819214 s in the future
+tar: opt/yupei/graphics/mutter/share/glib-2.0/schemas/org.gnome.mutter.wayland.gschema.xml: time stamp 2026-12-18 04:07:25 is 21457201.938172193 s in the future
+tar: opt/yupei/graphics/mutter/share/glib-2.0/schemas: time stamp 2026-12-18 04:13:14 is 21457550.938163182 s in the future
+tar: opt/yupei/graphics/mutter/share/glib-2.0: time stamp 2026-12-18 04:13:14 is 21457550.938154068 s in the future
+tar: opt/yupei/graphics/mutter/share/gnome-control-center/keybindings/50-mutter-system.xml: time stamp 2026-12-17 22:42:24 is 21437700.93813089 s in the future
+tar: opt/yupei/graphics/mutter/share/gnome-control-center/keybindings/50-mutter-wayland.xml: time stamp 2026-12-17 22:42:24 is 21437700.938113547 s in the future
+tar: opt/yupei/graphics/mutter/share/gnome-control-center/keybindings/50-mutter-windows.xml: time stamp 2026-12-17 22:42:24 is 21437700.938097505 s in the future
+tar: opt/yupei/graphics/mutter/share/gnome-control-center/keybindings/50-mutter-navigation.xml: time stamp 2026-12-17 22:42:24 is 21437700.937569432 s in the future
+tar: opt/yupei/graphics/mutter/share/gnome-control-center/keybindings: time stamp 2026-12-18 04:13:14 is 21457550.937559901 s in the future
+tar: opt/yupei/graphics/mutter/share/gnome-control-center: time stamp 2026-12-18 04:13:14 is 21457550.937551776 s in the future
+tar: opt/yupei/graphics/mutter/share/man/man1/gdctl.1: time stamp 2026-12-18 04:13:12 is 21457548.937527557 s in the future
+tar: opt/yupei/graphics/mutter/share/man/man1/mutter.1: time stamp 2026-12-17 22:42:24 is 21437700.937512036 s in the future
+tar: opt/yupei/graphics/mutter/share/man/man1: time stamp 2026-12-18 04:13:14 is 21457550.937503755 s in the future
+tar: opt/yupei/graphics/mutter/share/man: time stamp 2026-12-18 04:13:14 is 21457550.93749339 s in the future
+tar: opt/yupei/graphics/mutter/share/GConf/gsettings/mutter-schemas.convert: time stamp 2026-12-17 22:42:24 is 21437700.937472245 s in the future
+tar: opt/yupei/graphics/mutter/share/GConf/gsettings: time stamp 2026-12-18 04:13:14 is 21457550.937462557 s in the future
+tar: opt/yupei/graphics/mutter/share/GConf: time stamp 2026-12-18 04:13:14 is 21457550.937455057 s in the future
+tar: opt/yupei/graphics/mutter/share: time stamp 2026-12-18 04:13:14 is 21457550.937449849 s in the future
+tar: opt/yupei/graphics/mutter/etc/bash_completion.d/gdctl: time stamp 2026-12-18 04:09:19 is 21457315.937428286 s in the future
+tar: opt/yupei/graphics/mutter/etc/bash_completion.d: time stamp 2026-12-18 04:13:14 is 21457550.937419953 s in the future
+tar: opt/yupei/graphics/mutter/etc: time stamp 2026-12-18 04:13:14 is 21457550.937405682 s in the future
+tar: opt/yupei/graphics/mutter/bin/mutter: time stamp 2026-12-18 04:13:14 is 21457550.937216568 s in the future
+tar: opt/yupei/graphics/mutter/bin/gdctl: time stamp 2026-12-17 22:42:24 is 21437700.936977349 s in the future
+tar: opt/yupei/graphics/mutter/bin: time stamp 2026-12-18 04:13:14 is 21457550.936954068 s in the future
+tar: opt/yupei/graphics/mutter: time stamp 2026-12-18 04:13:14 is 21457550.936946568 s in the future
+tar: opt/yupei/graphics: time stamp 2026-12-18 04:13:14 is 21457550.936928026 s in the future
+tar: opt/yupei: time stamp 2026-12-18 04:13:14 is 21457550.936920578 s in the future
+tar: opt: time stamp 2026-12-18 04:13:14 is 21457550.936915786 s in the future
+root@yupei:/# <ome-shell http://172.16.42.2:8000/yupei-gnome-shell
+root@yupei:/# chmod 0755 /usr/local/bin/yupei-gnome-shell
+root@yupei:/# systemctl daemon-reload
+root@yupei:/# rm -f /tmp/yupei-gnome.log
+root@yupei:/# systemctl reset-failed yupei-gnome-shell.service || true
+root@yupei:/# systemctl start yupei-gnome-shell.service
+root@yupei:/# sleep 15
+root@yupei:/# echo __GNOME_UNIT__
+__GNOME_UNIT__
+root@yupei:/# <tus yupei-gnome-shell.service --no-pager -l || true
+● yupei-gnome-shell.service - Yupei GNOME Shell desktop on native Wayland
+     Loaded: loaded (/etc/systemd/system/yupei-gnome-shell.service; disabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Mon 2026-04-13 19:47:36 UTC; 2s ago
+ Invocation: 58d754e3b07d4ee8aa10043fdaf3d892
+    Process: 11060 ExecStart=/usr/local/bin/yupei-gnome-shell (code=exited, status=1/FAILURE)
+   Main PID: 11060 (code=exited, status=1/FAILURE)
+   Mem peak: 1.9M
+        CPU: 6ms
+root@yupei:/# echo __GNOME_LOG__
+__GNOME_LOG__
+root@yupei:/# cat /tmp/yupei-gnome.log 2>/dev/null || true
+Failed to configure: Unknown option --no-x11
+Failed to configure: Unknown option --no-x11
+Failed to configure: Unknown option --no-x11
+Failed to configure: Unknown option --no-x11
+Failed to configure: Unknown option --no-x11
+root@yupei:/# echo __JOURNAL__
+__JOURNAL__
+root@yupei:/# <yupei-gnome-shell.service --no-pager -n 120 || true
+Apr 13 19:40:26 yupei yupei-gnome-shell[9943]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:40:42 yupei yupei-gnome-shell[9991]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:40:45 yupei yupei-gnome-shell[9999]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:40:52 yupei yupei-gnome-shell[10015]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:40:58 yupei yupei-gnome-shell[10031]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:41:47 yupei yupei-gnome-shell[10151]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:42:07 yupei yupei-gnome-shell[10199]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:42:33 yupei yupei-gnome-shell[10263]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:42:39 yupei yupei-gnome-shell[10279]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:42:59 yupei yupei-gnome-shell[10327]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:43:18 yupei yupei-gnome-shell[10378]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:43:21 yupei yupei-gnome-shell[10386]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:44:43 yupei yupei-gnome-shell[10586]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:45:02 yupei yupei-gnome-shell[10635]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:45:05 yupei yupei-gnome-shell[10643]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:45:09 yupei yupei-gnome-shell[10651]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:45:57 yupei yupei-gnome-shell[10771]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:46:01 yupei yupei-gnome-shell[10779]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:46:27 yupei yupei-gnome-shell[10843]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+Apr 13 19:46:49 yupei yupei-gnome-shell[10899]: gnome-shell: symbol lookup error: /usr/lib/gnome-shell/libshell-16.so: undefined symbol: meta_x11_display_get_type
+root@yupei:/# echo __PROCS__
+__PROCS__
+root@yupei:/# <|dbus-run|mutter' | grep -v grep | head -50 || true
+root@yupei:/# echo __SESSIONS__
+__SESSIONS__
+root@yupei:/# loginctl list-sessions --no-pager || true
+SESSION  UID USER  SEAT LEADER CLASS   TTY IDLE SINCE
+      2 1000 yupei -    9854   manager -   no   -
+
+1 sessions listed.
+root@yupei:/# echo __DRM__
+__DRM__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+disabled
+root@yupei:/# <[|crtc-pos=|size=|active=|mode:' | head -70 || true
+plane[96]: plane-0
+        crtc-pos=0x0+0+0
+plane[128]: plane-1
+        crtc-pos=0x0+0+0
+plane[132]: plane-2
+        crtc-pos=0x0+0+0
+plane[136]: plane-3
+        crtc-pos=0x0+0+0
+plane[140]: plane-4
+        crtc-pos=0x0+0+0
+plane[144]: plane-5
+        crtc-pos=0x0+0+0
+plane[148]: plane-6
+        crtc-pos=0x0+0+0
+plane[152]: plane-7
+        crtc-pos=0x0+0+0
+plane[157]: plane-8
+        crtc-pos=0x0+0+0
+plane[161]: plane-9
+        crtc-pos=0x0+0+0
+plane[165]: plane-10
+        crtc-pos=0x0+0+0
+plane[169]: plane-11
+        crtc-pos=0x0+0+0
+plane[173]: plane-12
+        crtc-pos=0x0+0+0
+plane[177]: plane-13
+        crtc-pos=0x0+0+0
+        active=1
+        self_refresh_active=0
+        mode: "3200x2136x120vid": 120 969645 3200 3434 3466 3498 2136 2204 2206 2310 0x8 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

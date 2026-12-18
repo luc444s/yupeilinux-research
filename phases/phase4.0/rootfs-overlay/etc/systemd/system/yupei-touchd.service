@@ -1,0 +1,14 @@
+[Unit]
+Description=Xiaomi THP frames to standard multi-touch input
+Requires=yupei-vendor-modules.service
+After=yupei-vendor-modules.service yupei-devnodes.service
+
+[Service]
+ExecStartPre=/usr/local/sbin/yupei-devnode scan
+ExecStart=/usr/local/bin/yupei-touchd
+Restart=always
+RestartSec=1
+Nice=-10
+
+[Install]
+WantedBy=multi-user.target
