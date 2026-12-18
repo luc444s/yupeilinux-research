@@ -9,7 +9,7 @@
 
 ## Riesgos pendientes de validar
 
-- `s2idle` vía `mem` y `deep` (PSCI 1.1 OSI) no han sido probados. En `deep` debe validarse que la alarma RTC despierte y que display/GPU/touch/USB/radios/ADSP vuelvan correctamente; existe riesgo de cuelgue que requeriría recuperación física.
+- `s2idle` vía `mem` quedó validado (5 s, RTC, `success=2`). `deep` (PSCI 1.1 OSI) no ha sido probado; debe validarse que la alarma RTC despierte y que display/GPU/touch/USB/radios/ADSP vuelvan correctamente. Existe riesgo de cuelgue que requeriría recuperación física, por lo que se requiere confirmación del usuario antes de intentarlo.
 - El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable; sin él, el desenchufe físico no se detecta y el script aborta de forma segura.
 - Callbacks suspend/resume de DRM/MSM, KGSL, touch, WLAN/WPSS, Orne Bluetooth y UCSI/DWC3.
 - Votos interconnect/DCVS y dependencias `fw_devlink.strict=1`.
@@ -18,4 +18,4 @@
 
 ## Decisión
 
-`freeze` de 5 s deja de estar bloqueado y queda validado con evidencia raw. Continuar con `s2idle` vía `mem` y luego `deep` mediante pruebas guardadas: ADSP/UCSI activos, desenchufe físico confirmado, `a600000.dwc3` y `a600000.ssusb` en runtime suspended, alarma RTC armada y sin forzar `power/control` ni desvincular el UDC a ciegas. Si un intento falla, registrar `last_failed_dev/step/errno` y detenerse; no se declara `deep` ni la fase completa sin evidencia.
+`freeze` y `s2idle` vía `mem` de 5 s quedan validados con evidencia raw. Solo queda `deep` como prueba de riesgo: antes de intentarlo se pide confirmación explícita al usuario. Si se autoriza, usar el mismo resguardo (ADSP/UCSI activos, desenchufe físico confirmado, `a600000.dwc3` y `a600000.ssusb` en runtime suspended, alarma RTC armada, sin forzar `power/control` ni desvincular el UDC a ciegas). Si un intento falla, registrar `last_failed_dev/step/errno` y detenerse; no se declara `deep` ni la fase completa sin evidencia.

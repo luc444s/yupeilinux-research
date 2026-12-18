@@ -1,0 +1,12 @@
+START mode=s2idle duration=5
+already loaded: qcom_stats
+[19:43:46] display_off bl_power=4 drm=	active=0
+[19:43:48] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[19:43:48] wifi_off oper=down link=0
+READY_UNPLUG wait_timeout=600s (waiting for real UDC/carrier disconnect; no blind UDC unbind)
+USB_BEFORE_UNPLUG udc=a600000.dwc3 state=configured carrier=1 dwc3_pm=active/auto/11 ssusb_pm=active/auto/1
+UNPLUG_DETECTED after=46s udc=a600000.dwc3 state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+USB_AFTER_UNPLUG udc=a600000.dwc3 state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+armed=21765187 irq_before=1 rtc_before=21765182
+RETURNED suspend_rc=0 rtc_after=21765188 elapsed=6 irq_after=2 irq_delta=1
+[19:44:42] display_on bl_power=0 drm=	active=1

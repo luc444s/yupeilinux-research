@@ -2,9 +2,9 @@
 
 ## Estado
 
-**`freeze` de 5 s validado con RTC y UCSI/ADSP activos; `s2idle` vía `mem` y `deep` pendientes. System suspend parcialmente validado; no se declara `deep`.**
+**`freeze` y `s2idle` vía `mem` de 5 s validados con RTC y UCSI/ADSP activos; `deep` pendiente. System suspend parcialmente validado; no se declara `deep`.**
 
-Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/`, resumen en `evidence/phase5.7.2_yupeilinux_freeze5_success_ucsi.txt`. Captura inicial: `evidence/phase5.7_suspend_audit_initial.txt`.
+Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/` y `evidence/phase5.7_s2idle5_success_ucsi/`, resúmenes en `evidence/phase5.7.2_yupeilinux_freeze5_success_ucsi.txt` y `evidence/phase5.7.3_yupeilinux_s2idle5_success_ucsi.txt`. Captura inicial: `evidence/phase5.7_suspend_audit_initial.txt`.
 
 ## Capacidades anunciadas
 
@@ -29,17 +29,18 @@ Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/`, resumen en `evid
 - Con UCSI operativo, `scripts/phase57_autonomous_cycle.sh` (`ARM=1 MODE=freeze DURATION=5 WAIT_UNPLUG=600`) detectó el desenchufe físico a los 18 s: `udc=a600000.dwc3 state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0`.
 - Con `dwc3` y `ssusb` en runtime suspended, `freeze` de 5 s retornó `suspend_rc=0`; alarma relativa `+5 s` armada (`armed=21765024`, `rtc_before=21765019`, `rtc_after=21765025`, `elapsed=6 s`); despertó por IRQ 36 `pm8xxx_rtc_alarm`; `suspend for 5787 ms`, AP total resume 24 ms.
 - `suspend_stats`: `success=1`, `fail=0`, `failed_prepare=0`, `last_failed_dev` vacío. Post-resume: `systemd=running`, 0 unidades fallidas, USB enumerado (`UDC=a600000.dwc3`, `state=configured`, `carrier=1`), `typec port0 data_role=[device]`, ADSP `running`, battery legible.
-- `wakeup_count` limitado a 5 s sigue expirando (`rc=124`) con wakeups activas, pero no impidió el ciclo `freeze` exitoso. No se escribió `power/control` ni se forzó runtime PM ni se desvinculó el UDC a ciegas.
+- `wakeup_count` limitado a 5 s sigue expirando (`rc=124`) con wakeups activas, pero no impidió los ciclos `freeze`/`s2idle` exitosos. No se escribió `power/control` ni se forzó runtime PM ni se desvinculó el UDC a ciegas.
+- **`s2idle` vía `mem` (5 s):** con el mismo resguardo (ADSP/UCSI, desenchufe físico detectado a los 46 s, `dwc3`/`ssusb` en `suspended`), el script seleccionó `s2idle` en `mem_sleep` y escribió `mem` en `/sys/power/state`. Retornó `suspend_rc=0`; alarma `+5 s` (`armed=21765187`, `rtc_before=21765182`, `rtc_after=21765188`, `elapsed=6 s`), despertar por IRQ 36 `pm8xxx_rtc_alarm`, `suspend for 5456 ms`, AP total resume 32 ms. `suspend_stats`: `success=2`, `fail=0`, `failed_prepare=0`, `last_failed_dev` vacío. Post-resume: `systemd=running`, 0 unidades fallidas, USB enumerado, `typec` `data_role=[device]`, ADSP `running`, battery legible. `mem_sleep` quedó en `[s2idle] deep` (cambio runtime de la prueba).
 
 ## Matriz provisional
 
 | Modalidad | Anunciada | Probada | Resultado |
 |---|---:|---:|---|
 | freeze | Sí | Sí (5 s) | **OK** con ADSP/UCSI activos, desenchufe físico y wake RTC; dmesg lo registra como `s2idle` |
-| s2idle (`mem`) | Sí | No | Pendiente tras freeze; probar con el mismo resguardo |
+| s2idle (`mem`) | Sí | Sí (5 s) | **OK** con ADSP/UCSI activos, desenchufe físico y wake RTC; `success=2` |
 | deep (`mem`) | Sí, seleccionada | No | No asumir funcionalidad; requiere prueba progresiva y validar wake RTC en `deep` |
 | disk/hibernation | Sí | No | Fuera del alcance inicial y no segura en rootfs RAM/NBD |
 
 ## Próximo criterio de avance
 
-Continuar con una prueba guardada de `s2idle` vía `mem` y después `deep`, siempre partiendo de ADSP/UCSI activos, desenchufe físico confirmado, ambos dispositivos DWC3/SSUSB en runtime suspended, alarma RTC armada y evidencia raw archivada. Si un intento falla, registrar `last_failed_dev/step/errno` y detenerse; no se avanza a `deep` sin `s2idle` validado. El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable.
+Antes de probar `deep`, confirmar con el usuario por el riesgo de cuelgue que requeriría recuperación física; después ejecutar una prueba guardada de 5 s con ADSP/UCSI activos, desenchufe físico confirmado, ambos dispositivos DWC3/SSUSB en runtime suspended, alarma RTC armada y evidencia raw archivada. Si un intento falla, registrar `last_failed_dev/step/errno` y detenerse. El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable.

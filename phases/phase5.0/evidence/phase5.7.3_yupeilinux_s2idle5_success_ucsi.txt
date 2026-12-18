@@ -1,0 +1,21 @@
+Prueba s2idle 5 s via mem con ADSP/UCSI activos (v22, 2026-12-18):
+- ADSP running, typec/port0 y ucsi-source-psy online=1 antes de la prueba.
+- Script phase57_autonomous_cycle.sh ARM=1 MODE=s2idle DURATION=5 WAIT_UNPLUG=600:
+  display/wifi/bt off; READY_UNPLUG;
+  UNPLUG_DETECTED after=46s:
+    udc=a600000.dwc3 state=not attached carrier=0
+    dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+  USB_AFTER_UNPLUG con el mismo estado suspendido.
+- Alarma RTC relativa +5 s: armed=21765187 rtc_before=21765182 -> rtc_after=21765188
+  elapsed=6 s, irq_before=1 irq_after=2 irq_delta=1, suspend_rc=0.
+- dmesg: PM: suspend entry (s2idle); PM: pm_system_irq_wakeup: 36 triggered
+  pm8xxx_rtc_alarm; Resume caused by IRQ 36, pm8xxx_rtc_alarm; suspend for 5456 ms;
+  AP total resume time 32 ms; PM: suspend exit.
+- suspend_stats: success=2 fail=0 failed_prepare=0 failed_suspend=0 failed_resume=0,
+  last_failed_dev vacio, last_failed_step vacio, last_failed_errno=0.
+- mem_sleep tras la prueba: [s2idle] deep (el script selecciono s2idle para mem).
+- Post: systemd=running, 0 failed; USB UDC configured/carrier=1; typec port0
+  data_role=[device]; ADSP running; battery 3862/703000/52/330.
+- Caveat: s2idle validado; deep sigue sin probar. ADSP/UCSI se iniciaron en runtime
+  con bootstrap_telemetry.sh; no estan integrados en el rootfs v22 inmutable.
+  Evidencia raw: phase5.7_s2idle5_success_ucsi/.

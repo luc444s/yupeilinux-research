@@ -1,0 +1,1 @@
+cat: /sys/class/xm_power/fg_master/{vbatt,ibatt,temp,rsoc}: No such file or directory
