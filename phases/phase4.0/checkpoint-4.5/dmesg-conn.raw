@@ -1,0 +1,152 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# cat /proc/uptime
+181.09 1413.35
+root@yupei:/# echo __Q6V5__ 
+__Q6V5__
+root@yupei:/# <'q6v5|remoteproc|wpss|pas|mdt|firmware' | tail -160
+[    0.000000] [      T0] OF: reserved mem: 0x0000000097000000..0x00000000988fffff (25600 KiB) nomap non-reusable wpss_region@97000000
+[    0.000000] [      T0] psci: PSCIv1.1 detected in firmware.
+[    0.000000] [      T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 \
+[    0.000000] [      T0] Kernel command line: yupeilinux.marker=phase3.0.native yupei.root=ram root=/dev/nbd0 rw msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff firmware_class.path=/lib/firmware log_buf_len=4M panic=20 systemd.log_target=kmsg systemd.log_level=info debug_ext.initrd_size=39167 bootinfo.pureason=0x40001 bootinfo.pdreason=0x2 hwid.hwid_value=1638400 hwid.project=10 hwid.build_adc=51328 hwid.project_adc=13168 msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff log_buf_len=2M loglevel=6 console=ttynull block2mtd.block2mtd=/dev/block/by-name/oops,2097152,0 mtdoops.mtddev=0 mtdoops.record_size=2097152 mtdoops.dump_oops=1 printk.always_kmsg_dump=1 mtdoops.boot_mode=0 mtdoops.boot_index=217 mca_log.charge_boot_mode=0 bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001 
+[    0.014219] [      T1] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.072149] [      T1] OF: /soc/spf_core_platform/lpass-cdc/va-macro@7660000: could not get #gpio-cells for /soc/interrupt-controller@17100000
+[    0.077775] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.077865] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.077955] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.082344] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.082699] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/funnel@10b50000
+[    0.083176] [      T1] /soc/funnel@10b50000: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.085669] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.086058] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.094112] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094215] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.094226] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094334] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.102267] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.102655] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/funnel@10b50000
+[    0.103047] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/funnel@10b50000
+[    0.104352] [      T1] /soc/funnel@10b50000: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.110684] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.110791] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.111458] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112773] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.422023] [     T11] arm-scmi soc:qcom,scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+[    1.205545] [      T1] yupei-init: loaded mdt_loader
+[    1.512758] [     T83] Modules linked in: spmi_pmic_arb sg qcom_spmi_pmic mi_sw_sync hwid perf_helper mi_power zram qti_regmap_debugfs arm_smmu iommu_logger qcom_iommu_util stub_regulator rpmh_regulator pmic_pon_log qcom_cpu_vendor_hooks mem_buf mem_buf_msgq cpucp_fast qcom_ice gic_intr_routing qcom_logbuf_boot_log qcom_logbuf_vendor_hooks memory_dump_v2 llcc_qcom qcom_wdt_core dcc_v2 mdt_loader qcom_aoss videocc_sun tcsrcc_sun cambistmclkcc_sun dispcc_sun gpucc_sun evacc_sun camcc_sun camcc_kera tcsrcc_tuna camcc_tuna cambistmclkcc_tuna gpucc_kera gpucc_tuna gcc_tuna gcc_kera gcc_sun dispcc_tuna clk_rpmh clk_dummy pinctrl_sun pinctrl_kera pinctrl_tuna pinctrl_msm phy_qcom_ufs_qrbtc_sdm845 phy_qcom_ufs_qmp_v4_sun phy_qcom_ufs_qmp_v4_niobe phy_qcom_ufs qcom_pdc cpq dynamic_readahead zsmalloc sched_penalty mi_game sched_walt mist qcom_dcvs dcvs_fp qcom_rpmh cmd_db qcom_pmu_lib qcom_llcc_pmu socinfo clk_qcom gdsc_regulator debug_regulator proxy_consumer crm_v2 qcom_ipc_logging minidump qcom_dma_heaps msm_dma_iommu_mapping
+[    1.769024] [   T2101] qcom-ipcc 406000.qcom,ipcc: Clear on receive read is set from boot firmware
+[    1.982328] [     T10] [UFSEUA]Firmware Support EUA Feture
+[   12.767137] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767140] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767144] [   T1798] qnoc-tuna 1700000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767146] [   T1798] qnoc-tuna 1700000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767150] [   T1798] qnoc-tuna 320c0000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767152] [   T1798] qnoc-tuna 7420000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767277] [   T1798] gdsc adf134c.qcom,gdsc: sync_state() pending due to ac04000.qcom,cam-cpas
+[   12.767279] [   T1798] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac04000.qcom,cam-cpas
+[   12.767281] [   T1798] gcc-tuna 100000.clock-controller: sync_state() pending due to ac04000.qcom,cam-cpas
+[   12.767282] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to ac04000.qcom,cam-cpas
+[   12.767284] [   T1798] qnoc-tuna 1780000.interconnect: sync_state() pending due to ac04000.qcom,cam-cpas
+[   12.767286] [   T1798] qnoc-tuna 1600000.interconnect: sync_state() pending due to ac04000.qcom,cam-cpas
+[   12.767288] [   T1798] qnoc-tuna 24100000.interconnect: sync_state() pending due to ac04000.qcom,cam-cpas
+[   12.767551] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-nsplvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767560] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxclvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767566] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lmxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767568] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767570] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767572] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767577] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lcxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   33.239078] [      T1] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[   33.239110] [      T1] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[   33.249631] [      T1] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   33.290312] [      T1] systemd[1]: Starting yupei-firmware.service - Mount Yupei firmware and persist partitions read-only...
+[   33.299521] [      T1] systemd[1]: yupei-firmware.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[   33.299668] [      T1] systemd[1]: yupei-firmware.service: Failed with result 'exit-code'.
+[   33.299929] [      T1] systemd[1]: Failed to start yupei-firmware.service - Mount Yupei firmware and persist partitions read-only.
+[   33.300011] [      T1] systemd[1]: Dependency failed for yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[   35.959120] [   T8311] [19:38:07.788] <5> [nanodev] firmware_request_complete 455: Firmware data 000000006478c350 size 83436
+[   35.959125] [   T8311] [19:38:07.788] <5> [nanodev] rawdata_show 329: Firmware data head -> [[[4E414E4F2049433080ECC3FF1FA00100208C0000004400FF1F941206320602584D5F5038315F5632]]]
+[   35.959128] [   T8311] [19:38:07.788] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 00000000fa89b68a -> 50732
+[   35.968802] [   T8311] [19:38:07.798] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID c8
+[   35.975415] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x0
+[   35.975419] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 210: write Header Command Default Length 512
+[   35.975421] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 228: Chip ID: 40 81
+[   35.975423] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 235: RAM CODE SOURCE: 45 23 0 0
+[   35.975425] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 242: RAM CODE DEST: 40 0 0 0
+[   35.975427] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 250: RAM CODE SIZE: EC C5 0 0
+[   35.975429] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 258: APP ENTRY ADDRESS: 44 0 FF 1F
+[   35.975431] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 263: PID: 94 12
+[   35.975433] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 268: VID: 6 32
+[   35.975435] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 274: VERSION: 6.2
+[   35.975436] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 281: IMAGE SIZE: 0 0 0 0
+[   35.975438] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 284: RamCodeSize 50668
+[   35.975445] [   T8311] [19:38:07.805] <5> [nanodev] Nanosic_firmware_write_header 286: RamCodeSum 427631177
+[   35.975447] [   T8311] [19:38:07.805] <5> [nanodev] Nanosic_firmware_write_header 293: RAM CODE SUM: 49 22 7D 19
+[   35.975449] [   T8311] [19:38:07.805] <5> [nanodev] Nanosic_firmware_write_header 300: IMAGE SUM: 0 0 0 0
+[   35.975450] [   T8311] [19:38:07.805] <5> [nanodev] Nanosic_firmware_write_header 310: HEADER SUM: 3B
+[   35.991864] [   T8311] [19:38:07.821] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x1
+[   35.991869] [   T8311] [19:38:07.821] <5> [nanodev] Nanosic_firmware_upgrade 415: ImageSize 50668
+[   35.991872] [   T8311] [19:38:07.821] <5> [nanodev] Nanosic_firmware_write_bin 337: AppImageSize 50668 , offset 0
+[   37.202908] [   T8311] [19:38:09.032] <5> [nanodev] Nanosic_firmware_write_start 182: write Start Command
+[   37.219395] [   T8311] [19:38:09.048] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x3
+[   37.226774] [   T8311] [19:38:09.056] <5> [nanodev] Nanosic_firmware_upgrade 431: upgrade fw end
+[   38.366798] [   T2342] [19:38:10.196] [NVT-ts] update_firmware_request 333: filename is novatek_nt36532_yupei_fw_csot.bin
+[   38.480903] [   T2342] [19:38:10.310] [NVT-ts] nvt_update_firmware 922: Update firmware success! <114028 us>
+[   93.219378] [      T1] systemd[1]: Starting yupei-firmware.service - Mount Yupei firmware and persist partitions read-only...
+[   93.674998] [      T1] systemd[1]: Finished yupei-firmware.service - Mount Yupei firmware and persist partitions read-only.
+[   93.693137] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[  159.838833] [      T1] systemd[1]: Failed to start yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+root@yupei:/# echo __BT_STATUS__
+__BT_STATUS__
+root@yupei:/# <-bluetooth.service --no-pager -l | head -30 || true
+● yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach)
+     Loaded: loaded (/etc/systemd/system/yupei-bluetooth.service; enabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Mon 2026-04-13 19:40:32 UTC; 792ms ago
+ Invocation: 086abcad117249e99ce95788289c16f4
+    Process: 13000 ExecStart=/usr/lib/yupei/bluetooth-up (code=exited, status=2)
+   Main PID: 13000 (code=exited, status=2)
+   Mem peak: 1.7M
+        CPU: 92ms
+root@yupei:/# <-u yupei-bluetooth.service --no-pager -n 80 || true
+Apr 13 19:40:11 yupei bluetooth-up[12765]: insmod FAILED: rfkill (/opt/yupei/mods/kernel/rfkill.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/rfkill.ko: Permission denied
+Apr 13 19:40:11 yupei bluetooth-up[12765]: insmod FAILED: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/bluetooth.ko: Permission denied
+Apr 13 19:40:11 yupei bluetooth-up[12765]: insmod FAILED: btbcm (/opt/yupei/mods/kernel/btbcm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btbcm.ko: Unknown symbol in module
+Apr 13 19:40:11 yupei bluetooth-up[12765]: insmod FAILED: btqca (/opt/yupei/mods/kernel/btqca.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btqca.ko: Unknown symbol in module
+Apr 13 19:40:11 yupei bluetooth-up[12765]: insmod FAILED: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/hci_uart.ko: Unknown symbol in module
+Apr 13 19:40:11 yupei bluetooth-up[12755]: /usr/lib/yupei/bluetooth-up: 15: cannot create /sys/module/btqca/parameters/bdaddr: Directory nonexistent
+Apr 13 19:40:11 yupei bluetooth-up[12755]: /usr/lib/yupei/bluetooth-up: 16: cannot create /sys/module/btqca/parameters/nosleep: Directory nonexistent
+Apr 13 19:40:11 yupei bluetooth-up[12755]: /usr/lib/yupei/bluetooth-up: 17: cannot create /sys/module/hci_uart/parameters/qca_soc: Directory nonexistent
+Apr 13 19:40:11 yupei bluetooth-up[12755]: /usr/lib/yupei/bluetooth-up: 18: cannot create /sys/module/hci_uart/parameters/qca_ibs: Directory nonexistent
+Apr 13 19:40:11 yupei bluetooth-up[12755]: /usr/lib/yupei/bluetooth-up: 19: cannot create /sys/module/hci_uart/parameters/qca_memdump: Directory nonexistent
+Apr 13 19:40:11 yupei bluetooth-up[12755]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:40:11 yupei bluetooth-up[12755]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+Apr 13 19:40:21 yupei bluetooth-up[12887]: insmod FAILED: rfkill (/opt/yupei/mods/kernel/rfkill.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/rfkill.ko: Permission denied
+Apr 13 19:40:21 yupei bluetooth-up[12887]: insmod FAILED: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/bluetooth.ko: Permission denied
+Apr 13 19:40:21 yupei bluetooth-up[12887]: insmod FAILED: btbcm (/opt/yupei/mods/kernel/btbcm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btbcm.ko: Unknown symbol in module
+Apr 13 19:40:21 yupei bluetooth-up[12887]: insmod FAILED: btqca (/opt/yupei/mods/kernel/btqca.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btqca.ko: Unknown symbol in module
+Apr 13 19:40:21 yupei bluetooth-up[12887]: insmod FAILED: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/hci_uart.ko: Unknown symbol in module
+Apr 13 19:40:21 yupei bluetooth-up[12878]: /usr/lib/yupei/bluetooth-up: 15: cannot create /sys/module/btqca/parameters/bdaddr: Directory nonexistent
+Apr 13 19:40:21 yupei bluetooth-up[12878]: /usr/lib/yupei/bluetooth-up: 16: cannot create /sys/module/btqca/parameters/nosleep: Directory nonexistent
+Apr 13 19:40:21 yupei bluetooth-up[12878]: /usr/lib/yupei/bluetooth-up: 17: cannot create /sys/module/hci_uart/parameters/qca_soc: Directory nonexistent
+Apr 13 19:40:21 yupei bluetooth-up[12878]: /usr/lib/yupei/bluetooth-up: 18: cannot create /sys/module/hci_uart/parameters/qca_ibs: Directory nonexistent
+Apr 13 19:40:21 yupei bluetooth-up[12878]: /usr/lib/yupei/bluetooth-up: 19: cannot create /sys/module/hci_uart/parameters/qca_memdump: Directory nonexistent
+Apr 13 19:40:21 yupei bluetooth-up[12878]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:40:21 yupei bluetooth-up[12878]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+Apr 13 19:40:32 yupei bluetooth-up[13009]: insmod FAILED: rfkill (/opt/yupei/mods/kernel/rfkill.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/rfkill.ko: Permission denied
+Apr 13 19:40:32 yupei bluetooth-up[13009]: insmod FAILED: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/bluetooth.ko: Permission denied
+Apr 13 19:40:32 yupei bluetooth-up[13009]: insmod FAILED: btbcm (/opt/yupei/mods/kernel/btbcm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btbcm.ko: Unknown symbol in module
+Apr 13 19:40:32 yupei bluetooth-up[13009]: insmod FAILED: btqca (/opt/yupei/mods/kernel/btqca.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btqca.ko: Unknown symbol in module
+Apr 13 19:40:32 yupei bluetooth-up[13009]: insmod FAILED: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/hci_uart.ko: Unknown symbol in module
+Apr 13 19:40:32 yupei bluetooth-up[13000]: /usr/lib/yupei/bluetooth-up: 15: cannot create /sys/module/btqca/parameters/bdaddr: Directory nonexistent
+Apr 13 19:40:32 yupei bluetooth-up[13000]: /usr/lib/yupei/bluetooth-up: 16: cannot create /sys/module/btqca/parameters/nosleep: Directory nonexistent
+Apr 13 19:40:32 yupei bluetooth-up[13000]: /usr/lib/yupei/bluetooth-up: 17: cannot create /sys/module/hci_uart/parameters/qca_soc: Directory nonexistent
+Apr 13 19:40:32 yupei bluetooth-up[13000]: /usr/lib/yupei/bluetooth-up: 18: cannot create /sys/module/hci_uart/parameters/qca_ibs: Directory nonexistent
+Apr 13 19:40:32 yupei bluetooth-up[13000]: /usr/lib/yupei/bluetooth-up: 19: cannot create /sys/module/hci_uart/parameters/qca_memdump: Directory nonexistent
+Apr 13 19:40:32 yupei bluetooth-up[13000]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:40:32 yupei bluetooth-up[13000]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

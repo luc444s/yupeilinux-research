@@ -1,0 +1,93 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl start bluetooth.service 2>&1 || true
+root@yupei:/# sleep 2
+root@yupei:/# systemctl is-active bluetooth.service || true
+active
+root@yupei:/# <Powered|Discovering|Alias|Class' | head -10 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Class: 0x000c0000 (786432)
+        Powered: yes
+        Discovering: no
+root@yupei:/# echo __SCAN__
+__SCAN__
+root@yupei:/# <oothctl --timeout 7 scan on 2>&1 | tail -10 || true
+Discovery started
+[[0;93mCHG[0m] Controller A4:C3:BE:1A:05:E5 Discovering: yes
+[[0;92mNEW[0m] Device C0:35:32:D7:A4:1A C0-35-32-D7-A4-1A
+[[0;92mNEW[0m] Device 44:0F:B4:18:AA:CD TV de Dormitorio
+[[0;92mNEW[0m] Device FC:70:2E:4C:41:7C FC-70-2E-4C-41-7C
+[[0;92mNEW[0m] Device 41:42:36:3D:F7:0A 联想thinkplus-TS33-B
+[[0;92mNEW[0m] Device 69:41:FF:44:0A:0B 69-41-FF-44-0A-0B
+[[0;92mNEW[0m] Device 12:00:01:22:01:06 Ulanzi light(0106)
+[[0;92mNEW[0m] Device 7A:59:3D:6C:91:30 7A-59-3D-6C-91-30
+[[0;92mNEW[0m] Device 5C:C1:D7:8B:BC:F9 5C-C1-D7-8B-BC-F9
+root@yupei:/# echo __TOGGLE_OFF__
+__TOGGLE_OFF__
+root@yupei:/# rfkill block bluetooth
+root@yupei:/# sleep 4
+root@yupei:/# rfkill list
+0: bt_power: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# systemctl is-active bluetooth.service || true
+active
+root@yupei:/# echo __TOGGLE_ON__
+__TOGGLE_ON__
+root@yupei:/# rfkill unblock bluetooth
+root@yupei:/# sleep 9
+root@yupei:/# rfkill list
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# timeout 5 btmgmt info 2>&1 | head -8 || true
+Index list with 1 item
+hci0:   Primary controller
+        addr A4:C3:BE:1A:05:E5 version 14 manufacturer 29 class 0x000000
+        supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral 
+        current settings: ssp br/edr le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name yupei
+        short name 
+hci0:   Configuration options
+root@yupei:/# <rep -E 'Controller|Powered|Alias' | head -6 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Powered: no
+root@yupei:/# echo __DMESG__
+__DMESG__
+root@yupei:/# <p|hci0:|Bluetooth: hci0|QCA Downloading' | tail -50
+[   65.201283] [  T12438] Bluetooth: hci0: setting up wcn7850
+[   65.206130] [  T12438] Bluetooth: hci0: QCA Product ID   :0x00000020
+[   65.206135] [  T12438] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[   65.206136] [  T12438] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[   65.206136] [  T12438] Bluetooth: hci0: QCA Patch Version:0x00007304
+[   65.226065] [  T12438] Bluetooth: hci0: QCA controller version 0x21000100
+[   65.226070] [  T12438] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[   65.731740] [  T12438] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[   65.982066] [  T12438] Bluetooth: hci0: QCA setup on UART is completed
+[  151.359688] [  T12438] Bluetooth: hci0: Opcode 0x0402 failed: -110
+[  151.359709] [  T12438] Bluetooth: hci0: command 0x0402 tx timeout
+[  157.504451] [     T93] Bluetooth: hci0: Opcode 0x0c03 failed: -110
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

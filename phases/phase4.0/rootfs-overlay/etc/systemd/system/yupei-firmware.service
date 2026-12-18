@@ -1,0 +1,13 @@
+[Unit]
+Description=Mount Yupei firmware and persist partitions read-only
+DefaultDependencies=no
+After=local-fs-pre.target systemd-remount-fs.service
+Before=systemd-udevd.service systemd-modules-load.service yupei-vendor-modules.service yupei-wifi.service yupei-bluetooth.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yupei/mount-firmware
+
+[Install]
+WantedBy=sysinit.target multi-user.target

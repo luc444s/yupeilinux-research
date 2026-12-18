@@ -1,0 +1,110 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __SYSTEM__
+__SYSTEM__
+root@yupei:/# systemctl is-system-running || true
+degraded
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT                   LOAD   ACTIVE SUB    DESCRIPTION
+● yupei-firmware.service loaded failed failed Mount Yupei firmware and persist …
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+root@yupei:/# echo __UNITS__
+__UNITS__
+root@yupei:/# <e:|Loaded:|Process:|ExecStart|Main PID' | head -100
+× yupei-firmware.service - Mount Yupei firmware and persist partitions read-only
+     Loaded: loaded (/etc/systemd/system/yupei-firmware.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-04-13 19:38:05 UTC; 12s ago
+    Process: 4549 ExecStart=/usr/lib/yupei/mount-firmware (code=exited, status=2)
+   Main PID: 4549 (code=exited, status=2)
+● yupei-vendor-modules.service - Load Yupei display, GPU and touch modules in stock order
+     Loaded: loaded (/etc/systemd/system/yupei-vendor-modules.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-04-13 19:38:09 UTC; 8s ago
+    Process: 6397 ExecStart=/usr/local/sbin/yupei-modload.sh qcom_dma_heaps bam_dma msm_gpi msm_geni_serial xiaomi_wifi_gpio spi-msm-geni i2c-msm-geni icnss2 btpower nt36532_touch xiaomi_touch msm_drm sync_fence msm_hw_fence msm_kgsl xiaomi_keyboard_driver nanosic_driver (code=exited, status=0/SUCCESS)
+    Process: 8376 ExecStartPost=/usr/local/sbin/yupei-devnode scan (code=exited, status=0/SUCCESS)
+   Main PID: 6397 (code=exited, status=0/SUCCESS)
+○ yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)
+     Loaded: loaded (/etc/systemd/system/yupei-wifi.service; enabled; preset: enabled)
+     Active: inactive (dead)
+○ yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach)
+     Loaded: loaded (/etc/systemd/system/yupei-bluetooth.service; enabled; preset: enabled)
+     Active: inactive (dead)
+● NetworkManager.service - Network Manager
+     Loaded: loaded (/usr/lib/systemd/system/NetworkManager.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:06 UTC; 11s ago
+   Main PID: 6403 (NetworkManager)
+● wpa_supplicant.service - WPA supplicant
+     Loaded: loaded (/usr/lib/systemd/system/wpa_supplicant.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:06 UTC; 11s ago
+   Main PID: 6407 (wpa_supplicant)
+○ bluetooth.service - Bluetooth service
+     Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; preset: enabled)
+     Active: inactive (dead)
+● yupei-gnome-shell.service - Yupei GNOME Shell desktop on native Wayland
+     Loaded: loaded (/etc/systemd/system/yupei-gnome-shell.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:09 UTC; 8s ago
+   Main PID: 9372 (dbus-run-sessio)
+root@yupei:/# echo __MOUNTS__
+__MOUNTS__
+root@yupei:/# </wlan /mnt/vendor/persist/bluetooth 2>&1 | head -40
+ls: cannot access '/vendor/firmware_mnt/image/wcn7750': No such file or directory
+ls: cannot access '/vendor/bt_firmware/image': No such file or directory
+ls: cannot access '/mnt/vendor/persist/wlan': No such file or directory
+ls: cannot access '/mnt/vendor/persist/bluetooth': No such file or directory
+root@yupei:/# echo __FW_LINKS__
+__FW_LINKS__
+root@yupei:/# <irmware/qca /lib/firmware/wlan/qca_cld/wcn7750 2>&1
+lrwxrwxrwx 1 root root 34 Sep  9  1970 /lib/firmware/wcn7750 -> /vendor/firmware_mnt/image/wcn7750
+
+/lib/firmware/qca:
+total 0
+
+/lib/firmware/wlan/qca_cld/wcn7750:
+total 0
+lrwxrwxrwx 1 root root 43 Sep  9  1970 WCNSS_qcom_cfg.ini -> /vendor/etc/wifi/wcn7750/WCNSS_qcom_cfg.ini
+lrwxrwxrwx 1 root root 37 Sep  9  1970 wlan_mac.bin -> /mnt/vendor/persist/wlan/wlan_mac.bin
+root@yupei:/# echo __DEVNODES__
+__DEVNODES__
+root@yupei:/# ls -l /dev/ttyHS0 /dev/wlan /dev/rfkill 2>&1 || true
+ls: cannot access '/dev/wlan': No such file or directory
+ls: cannot access '/dev/rfkill': No such file or directory
+crw-rw---- 1 root dialout 496, 0 Apr 13 19:38 /dev/ttyHS0
+root@yupei:/# echo __WIFI__
+__WIFI__
+root@yupei:/# ip -br link
+[36mlo               [0mUNKNOWN        [33m00:00:00:00:00:00 [0m<LOOPBACK,UP,LOWER_UP> 
+[36mdummy0           [0m[31mDOWN           [0m[33mba:ae:28:bc:45:84 [0m<BROADCAST,NOARP> 
+[36mifb0             [0m[31mDOWN           [0m[33m3a:fc:69:76:1c:b8 [0m<BROADCAST,NOARP> 
+[36mifb1             [0m[31mDOWN           [0m[33m9a:2e:8a:71:5e:96 [0m<BROADCAST,NOARP> 
+[36mtunl0@NONE       [0m[31mDOWN           [0m[33m0.0.0.0 [0m<NOARP> 
+[36mgre0@NONE        [0m[31mDOWN           [0m[33m0.0.0.0 [0m<NOARP> 
+[36mgretap0@NONE     [0m[31mDOWN           [0m[33m00:00:00:00:00:00 [0m<BROADCAST,MULTICAST> 
+[36merspan0@NONE     [0m[31mDOWN           [0m[33m00:00:00:00:00:00 [0m<BROADCAST,MULTICAST> 
+[36mip_vti0@NONE     [0m[31mDOWN           [0m[33m0.0.0.0 [0m<NOARP> 
+[36mip6_vti0@NONE    [0m[31mDOWN           [0m[33m:: [0m<NOARP> 
+[36msit0@NONE        [0m[31mDOWN           [0m[33m0.0.0.0 [0m<NOARP> 
+[36mip6tnl0@NONE     [0m[31mDOWN           [0m[33m:: [0m<NOARP> 
+[36mip6gre0@NONE     [0m[31mDOWN           [0m[33m:: [0m<NOARP> 
+[36musb0             [0m[32mUP             [0m[33m1e:23:b0:cb:bf:5b [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+root@yupei:/# iw dev 2>&1 | head -20
+nl80211 not found.
+root@yupei:/# <TE,CONNECTION device status 2>&1 | head -30 || true
+Error: 'device status': invalid field 'GENERAL.DEVICE'; allowed fields: DEVICE,TYPE,STATE,IP4-CONNECTIVITY,IP6-CONNECTIVITY,DBUS-PATH,CONNECTION,CON-UUID,CON-PATH
+root@yupei:/# echo __WIFI_SCAN__
+__WIFI_SCAN__
+root@yupei:/# < | grep -E '^BSS |SSID:|signal:' | head -40 || true
+root@yupei:/# echo __BT__
+__BT__
+root@yupei:/# btmgmt info 2>&1 | head -30 || true
+Unable to open mgmt_socket
+Unable to open mgmt_socket
+root@yupei:/# bluetoothctl show 2>&1 | head -30 || true
+Unable to open mgmt_socket
+Connection closed by foreign host.

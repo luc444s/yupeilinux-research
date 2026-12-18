@@ -1,0 +1,210 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __STOP__
+__STOP__
+root@yupei:/# systemctl stop yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# pkill -9 btattach 2>/dev/null || true
+root@yupei:/# pkill -9 btmgmt 2>/dev/null || true
+root@yupei:/# echo __FW_FILES__
+__FW_FILES__
+root@yupei:/# ls -l /vendor/bt_firmware/image | grep -E 'orn|hmt' || true
+-rwxr-xr-x 1 root root 276440 Nov 18  2026 hmtbtfw20.tlv
+-rwxr-xr-x 1 root root     53 Nov 18  2026 hmtbtfw20.ver
+-rwxr-xr-x 1 root root   9708 Nov 18  2026 hmtnv20.b0202
+-rwxr-xr-x 1 root root   9708 Nov 18  2026 hmtnv20.b0204
+-rwxr-xr-x 1 root root   9708 Nov 18  2026 hmtnv20.b0205
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b104
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b105
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b106
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b107
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b108
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b109
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b10a
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b10b
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b10c
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b10d
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b10e
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b10f
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b110
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b111
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b112
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b113
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b11f
+-rwxr-xr-x 1 root root   9689 Nov 18  2026 hmtnv20.b120
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b14
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b16
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b17
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b18
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b19
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b1e
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b1f
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b20
+-rwxr-xr-x 1 root root   9656 Nov 18  2026 hmtnv20.b21
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b22
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b23
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b24
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b29
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b2a
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b2b
+-rwxr-xr-x 1 root root  10120 Nov 18  2026 hmtnv20.b2c
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b2d
+-rwxr-xr-x 1 root root  10120 Nov 18  2026 hmtnv20.b2e
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b2f
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b30
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b31
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b32
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b33
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b34
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b35
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b36
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b37
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b38
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b39
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b3a
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b3b
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b3c
+-rwxr-xr-x 1 root root   9730 Nov 18  2026 hmtnv20.b3d
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.b3f
+-rwxr-xr-x 1 root root   9730 Nov 18  2026 hmtnv20.b40
+-rwxr-xr-x 1 root root  10120 Nov 18  2026 hmtnv20.b41
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b43
+-rwxr-xr-x 1 root root   9640 Nov 18  2026 hmtnv20.b44
+-rwxr-xr-x 1 root root  10120 Nov 18  2026 hmtnv20.b52
+-rwxr-xr-x 1 root root   9592 Nov 18  2026 hmtnv20.bin
+-rwxr-xr-x 1 root root 134731 Nov 18  2026 ornbtfw10.mbn
+-rwxr-xr-x 1 root root 122755 Nov 18  2026 ornbtfw10.tlv
+-rwxr-xr-x 1 root root     43 Nov 18  2026 ornbtfw10.ver
+-rwxr-xr-x 1 root root   9928 Nov 18  2026 ornnv10.bin
+root@yupei:/# ls -l /lib/firmware/qca/
+total 0
+lrwxrwxrwx 1 root root 39 Apr 13 19:45 hmtbtfw10.tlv -> /vendor/bt_firmware/image/ornbtfw10.tlv
+lrwxrwxrwx 1 root root 37 Apr 13 19:45 hmtnv10.bin -> /vendor/bt_firmware/image/ornnv10.bin
+root@yupei:/# <are/qca/hmtbtfw10.tlv /lib/firmware/qca/hmtnv10.bin
+/vendor/bt_firmware/image/ornbtfw10.tlv
+/vendor/bt_firmware/image/ornnv10.bin
+root@yupei:/# echo __PARAMS__
+__PARAMS__
+root@yupei:/# <o echo "$(basename $f)=$(cat $f 2>/dev/null)"; done
+bdaddr=A4:C3:BE:1A:05:E5
+nosleep=Y
+qca_ibs=N
+qca_memdump=N
+qca_soc=wcn7850
+root@yupei:/# echo __WCN_DRIVER__
+__WCN_DRIVER__
+root@yupei:/# <m/devices/17110040.qcom,wcn7750/driver 2>&1 || true
+/sys/bus/platform/drivers/icnss2
+root@yupei:/# <m/devices/17110040.qcom,wcn7750/driver 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/bus/platform/devices/17110040.qcom,wcn7750/driver -> ../../../../bus/platform/drivers/icnss2
+root@yupei:/# lsmod | grep -iE 'wlan|wifi|icnss|cnss|qca' | head -30
+btqca                  24576  1 hci_uart
+bluetooth             720896  11 btqca,hci_uart,btbcm
+cnss_nl                24576  0
+cnss_utils             28672  1 btpower
+smem_mailbox           20480  1 cnss_utils
+icnss2                229376  0
+qcom_ramdump           20480  2 qcom_q6v5_pas,icnss2
+cnss_prealloc          20480  1 icnss2
+wlan_firmware_service    98304  1 icnss2
+xiaomi_wifi_gpio       20480  0
+pdr_interface          24576  2 qti_pmic_glink,icnss2
+rproc_qcom_common      45056  8 qcom_sysmon,msm_hw_fence,qti_pmic_glink,qcom_q6v5_pas,qcom_q6v5,icnss2,pdr_interface,synx_driver
+qmi_helpers            32768  4 qcom_sysmon,icnss2,pdr_interface,wlan_firmware_service
+hwid                   20480  8 ufs_qcom,repeater_qti_pmic_eusb2,dwc3_msm,xiaomi_wifi_gpio,icnss2,msm_drm,phy_msm_ssusb_qmp,wcd_usbss_i2c
+qcom_iommu_util        86016  4 msm_kgsl,icnss2,msm_drm,arm_smmu
+qcom_aoss              24576  5 msm_qmp,btpower,msm_kgsl,qcom_q6v5,icnss2
+pinctrl_msm            40960  63 pinctrl_sun,btpower,pinctrl_kera,icnss2,pinctrl_tuna,mi_power,msm_drm,sdhci_msm
+socinfo                53248  5 msm_kgsl,sched_walt,icnss2,icc_rpmh,hwid
+qcom_ipc_logging       36864  25 qcom_aoss,ufs_qcom,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+root@yupei:/# echo __PIN80__
+__PIN80__
+root@yupei:/# <inctrl/*/pinmux-pins 2>/dev/null | head -20 || true
+/sys/kernel/debug/pinctrl/f000000.pinctrl/pinmux-pins:pin 80 (GPIO_80): 17110040.qcom,wcn7750 (GPIO UNCLAIMED) function wcn_sw_ctrl group gpio80
+/sys/kernel/debug/pinctrl/f000000.pinctrl/pinmux-pins:pin 180 (GPIO_180): 884000.i2c (GPIO UNCLAIMED) function gpio group gpio180
+/sys/kernel/debug/pinctrl/f000000.pinctrl/pinmux-pins:pin 80 (GPIO_80): 17110040.qcom,wcn7750 (GPIO UNCLAIMED) function wcn_sw_ctrl group gpio80
+/sys/kernel/debug/pinctrl/f000000.pinctrl/pinmux-pins:pin 180 (GPIO_180): 884000.i2c (GPIO UNCLAIMED) function gpio group gpio180
+root@yupei:/# echo __DT_BT_PINCTRL__
+__DT_BT_PINCTRL__
+root@yupei:/# <oc/bt_tuna/$p" 2>/dev/null | tr -d '\n'; echo; done
+pinctrl-names:  62 74 5f 65 6e 00 73 77 5f 63 74 72 6c 00 62 74 5f 66 6d 64 5f 63 6c 6b 5f 65 6e 00
+pinctrl-0:  00 00 06 72
+pinctrl-1:  00 00 06 73
+pinctrl-2:  00 00 06 74
+qcom,bt-reset-gpio:  00 00 03 e8 00 00 00 04 00 00 00 00
+qcom,bt-sw-ctrl-gpio:  00 00 00 37 00 00 00 50 00 00 00 00
+qcom,wl-reset-gpio:  00 00 00 37 00 00 00 23 00 00 00 00
+qcom,bt-fmd-clk-gpio:  00 00 03 e8 00 00 00 03 00 00 00 00
+root@yupei:/# echo __BTPOWER_STATE__
+__BTPOWER_STATE__
+root@yupei:/# < "$r name=$(cat $r/name) soft=$(cat $r/soft)"; done
+/sys/class/rfkill/rfkill0 name=bt_power soft=0
+root@yupei:/# echo __DMESG_BT_TAIL__
+__DMESG_BT_TAIL__
+root@yupei:/# dmesg | grep -iE 'hci0|btattach|QCA|bluetooth' | tail -60
+[  323.759488] [  T15793] Bluetooth: HCI device and connection manager initialized
+[  323.759492] [  T15793] Bluetooth: HCI socket layer initialized
+[  323.759493] [  T15793] Bluetooth: L2CAP socket layer initialized
+[  323.759497] [  T15793] Bluetooth: SCO socket layer initialized
+[  323.796574] [  T15846] Bluetooth: HCI UART driver ver 2.3
+[  323.796579] [  T15846] Bluetooth: HCI UART protocol H4 registered
+[  323.796610] [  T15846] Bluetooth: HCI UART protocol LL registered
+[  323.796805] [  T15846] Bluetooth: HCI UART protocol Broadcom registered
+[  323.796809] [  T15846] Bluetooth: HCI UART protocol QCA registered
+[  323.801872] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  323.802028] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  323.803984] [      T1] systemd[1]: Starting bluetooth.service - Bluetooth service...
+[  323.809387] [  T15855] (uetoothd)[15855]: bluetooth.service: ConfigurationDirectory 'bluetooth' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 555)
+[  323.819590] [      T1] systemd[1]: Started bluetooth.service - Bluetooth service.
+[  333.997542] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 1.
+[  333.998736] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  334.014568] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  334.014713] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  344.248372] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 2.
+[  344.249526] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  344.266402] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  344.266539] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  354.497631] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 3.
+[  354.498886] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  354.513527] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  354.513673] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  364.748339] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 4.
+[  364.749439] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  364.765259] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  364.765403] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  374.998332] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 5.
+[  374.999451] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  375.016788] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  375.016933] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  377.341890] [      T1] systemd[1]: Stopped yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  462.306961] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  465.656768] [     T93] Bluetooth: hci0: setting up wcn7850
+[  465.660810] [     T93] Bluetooth: hci0: QCA Product ID   :0x00000020
+[  465.660812] [     T93] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[  465.660813] [     T93] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[  465.660814] [     T93] Bluetooth: hci0: QCA Patch Version:0x00007304
+[  465.674828] [     T93] Bluetooth: hci0: QCA controller version 0x21000100
+[  465.674830] [     T93] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[  466.183350] [     T93] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[  468.255097] [   T2473] Bluetooth: hci0: command 0xfc00 tx timeout
+[  468.255109] [     T93] Bluetooth: hci0: QCA Failed to send TLV segment (-110)
+[  468.255118] [     T93] Bluetooth: hci0: QCA Failed to download NVM (-110)
+[  468.255120] [     T93] Bluetooth: hci0: Retry BT power ON:0
+[  470.271607] [  T17231] Bluetooth: hci0: command 0xfc00 tx timeout
+[  470.271622] [     T93] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  470.271624] [     T93] Bluetooth: hci0: Retry BT power ON:1
+[  472.286790] [  T17231] Bluetooth: hci0: command 0xfc00 tx timeout
+[  472.286802] [     T93] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  472.286804] [     T93] Bluetooth: hci0: Retry BT power ON:2
+[  473.054926] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:btattach, pid:17228, pcomm:btattach, ppid:17228
+[  474.303603] [  T17231] Bluetooth: hci0: command 0xfc00 tx timeout
+[  474.303615] [     T93] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  573.438387] [      T1] systemd[1]: Stopping yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach)...
+[  573.452169] [      T1] systemd[1]: yupei-bluetooth.service: Deactivated successfully.
+[  573.452449] [      T1] systemd[1]: Stopped yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -1,0 +1,109 @@
+make: se entra en el directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/src'
+make[1]: se entra en el directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/out-baseline'
+  CC [M]  drivers/bluetooth/hci_ldisc.o
+  CC [M]  drivers/bluetooth/hci_serdev.o
+  CC [M]  drivers/bluetooth/hci_h4.o
+  CC [M]  drivers/bluetooth/hci_ll.o
+  CC [M]  drivers/bluetooth/hci_bcm.o
+  CC [M]  drivers/bluetooth/hci_qca.o
+  CC [M]  drivers/bluetooth/btsdio.o
+  CC [M]  drivers/bluetooth/btbcm.o
+  CC [M]  drivers/bluetooth/btqca.o
+  LD [M]  drivers/bluetooth/hci_uart.o
+  MODPOST drivers/bluetooth/Module.symvers
+  CC [M]  drivers/bluetooth/hci_uart.mod.o
+  CC [M]  drivers/bluetooth/btsdio.mod.o
+  CC [M]  drivers/bluetooth/btbcm.mod.o
+  CC [M]  drivers/bluetooth/btqca.mod.o
+  LD [M]  drivers/bluetooth/btqca.ko
+  LD [M]  drivers/bluetooth/btbcm.ko
+  LD [M]  drivers/bluetooth/hci_uart.ko
+  LD [M]  drivers/bluetooth/btsdio.ko
+  BTF [M] drivers/bluetooth/btqca.ko
+/bin/sh: 1: pahole: not found
+make[3]: *** [/mnt/no-tocar/yupei-archive-20261217/kbuild/src/scripts/Makefile.modfinal:64: drivers/bluetooth/btqca.ko] Error 127
+make[3]: *** Se borra el archivo 'drivers/bluetooth/btqca.ko'
+make[3]: *** Se espera a que terminen otras tareas....
+  BTF [M] drivers/bluetooth/btbcm.ko
+/bin/sh: 1: pahole: not found
+make[3]: *** [/mnt/no-tocar/yupei-archive-20261217/kbuild/src/scripts/Makefile.modfinal:64: drivers/bluetooth/btbcm.ko] Error 127
+make[3]: *** Se borra el archivo 'drivers/bluetooth/btbcm.ko'
+  BTF [M] drivers/bluetooth/btsdio.ko
+/bin/sh: 1: pahole: not found
+make[3]: *** [/mnt/no-tocar/yupei-archive-20261217/kbuild/src/scripts/Makefile.modfinal:64: drivers/bluetooth/btsdio.ko] Error 127
+make[3]: *** Se borra el archivo 'drivers/bluetooth/btsdio.ko'
+  BTF [M] drivers/bluetooth/hci_uart.ko
+/bin/sh: 1: pahole: not found
+make[3]: *** [/mnt/no-tocar/yupei-archive-20261217/kbuild/src/scripts/Makefile.modfinal:64: drivers/bluetooth/hci_uart.ko] Error 127
+make[3]: *** Se borra el archivo 'drivers/bluetooth/hci_uart.ko'
+make[2]: *** [/mnt/no-tocar/yupei-archive-20261217/kbuild/src/Makefile:1901: modules] Error 2
+make[1]: *** [/mnt/no-tocar/yupei-archive-20261217/kbuild/src/Makefile:252: __sub-make] Error 2
+make[1]: se sale del directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/out-baseline'
+make: *** [Makefile:252: __sub-make] Error 2
+make: se sale del directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/src'
+make: se entra en el directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/src'
+make[1]: se entra en el directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/out-baseline'
+  LD [M]  drivers/bluetooth/hci_uart.ko
+  LD [M]  drivers/bluetooth/btsdio.ko
+  LD [M]  drivers/bluetooth/btbcm.ko
+  LD [M]  drivers/bluetooth/btqca.ko
+  BTF [M] drivers/bluetooth/btsdio.ko
+  BTF [M] drivers/bluetooth/btqca.ko
+  BTF [M] drivers/bluetooth/btbcm.ko
+  BTF [M] drivers/bluetooth/hci_uart.ko
+make[1]: se sale del directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/out-baseline'
+make: se sale del directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/src'
+make: se entra en el directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/src'
+make[1]: se entra en el directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/out-baseline'
+  CC [M]  net/bluetooth/af_bluetooth.o
+  CC [M]  net/bluetooth/hci_core.o
+  CC [M]  net/bluetooth/hci_conn.o
+  CC [M]  net/bluetooth/hci_event.o
+  CC [M]  net/bluetooth/mgmt.o
+  CC [M]  net/bluetooth/hci_sock.o
+  CC [M]  net/bluetooth/hci_sysfs.o
+  CC [M]  net/bluetooth/l2cap_core.o
+  CC [M]  net/bluetooth/l2cap_sock.o
+  CC [M]  net/bluetooth/smp.o
+  CC [M]  net/bluetooth/lib.o
+  CC [M]  net/bluetooth/ecdh_helper.o
+  CC [M]  net/bluetooth/hci_request.o
+  CC [M]  net/bluetooth/mgmt_util.o
+  CC [M]  net/bluetooth/mgmt_config.o
+  CC [M]  net/bluetooth/hci_codec.o
+  CC [M]  net/bluetooth/eir.o
+  CC [M]  net/bluetooth/hci_sync.o
+  CC [M]  net/bluetooth/coredump.o
+  CC [M]  net/bluetooth/sco.o
+  CC [M]  net/bluetooth/iso.o
+  CC [M]  net/bluetooth/hci_debugfs.o
+  CC [M]  net/bluetooth/rfcomm/core.o
+  CC [M]  net/bluetooth/rfcomm/sock.o
+  CC [M]  net/bluetooth/hidp/core.o
+  CC [M]  net/bluetooth/hidp/sock.o
+  CC [M]  net/bluetooth/rfcomm/tty.o
+  LD [M]  net/bluetooth/bluetooth.o
+  LD [M]  net/bluetooth/hidp/hidp.o
+  LD [M]  net/bluetooth/rfcomm/rfcomm.o
+  MODPOST net/bluetooth/Module.symvers
+  CC [M]  net/bluetooth/bluetooth.mod.o
+  CC [M]  net/bluetooth/rfcomm/rfcomm.mod.o
+  CC [M]  net/bluetooth/hidp/hidp.mod.o
+  LD [M]  net/bluetooth/rfcomm/rfcomm.ko
+  LD [M]  net/bluetooth/hidp/hidp.ko
+  BTF [M] net/bluetooth/rfcomm/rfcomm.ko
+  BTF [M] net/bluetooth/hidp/hidp.ko
+  LD [M]  net/bluetooth/bluetooth.ko
+  BTF [M] net/bluetooth/bluetooth.ko
+make[1]: se sale del directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/out-baseline'
+make: se sale del directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/src'
+make: se entra en el directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/src'
+make[1]: se entra en el directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/out-baseline'
+  CC [M]  net/rfkill/core.o
+  LD [M]  net/rfkill/rfkill.o
+  MODPOST net/rfkill/Module.symvers
+  CC [M]  net/rfkill/rfkill.mod.o
+  LD [M]  net/rfkill/rfkill.ko
+  BTF [M] net/rfkill/rfkill.ko
+make[1]: se sale del directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/out-baseline'
+make: se sale del directorio '/mnt/no-tocar/yupei-archive-20261217/kbuild/src'

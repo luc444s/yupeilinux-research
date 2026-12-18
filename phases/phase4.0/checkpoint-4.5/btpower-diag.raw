@@ -1,0 +1,147 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl stop yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/# <-failed yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/# echo __RFKILL_SYS__
+__RFKILL_SYS__
+root@yupei:/# ls -la /sys/class/rfkill 2>&1 || true
+total 0
+drwxr-xr-x  2 root root 0 Apr 13 19:43 .
+drwxr-xr-x 99 root root 0 Jan  1  1970 ..
+root@yupei:/# <maxdepth 6 -iname '*rfkill*' 2>/dev/null | head -30
+/sys/devices/virtual/misc/rfkill
+root@yupei:/# echo __BTPOWER__
+__BTPOWER__
+root@yupei:/# ls -l /sys/bus/platform/drivers/btpower 2>&1 || true
+ls: cannot access '/sys/bus/platform/drivers/btpower': No such file or directory
+root@yupei:/# <rm/drivers/btpower/* 2>/dev/null | head -40 || true
+root@yupei:/# modinfo /opt/yupei/mods/vendor_dlkm/btpower.ko 2>&1 | head -30
+filename:       /opt/yupei/mods/vendor_dlkm/btpower.ko
+built_with:     DDK
+license:        GPL v2
+description:    MSM Bluetooth power control driver
+vermagic:       6.6.57-android15-8-4k SMP preempt mod_unload modversions aarch64
+name:           btpower
+depends:        cnss_utils,qcom_aoss,pinctrl-msm,rfkill
+root@yupei:/# echo __DMESG_BT__
+__DMESG_BT__
+root@yupei:/# <tpower|rfkill|bt_power|bt_en|bluetooth' | tail -100
+[  303.278249] [  T14518] bluetooth: Protected symbol: crypto_ecdh_encode_key (err -13)
+[  303.278257] [  T14518] bluetooth: Protected symbol: current_work (err -13)
+[  303.278262] [  T14518] bluetooth: Protected symbol: fwnode_property_read_u8_array (err -13)
+[  303.318607] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  303.318756] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  303.319813] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  313.499041] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 15.
+[  313.500238] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  313.500301] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  313.525043] [  T14633] rfkill: Protected symbol: led_trigger_register (err -13)
+[  313.525068] [  T14633] rfkill: Protected symbol: led_trigger_unregister (err -13)
+[  313.525094] [  T14633] rfkill: Protected symbol: stream_open (err -13)
+[  313.530649] [  T14640] bluetooth: Protected symbol: __sock_recv_cmsgs (err -13)
+[  313.530659] [  T14640] bluetooth: Protected symbol: put_cmsg (err -13)
+[  313.530665] [  T14640] bluetooth: Protected symbol: default_wake_function (err -13)
+[  313.530683] [  T14640] bluetooth: Protected symbol: seq_hlist_start_head (err -13)
+[  313.530686] [  T14640] bluetooth: Protected symbol: seq_hlist_next (err -13)
+[  313.530689] [  T14640] bluetooth: Protected symbol: sock_i_uid (err -13)
+[  313.530693] [  T14640] bluetooth: Protected symbol: from_kuid (err -13)
+[  313.530696] [  T14640] bluetooth: Protected symbol: sock_i_ino (err -13)
+[  313.530741] [  T14640] bluetooth: Protected symbol: radix_tree_tagged (err -13)
+[  313.530745] [  T14640] bluetooth: Protected symbol: skb_pull_data (err -13)
+[  313.531022] [  T14640] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  313.531116] [  T14640] bluetooth: Unknown symbol rfkill_register (err -2)
+[  313.531125] [  T14640] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  313.531138] [  T14640] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  313.531151] [  T14640] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  313.531168] [  T14640] bluetooth: Protected symbol: dev_kfree_skb_irq_reason (err -13)
+[  313.531179] [  T14640] bluetooth: Protected symbol: __get_random_u32_below (err -13)
+[  313.531187] [  T14640] bluetooth: Protected symbol: pid_vnr (err -13)
+[  313.531190] [  T14640] bluetooth: Protected symbol: memcpy_and_pad (err -13)
+[  313.531201] [  T14640] bluetooth: Protected symbol: sk_capable (err -13)
+[  313.531208] [  T14640] bluetooth: Protected symbol: __sock_recv_timestamp (err -13)
+[  313.531210] [  T14640] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  313.531213] [  T14640] bluetooth: Protected symbol: from_kuid_munged (err -13)
+[  313.531216] [  T14640] bluetooth: Protected symbol: from_kgid_munged (err -13)
+[  313.531219] [  T14640] bluetooth: Protected symbol: security_secid_to_secctx (err -13)
+[  313.531221] [  T14640] bluetooth: Protected symbol: security_release_secctx (err -13)
+[  313.531224] [  T14640] bluetooth: Protected symbol: scm_detach_fds (err -13)
+[  313.531227] [  T14640] bluetooth: Protected symbol: __scm_destroy (err -13)
+[  313.531231] [  T14640] bluetooth: Protected symbol: vsprintf (err -13)
+[  313.531234] [  T14640] bluetooth: Protected symbol: ns_to_kernel_old_timeval (err -13)
+[  313.531236] [  T14640] bluetooth: Protected symbol: sock_no_connect (err -13)
+[  313.531243] [  T14640] bluetooth: Protected symbol: sock_no_shutdown (err -13)
+[  313.531248] [  T14640] bluetooth: Protected symbol: device_find_any_child (err -13)
+[  313.531251] [  T14640] bluetooth: Protected symbol: device_move (err -13)
+[  313.531273] [  T14640] bluetooth: Protected symbol: add_wait_queue_exclusive (err -13)
+[  313.531277] [  T14640] bluetooth: Protected symbol: __sock_queue_rcv_skb (err -13)
+[  313.531279] [  T14640] bluetooth: Protected symbol: security_sk_clone (err -13)
+[  313.531281] [  T14640] bluetooth: Protected symbol: sk_filter_trim_cap (err -13)
+[  313.531290] [  T14640] bluetooth: Protected symbol: crypto_alloc_kpp (err -13)
+[  313.531298] [  T14640] bluetooth: Protected symbol: crypto_shash_tfm_digest (err -13)
+[  313.531308] [  T14640] bluetooth: Protected symbol: crypto_ecdh_key_len (err -13)
+[  313.531310] [  T14640] bluetooth: Protected symbol: crypto_ecdh_encode_key (err -13)
+[  313.531319] [  T14640] bluetooth: Protected symbol: current_work (err -13)
+[  313.531326] [  T14640] bluetooth: Protected symbol: fwnode_property_read_u8_array (err -13)
+[  313.572091] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  313.572236] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  313.573268] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  323.729906] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 16.
+[  323.730677] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  323.730748] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  323.737457] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  323.759435] [  T15793] Bluetooth: Core ver 2.22
+[  323.759486] [  T15793] NET: Registered PF_BLUETOOTH protocol family
+[  323.759488] [  T15793] Bluetooth: HCI device and connection manager initialized
+[  323.759492] [  T15793] Bluetooth: HCI socket layer initialized
+[  323.759493] [  T15793] Bluetooth: L2CAP socket layer initialized
+[  323.759497] [  T15793] Bluetooth: SCO socket layer initialized
+[  323.796574] [  T15846] Bluetooth: HCI UART driver ver 2.3
+[  323.796579] [  T15846] Bluetooth: HCI UART protocol H4 registered
+[  323.796610] [  T15846] Bluetooth: HCI UART protocol LL registered
+[  323.796805] [  T15846] Bluetooth: HCI UART protocol Broadcom registered
+[  323.796809] [  T15846] Bluetooth: HCI UART protocol QCA registered
+[  323.801872] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  323.802028] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  323.803984] [      T1] systemd[1]: Starting bluetooth.service - Bluetooth service...
+[  323.809387] [  T15855] (uetoothd)[15855]: bluetooth.service: ConfigurationDirectory 'bluetooth' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 555)
+[  323.819590] [      T1] systemd[1]: Started bluetooth.service - Bluetooth service.
+[  333.997542] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 1.
+[  333.998736] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  334.014568] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  334.014713] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  344.248372] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 2.
+[  344.249526] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  344.266402] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  344.266539] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  354.497631] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 3.
+[  354.498886] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  354.513527] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  354.513673] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  364.748339] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 4.
+[  364.749439] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  364.765259] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  364.765403] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  374.998332] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 5.
+[  374.999451] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  375.016788] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  375.016933] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  377.341890] [      T1] systemd[1]: Stopped yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+root@yupei:/# echo __DT__
+__DT__
+root@yupei:/# find /proc/device-tree -iname '*bt*' 2>/dev/null | head -50
+root@yupei:/# ls -l /proc/device-tree/soc 2>/dev/null | grep -i bt || true
+drwxr-xr-x   2 root root  0 Apr 13 19:43 bt_swr_mclk_clk
+drwxr-xr-x   2 root root  0 Apr 13 19:43 bt_swr_mclk_clk_2x
+drwxr-xr-x   2 root root  0 Apr 13 19:43 bt_tuna
+root@yupei:/# echo __PARAMS__
+__PARAMS__
+root@yupei:/# ls -l /sys/module/btpower/parameters 2>&1 || true
+ls: cannot access '/sys/module/btpower/parameters': No such file or directory
+root@yupei:/# <f: $(cat $f 2>/dev/null)"; done 2>/dev/null || true
+/sys/module/btpower/parameters/*: 
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

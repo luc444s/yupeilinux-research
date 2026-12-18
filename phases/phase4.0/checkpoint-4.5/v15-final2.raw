@@ -1,0 +1,51 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl is-active bluetooth.service || true
+active
+root@yupei:/# < bluetooth.service --no-pager -l | head -18 || true
+● bluetooth.service - Bluetooth service
+     Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:28 UTC; 36s ago
+ Invocation: 62d2ed2d04444962add038b85ccef240
+       Docs: man:bluetoothd(8)
+   Main PID: 12637 (bluetoothd)
+     Status: "Running"
+     Memory: 668K (peak: 2M)
+        CPU: 24ms
+     CGroup: /system.slice/bluetooth.service
+             └─12637 /usr/libexec/bluetooth/bluetoothd
+
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/opus_05
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/opus_05
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+Apr 13 19:38:28 yupei bluetoothd[12637]: Failed to add UUID: Busy (0x0a)
+Apr 13 19:38:28 yupei bluetoothd[12637]: Failed to add UUID: Busy (0x0a)
+root@yupei:/# <|Powered|Discovering|Alias|Class' | head -8 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Class: 0x000c0000 (786432)
+        Powered: yes
+        Discovering: no
+root@yupei:/# timeout 5 btmgmt info 2>&1 | head -8 || true
+Index list with 1 item
+hci0:   Primary controller
+        addr A4:C3:BE:1A:05:E5 version 14 manufacturer 29 class 0x0c0000
+        supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral 
+        current settings: powered ssp br/edr le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name yupei
+        short name 
+hci0:   Configuration options
+root@yupei:/# <an on 2>&1 | grep -E 'NEW|Device' | tail -8 || true
+[[0;92mNEW[0m] Device 41:42:36:3D:F7:0A 联想thinkplus-TS33-B
+[[0;92mNEW[0m] Device FC:70:2E:4C:41:7C FC-70-2E-4C-41-7C
+[[0;92mNEW[0m] Device 12:00:01:22:01:06 Ulanzi light(0106)
+[[0;92mNEW[0m] Device 7A:59:3D:6C:91:30 7A-59-3D-6C-91-30
+[[0;92mNEW[0m] Device 69:41:FF:44:0A:0B 69-41-FF-44-0A-0B
+[[0;92mNEW[0m] Device AC:1C:26:E6:B9:66 AC-1C-26-E6-B9-66
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

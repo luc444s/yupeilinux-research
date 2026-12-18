@@ -1,0 +1,41 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __DEVNODES__
+__DEVNODES__
+root@yupei:/# ls -l /dev/ttyHS0 /dev/rfkill /dev/wlan /dev/uhid 2>&1 || true
+ls: cannot access '/dev/ttyHS0': No such file or directory
+ls: cannot access '/dev/rfkill': No such file or directory
+ls: cannot access '/dev/wlan': No such file or directory
+crw-rw---- 1 root root 10, 239 Apr 13 19:38 /dev/uhid
+root@yupei:/# ls -l /sys/class/tty/ttyHS0 2>&1 | head -20
+ls: cannot access '/sys/class/tty/ttyHS0': No such file or directory
+root@yupei:/# cat /sys/class/tty/ttyHS0/dev 2>/dev/null || true
+root@yupei:/# echo __RFKILL__
+__RFKILL__
+root@yupei:/# ls /sys/class/rfkill 2>/dev/null || true
+root@yupei:/# <cat $r/name 2>/dev/null)"; done 2>/dev/null || true
+/sys/class/rfkill/* 
+root@yupei:/# echo __VENDOR_B__
+__VENDOR_B__
+root@yupei:/# mkdir -p /mnt/vendor_stock
+root@yupei:/# <& echo vendor_erofs_ok || echo vendor_mount_fail; }
+mount: /mnt/vendor_stock: fsconfig() failed: /dev/block/by-name/vendor_b: Can't lookup blockdev.
+       dmesg(1) may have more information after failed mount system call.
+mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+mount: /mnt/vendor_stock: fsconfig() failed: /dev/block/by-name/vendor_b: Can't lookup blockdev.
+       dmesg(1) may have more information after failed mount system call.
+mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+vendor_mount_fail
+root@yupei:/# <etc/wifi -maxdepth 3 -type f 2>/dev/null | head -40
+root@yupei:/# <wifi/wcn7750/WCNSS_qcom_cfg.ini 2>/dev/null || true
+root@yupei:/# echo __PERSIST_CONFIG__
+__PERSIST_CONFIG__
+root@yupei:/# ls -la /mnt/vendor_stock/etc/wifi 2>/dev/null | head -20
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

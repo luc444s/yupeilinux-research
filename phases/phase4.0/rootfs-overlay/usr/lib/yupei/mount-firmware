@@ -1,0 +1,40 @@
+#!/bin/sh
+# Mount the active slot's firmware/persist partitions read-only at the paths
+# used by Qualcomm drivers and by the Arch-derived WCN7750 scripts.
+set -u
+
+slot=$(sed -n 's/^androidboot\.slot_suffix = "\(.*\)"$/\1/p' /proc/bootconfig 2>/dev/null)
+[ -n "$slot" ] || slot=$(sed -n 's/.*androidboot\.slot_suffix=\([^ ]*\).*/\1/p' /proc/cmdline)
+# This Phase 3/4 deployment boots from slot _b and the bootconfig currently has
+# no slot_suffix; use _b when present, otherwise _a.
+if [ -z "$slot" ]; then
+    if [ -e /dev/block/by-name/modem_b ]; then slot=_b; else slot=_a; fi
+fi
+
+dev_for() {
+    for u in /sys/class/block/*/uevent; do
+        grep -qx "PARTNAME=$1" "$u" && { echo "/dev/$(basename "$(dirname "$u")")"; return 0; }
+    done
+    return 1
+}
+
+mnt() { # mnt <partition> <fstype> <target> <options>
+    p=$1; fs=$2; target=$3; opts=$4
+    d=$(dev_for "$p$slot") || d=$(dev_for "$p") || { echo "no partition $p$slot"; return 1; }
+    mkdir -p "$target"
+    mountpoint -q "$target" || mount -t "$fs" -o "$opts" "$d" "$target" || {
+        echo "mounting $d on $target failed"; return 1;
+    }
+}
+
+mkdir -p /vendor/firmware_mnt /vendor/bt_firmware /mnt/vendor/persist
+mnt modem vfat /vendor/firmware_mnt ro,shortname=lower
+mnt bluetooth vfat /vendor/bt_firmware ro,shortname=lower
+mnt persist ext4 /mnt/vendor/persist ro,noexec,nosuid,nodev
+
+# The WCN7750 firmware lives under the modem partition; the qcacld driver asks
+# firmware_class for "wcn7750/..." relative to /lib/firmware (the Phase 3
+# cmdline sets firmware_class.path=/lib/firmware).
+mkdir -p /lib/firmware
+ln -sfn /vendor/firmware_mnt/image/wcn7750 /lib/firmware/wcn7750
+exit 0

@@ -1,0 +1,62 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# pkill -9 btattach 2>/dev/null || true
+root@yupei:/# pkill -9 btmgmt 2>/dev/null || true
+root@yupei:/# systemctl stop yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# echo __UNLOAD__
+__UNLOAD__
+root@yupei:/# rmmod hci_uart 2>&1 || true
+root@yupei:/# rmmod btqca 2>&1 || true
+root@yupei:/# rmmod btbcm 2>&1 || true
+root@yupei:/# lsmod | grep -E 'btqca|hci_uart|btbcm|bluetooth' || true
+bluetooth             720896  8
+rfkill                 36864  5 btpower,bluetooth,cfg80211
+root@yupei:/# echo __DL__
+__DL__
+root@yupei:/# cd /tmp
+root@yupei:/tmp# <tmp/btqca.ko http://172.16.42.2:8000/btqca-debug.ko
+root@yupei:/tmp# <i_uart.ko http://172.16.42.2:8000/hci_uart-debug.ko
+root@yupei:/tmp# cp /tmp/btqca.ko /opt/yupei/mods/kernel/btqca.ko
+root@yupei:/tmp# cp /tmp/hci_uart.ko /opt/yupei/mods/kernel/hci_uart.ko
+root@yupei:/tmp# echo __LOAD__
+__LOAD__
+root@yupei:/tmp# /usr/local/sbin/yupei-modload.sh btqca btbcm hci_uart
+already loaded: bluetooth
+loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+root@yupei:/tmp# echo __PARAMS__
+__PARAMS__
+root@yupei:/tmp# echo A4:C3:BE:1A:05:E5 > /sys/module/btqca/parameters/bdaddr
+root@yupei:/tmp# echo Y > /sys/module/btqca/parameters/nosleep
+root@yupei:/tmp# echo wcn7850 > /sys/module/hci_uart/parameters/qca_soc
+root@yupei:/tmp# echo N > /sys/module/hci_uart/parameters/qca_ibs
+root@yupei:/tmp# echo N > /sys/module/hci_uart/parameters/qca_memdump
+root@yupei:/tmp# rfkill unblock bluetooth
+root@yupei:/tmp# sleep 1
+root@yupei:/tmp# DMSG_MARK=$(dmesg | wc -l)
+root@yupei:/tmp# echo __ATTACH__
+__ATTACH__
+root@yupei:/tmp# <ev/ttyHS0 -P qca -S 3000000 >/tmp/btdbg.log 2>&1 &)
+root@yupei:/tmp# sleep 8
+root@yupei:/tmp# cat /tmp/btdbg.log 2>/dev/null || true
+root@yupei:/tmp# echo __DMESG_NEW__
+__DMESG_NEW__
+root@yupei:/tmp# < grep -E 'QCA_DBG|Bluetooth: hci0|QCA ' | tail -220
+[  596.326690] [  T12552] Bluetooth: hci0: setting up wcn7850
+[  598.335992] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  598.336007] [  T12552] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  598.336009] [  T12552] Bluetooth: hci0: Retry BT power ON:0
+[  600.351982] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  600.351996] [  T12552] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  600.351998] [  T12552] Bluetooth: hci0: Retry BT power ON:1
+[  602.367974] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  602.367988] [  T12552] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  602.367990] [  T12552] Bluetooth: hci0: Retry BT power ON:2
+root@yupei:/tmp# exit
+exit
+Connection closed by foreign host.

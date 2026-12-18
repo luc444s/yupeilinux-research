@@ -1,0 +1,5 @@
+/opt/yupei/mods/kernel/rfkill.ko:
+/opt/yupei/mods/kernel/bluetooth.ko: /opt/yupei/mods/kernel/rfkill.ko
+/opt/yupei/mods/kernel/btbcm.ko: /opt/yupei/mods/kernel/bluetooth.ko
+/opt/yupei/mods/kernel/btqca.ko: /opt/yupei/mods/kernel/bluetooth.ko
+/opt/yupei/mods/kernel/hci_uart.ko: /opt/yupei/mods/kernel/bluetooth.ko /opt/yupei/mods/kernel/btbcm.ko /opt/yupei/mods/kernel/btqca.ko

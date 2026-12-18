@@ -1,0 +1,138 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __BTFW_ALL__
+__BTFW_ALL__
+root@yupei:/# ls /vendor/bt_firmware/image | sort | head -120
+hmtbtfw20.tlv
+hmtbtfw20.ver
+hmtnv20.b0202
+hmtnv20.b0204
+hmtnv20.b0205
+hmtnv20.b104
+hmtnv20.b105
+hmtnv20.b106
+hmtnv20.b107
+hmtnv20.b108
+hmtnv20.b109
+hmtnv20.b10a
+hmtnv20.b10b
+hmtnv20.b10c
+hmtnv20.b10d
+hmtnv20.b10e
+hmtnv20.b10f
+hmtnv20.b110
+hmtnv20.b111
+hmtnv20.b112
+hmtnv20.b113
+hmtnv20.b11f
+hmtnv20.b120
+hmtnv20.b14
+hmtnv20.b16
+hmtnv20.b17
+hmtnv20.b18
+hmtnv20.b19
+hmtnv20.b1e
+hmtnv20.b1f
+hmtnv20.b20
+hmtnv20.b21
+hmtnv20.b22
+hmtnv20.b23
+hmtnv20.b24
+hmtnv20.b29
+hmtnv20.b2a
+hmtnv20.b2b
+hmtnv20.b2c
+hmtnv20.b2d
+hmtnv20.b2e
+hmtnv20.b2f
+hmtnv20.b30
+hmtnv20.b31
+hmtnv20.b32
+hmtnv20.b33
+hmtnv20.b34
+hmtnv20.b35
+hmtnv20.b36
+hmtnv20.b37
+hmtnv20.b38
+hmtnv20.b39
+hmtnv20.b3a
+hmtnv20.b3b
+hmtnv20.b3c
+hmtnv20.b3d
+hmtnv20.b3f
+hmtnv20.b40
+hmtnv20.b41
+hmtnv20.b43
+hmtnv20.b44
+hmtnv20.b52
+hmtnv20.bin
+ornbtfw10.mbn
+ornbtfw10.tlv
+ornbtfw10.ver
+ornnv10.bin
+root@yupei:/# echo __MODEM_WLAN__
+__MODEM_WLAN__
+root@yupei:/# <name '*wpss*' -o -iname '*icnss*' | sort | head -80
+/vendor/firmware_mnt/image/wcn7750
+root@yupei:/# echo __BOOTCONFIG__
+__BOOTCONFIG__
+root@yupei:/# cat /proc/bootconfig 2>/dev/null | head -40
+androidboot.hardware = "qcom"
+androidboot.hardware.sku = "yupei"
+androidboot.memcg = "1"
+androidboot.usbcontroller = "a600000.dwc3"
+androidboot.load_modules_parallel = "true"
+androidboot.hypervisor.protected_vm.supported = "true"
+androidboot.vendor.qspa = "true"
+androidboot.vendor.qspa.gpu = "enabled"
+androidboot.vendor.qspa.video = "enabled"
+androidboot.vendor.qspa.camera = "enabled"
+androidboot.vendor.qspa.display = "enabled"
+androidboot.vendor.qspa.audio = "enabled"
+androidboot.vendor.qspa.modem = "disabled"
+androidboot.vendor.qspa.wlan = "enabled"
+androidboot.vendor.qspa.comp = "enabled"
+androidboot.vendor.qspa.sensors = "enabled"
+androidboot.vendor.qspa.npu = "enabled"
+androidboot.vendor.qspa.spss = "enabled"
+androidboot.vendor.qspa.nav = "disabled"
+androidboot.vendor.qspa.comp1 = "enabled"
+androidboot.vendor.qspa.display1 = "enabled"
+androidboot.vendor.qspa.nsp = "enabled"
+androidboot.vendor.qspa.eva = "enabled"
+androidboot.bootdevice = "1d84000.ufshc"
+androidboot.boot_devices = "soc/1d84000.ufshc"
+androidboot.serialno = "33449f2c"
+androidboot.dp = "0x20"
+androidboot.rpmbstatus = "19"
+androidboot.secureboot = "1"
+androidboot.cpuid = "0x0000046cf31b3f58"
+androidboot.ramdump = "disable"
+androidboot.baseband = "apq"
+androidboot.hwversion = "10.19.0"
+androidboot.hwc = "GL"
+androidboot.hwlevel = "MP"
+androidboot.product.hardware.sku = "yupei"
+androidboot.ptcountrycode = "global"
+androidboot.panel_build_id = "ff"
+androidboot.ori = "01"
+androidboot.dtbo_idx = "0"
+root@yupei:/# <r ' ' '\n' | grep -iE 'slot|androidboot' | head -20
+root@yupei:/# echo __ROOTFS_WIFI__
+__ROOTFS_WIFI__
+root@yupei:/# < /lib/firmware/wlan/qca_cld/wcn7750 2>&1 | head -40
+ls: cannot access '/vendor/etc/wifi': No such file or directory
+/lib/firmware/wlan/qca_cld/wcn7750:
+total 0
+lrwxrwxrwx 1 root root 43 Sep  9  1970 WCNSS_qcom_cfg.ini -> /vendor/etc/wifi/wcn7750/WCNSS_qcom_cfg.ini
+lrwxrwxrwx 1 root root 37 Sep  9  1970 wlan_mac.bin -> /mnt/vendor/persist/wlan/wlan_mac.bin
+root@yupei:/# echo __MODSTR__
+__MODSTR__
+root@yupei:/# <cld|firmware|wlan/qca|wcn7750' | sort -u | head -80
+bash: strings: command not found
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

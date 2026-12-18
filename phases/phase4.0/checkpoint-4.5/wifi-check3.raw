@@ -1,0 +1,322 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# cat /proc/uptime
+689.37 5469.52
+root@yupei:/# echo __LINK__
+__LINK__
+root@yupei:/# ip -br link | grep -E 'wlan|usb0' || true
+usb0             UP             1e:23:b0:cb:bf:5b <BROADCAST,MULTICAST,UP,LOWER_UP> 
+root@yupei:/# iw dev 2>&1 | head -30 || true
+root@yupei:/# ls -l /dev/wlan 2>&1 || true
+crw-rw---- 1 root root 482, 0 Apr 13 19:48 /dev/wlan
+root@yupei:/# echo __DMESG_TAIL__
+__DMESG_TAIL__
+root@yupei:/# dmesg | tail -120
+[  592.862802] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 590254 ms , active_count: 1
+[  592.862917] [      T7] PowerDet:dump_top5_task:2026-04-13 19:47:24.692471(android time)
+[  592.862921] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  592.862923] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  592.862924] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  592.862926] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u16:5, pid:2340, pcomm:kworker/u16:5, ppid:2340
+[  592.862927] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:busybox, pid:7541, pcomm:busybox, ppid:7541
+[  602.846792] [      T7] PowerDet:start 
+[  602.846796] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 600238 ms , active_count: 1
+[  605.151617] [     T77] INFO: task adci_thread:7478 blocked for more than 483 seconds.
+[  605.151624] [     T77]       Tainted: G        WC O       6.6.118-4k #20
+[  605.151626] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  605.151628] [     T77] task:adci_thread     state:D stack:0     pid:7478  ppid:2      flags:0x00000008
+[  605.151631] [     T77] Call trace:
+[  605.151632] [     T77]  __switch_to+0x15c/0x2cc
+[  605.151637] [     T77]  __schedule+0x568/0xb10
+[  605.151638] [     T77]  schedule+0x7c/0xe8
+[  605.151639] [     T77]  schedule_timeout+0x44/0x1cc
+[  605.151642] [     T77]  wait_for_common+0xd8/0x1c4
+[  605.151644] [     T77]  wait_for_completion+0x18/0x24
+[  605.151645] [     T77]  __scm_smc_call+0x27c/0x58c [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  605.151661] [     T77]  qcom_scm_invoke_smc+0xac/0x130 [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  605.151669] [     T77]  si_object_invoke_ctx_invoke+0x54/0xd0 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  605.151678] [     T77]  si_object_do_invoke+0x818/0x1068 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  605.151683] [     T77]  adci_fn+0x48/0xf8 [si_core_module d233be539ec304f6bce8cc4a488a0c48b922c7a3]
+[  605.151687] [     T77]  kthread+0x11c/0x1c4
+[  605.151691] [     T77]  ret_from_fork+0x10/0x20
+[  606.596298] [   T2342] qcom_q6v5_pas 3000000.remoteproc-adsp: Low SVS vote for ICC is not set.
+[  606.596816] [   T2342] remoteproc remoteproc0: 3000000.remoteproc-adsp is available
+[  606.596881] [   T1602] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[  606.596890] [   T1602] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[  606.596904] [   T1602] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[  606.596907] [   T1602] remoteproc remoteproc0: request_firmware failed: -2
+[  606.603433] [   T2342] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[  606.603693] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.603701] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.609938] [   T2342] remoteproc remoteproc1: 32300000.remoteproc-cdsp is available
+[  606.610086] [     T65] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[  606.610094] [     T65] remoteproc remoteproc1: powering up 32300000.remoteproc-cdsp
+[  606.610108] [     T65] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[  606.610111] [     T65] remoteproc remoteproc1: request_firmware failed: -2
+[  606.610960] [   T2342] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[  606.611096] [  T17323] BOOTTIME:    606611.096069:initcall: init_module [smp2p]    16.027760ms
+[  606.611707] [   T2342] remoteproc remoteproc2: 97000000.remoteproc-wpss is available
+[  608.666933] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[  608.671934] [  T15906] remoteproc remoteproc2: powering up 97000000.remoteproc-wpss
+[  608.674136] [  T15906] remoteproc remoteproc2: Booting fw image wcn7750/wpss.mdt, size 4844
+[  608.674143] [  T15906] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[  608.674145] [  T15906] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[  608.783926] [  T15906] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[  608.783928] [  T15906] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[  608.783930] [  T15906] remoteproc remoteproc2: remote processor 97000000.remoteproc-wpss is now up
+[  612.397702] [   T8371] [19:47:44.227] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[  612.398736] [   T8371] [19:47:44.228] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[  612.414477] [   T8371] [19:47:44.244] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  612.414487] [   T8371] [19:47:44.244] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  612.450544] [   T8371] [19:47:44.280] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064065C00700114F147000000]]]
+[  612.457466] [   T8371] [19:47:44.287] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[  612.457475] [   T8371] [19:47:44.287] <5> [nanodev] rawdata_show 329: _vendor_one_32byte_ -> [[[23313880A405010000FFFFB40000000000000000000000000000000000000000]]]
+[  612.485208] [   T8371] [19:47:44.314] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[  612.485214] [   T8371] [19:47:44.314] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[  612.485220] [   T8371] [19:47:44.314] <5> [nanodev] rawdata_show 329: _vendor_one_32byte_ -> [[[23313880A20D0100FF330000B93952F04F3000A1000000000000000000000000]]]
+[  612.499047] [   T8371] [19:47:44.328] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280101350000000000000000]]]
+[  612.549857] [   T8371] [19:47:44.379] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406740080010CF167000000]]]
+[  612.651326] [   T8371] [19:47:44.480] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640678006001FCF03A000000]]]
+[  612.830792] [      T7] PowerDet:start 
+[  612.830796] [      T7] PowerDet:active wake lock: 5-004c, active_since: 433 ms , active_count: 3
+[  612.830800] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 610222 ms , active_count: 1
+[  617.439049] [   T4557] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  622.814802] [      T7] PowerDet:start 
+[  622.814809] [      T7] PowerDet:active wake lock: 5-004c, active_since: 10417 ms , active_count: 3
+[  622.814813] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 620206 ms , active_count: 1
+[  622.814930] [      T7] PowerDet:dump_top5_task:2026-04-13 19:47:54.644483(android time)
+[  622.814933] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  622.814935] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  622.814937] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/7:0, pid:15906, pcomm:kworker/7:0, ppid:15906
+[  622.814939] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  622.814940] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:17401, pcomm:wifi-up, ppid:17401
+[  625.025768] [   T8371] [19:47:56.855] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640678008E01B8F125000000]]]
+[  625.127254] [   T8371] [19:47:56.956] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067A0079016AF1C4000000]]]
+[  625.227302] [   T8371] [19:47:57.056] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068900880176F1EE000000]]]
+[  625.423733] [   T8371] [19:47:57.253] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064065400A201E3F03F000000]]]
+[  625.525041] [   T8371] [19:47:57.354] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640688007D0180F1EC000000]]]
+[  627.251682] [   T8371] [19:47:59.081] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280100340000000000000000]]]
+[  633.054796] [      T7] PowerDet:start 
+[  633.054801] [      T7] PowerDet:active wake lock: 5-004c, active_since: 20657 ms , active_count: 3
+[  633.054804] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 630446 ms , active_count: 1
+[  643.038795] [      T7] PowerDet:start 
+[  643.038800] [      T7] PowerDet:active wake lock: 5-004c, active_since: 30641 ms , active_count: 3
+[  643.038804] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 640430 ms , active_count: 1
+[  643.038917] [      T7] PowerDet:dump_top5_task:2026-04-13 19:48:14.868470(android time)
+[  643.038920] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  643.038921] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  643.038923] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  643.038924] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/0, pid:17, pcomm:rcuog/0, ppid:17
+[  643.038926] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:17401, pcomm:wifi-up, ppid:17401
+[  648.159560] [      C2] [19:48:19.989] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+[  648.160439] [   T4557] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  653.022799] [      T7] PowerDet:start 
+[  653.022806] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 650414 ms , active_count: 1
+[  663.006796] [      T7] PowerDet:start 
+[  663.006802] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 660398 ms , active_count: 1
+[  664.967956] [  T17782] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[  664.968224] [  T17782] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[  664.968353] [  T17782] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[  664.968445] [     T43] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[  664.968451] [     T43] cfg80211: failed to load regulatory.db
+[  665.014322] [  T17821] qca_cld3_wcn7750: Loading driver v5.2.1.119O
+[  665.016882] [  T17821] wlan_hdd_state wlan major(482) initialized
+[  672.990794] [      T7] PowerDet:start 
+[  672.990803] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 670382 ms , active_count: 1
+[  672.990921] [      T7] PowerDet:dump_top5_task:2026-04-13 19:48:44.820474(android time)
+[  672.990924] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  672.990926] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  672.990927] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  672.990929] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/0, pid:17, pcomm:rcuog/0, ppid:17
+[  672.990930] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:17401, pcomm:wifi-up, ppid:17401
+[  678.879568] [   T4557] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  682.974795] [      T7] PowerDet:start 
+[  682.974802] [      T7] PowerDet:active wake lock: a600000.ssusb, active_since: 680366 ms , active_count: 1
+root@yupei:/# echo __WIFI_TAIL__
+__WIFI_TAIL__
+root@yupei:/# <|WLAN FW|icnss|wpss|wifi|CNSS|firmware' | tail -160
+[    0.094112] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094215] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.094226] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094334] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.110684] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.110791] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.422023] [     T11] arm-scmi soc:qcom,scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+[    1.769024] [   T2101] qcom-ipcc 406000.qcom,ipcc: Clear on receive read is set from boot firmware
+[    1.982328] [     T10] [UFSEUA]Firmware Support EUA Feture
+[   12.767570] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767572] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   33.249631] [      T1] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   33.290312] [      T1] systemd[1]: Starting yupei-firmware.service - Mount Yupei firmware and persist partitions read-only...
+[   33.299521] [      T1] systemd[1]: yupei-firmware.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[   33.299668] [      T1] systemd[1]: yupei-firmware.service: Failed with result 'exit-code'.
+[   33.299929] [      T1] systemd[1]: Failed to start yupei-firmware.service - Mount Yupei firmware and persist partitions read-only.
+[   33.300011] [      T1] systemd[1]: Dependency failed for yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[   33.300042] [      T1] systemd[1]: yupei-wifi.service: Job yupei-wifi.service/start failed with result 'dependency'.
+[   34.308737] [   T6637] wifi_gpio_driver_init not cn devices, not init
+[   34.441312] [   T6950] icnss2 17110040.qcom,wcn7750: Adding to iommu group 6
+[   34.441974] [   T6950] icnss2: Recursive recovery allowed for WLAN
+[   34.441978] [   T6950] icnss2: Failed to get cpumask for wlan txrx interrupts
+[   34.441980] [   T6950] cnss_prealloc: assign cnss pool for device id 0x7750
+[   34.442022] [   T6950] cnss_prealloc: created mempool cnss-pool-8k of min size 16 * 8192
+[   34.442049] [   T6950] cnss_prealloc: created mempool cnss-pool-16k of min size 16 * 16384
+[   34.442096] [   T6950] cnss_prealloc: created mempool cnss-pool-32k of min size 22 * 32768
+[   34.442192] [   T6950] cnss_prealloc: created mempool cnss-pool-64k of min size 38 * 65536
+[   34.442246] [   T6950] cnss_prealloc: created mempool cnss-pool-128k of min size 10 * 131072
+[   34.442276] [   T6950] cnss_prealloc: created mempool cnss-pool-256k of min size 2 * 262144
+[   34.442931] [   T6950] icnss2: child node set for DDR type 8
+[   34.443329] [   T6950] icnss2: Platform driver probed successfully
+[   34.444857] [   T6950] icnss2_direct_link soc:qcom,icnss-direct-link: Adding to iommu group 6
+[   34.444888] [   T6950] icnss2: icnss direct link device probed!
+[   34.445018] [   T6950] icnss2: Direct link driver register status:0
+[   35.959120] [   T8311] [19:38:07.788] <5> [nanodev] firmware_request_complete 455: Firmware data 000000006478c350 size 83436
+[   35.959125] [   T8311] [19:38:07.788] <5> [nanodev] rawdata_show 329: Firmware data head -> [[[4E414E4F2049433080ECC3FF1FA00100208C0000004400FF1F941206320602584D5F5038315F5632]]]
+[   35.959128] [   T8311] [19:38:07.788] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 00000000fa89b68a -> 50732
+[   35.968802] [   T8311] [19:38:07.798] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID c8
+[   35.975415] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x0
+[   35.975419] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 210: write Header Command Default Length 512
+[   35.975421] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 228: Chip ID: 40 81
+[   35.975423] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 235: RAM CODE SOURCE: 45 23 0 0
+[   35.975425] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 242: RAM CODE DEST: 40 0 0 0
+[   35.975427] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 250: RAM CODE SIZE: EC C5 0 0
+[   35.975429] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 258: APP ENTRY ADDRESS: 44 0 FF 1F
+[   35.975431] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 263: PID: 94 12
+[   35.975433] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 268: VID: 6 32
+[   35.975435] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 274: VERSION: 6.2
+[   35.975436] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 281: IMAGE SIZE: 0 0 0 0
+[   35.975438] [   T8311] [19:38:07.804] <5> [nanodev] Nanosic_firmware_write_header 284: RamCodeSize 50668
+[   35.975445] [   T8311] [19:38:07.805] <5> [nanodev] Nanosic_firmware_write_header 286: RamCodeSum 427631177
+[   35.975447] [   T8311] [19:38:07.805] <5> [nanodev] Nanosic_firmware_write_header 293: RAM CODE SUM: 49 22 7D 19
+[   35.975449] [   T8311] [19:38:07.805] <5> [nanodev] Nanosic_firmware_write_header 300: IMAGE SUM: 0 0 0 0
+[   35.975450] [   T8311] [19:38:07.805] <5> [nanodev] Nanosic_firmware_write_header 310: HEADER SUM: 3B
+[   35.991864] [   T8311] [19:38:07.821] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x1
+[   35.991869] [   T8311] [19:38:07.821] <5> [nanodev] Nanosic_firmware_upgrade 415: ImageSize 50668
+[   35.991872] [   T8311] [19:38:07.821] <5> [nanodev] Nanosic_firmware_write_bin 337: AppImageSize 50668 , offset 0
+[   37.202908] [   T8311] [19:38:09.032] <5> [nanodev] Nanosic_firmware_write_start 182: write Start Command
+[   37.219395] [   T8311] [19:38:09.048] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x3
+[   37.226774] [   T8311] [19:38:09.056] <5> [nanodev] Nanosic_firmware_upgrade 431: upgrade fw end
+[   38.366798] [   T2342] [19:38:10.196] [NVT-ts] update_firmware_request 333: filename is novatek_nt36532_yupei_fw_csot.bin
+[   38.480903] [   T2342] [19:38:10.310] [NVT-ts] nvt_update_firmware 922: Update firmware success! <114028 us>
+[   93.219378] [      T1] systemd[1]: Starting yupei-firmware.service - Mount Yupei firmware and persist partitions read-only...
+[   93.674998] [      T1] systemd[1]: Finished yupei-firmware.service - Mount Yupei firmware and persist partitions read-only.
+[   93.693137] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   93.698612] [   T1798] icnss2: rproc not found
+[  111.838932] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:11230, pcomm:wifi-up, ppid:11230
+[  132.062926] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:11230, pcomm:wifi-up, ppid:11230
+[  153.054928] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:11230, pcomm:wifi-up, ppid:11230
+[  154.804383] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_get_channel_khz (err -2)
+[  154.804415] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_connect_done (err -2)
+[  154.804428] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_disconnected (err -2)
+[  154.804440] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_alloc_event_skb (err -2)
+[  154.804452] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_send_event_skb (err -2)
+[  154.804462] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_pmksa_candidate_notify (err -2)
+[  154.804472] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_roamed (err -2)
+[  154.804482] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_scan_done (err -2)
+[  154.804490] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_inform_bss_frame_data (err -2)
+[  154.804498] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_unlink_bss (err -2)
+[  154.804506] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_sched_scan_results (err -2)
+[  154.804519] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_put_bss (err -2)
+[  154.804527] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_get_bss (err -2)
+[  154.804740] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_michael_mic_failure (err -2)
+[  154.804749] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_rx_unprot_mlme_mgmt (err -2)
+[  154.804757] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_external_auth_request (err -2)
+[  154.804769] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_register (err -2)
+[  154.804779] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_gtk_rekey_notify (err -2)
+[  154.804789] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_update_owe_info_event (err -2)
+[  154.804798] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_vendor_cmd_reply (err -2)
+[  154.804808] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_alloc_reply_skb (err -2)
+[  154.804816] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_vendor_cmd_get_sender (err -2)
+[  154.804825] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_new_nm (err -2)
+[  154.804837] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_new_sta (err -2)
+[  154.804847] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_chandef_create (err -2)
+[  154.804854] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ch_switch_started_notify (err -2)
+[  154.804861] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ch_switch_notify (err -2)
+[  154.804868] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_del_sta_sinfo (err -2)
+[  154.804877] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_freq_khz_to_channel (err -2)
+[  154.804900] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_free (err -2)
+[  154.804911] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_unregister (err -2)
+[  154.804920] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_hdrlen (err -2)
+[  154.804941] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_register_netdevice (err -2)
+[  154.804951] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_unregister_wdev (err -2)
+[  154.804961] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_stop_iface (err -2)
+[  154.805010] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_rx_mgmt_ext (err -2)
+[  154.805026] [  T12728] qca_cld3_wcn7750: Unknown symbol regulatory_set_wiphy_regd (err -2)
+[  154.805039] [  T12728] qca_cld3_wcn7750: Unknown symbol regulatory_set_wiphy_regd_sync (err -2)
+[  154.805191] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ready_on_channel (err -2)
+[  154.805198] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_remain_on_channel_expired (err -2)
+[  154.805206] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_mgmt_tx_status_ext (err -2)
+[  154.805222] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_calculate_bitrate (err -2)
+[  154.805244] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_tdls_oper_request (err -2)
+[  159.836471] [      T1] systemd[1]: yupei-wifi.service: Main process exited, code=exited, status=1/FAILURE
+[  159.836565] [      T1] systemd[1]: yupei-wifi.service: Failed with result 'exit-code'.
+[  159.838833] [      T1] systemd[1]: Failed to start yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[  159.838959] [      T1] systemd[1]: yupei-wifi.service: Consumed 1.229s CPU time, 1.7M memory peak.
+[  159.873541] [  T12802] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  170.027872] [  T12924] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  180.283549] [  T13046] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  190.530550] [  T13176] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  200.781774] [  T13298] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  211.031939] [  T13420] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  221.279474] [  T13542] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  231.531442] [  T13664] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  241.781232] [  T13786] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  252.029052] [  T13908] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  262.281441] [  T14030] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  272.529736] [  T14152] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  282.780093] [  T14274] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  293.031826] [  T14396] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  303.278161] [  T14518] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  313.531210] [  T14640] bluetooth: Protected symbol: __sock_recv_wifi_status (err -13)
+[  461.131603] [  T17202] BTON: WLAN OFF waiting for 100ms delay
+[  461.235589] [  T17202] BTON: WLAN OFF Asserting BT_EN to high
+[  464.479612] [  T17209] BTON: WLAN OFF waiting for 100ms delay
+[  464.582776] [  T17209] BTON: WLAN OFF Asserting BT_EN to high
+[  606.596881] [   T1602] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[  606.596904] [   T1602] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[  606.596907] [   T1602] remoteproc remoteproc0: request_firmware failed: -2
+[  606.603693] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.603701] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.610086] [     T65] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[  606.610108] [     T65] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[  606.610111] [     T65] remoteproc remoteproc1: request_firmware failed: -2
+[  606.610960] [   T2342] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[  606.611707] [   T2342] remoteproc remoteproc2: 97000000.remoteproc-wpss is available
+[  608.666933] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[  608.671934] [  T15906] remoteproc remoteproc2: powering up 97000000.remoteproc-wpss
+[  608.674136] [  T15906] remoteproc remoteproc2: Booting fw image wcn7750/wpss.mdt, size 4844
+[  608.674143] [  T15906] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[  608.674145] [  T15906] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[  608.783926] [  T15906] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[  608.783928] [  T15906] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[  608.783930] [  T15906] remoteproc remoteproc2: remote processor 97000000.remoteproc-wpss is now up
+[  622.814940] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:17401, pcomm:wifi-up, ppid:17401
+[  643.038926] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:17401, pcomm:wifi-up, ppid:17401
+[  664.968445] [     T43] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[  665.014322] [  T17821] qca_cld3_wcn7750: Loading driver v5.2.1.119O
+[  665.016882] [  T17821] wlan_hdd_state wlan major(482) initialized
+[  672.990930] [      T7] PowerDet:Cpu usage:0% user + 0% kernel, comm:wifi-up, pid:17401, pcomm:wifi-up, ppid:17401
+root@yupei:/# echo __SERVICES__
+__SERVICES__
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# <yupei-wifi.service --no-pager -l | head -25 || true
+● yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)
+     Loaded: loaded (/etc/systemd/system/yupei-wifi.service; enabled; preset: enabled)
+     Active: activating (start) since Mon 2026-04-13 19:47:40 UTC; 1min 20s ago
+        Job: 3465
+ Invocation: 9b1f972c0eaa450fa0091a0f7b593835
+   Main PID: 17401 (wifi-up)
+     Memory: 112K (peak: 1.7M)
+        CPU: 1.747s
+     CGroup: /system.slice/yupei-wifi.service
+             └─17401 /bin/sh /usr/lib/yupei/wifi-up
+
+Apr 13 19:48:42 yupei wifi-up[17864]: already loaded: qca_cld3_wcn7750
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

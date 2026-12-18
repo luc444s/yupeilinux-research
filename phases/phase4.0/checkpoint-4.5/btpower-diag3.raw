@@ -1,0 +1,103 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __DRIVER_DIR__
+__DRIVER_DIR__
+root@yupei:/# ls -la /sys/bus/platform/drivers/bt_power/
+total 0
+drwxr-xr-x   2 root root    0 Apr 13 19:44 .
+drwxr-xr-x 221 root root    0 Apr 13 19:38 ..
+--w-------   1 root root 4096 Apr 13 19:44 bind
+lrwxrwxrwx   1 root root    0 Apr 13 19:44 module -> ../../../../module/btpower
+--w-------   1 root root 4096 Apr 13 19:44 uevent
+--w-------   1 root root 4096 Apr 13 19:44 unbind
+root@yupei:/# echo __DEVICES__
+__DEVICES__
+root@yupei:/# ls -l /sys/bus/platform/devices/ | grep -iE 'bt|wcn' || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 17110040.qcom,wcn7750 -> ../../../devices/platform/soc/17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 soc:bt_swr_mclk_clk -> ../../../devices/platform/soc/soc:bt_swr_mclk_clk
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 soc:bt_swr_mclk_clk_2x -> ../../../devices/platform/soc/soc:bt_swr_mclk_clk_2x
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 soc:bt_tuna -> ../../../devices/platform/soc/soc:bt_tuna
+root@yupei:/# echo __BT_TUNA__
+__BT_TUNA__
+root@yupei:/# ls -l /sys/bus/platform/devices/bt_tuna 2>&1 || true
+ls: cannot access '/sys/bus/platform/devices/bt_tuna': No such file or directory
+root@yupei:/# ls -l /sys/bus/platform/devices/bt_tuna/driver 2>&1 || true
+ls: cannot access '/sys/bus/platform/devices/bt_tuna/driver': No such file or directory
+root@yupei:/# echo __DEFERRED__
+__DEFERRED__
+root@yupei:/# cat /sys/kernel/debug/devices_deferred 2>&1 || true
+3000000.remoteproc-adsp platform: wait for supplier /soc/qcom,smp2p-adsp/slave-kernel
+32300000.remoteproc-cdsp        platform: wait for supplier /soc/qcom,smp2p-cdsp/slave-kernel
+97000000.remoteproc-wpss        platform: wait for supplier /soc/qcom,smp2p-wpss/slave-kernel
+soc:gpio_key    platform: wait for supplier /soc/qcom,spmi@c42d000/qcom,pmxr2230@1/pinctrl@8800/key_vol_up/key_vol_up_default
+soc:bt_tuna     platform: wait for supplier /soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en
+root@yupei:/# echo __DT_STATUS__
+__DT_STATUS__
+root@yupei:/# < echo "$f: $(tr '\0' ' ' < "$f" 2>/dev/null)"; done
+/proc/device-tree/soc/bt_tuna/compatible: qcom,wcn7750-bt 
+bash: /proc/device-tree/soc/bt_tuna/status: No such file or directory
+/proc/device-tree/soc/bt_tuna/status: 
+/proc/device-tree/soc/bt_tuna/name: bt_tuna 
+root@yupei:/# echo __DT_PROPS__
+__DT_PROPS__
+root@yupei:/# ls /proc/device-tree/soc/bt_tuna | tr '\0' '\n'
+clock-names
+clocks
+compatible
+mpm_wake_set_gpios
+name
+nvmem-cell-names
+nvmem-cells
+phandle
+pinctrl-0
+pinctrl-1
+pinctrl-2
+pinctrl-names
+qcom,bt-fmd-clk-gpio
+qcom,bt-reset-gpio
+qcom,bt-sw-ctrl-gpio
+qcom,bt-vdd-aon-config
+qcom,bt-vdd-aon-supply
+qcom,bt-vdd-dig-config
+qcom,bt-vdd-dig-supply
+qcom,bt-vdd-io-config
+qcom,bt-vdd-io-supply
+qcom,bt-vdd-ipa-2p2-config
+qcom,bt-vdd-ipa-2p2-supply
+qcom,bt-vdd-rfa1-config
+qcom,bt-vdd-rfa1-supply
+qcom,bt-vdd-rfa2-config
+qcom,bt-vdd-rfa2-supply
+qcom,bt-vdd-rfacmn-config
+qcom,bt-vdd-rfacmn-supply
+qcom,wcn7750-bt
+qcom,wl-reset-gpio
+root@yupei:/# echo __DMESG_BT__
+__DMESG_BT__
+root@yupei:/# <|probe.*bt' | grep -v 'Protected symbol' | tail -80
+[   12.767496] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb1: sync_state() pending due to soc:bt_tuna
+[   12.767500] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb2: sync_state() pending due to soc:bt_tuna
+[   12.767504] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb3: sync_state() pending due to soc:bt_tuna
+[   12.767579] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpg1: sync_state() pending due to soc:bt_tuna
+[   12.767588] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldog3: sync_state() pending due to soc:bt_tuna
+[   34.489837] [   T7082] btpower: Unknown symbol rfkill_alloc (err -2)
+[   34.489853] [   T7082] btpower: Unknown symbol rfkill_init_sw_state (err -2)
+[   34.489862] [   T7082] btpower: Unknown symbol rfkill_register (err -2)
+[   34.489869] [   T7082] btpower: Unknown symbol rfkill_destroy (err -2)
+[   34.489879] [   T7082] btpower: Unknown symbol rfkill_unregister (err -2)
+[  150.471182] [  T11632] btpower: Unknown symbol rfkill_alloc (err -2)
+[  150.471198] [  T11632] btpower: Unknown symbol rfkill_init_sw_state (err -2)
+[  150.471209] [  T11632] btpower: Unknown symbol rfkill_register (err -2)
+[  150.471218] [  T11632] btpower: Unknown symbol rfkill_destroy (err -2)
+[  150.471230] [  T11632] btpower: Unknown symbol rfkill_unregister (err -2)
+root@yupei:/# echo __PLATFORM_DRV_BIND__
+__PLATFORM_DRV_BIND__
+root@yupei:/# <s/bus/platform/drivers/bt_power/unbind 2>&1 || true
+--w------- 1 root root 4096 Apr 13 19:44 /sys/bus/platform/drivers/bt_power/bind
+--w------- 1 root root 4096 Apr 13 19:44 /sys/bus/platform/drivers/bt_power/unbind
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -1,0 +1,178 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __BEFORE__
+__BEFORE__
+root@yupei:/# lsmod | grep -iE 'pinctrl|spmi' || true
+nvmem_qcom_spmi_sdam    16384  3
+spmi_pmic_arb          36864  1 msm_drm
+qcom_spmi_pmic         20480  0
+mi_power               45056  1 qcom_spmi_pmic
+qti_regmap_debugfs     24576  3 qcom_spmi_pmic,fsa4480_i2c,wcd_usbss_i2c
+pinctrl_sun           122880  0
+pinctrl_kera          110592  0
+pinctrl_tuna          110592  14
+pinctrl_msm            40960  63 pinctrl_sun,btpower,pinctrl_kera,icnss2,pinctrl_tuna,mi_power,msm_drm,sdhci_msm
+qcom_scm               98304  26 si_core_module,smcinvoke_dlkm,qrtr_gunyah,hdcp_qseecom_dlkm,qcom_iommu_util,mdt_loader,qcom_pdc,msm_kgsl,msm_hw_fence,qcom_q6v5_pas,qcom_dload_mode,eud,governor_msm_adreno_tz,gunyah_loader,phy_msm_m31_eusb2,secure_buffer,qcom_ice,qcom_wdt_core,memory_dump_v2,mi_power,msm_drm,mem_object,qcom_dma_heaps,pinctrl_msm,arm_smmu,phy_msm_snps_eusb2
+root@yupei:/# <vices/ | grep -iE 'pinctrl|spmi' | head -30 || true
+10b14000.qcom,spmi-debug
+c42d000.qcom,spmi
+c42d000.qcom,spmi:qcom,pm7550ba@7:bcl-soc
+c42d000.qcom,spmi:qcom,pm7550ba@7:bcl@4700
+c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00
+c42d000.qcom,spmi:qcom,pm7550ba@7:pinctrl@8800
+c42d000.qcom,spmi:qcom,pm7550ba@7:qcom,temp-alarm@a00
+c42d000.qcom,spmi:qcom,pm7550ba@7:qcom,vibrator@df00
+c42d000.qcom,spmi:qcom,pm7550ba@7:sdam@7000
+c42d000.qcom,spmi:qcom,pm7550ba@7:sdam@7100
+c42d000.qcom,spmi:qcom,pm7550ba@7:sdam@7200
+c42d000.qcom,spmi:qcom,pm7550ba@7:sdam@7300
+c42d000.qcom,spmi:qcom,pm8550ve@5:pinctrl@8800
+c42d000.qcom,spmi:qcom,pm8550ve@5:pm8550ve-f-temp-alarm@a00
+c42d000.qcom,spmi:qcom,pm8550ve@5:pmic-ecid@100
+c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800
+c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00
+c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100
+c42d000.qcom,spmi:qcom,pm8550vs@6:pinctrl@8800
+c42d000.qcom,spmi:qcom,pm8550vs@6:pm8550vs-g-temp-alarm@a00
+c42d000.qcom,spmi:qcom,pm8550vs@6:pmic-ecid@100
+c42d000.qcom,spmi:qcom,pmk8550@0:pinctrl@b800
+c42d000.qcom,spmi:qcom,pmk8550@0:pmic-ecid@100
+c42d000.qcom,spmi:qcom,pmk8550@0:pmk8550-pwm
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100
+c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7000
+c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7100
+c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7400
+c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7500
+root@yupei:/# echo __LOAD_PINCTRL__
+__LOAD_PINCTRL__
+root@yupei:/# /usr/local/sbin/yupei-modload.sh pinctrl-spmi-gpio
+loaded: pinctrl-spmi-gpio (/opt/yupei/mods/vendor_dlkm/pinctrl-spmi-gpio.ko)
+root@yupei:/# /usr/local/sbin/yupei-modload.sh pinctrl-spmi-mpp
+loaded: pinctrl-spmi-mpp (/opt/yupei/mods/vendor_dlkm/pinctrl-spmi-mpp.ko)
+root@yupei:/# sleep 2
+root@yupei:/# echo __AFTER__
+__AFTER__
+root@yupei:/# lsmod | grep -iE 'pinctrl|spmi|btpower|rfkill' || true
+pinctrl_spmi_mpp       28672  0
+pinctrl_spmi_gpio      36864  5
+btpower                69632  0
+rfkill                 36864  3 btpower,bluetooth
+cnss_utils             28672  1 btpower
+nvmem_qcom_spmi_sdam    16384  6
+spmi_pmic_arb          36864  1 msm_drm
+qcom_spmi_pmic         20480  0
+mi_power               45056  1 qcom_spmi_pmic
+qti_regmap_debugfs     24576  3 qcom_spmi_pmic,fsa4480_i2c,wcd_usbss_i2c
+qcom_aoss              24576  5 msm_qmp,btpower,msm_kgsl,qcom_q6v5,icnss2
+pinctrl_sun           122880  0
+pinctrl_kera          110592  0
+pinctrl_tuna          110592  14
+pinctrl_msm            40960  63 pinctrl_sun,btpower,pinctrl_kera,icnss2,pinctrl_tuna,mi_power,msm_drm,sdhci_msm
+qcom_scm               98304  26 si_core_module,smcinvoke_dlkm,qrtr_gunyah,hdcp_qseecom_dlkm,qcom_iommu_util,mdt_loader,qcom_pdc,msm_kgsl,msm_hw_fence,qcom_q6v5_pas,qcom_dload_mode,eud,governor_msm_adreno_tz,gunyah_loader,phy_msm_m31_eusb2,secure_buffer,qcom_ice,qcom_wdt_core,memory_dump_v2,mi_power,msm_drm,mem_object,qcom_dma_heaps,pinctrl_msm,arm_smmu,phy_msm_snps_eusb2
+root@yupei:/# ls -la /sys/class/rfkill
+total 0
+drwxr-xr-x  2 root root 0 Apr 13 19:44 .
+drwxr-xr-x 99 root root 0 Apr 13 19:43 ..
+lrwxrwxrwx  1 root root 0 Apr 13 19:44 rfkill0 -> ../../devices/platform/soc/soc:bt_tuna/rfkill/rfkill0
+root@yupei:/# <2>/dev/null) hard=$(cat $r/hard 2>/dev/null)"; done
+/sys/class/rfkill/rfkill0 name=bt_power type=bluetooth soft=1 hard=0
+root@yupei:/# ls -l /sys/bus/platform/devices/soc:bt_tuna/driver 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:44 /sys/bus/platform/devices/soc:bt_tuna/driver -> ../../../../bus/platform/drivers/bt_power
+root@yupei:/# cat /sys/kernel/debug/devices_deferred 2>&1 || true
+97000000.remoteproc-wpss        platform: wait for supplier /soc/qcom,smp2p-wpss/slave-kernel
+3000000.remoteproc-adsp platform: wait for supplier /soc/qcom,smp2p-adsp/slave-kernel
+32300000.remoteproc-cdsp        platform: wait for supplier /soc/qcom,smp2p-cdsp/slave-kernel
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+root@yupei:/# echo __DMESG__
+__DMESG__
+root@yupei:/# <pmi|rfkill' | grep -v 'Protected symbol' | tail -80
+[  180.283476] [  T13046] bluetooth: Unknown symbol rfkill_register (err -2)
+[  180.283484] [  T13046] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  180.283495] [  T13046] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  180.283506] [  T13046] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  190.530455] [  T13176] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  190.530473] [  T13176] bluetooth: Unknown symbol rfkill_register (err -2)
+[  190.530481] [  T13176] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  190.530493] [  T13176] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  190.530505] [  T13176] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  200.781685] [  T13298] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  200.781699] [  T13298] bluetooth: Unknown symbol rfkill_register (err -2)
+[  200.781708] [  T13298] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  200.781719] [  T13298] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  200.781730] [  T13298] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  211.031855] [  T13420] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  211.031866] [  T13420] bluetooth: Unknown symbol rfkill_register (err -2)
+[  211.031874] [  T13420] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  211.031885] [  T13420] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  211.031896] [  T13420] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  221.279381] [  T13542] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  221.279398] [  T13542] bluetooth: Unknown symbol rfkill_register (err -2)
+[  221.279407] [  T13542] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  221.279418] [  T13542] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  221.279429] [  T13542] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  231.531353] [  T13664] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  231.531369] [  T13664] bluetooth: Unknown symbol rfkill_register (err -2)
+[  231.531377] [  T13664] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  231.531389] [  T13664] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  231.531399] [  T13664] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  241.781149] [  T13786] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  241.781159] [  T13786] bluetooth: Unknown symbol rfkill_register (err -2)
+[  241.781166] [  T13786] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  241.781177] [  T13786] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  241.781189] [  T13786] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  252.028967] [  T13908] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  252.028978] [  T13908] bluetooth: Unknown symbol rfkill_register (err -2)
+[  252.028986] [  T13908] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  252.028997] [  T13908] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  252.029008] [  T13908] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  262.281344] [  T14030] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  262.281363] [  T14030] bluetooth: Unknown symbol rfkill_register (err -2)
+[  262.281372] [  T14030] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  262.281383] [  T14030] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  262.281394] [  T14030] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  272.529653] [  T14152] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  272.529664] [  T14152] bluetooth: Unknown symbol rfkill_register (err -2)
+[  272.529671] [  T14152] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  272.529682] [  T14152] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  272.529693] [  T14152] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  282.780008] [  T14274] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  282.780020] [  T14274] bluetooth: Unknown symbol rfkill_register (err -2)
+[  282.780028] [  T14274] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  282.780038] [  T14274] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  282.780049] [  T14274] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  293.031738] [  T14396] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  293.031751] [  T14396] bluetooth: Unknown symbol rfkill_register (err -2)
+[  293.031760] [  T14396] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  293.031771] [  T14396] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  293.031782] [  T14396] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  303.278073] [  T14518] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  303.278085] [  T14518] bluetooth: Unknown symbol rfkill_register (err -2)
+[  303.278094] [  T14518] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  303.278104] [  T14518] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  303.278115] [  T14518] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  313.531022] [  T14640] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  313.531116] [  T14640] bluetooth: Unknown symbol rfkill_register (err -2)
+[  313.531125] [  T14640] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  313.531138] [  T14640] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  313.531151] [  T14640] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  431.325476] [   T2342] bt_power_probe: Get FMD nvmem-cells
+[  431.325503] [   T2342] bt_power_probe: Got fmd_set nvmem-cells
+[  431.325517] [   T2342] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[  431.325530] [   T2342] bt_power_probe: Got fmd_cnt2_stop nvmem-cells
+[  431.325531] [   T2342] bt_power_probe: FMD nvmem-cells read completed
+[  431.325533] [   T2342] bt_power_probe: is_ganges_dt = 0
+[  431.325869] [   T2342] tuna-pinctrl f000000.pinctrl: pin GPIO_80 already requested by 17110040.qcom,wcn7750; cannot claim for soc:bt_tuna
+[  431.325872] [   T2342] tuna-pinctrl f000000.pinctrl: pin-80 (soc:bt_tuna) status -22
+[  431.325878] [   T2342] bt_power soc:bt_tuna: Error applying setting, reverse things back
+[  431.325895] [   T2342]  bt_power_probe:send platform data of btpower
+[  431.325991] [   T2342] btpower_aop_mbox_init: failed to get qmp
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

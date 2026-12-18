@@ -1,0 +1,65 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# pkill -9 btattach 2>/dev/null || true
+root@yupei:/# pkill -9 btmgmt 2>/dev/null || true
+root@yupei:/# echo __DYN_DEBUG__
+__DYN_DEBUG__
+root@yupei:/# ls -l /sys/kernel/debug/dynamic_debug/control 2>&1 || true
+-rw-r--r-- 1 root root 0 Jan  1  1970 /sys/kernel/debug/dynamic_debug/control
+root@yupei:/# if [ -w /sys/kernel/debug/dynamic_debug/control ]; then
+> <sys/kernel/debug/dynamic_debug/control 2>&1 || true
+> <sys/kernel/debug/dynamic_debug/control 2>&1 || true
+>   echo enabled_dyndbg
+> fi
+enabled_dyndbg
+root@yupei:/# echo N > /sys/module/btqca/parameters/nosleep
+root@yupei:/# echo 00:00:00:00:00:00 > /sys/module/btqca/parameters/bdaddr
+root@yupei:/# echo wcn7850 > /sys/module/hci_uart/parameters/qca_soc
+root@yupei:/# echo N > /sys/module/hci_uart/parameters/qca_ibs
+root@yupei:/# echo N > /sys/module/hci_uart/parameters/qca_memdump
+root@yupei:/# echo __POWER__
+__POWER__
+root@yupei:/# <uetooth; sleep 3; rfkill unblock bluetooth; sleep 1
+root@yupei:/# DMSG_MARK=$(dmesg | wc -l)
+root@yupei:/# echo __ATTACH__
+__ATTACH__
+root@yupei:/# <ev/ttyHS0 -P qca -S 3000000 >/tmp/btdbg.log 2>&1 &)
+root@yupei:/# sleep 8
+root@yupei:/# cat /tmp/btdbg.log 2>/dev/null || true
+root@yupei:/# echo __DMESG_NEW__
+__DMESG_NEW__
+root@yupei:/# dmesg | tail -n +$((DMSG_MARK+1)) | tail -220
+[  488.320194] [  T12454] Bluetooth: hci0: setting up wcn7850
+[  488.324204] [  T12454] Bluetooth: hci0: QCA Product ID   :0x00000020
+[  488.324207] [  T12454] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[  488.324208] [  T12454] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[  488.324208] [  T12454] Bluetooth: hci0: QCA Patch Version:0x00007304
+[  488.340319] [  T12454] Bluetooth: hci0: QCA controller version 0x21000100
+[  488.340323] [  T12454] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[  488.341141] [  T12552] Bluetooth: hci0: unexpected event for opcode 0xfc48
+[  488.843441] [  T12454] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[  490.911984] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  490.911996] [  T12454] Bluetooth: hci0: QCA Failed to send TLV segment (-110)
+[  490.912004] [  T12454] Bluetooth: hci0: QCA Failed to download NVM (-110)
+[  490.912006] [  T12454] Bluetooth: hci0: Retry BT power ON:0
+[  491.999161] [     T94] PowerDet:start 
+[  491.999165] [     T94] PowerDet:active wake lock: a600000.ssusb, active_since: 489366 ms , active_count: 1
+[  491.999233] [     T94] PowerDet:dump_top5_task:2026-04-13 19:45:43.600250(android time)
+[  491.999236] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  491.999237] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  491.999239] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[  491.999240] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u16:1, pid:11, pcomm:kworker/u16:1, ppid:11
+[  491.999242] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:2, pid:12454, pcomm:kworker/u17:2, ppid:12454
+[  492.927987] [  T12552] Bluetooth: hci0: command 0xfc00 tx timeout
+[  492.928001] [  T12454] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  492.928003] [  T12454] Bluetooth: hci0: Retry BT power ON:1
+[  494.559955] [   T2305] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  494.943975] [  T12552] Bluetooth: hci0: command 0xfc00 tx timeout
+[  494.943988] [  T12454] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  494.943991] [  T12454] Bluetooth: hci0: Retry BT power ON:2
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

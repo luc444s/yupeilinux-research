@@ -1,0 +1,45 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __VENDOR_LINK__
+__VENDOR_LINK__
+root@yupei:/# <lock/by-name/modem_b /dev/block/by-name/bluetooth_b
+ls: cannot access '/dev/block/by-name/vendor_b': No such file or directory
+lrwxrwxrwx 1 root root 10 Sep  9  1970 /dev/block/by-name/bluetooth_b -> /dev/sde40
+lrwxrwxrwx 1 root root 10 Sep  9  1970 /dev/block/by-name/modem_b -> /dev/sde39
+root@yupei:/# ls -l /dev/sde39 /dev/sde45 /dev/sde40 /dev/sdf7 2>&1 || true
+brw-rw---- 1 root disk 259, 42 Apr 13 19:38 /dev/sde39
+brw-rw---- 1 root disk 259, 43 Apr 13 19:38 /dev/sde40
+brw-rw---- 1 root disk 259, 48 Apr 13 19:38 /dev/sde45
+brw-rw---- 1 root disk   8, 87 Apr 13 19:38 /dev/sdf7
+root@yupei:/# echo __LOAD_SERIAL__
+__LOAD_SERIAL__
+root@yupei:/# /usr/local/sbin/yupei-modload.sh msm_geni_serial
+loaded: msm_geni_serial (/opt/yupei/mods/vendor_dlkm/msm_geni_serial.ko)
+root@yupei:/# sleep 1
+root@yupei:/# ls -l /sys/class/tty | grep -E 'ttyHS|ttyMSM' || true
+lrwxrwxrwx 1 root root 0 Apr 13 20:09 ttyHS0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 ttyMSM0 -> ../../devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a9c000.qcom,qup_uart/tty/ttyMSM0
+root@yupei:/# cat /sys/class/tty/ttyHS0/dev 2>/dev/null || true
+486:0
+root@yupei:/# echo __RFKILL_SYSFS__
+__RFKILL_SYSFS__
+root@yupei:/# <ill*' -o -iname '*bt_power*' 2>/dev/null | head -40
+root@yupei:/# echo __WIFI_GPIO__
+__WIFI_GPIO__
+root@yupei:/# </opt/yupei/mods/vendor_dlkm/modules.load | head -30
+85:msm_geni_serial.ko
+91:xiaomi_wifi_gpio.ko
+296:qca_cld3_wcn7750.ko
+298:icnss2.ko
+300:wlan_firmware_service.ko
+406:btpower.ko
+413:qca_cld3_wcn7750.ko
+415:icnss2.ko
+417:wlan_firmware_service.ko
+513:btpower.ko
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -1,0 +1,12 @@
+[Unit]
+Description=Bring up the WCN7750 Bluetooth controller (UART attach)
+After=yupei-firmware.service yupei-vendor-modules.service yupei-wifi.service
+Requires=yupei-firmware.service yupei-vendor-modules.service
+
+[Service]
+ExecStart=/usr/lib/yupei/bluetooth-up
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

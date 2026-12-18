@@ -1,0 +1,233 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __PROC__
+__PROC__
+root@yupei:/# <an|wifi-up|sh -c' | grep -v grep | head -20 || true
+root       11805       2  0 19:39 ?        00:00:00 [wlan_logging_thread]
+root@yupei:/# <)"; cat /proc/$p/stack 2>/dev/null | head -20; done
+root@yupei:/# echo __FILES__
+__FILES__
+root@yupei:/# </wcn7750/ /vendor/etc/wifi/wcn7750/ 2>&1 | head -40
+/lib/firmware/wlan/qca_cld/wcn7750/:
+total 0
+drwxr-xr-x 2 root root  80 Sep  9  1970 .
+drwxr-xr-x 7 root root 140 Sep  9  1970 ..
+lrwxrwxrwx 1 root root  43 Sep  9  1970 WCNSS_qcom_cfg.ini -> /vendor/etc/wifi/wcn7750/WCNSS_qcom_cfg.ini
+lrwxrwxrwx 1 root root  37 Sep  9  1970 wlan_mac.bin -> /mnt/vendor/persist/wlan/wlan_mac.bin
+
+/vendor/etc/wifi/wcn7750/:
+total 8
+drwxrwxr-x 2 root root   60 Sep  9  1970 .
+drwxrwxr-x 7 root root  220 Sep  9  1970 ..
+-rw-r--r-- 1 root root 8129 Dec 18  2026 WCNSS_qcom_cfg.ini
+root@yupei:/# ls -l /mnt/vendor/persist/wlan/ 2>&1 || true
+total 8
+-rw-rw-rw-. 1 root root 19 Jan 26 23:35 wlan_mac.bin
+root@yupei:/# echo __DMESG_LAST__
+__DMESG_LAST__
+root@yupei:/# dmesg | tail -100
+[  217.129358] [   T2358] icnss2: Fail to get thermal zone. ret: -19
+[  217.129711] [   T2358] icnss2_qmi: Sending Mode request, state: 0x10020487, mode: 0
+[  218.079957] [   T2305] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  218.109263] [   T2358] wlan_pld:pld_is_ipa_offload_disabled:2839:: Not supported on type 6
+[  218.109281] [   T2358] [kworke][0x1030dc743][19:41:09.710299] wcn7750: [2358:E:QDF] __cds_get_context: Module ID 53 context is Null (via wlan_mlme_set_epcs_capability)
+[  218.109301] [   T2358] [kworke][0x1030dc8c1][19:41:09.710319] wcn7750: [2358:E:POLICY_MGR] policy_mgr_init_cfg: max_conc_cxns 4 non-nan
+[  218.109368] [   T2358] [kworke][0x1030dcdc7][19:41:09.710386] wcn7750: [2358:E:QDF] __cds_get_context: Module ID 66 context is Null (via hdd_update_ol_config)
+[  218.109785] [   T2358] [kworke][0x1030ded0e][19:41:09.710803] wcn7750: [2358:E:QDF] __cds_get_context: Module ID 66 context is Null (via cds_open)
+[  218.109999] [   T2358] [kworke][0x1030dfd10][19:41:09.711017] wcn7750: [2358:I:WMA] wma_open: WMA --> wmi_unified_attach - success
+[  218.115432] [   T2358] [kworke][0x1030f9486][19:41:09.716449] wcn7750: [2358:E:QDF] htc_wait_target: Target Ready! TX resource : 1 size:2176, MaxMsgsPerHTCBundle = 1
+[  218.115437] [   T2358] [kworke][0x1030f94ea][19:41:09.716455] wcn7750: [2358:E:QDF] htc_setup_target_buffer_assignments: SVS Index : 1 TX : 0x100 : alloc:1
+[  218.115882] [   T2358] icnss2: CNSS and direct link share IOMMU group
+[  218.118837] [   T2358] [kworke][0x1031093f0][19:41:09.719855] wcn7750: [2358:I:scan] scm_channel_list_db_init: min_freq 5935 max_freq 7115
+[  218.125241] [     T11] [kworke][0x10312743e][19:41:09.726259] wcn7750: [11:I:WMA] wma_rx_service_ready_event: Firmware build version : 10077fff
+[  218.125246] [     T11] [kworke][0x103127498][19:41:09.726264] wcn7750: [11:I:WMA] wma_rx_service_ready_event: Board version: 8 0 0 0 1
+[  218.125580] [     T11] [kworke][0x103128da5][19:41:09.726598] wcn7750: [11:E:WMA] wma_update_supported_bands: wrong supported band
+[  218.125614] [     T11] [kworke][0x103129030][19:41:09.726632] wcn7750: [11:I:WMI] extract_hw_bdf_status: FW and BDF ver check skipped
+[  218.125616] [     T11] [kworke][0x103129066][19:41:09.726634] wcn7750: [11:E:TIF] get_sar_flag: failed to parse sar flag
+[  218.125659] [     T11] [kworke][0x103129397][19:41:09.726677] wcn7750: [11:I:TIF] init_deinit_populate_aux_dev_cap_ext2: num_aux_dev_caps = 2
+[  218.125661] [     T11] [kworke][0x1031293be][19:41:09.726679] wcn7750: [11:I:WMI] extract_aux_dev_cap_service_ready_ext2_tlv: idx 0 aux_index 0, hw_mode_id 0, supported_modes_bitmap 0x0, listen_pdev_id_map 0x0, emlsr_pdev_id_map 0x0
+[  218.125663] [     T11] [kworke][0x1031293db][19:41:09.726680] wcn7750: [11:I:WMI] extract_aux_dev_cap_service_ready_ext2_tlv: idx 1 aux_index 0, hw_mode_id 9, supported_modes_bitmap 0x4, listen_pdev_id_map 0x0, emlsr_pdev_id_map 0x1
+[  218.264088] [     T11] [kworke][0x1033b21ba][19:41:09.865105] wcn7750: [11:I:WMI] ready_extract_init_status_tlv: ready_extract_init_status_tlv:0
+[  218.264304] [     T11] [kworke][0x1033b31f3][19:41:09.865322] wcn7750: [11:E:REGULATORY] reg_set_keep_6ghz_sta_cli_connection: pdev reg component is NULL
+[  218.264369] [     T11] [kworke][0x1033b36d2][19:41:09.865387] wcn7750: [11:E:OBJMGR] wlan_objmgr_pdev_try_get_ref: [Ref id: 22] pdev [0] is not in Created(st:0)
+[  218.264371] [     T11] [kworke][0x1033b3705][19:41:09.865389] wcn7750: [11:E:REGULATORY] reg_send_scheduler_msg_nb: error taking pdev ref cnt
+[  218.264377] [     T11] [kworke][0x1033b376e][19:41:09.865395] wcn7750: [11:I:dfs] WLAN_DEBUG_DFS_ALWAYS : wlan_dfs_pdev_obj_create_notification: dfs_bangradar_320_support 0
+[  218.264379] [     T11] [kworke][0x1033b3793][19:41:09.865397] wcn7750: [11:I:dfs] WLAN_DEBUG_DFS_ALWAYS : dfs_set_nol_subchannel_marking: NOL subchannel marking is disabled 
+[  218.264383] [     T11] [kworke][0x1033b37e3][19:41:09.865401] wcn7750: [11:I:SPECTRAL] null_get_capability: SPECTRAL : get_capability not registered
+
+[  218.264384] [     T11] [kworke][0x1033b37fd][19:41:09.865402] wcn7750: [11:I:SPECTRAL] target_if_pdev_spectral_init: HAL_CAP_PHYDIAG : Capable
+[  218.264386] [     T11] [kworke][0x1033b3815][19:41:09.865403] wcn7750: [11:I:SPECTRAL] null_get_capability: SPECTRAL : get_capability not registered
+
+[  218.264387] [     T11] [kworke][0x1033b382d][19:41:09.865405] wcn7750: [11:I:SPECTRAL] target_if_pdev_spectral_init: HAL_CAP_RADAR   : Capable
+[  218.264388] [     T11] [kworke][0x1033b3842][19:41:09.865406] wcn7750: [11:I:SPECTRAL] null_get_capability: SPECTRAL : get_capability not registered
+
+[  218.264389] [     T11] [kworke][0x1033b3858][19:41:09.865407] wcn7750: [11:I:SPECTRAL] target_if_pdev_spectral_init: HAL_CAP_SPECTRAL_SCAN : Capable
+[  218.264390] [     T11] [kworke][0x1033b3872][19:41:09.865408] wcn7750: [11:I:SPECTRAL] null_get_tsf64: SPECTRAL : get_tsf64 not registered
+
+[  218.264397] [     T11] [kworke][0x1033b38ed][19:41:09.865415] wcn7750: [11:I:GREEN_AP] wlan_green_ap_pdev_obj_create_notification: Green AP creation successful, green ap ctx: 000000007cf1c9f8, pdev: 000000009a961775
+[  218.264404] [     T11] [kworke][0x1033b3972][19:41:09.865422] wcn7750: [11:I:CFR] wlan_cfr_is_ini_disabled: cfr is disabled for pdev[0]
+[  218.264430] [     T11] [kworke][0x1033b3b70][19:41:09.865448] wcn7750: [11:E:CFR] wlan_cfr_pdev_open: cfr is disabled
+[  218.264443] [     T11] [kworke][0x1033b3c64][19:41:09.865461] wcn7750: [11:I:REGULATORY] reg_set_band: same band 7
+[  218.264445] [     T11] [kworke][0x1033b3c84][19:41:09.865463] wcn7750: [11:E:HDD] __wlan_hdd_validate_mac_address: MAC is all zero (via hdd_update_tgt_cfg)
+[  218.264447] [     T11] [kworke][0x1033b3cb7][19:41:09.865465] wcn7750: [11:I:HDD] hdd_intersect_igmp_offload_setting: fw cap to handle igmp 1 igmp_offload_enable ini 0
+[  218.264494] [     T11] [kworke][0x1033b4033][19:41:09.865512] wcn7750: [11:I:GREEN_AP] target_if_green_ap_register_egap_event_handler: Set the Enhance Green AP event handler
+[  218.265080] [   T2358] [kworke][0x1033b6c17][19:41:09.866097] wcn7750: [2358:I:WMA] wma_wait_for_ready_event: FW ready event received
+[  218.265222] [   T2358] [kworke][0x1033b74a7][19:41:09.866211] wcn7750: [2358:E:HDD] hdd_sysfs_create_max_chipset_log_size_interface: max_chipset_log_size feature is disabled/no supp
+[  218.265360] [   T2358] [kworke][0x1033b811d][19:41:09.866377] wcn7750: [2358:I:SYS] Creating periodic timer for OLBC UPDATE CACHE TIMEOUT
+
+[  218.265544] [   T2358] [kworke][0x1033b8eee][19:41:09.866561] wcn7750: [2358:I:DIRECT_BUF_RX] target_if_direct_buf_rx_register_events: DBR Handler Context 1
+[  218.265837] [   T2358] [kworke][0x1033ba4ee][19:41:09.866855] wcn7750: [2358:E:WMI] send_action_oui_cmd_tlv: Invalid action id
+[  218.265846] [   T2358] [kworke][0x1033ba55e][19:41:09.866861] wcn7750: [2358:E:action_oui] action_oui_send_config: Failed to send: 14
+[  218.265850] [   T2358] [kworke][0x1033ba5e3][19:41:09.866868] wcn7750: [2358:E:WMI] send_action_oui_cmd_tlv: Invalid action id
+[  218.265853] [   T2358] [kworke][0x1033ba624][19:41:09.866871] wcn7750: [2358:E:action_oui] action_oui_send_config: Failed to send: 15
+[  218.287169] [   T2358] cnss_utils: WLAN MAC address is not set, type 0
+[  218.289950] [   T2358] [kworke][0x10342b571][19:41:09.890968] wcn7750: [2358:I:HDD] hdd_initialize_mac_address: using MAC address from wlan_mac.bin
+[  218.298095] [   T2358] icnss2: Failed to get cooling device node
+[  218.311368] [  T11825] [Networ][0x10348fbc3][19:41:09.912386] wcn7750: [11825:E:MLO_MGR] mlo_mgr_ml_peer_exist_on_diff_ml_ctx: MLD ID 0 exists with mac a4:c3:be:**:**:a5
+[  218.311751] [  T11825] [Networ][0x103491882][19:41:09.912769] wcn7750: [11825:E:HDD] wlan_hdd_update_dbs_scan_and_fw_mode_config: DBS is not supported by HW
+[  218.311790] [  T11825] [Networ][0x103491b62][19:41:09.912808] wcn7750: [11825:E:HDD] hdd_sysfs_bmiss_create: could not create bmiss sysfs file
+[  218.312860] [  T12437] [schedu][0x103496ba3][19:41:09.913878] wcn7750: [12437:E:DP] dp_tx_flow_pool_unmap_handler: flow pool id: 0 is inactive, ignore unmap
+[  218.410861] [  T11825] [Networ][0x1036621b0][19:41:10.011878] wcn7750: [11825:I:HDD] vdev 0 destroyed successfully
+[  218.411222] [  T11825] [Networ][0x103663cc7][19:41:10.012239] wcn7750: [11825:E:HDD] wlan_hdd_is_mlo_connection: invalid vdev
+[  218.411279] [  T12437] [schedu][0x10366411a][19:41:10.012297] wcn7750: [12437:E:WMA] Peer a4:c3:be:**:**:a5 not found
+[  218.411293] [  T12437] [schedu][0x1036641b9][19:41:10.012305] wcn7750: [12437:E:DP] dp_tx_flow_pool_unmap_handler: flow pool id: 1 is inactive, ignore unmap
+[  218.430290] [  T11825] [Networ][0x1036bd2d9][19:41:10.031307] wcn7750: [11825:I:HDD] vdev 1 destroyed successfully
+[  218.430500] [  T11825] [Networ][0x1036be2a1][19:41:10.031517] wcn7750: [11825:E:DP] dp_get_vdev_priv_obj: vdev is null
+[  218.431452] [  T11825] [Networ][0x1036c2a14][19:41:10.032470] wcn7750: [11825:E:MLO_MGR] mlo_mgr_ml_peer_exist_on_diff_ml_ctx: MLD ID 0 exists with mac 4e:3a:e6:**:**:ce
+[  218.431715] [  T11825] [Networ][0x1036c3dca][19:41:10.032733] wcn7750: [11825:E:HDD] wlan_hdd_update_dbs_scan_and_fw_mode_config: DBS is not supported by HW
+[  218.431737] [  T11825] [Networ][0x1036c3f69][19:41:10.032755] wcn7750: [11825:E:HDD] hdd_sysfs_bmiss_create: could not create bmiss sysfs file
+[  218.435307] [      T1] systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+[  218.438534] [   T7027] [wpa_su][0x1036e3d38][19:41:10.039552] wcn7750: [7027:E:HDD] hdd_config_power: power attr and opm attr is null
+[  218.438540] [   T7027] [wpa_su][0x1036e3db2][19:41:10.039558] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[  218.438543] [   T7027] [wpa_su][0x1036e3de2][19:41:10.039561] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+[  218.438546] [   T7027] [wpa_su][0x1036e3e14][19:41:10.039563] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[  218.438548] [   T7027] [wpa_su][0x1036e3e3d][19:41:10.039566] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+[  218.449206] [      T1] systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+[  218.517929] [  T12437] [schedu][0x103857e9c][19:41:10.118931] wcn7750: [12437:I:OSIF] scan start scan id 40961
+[  221.919170] [     T94] PowerDet:start 
+[  221.919184] [     T94] PowerDet:active wake lock: a600000.ssusb, active_since: 219286 ms , active_count: 1
+[  222.181093] [  T12437] [schedu][0x107b6b11d][19:41:13.782111] wcn7750: [12437:I:OSIF] vdev 0, scan id 40961 type COMPLETED(1) reason COMPLETED(1) scan found 39 bss
+[  222.411471] [  T12437] [schedu][0x107fa2f7d][19:41:14.012489] wcn7750: [12437:I:OSIF] scan start scan id 40962
+[  225.581243] [  T12437] [schedu][0x10b9ad460][19:41:17.182261] wcn7750: [12437:I:OSIF] vdev 0, scan id 40962 type COMPLETED(1) reason COMPLETED(1) scan found 38 bss
+[  227.005909] [   T2282] [kworke][0x10d3c3651][19:41:18.606927] wcn7750: [2282:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  227.022952] [  T12437] [schedu][0x10d413494][19:41:18.623970] wcn7750: [12437:I:OSIF] scan start scan id 40963
+[  228.463939] [      T1] systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[  230.189305] [  T12437] [schedu][0x110e0d8fe][19:41:21.790322] wcn7750: [12437:I:OSIF] vdev 0, scan id 40963 type COMPLETED(1) reason COMPLETED(1) scan found 34 bss
+[  231.903163] [     T94] PowerDet:start 
+[  231.903168] [     T94] PowerDet:active wake lock: a600000.ssusb, active_since: 229270 ms , active_count: 1
+[  231.903304] [     T94] PowerDet:dump_top5_task:2026-04-13 19:41:23.504322(android time)
+[  231.903307] [     T94] PowerDet:Cpu usage:0% user + 1% kernel, comm:kworker/u17:2, pid:12454, pcomm:kworker/u17:2, ppid:12454
+[  231.903309] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  231.903311] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:11958, pcomm:gnome-shell, ppid:11958
+[  231.903313] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  231.903314] [     T94] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u16:6, pid:2358, pcomm:kworker/u16:6, ppid:2358
+[  234.008102] [   T2282] [kworke][0x1153fa2cc][19:41:25.609120] wcn7750: [2282:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  234.029438] [  T12437] [schedu][0x11545e306][19:41:25.630456] wcn7750: [12437:I:OSIF] scan start scan id 40964
+[  237.163473] [  T12437] [schedu][0x118dc0f9d][19:41:28.764491] wcn7750: [12437:I:OSIF] vdev 0, scan id 40964 type COMPLETED(1) reason COMPLETED(1) scan found 39 bss
+[  241.887163] [     T94] PowerDet:start 
+[  241.887168] [     T94] PowerDet:active wake lock: a600000.ssusb, active_since: 239254 ms , active_count: 1
+root@yupei:/# echo __QCA__
+__QCA__
+root@yupei:/# <|cfg|ini|firmware|dms)|DMS|wlan0|wiphy' | tail -160
+[   35.040772] [   T7922] icnss2 17110040.qcom,wcn7750: Adding to iommu group 6
+[   35.041229] [   T7922] icnss2: Recursive recovery allowed for WLAN
+[   35.041232] [   T7922] icnss2: Failed to get cpumask for wlan txrx interrupts
+[   35.041233] [   T7922] cnss_prealloc: assign cnss pool for device id 0x7750
+[   35.041265] [   T7922] cnss_prealloc: created mempool cnss-pool-8k of min size 16 * 8192
+[   35.041288] [   T7922] cnss_prealloc: created mempool cnss-pool-16k of min size 16 * 16384
+[   35.041325] [   T7922] cnss_prealloc: created mempool cnss-pool-32k of min size 22 * 32768
+[   35.041421] [   T7922] cnss_prealloc: created mempool cnss-pool-64k of min size 38 * 65536
+[   35.041471] [   T7922] cnss_prealloc: created mempool cnss-pool-128k of min size 10 * 131072
+[   35.041497] [   T7922] cnss_prealloc: created mempool cnss-pool-256k of min size 2 * 262144
+[   35.041895] [   T7922] icnss2: child node set for DDR type 8
+[   35.042093] [   T7922] icnss2: Platform driver probed successfully
+[   35.044735] [   T7922] icnss2_direct_link soc:qcom,icnss-direct-link: Adding to iommu group 6
+[   35.044780] [   T7922] icnss2: icnss direct link device probed!
+[   35.044955] [   T7922] icnss2: Direct link driver register status:0
+[   38.383912] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   38.394195] [   T2305] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[   38.394198] [   T2305] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[   38.504397] [   T2305] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[   38.504402] [   T2305] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[   99.484533] [  T11803] qca_cld3_wcn7750: Loading driver v5.2.1.119O
+[   99.486474] [  T11803] wlan_hdd_state wlan major(482) initialized
+[  119.776056] [      T1] systemd[1]: Failed to start yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[  126.077105] [  T12166] icnss2: WPSS-Notify: event BEFORE_SHUTDOWN(2)
+[  126.077111] [  T12166] icnss2: WPSS went down, state: 0x10200080, crashed: 0
+[  126.077113] [  T12166] icnss2_qmi: Sending FW shutdown request, state: 0x10200080
+[  126.077124] [  T12166] icnss2_qmi: Fail to send Shutdown req -107
+[  126.077127] [  T12166] icnss2: Fail to send FW shutdown Indication -107
+[  126.077162] [  T12166] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202080
+[  126.596712] [  T12166] icnss2: WPSS-Notify: event AFTER_SHUTDOWN(3)
+[  126.596714] [  T12166] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202080
+[  128.603079] [     T72] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[  128.603080] [     T72] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202080
+[  128.708149] [     T72] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[  128.708152] [     T72] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202080
+[  205.582001] [     T11] icnss2_qmi: QMI Server Connected: state: 0x10200480
+[  205.582903] [     T11] icnss2: Fail to get thermal zone. ret: -19
+[  205.592124] [  T12368] icnss2: WPSS-Notify: event BEFORE_SHUTDOWN(2)
+[  205.592133] [  T12368] icnss2: WPSS went down, state: 0x10200483, crashed: 0
+[  205.592135] [  T12368] icnss2_qmi: Sending FW shutdown request, state: 0x10200483
+[  205.706686] [     T11] icnss2_qmi: Device memory info[0]: start = 0x111000, size = 0x5000
+[  205.706690] [     T11] icnss2_qmi: Device memory info[1]: start = 0x0, size = 0x0
+[  205.706691] [     T11] icnss2_qmi: Device memory info[2]: start = 0x0, size = 0x0
+[  205.706692] [     T11] icnss2_qmi: Device memory info[3]: start = 0x0, size = 0x0
+[  205.707569] [     T11] icnss2_qmi: serial id  0x0 0xf31b3f58
+[  205.709641] [     T11] icnss2_qmi: P82 REGDB: hw_project_adc=13177, is_donghai(Q82)=0
+[  205.712793] [     T11] icnss2_qmi: P82: hw_project_adc=13177, is_donghai(Q82)=0
+[  205.719039] [  T12368] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202683
+[  205.721038] [     T11] icnss2: WLAN FW Service Disconnected: 0x10302683
+[  205.721042] [     T11] icnss2_qmi: QMI Service Disconnected: 0x10302683
+[  205.724905] [  T12368] icnss2: WPSS-Notify: event AFTER_SHUTDOWN(3)
+[  205.724907] [  T12368] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202682
+[  207.729102] [   T2282] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[  207.729103] [   T2282] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202682
+[  207.833826] [   T2282] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[  207.833829] [   T2282] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202682
+[  207.836896] [   T2358] icnss2_qmi: QMI Server Connected: state: 0x10200682
+[  207.837033] [   T2358] icnss2: Fail to get thermal zone. ret: -19
+[  207.960903] [   T2358] icnss2_qmi: Device memory info[0]: start = 0x111000, size = 0x5000
+[  207.960910] [   T2358] icnss2_qmi: Device memory info[1]: start = 0x0, size = 0x0
+[  207.960911] [   T2358] icnss2_qmi: Device memory info[2]: start = 0x0, size = 0x0
+[  207.960912] [   T2358] icnss2_qmi: Device memory info[3]: start = 0x0, size = 0x0
+[  207.961120] [   T2358] icnss2_qmi: serial id  0x0 0xf31b3f58
+[  207.961247] [   T2358] icnss2_qmi: P82 REGDB: hw_project_adc=13177, is_donghai(Q82)=0
+[  207.962196] [   T2358] icnss2_qmi: P82: hw_project_adc=13177, is_donghai(Q82)=0
+[  207.968720] [   T2358] icnss2: WLAN FW Initialization done: 0x10200683
+[  207.968721] [   T2358] icnss2_qmi: Sending Mode request, state: 0x10200683, mode: 7
+[  217.116021] [   T2358] icnss2: WLAN FW is ready: 0x10000687
+[  217.116079] [   T2358] icnss2: Dump collection is not enabled
+[  217.129341] [   T2358] icnss2_qmi: DMS QMI connection not established
+[  217.129358] [   T2358] icnss2: Fail to get thermal zone. ret: -19
+[  217.129711] [   T2358] icnss2_qmi: Sending Mode request, state: 0x10020487, mode: 0
+[  218.109368] [   T2358] [kworke][0x1030dcdc7][19:41:09.710386] wcn7750: [2358:E:QDF] __cds_get_context: Module ID 66 context is Null (via hdd_update_ol_config)
+[  218.115882] [   T2358] icnss2: CNSS and direct link share IOMMU group
+[  218.264404] [     T11] [kworke][0x1033b3972][19:41:09.865422] wcn7750: [11:I:CFR] wlan_cfr_is_ini_disabled: cfr is disabled for pdev[0]
+[  218.264445] [     T11] [kworke][0x1033b3c84][19:41:09.865463] wcn7750: [11:E:HDD] __wlan_hdd_validate_mac_address: MAC is all zero (via hdd_update_tgt_cfg)
+[  218.264447] [     T11] [kworke][0x1033b3cb7][19:41:09.865465] wcn7750: [11:I:HDD] hdd_intersect_igmp_offload_setting: fw cap to handle igmp 1 igmp_offload_enable ini 0
+[  218.265222] [   T2358] [kworke][0x1033b74a7][19:41:09.866211] wcn7750: [2358:E:HDD] hdd_sysfs_create_max_chipset_log_size_interface: max_chipset_log_size feature is disabled/no supp
+[  218.287169] [   T2358] cnss_utils: WLAN MAC address is not set, type 0
+[  218.289950] [   T2358] [kworke][0x10342b571][19:41:09.890968] wcn7750: [2358:I:HDD] hdd_initialize_mac_address: using MAC address from wlan_mac.bin
+[  218.298095] [   T2358] icnss2: Failed to get cooling device node
+[  218.311751] [  T11825] [Networ][0x103491882][19:41:09.912769] wcn7750: [11825:E:HDD] wlan_hdd_update_dbs_scan_and_fw_mode_config: DBS is not supported by HW
+[  218.311790] [  T11825] [Networ][0x103491b62][19:41:09.912808] wcn7750: [11825:E:HDD] hdd_sysfs_bmiss_create: could not create bmiss sysfs file
+[  218.410861] [  T11825] [Networ][0x1036621b0][19:41:10.011878] wcn7750: [11825:I:HDD] vdev 0 destroyed successfully
+[  218.411222] [  T11825] [Networ][0x103663cc7][19:41:10.012239] wcn7750: [11825:E:HDD] wlan_hdd_is_mlo_connection: invalid vdev
+[  218.430290] [  T11825] [Networ][0x1036bd2d9][19:41:10.031307] wcn7750: [11825:I:HDD] vdev 1 destroyed successfully
+[  218.431715] [  T11825] [Networ][0x1036c3dca][19:41:10.032733] wcn7750: [11825:E:HDD] wlan_hdd_update_dbs_scan_and_fw_mode_config: DBS is not supported by HW
+[  218.431737] [  T11825] [Networ][0x1036c3f69][19:41:10.032755] wcn7750: [11825:E:HDD] hdd_sysfs_bmiss_create: could not create bmiss sysfs file
+[  218.438534] [   T7027] [wpa_su][0x1036e3d38][19:41:10.039552] wcn7750: [7027:E:HDD] hdd_config_power: power attr and opm attr is null
+[  218.438540] [   T7027] [wpa_su][0x1036e3db2][19:41:10.039558] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[  218.438543] [   T7027] [wpa_su][0x1036e3de2][19:41:10.039561] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+[  218.438546] [   T7027] [wpa_su][0x1036e3e14][19:41:10.039563] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[  218.438548] [   T7027] [wpa_su][0x1036e3e3d][19:41:10.039566] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+root@yupei:/# echo __WLAN_ON_LOG__
+__WLAN_ON_LOG__
+root@yupei:/# cat /tmp/wlan_on.log 2>/dev/null || true
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

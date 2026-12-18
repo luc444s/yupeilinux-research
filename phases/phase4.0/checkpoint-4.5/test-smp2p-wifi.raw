@@ -1,0 +1,236 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __LOAD_SMP2P__
+__LOAD_SMP2P__
+root@yupei:/# /usr/local/sbin/yupei-modload.sh smp2p
+loaded: smp2p (/opt/yupei/mods/vendor_dlkm/smp2p.ko)
+root@yupei:/# /usr/local/sbin/yupei-modload.sh smp2p_sleepstate
+loaded: smp2p_sleepstate (/opt/yupei/mods/vendor_dlkm/smp2p_sleepstate.ko)
+root@yupei:/# sleep 2
+root@yupei:/# echo __DEFERRED__
+__DEFERRED__
+root@yupei:/# cat /sys/kernel/debug/devices_deferred 2>&1 || true
+root@yupei:/# echo __REMAP__
+__REMAP__
+root@yupei:/# ls -l /sys/class/remoteproc 2>&1 || true
+total 0
+lrwxrwxrwx 1 root root 0 Apr 13 19:47 remoteproc0 -> ../../devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc0
+lrwxrwxrwx 1 root root 0 Apr 13 19:47 remoteproc1 -> ../../devices/platform/soc/32300000.remoteproc-cdsp/remoteproc/remoteproc1
+lrwxrwxrwx 1 root root 0 Apr 13 19:47 remoteproc2 -> ../../devices/platform/soc/97000000.remoteproc-wpss/remoteproc/remoteproc2
+root@yupei:/# <ull) firmware=$(cat $r/firmware 2>/dev/null)"; done
+remoteproc0: name=3000000.remoteproc-adsp state=offline firmware=adsp.mdt
+remoteproc1: name=32300000.remoteproc-cdsp state=offline firmware=cdsp.mdt
+remoteproc2: name=97000000.remoteproc-wpss state=offline firmware=wcn7750/wpss.mdt
+root@yupei:/# echo __WPSS_DMESG__
+__WPSS_DMESG__
+root@yupei:/# dmesg | grep -iE 'remoteproc|wpss|q6v5|smp2p|icnss' | tail -100
+[    0.000000] [      T0] OF: reserved mem: 0x0000000097000000..0x00000000988fffff (25600 KiB) nomap non-reusable wpss_region@97000000
+[    0.077775] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.077865] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.077955] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.085669] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.094112] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094215] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.094226] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094334] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.110684] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.110791] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[   12.767137] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767140] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767144] [   T1798] qnoc-tuna 1700000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767146] [   T1798] qnoc-tuna 1700000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767150] [   T1798] qnoc-tuna 320c0000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767152] [   T1798] qnoc-tuna 7420000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767551] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-nsplvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767560] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxclvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767566] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lmxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767568] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767570] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767572] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767577] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lcxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   33.300011] [      T1] systemd[1]: Dependency failed for yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[   34.441312] [   T6950] icnss2 17110040.qcom,wcn7750: Adding to iommu group 6
+[   34.441974] [   T6950] icnss2: Recursive recovery allowed for WLAN
+[   34.441978] [   T6950] icnss2: Failed to get cpumask for wlan txrx interrupts
+[   34.442931] [   T6950] icnss2: child node set for DDR type 8
+[   34.443329] [   T6950] icnss2: Platform driver probed successfully
+[   34.444857] [   T6950] icnss2_direct_link soc:qcom,icnss-direct-link: Adding to iommu group 6
+[   34.444888] [   T6950] icnss2: icnss direct link device probed!
+[   34.445018] [   T6950] icnss2: Direct link driver register status:0
+[   93.693137] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   93.698612] [   T1798] icnss2: rproc not found
+[  159.838833] [      T1] systemd[1]: Failed to start yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[  606.596298] [   T2342] qcom_q6v5_pas 3000000.remoteproc-adsp: Low SVS vote for ICC is not set.
+[  606.596816] [   T2342] remoteproc remoteproc0: 3000000.remoteproc-adsp is available
+[  606.596881] [   T1602] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[  606.596890] [   T1602] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[  606.596904] [   T1602] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[  606.596907] [   T1602] remoteproc remoteproc0: request_firmware failed: -2
+[  606.603433] [   T2342] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[  606.603693] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.603701] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.609938] [   T2342] remoteproc remoteproc1: 32300000.remoteproc-cdsp is available
+[  606.610086] [     T65] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[  606.610094] [     T65] remoteproc remoteproc1: powering up 32300000.remoteproc-cdsp
+[  606.610108] [     T65] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[  606.610111] [     T65] remoteproc remoteproc1: request_firmware failed: -2
+[  606.610960] [   T2342] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[  606.611096] [  T17323] BOOTTIME:    606611.096069:initcall: init_module [smp2p]    16.027760ms
+[  606.611707] [   T2342] remoteproc remoteproc2: 97000000.remoteproc-wpss is available
+root@yupei:/# echo __WIFI_START__
+__WIFI_START__
+root@yupei:/# systemctl reset-failed yupei-wifi.service 2>/dev/null || true
+root@yupei:/# systemctl start --no-block yupei-wifi.service
+root@yupei:/# sleep 12
+root@yupei:/# <yupei-wifi.service --no-pager -l | head -35 || true
+● yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)
+     Loaded: loaded (/etc/systemd/system/yupei-wifi.service; enabled; preset: enabled)
+     Active: activating (start) since Mon 2026-04-13 19:47:40 UTC; 12s ago
+        Job: 3465
+ Invocation: 9b1f972c0eaa450fa0091a0f7b593835
+   Main PID: 17401 (wifi-up)
+     Memory: 664K (peak: 1.7M)
+        CPU: 359ms
+     CGroup: /system.slice/yupei-wifi.service
+             ├─17401 /bin/sh /usr/lib/yupei/wifi-up
+             └─17475 sleep 0.5
+root@yupei:/# journalctl -b -u yupei-wifi.service --no-pager -n 50 || true
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: icnss2
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: wlan_firmware_service
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: cnss_prealloc
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: cnss_utils
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: smem-mailbox
+Apr 13 19:40:06 yupei wifi-up[12651]: loaded: cnss_nl (/opt/yupei/mods/vendor_dlkm/cnss_nl.ko)
+Apr 13 19:40:06 yupei wifi-up[12651]: insmod FAILED: cfg80211 (/opt/yupei/mods/vendor_dlkm/cfg80211.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/cfg80211.ko: Unknown symbol in module
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_ramdump
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_va_minidump
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: pdr_interface
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qmi_helpers
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: rproc_qcom_common
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_smd
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_glink_smem
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_glink
+Apr 13 19:40:06 yupei wifi-up[12651]: insmod FAILED: qca_cld3_wcn7750 (/opt/yupei/mods/vendor_dlkm/qca_cld3_wcn7750.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/qca_cld3_wcn7750.ko: Unknown symbol in module
+Apr 13 19:40:11 yupei wifi-up[11230]: yupei-wifi: /dev/wlan did not appear
+root@yupei:/# echo __LINK__
+__LINK__
+root@yupei:/# ip -br link | grep -E 'wlan|usb0' || true
+usb0             UP             1e:23:b0:cb:bf:5b <BROADCAST,MULTICAST,UP,LOWER_UP> 
+root@yupei:/# ls -l /dev/wlan 2>&1 || true
+ls: cannot access '/dev/wlan': No such file or directory
+root@yupei:/# <|wpss|qca_cld|WLAN FW|remoteproc|rproc' | tail -120
+[    0.000000] [      T0] OF: reserved mem: 0x0000000097000000..0x00000000988fffff (25600 KiB) nomap non-reusable wpss_region@97000000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000a6400000..0x00000000a6ffffff (12288 KiB) nomap non-reusable wlan_msa_region@a6400000
+[    0.077775] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.077865] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.077955] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.085669] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.094112] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094215] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.094226] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094334] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.110684] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.110791] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    2.322607] [      T1] yupei-init: loaded rproc_qcom_common
+[   12.767137] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767140] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767144] [   T1798] qnoc-tuna 1700000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767146] [   T1798] qnoc-tuna 1700000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767150] [   T1798] qnoc-tuna 320c0000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767152] [   T1798] qnoc-tuna 7420000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767551] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-nsplvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767560] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxclvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767566] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lmxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767568] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767570] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767572] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767577] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lcxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   33.300011] [      T1] systemd[1]: Dependency failed for yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[   34.441312] [   T6950] icnss2 17110040.qcom,wcn7750: Adding to iommu group 6
+[   34.441974] [   T6950] icnss2: Recursive recovery allowed for WLAN
+[   34.441978] [   T6950] icnss2: Failed to get cpumask for wlan txrx interrupts
+[   34.442931] [   T6950] icnss2: child node set for DDR type 8
+[   34.443329] [   T6950] icnss2: Platform driver probed successfully
+[   34.444857] [   T6950] icnss2_direct_link soc:qcom,icnss-direct-link: Adding to iommu group 6
+[   34.444888] [   T6950] icnss2: icnss direct link device probed!
+[   34.445018] [   T6950] icnss2: Direct link driver register status:0
+[   93.693137] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   93.698612] [   T1798] icnss2: rproc not found
+[  154.804383] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_get_channel_khz (err -2)
+[  154.804415] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_connect_done (err -2)
+[  154.804428] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_disconnected (err -2)
+[  154.804440] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_alloc_event_skb (err -2)
+[  154.804452] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_send_event_skb (err -2)
+[  154.804462] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_pmksa_candidate_notify (err -2)
+[  154.804472] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_roamed (err -2)
+[  154.804482] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_scan_done (err -2)
+[  154.804490] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_inform_bss_frame_data (err -2)
+[  154.804498] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_unlink_bss (err -2)
+[  154.804506] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_sched_scan_results (err -2)
+[  154.804519] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_put_bss (err -2)
+[  154.804527] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_get_bss (err -2)
+[  154.804740] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_michael_mic_failure (err -2)
+[  154.804749] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_rx_unprot_mlme_mgmt (err -2)
+[  154.804757] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_external_auth_request (err -2)
+[  154.804769] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_register (err -2)
+[  154.804779] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_gtk_rekey_notify (err -2)
+[  154.804789] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_update_owe_info_event (err -2)
+[  154.804798] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_vendor_cmd_reply (err -2)
+[  154.804808] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_alloc_reply_skb (err -2)
+[  154.804816] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_vendor_cmd_get_sender (err -2)
+[  154.804825] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_new_nm (err -2)
+[  154.804837] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_new_sta (err -2)
+[  154.804847] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_chandef_create (err -2)
+[  154.804854] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ch_switch_started_notify (err -2)
+[  154.804861] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ch_switch_notify (err -2)
+[  154.804868] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_del_sta_sinfo (err -2)
+[  154.804877] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_freq_khz_to_channel (err -2)
+[  154.804900] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_free (err -2)
+[  154.804911] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_unregister (err -2)
+[  154.804920] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_hdrlen (err -2)
+[  154.804941] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_register_netdevice (err -2)
+[  154.804951] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_unregister_wdev (err -2)
+[  154.804961] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_stop_iface (err -2)
+[  154.805010] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_rx_mgmt_ext (err -2)
+[  154.805026] [  T12728] qca_cld3_wcn7750: Unknown symbol regulatory_set_wiphy_regd (err -2)
+[  154.805039] [  T12728] qca_cld3_wcn7750: Unknown symbol regulatory_set_wiphy_regd_sync (err -2)
+[  154.805191] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ready_on_channel (err -2)
+[  154.805198] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_remain_on_channel_expired (err -2)
+[  154.805206] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_mgmt_tx_status_ext (err -2)
+[  154.805222] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_calculate_bitrate (err -2)
+[  154.805244] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_tdls_oper_request (err -2)
+[  159.838833] [      T1] systemd[1]: Failed to start yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[  461.131603] [  T17202] BTON: WLAN OFF waiting for 100ms delay
+[  461.235589] [  T17202] BTON: WLAN OFF Asserting BT_EN to high
+[  464.479612] [  T17209] BTON: WLAN OFF waiting for 100ms delay
+[  464.582776] [  T17209] BTON: WLAN OFF Asserting BT_EN to high
+[  606.596298] [   T2342] qcom_q6v5_pas 3000000.remoteproc-adsp: Low SVS vote for ICC is not set.
+[  606.596816] [   T2342] remoteproc remoteproc0: 3000000.remoteproc-adsp is available
+[  606.596881] [   T1602] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[  606.596890] [   T1602] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[  606.596904] [   T1602] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[  606.596907] [   T1602] remoteproc remoteproc0: request_firmware failed: -2
+[  606.603433] [   T2342] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[  606.603693] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.603701] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.609938] [   T2342] remoteproc remoteproc1: 32300000.remoteproc-cdsp is available
+[  606.610086] [     T65] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[  606.610094] [     T65] remoteproc remoteproc1: powering up 32300000.remoteproc-cdsp
+[  606.610108] [     T65] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[  606.610111] [     T65] remoteproc remoteproc1: request_firmware failed: -2
+[  606.610960] [   T2342] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[  606.611707] [   T2342] remoteproc remoteproc2: 97000000.remoteproc-wpss is available
+[  608.666933] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[  608.671934] [  T15906] remoteproc remoteproc2: powering up 97000000.remoteproc-wpss
+[  608.674136] [  T15906] remoteproc remoteproc2: Booting fw image wcn7750/wpss.mdt, size 4844
+[  608.674143] [  T15906] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[  608.674145] [  T15906] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[  608.783926] [  T15906] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[  608.783928] [  T15906] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[  608.783930] [  T15906] remoteproc remoteproc2: remote processor 97000000.remoteproc-wpss is now up
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

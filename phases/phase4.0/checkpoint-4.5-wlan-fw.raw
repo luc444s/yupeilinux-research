@@ -1,0 +1,102 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __WCN7750_DIR__
+__WCN7750_DIR__
+root@yupei:/# <mage/wcn7750 -maxdepth 2 -ls 2>/dev/null | head -80
+      405     16 drwxr-xr-x   2 root     root        16384 Jul  5  2011 /vendor/firmware_mnt/image/wcn7750
+     1051     16 -rwxr-xr-x   1 root     root          468 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b00
+     1052     16 -rwxr-xr-x   1 root     root         6440 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b01
+     1053    640 -rwxr-xr-x   1 root     root       641273 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b02
+     1054     16 -rwxr-xr-x   1 root     root         1104 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b03
+     1055     16 -rwxr-xr-x   1 root     root          256 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b04
+     1056     16 -rwxr-xr-x   1 root     root         4096 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b05
+     1057   6816 -rwxr-xr-x   1 root     root      6969495 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b06
+     1058    128 -rwxr-xr-x   1 root     root       123372 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b07
+     1059     16 -rwxr-xr-x   1 root     root         3892 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b08
+     1060    528 -rwxr-xr-x   1 root     root       526176 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b09
+     1061     64 -rwxr-xr-x   1 root     root        62486 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b10
+     1062     16 -rwxr-xr-x   1 root     root         4376 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.b12
+     1063     16 -rwxr-xr-x   1 root     root         4844 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.mdt
+     1064     16 -rwxr-xr-x   1 root     root          516 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.qdb
+     1065   1648 -rwxr-xr-x   1 root     root      1681422 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/Data.msc
+     1066    128 -rwxr-xr-x   1 root     root       125364 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_o10u.elf
+     1067    128 -rwxr-xr-x   1 root     root       125316 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_o10ugl.elf
+     1068    128 -rwxr-xr-x   1 root     root       125360 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_o10uin.elf
+     1069    128 -rwxr-xr-x   1 root     root       125344 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_o9.elf
+     1070    128 -rwxr-xr-x   1 root     root       125368 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_o9in.elf
+     1071    128 -rwxr-xr-x   1 root     root       125312 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_p82.elf
+     1072    128 -rwxr-xr-x   1 root     root       125284 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_p82_p1.elf
+     1073    128 -rwxr-xr-x   1 root     root       125292 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_p82_p1_gl.elf
+     1074    128 -rwxr-xr-x   1 root     root       125292 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_p82_p1_in.elf
+     1075    128 -rwxr-xr-x   1 root     root       125292 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_p82gl.elf
+     1076    128 -rwxr-xr-x   1 root     root       125316 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_p82in.elf
+     1077    128 -rwxr-xr-x   1 root     root       125312 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_q82.elf
+     1078    128 -rwxr-xr-x   1 root     root       125292 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_q82gl.elf
+     1079    128 -rwxr-xr-x   1 root     root       125292 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bd_q82in.elf
+     1080    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b01
+     1081    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b02
+     1082    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b03
+     1083    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b04
+     1084    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b05
+     1085    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b06
+     1086    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b07
+     1087    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b08
+     1088    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b09
+     1089    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b0a
+     1090    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b0b
+     1091    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b0c
+     1092    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b0d
+     1093    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b0e
+     1094    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b0f
+     1095    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b10
+     1096    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b11
+     1097    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b12
+     1098    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b13
+     1099    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b14
+     1100    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b15
+     1101    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b16
+     1102    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b17
+     1103    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b18
+     1104    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b19
+     1105    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b1a
+     1106    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b1b
+     1107    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b1c
+     1108    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b1d
+     1109    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b1f
+     1110    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b20
+     1111    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b21
+     1112    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b22
+     1113    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b23
+     1114    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b24
+     1115    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.b25
+     1116    128 -rwxr-xr-x   1 root     root       123600 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.bin
+     1117    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e01
+     1118    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e02
+     1119    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e03
+     1120    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e04
+     1121    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e05
+     1122    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e06
+     1123    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e07
+     1124    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e08
+     1125    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e09
+     1126    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e0a
+     1127    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e0b
+     1128    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e0c
+     1129    128 -rwxr-xr-x   1 root     root       125352 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/bdwlan.e0d
+root@yupei:/# echo __VENDOR_WIFI__
+__VENDOR_WIFI__
+root@yupei:/# find / -name 'WCNSS_qcom_cfg.ini' 2>/dev/null | head -20
+/usr/lib/firmware/wlan/qca_cld/kiwi_v2/WCNSS_qcom_cfg.ini
+/usr/lib/firmware/wlan/qca_cld/wcn7750/WCNSS_qcom_cfg.ini
+/usr/lib/firmware/wlan/qca_cld/peach/WCNSS_qcom_cfg.ini
+/usr/lib/firmware/wlan/qca_cld/peach_v2/WCNSS_qcom_cfg.ini
+/usr/lib/firmware/wlan/qca_cld/qca6750/WCNSS_qcom_cfg.ini
+root@yupei:/# echo __CFG_DIR_OTHER__
+__CFG_DIR_OTHER__
+root@yupei:/# ls -la /vendor/firmware_mnt/image/wlan 2>/dev/null || true
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

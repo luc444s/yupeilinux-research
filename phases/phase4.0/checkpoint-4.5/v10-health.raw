@@ -1,0 +1,94 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __SYSTEM__
+__SYSTEM__
+root@yupei:/# systemctl is-system-running || true
+starting
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# echo __UNITS__
+__UNITS__
+root@yupei:/# <p -E 'Active:|Main PID:|ExecStart=' | head -4; done
+--- yupei-firmware.service
+active
+     Active: active (exited) since Mon 2026-04-13 19:38:05 UTC; 9s ago
+    Process: 4593 ExecStart=/usr/lib/yupei/mount-firmware (code=exited, status=0/SUCCESS)
+   Main PID: 4593 (code=exited, status=0/SUCCESS)
+--- yupei-vendor-modules.service
+active
+     Active: active (exited) since Mon 2026-04-13 19:38:09 UTC; 5s ago
+    Process: 7016 ExecStart=/usr/local/sbin/yupei-modload.sh qcom_dma_heaps bam_dma msm_gpi msm_geni_serial xiaomi_wifi_gpio spi-msm-geni i2c-msm-geni pinctrl-spmi-gpio pinctrl-spmi-mpp smp2p smp2p_sleepstate rfkill qcom_q6v5_pas icnss2 btpower nt36532_touch xiaomi_touch msm_drm sync_fence msm_hw_fence msm_kgsl xiaomi_keyboard_driver nanosic_driver (code=exited, status=0/SUCCESS)
+   Main PID: 7016 (code=exited, status=0/SUCCESS)
+--- yupei-wifi.service
+activating
+     Active: activating (start) since Mon 2026-04-13 19:38:09 UTC; 5s ago
+   Main PID: 10219 (wifi-up)
+--- yupei-bluetooth.service
+inactive
+     Active: inactive (dead)
+--- NetworkManager.service
+inactive
+     Active: inactive (dead)
+--- wpa_supplicant.service
+active
+     Active: active (running) since Mon 2026-04-13 19:38:06 UTC; 8s ago
+   Main PID: 7027 (wpa_supplicant)
+--- bluetooth.service
+inactive
+     Active: inactive (dead)
+--- yupei-gnome-shell.service
+inactive
+     Active: inactive (dead)
+root@yupei:/# echo __MOUNTS__
+__MOUNTS__
+root@yupei:/# </vendor/persist/bluetooth/.bt_nv.bin 2>&1 | tail -5
+-rw-rw-rw-. 1 root root      6 Jan 26 15:35 /mnt/vendor/persist/bluetooth/.bt_nv.bin
+-rwxr-xr-x  1 root root 122755 Nov 18  2026 /vendor/bt_firmware/image/ornbtfw10.tlv
+-rwxr-xr-x  1 root root   4844 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.mdt
+root@yupei:/# echo __RPROC_RFKILL__
+__RPROC_RFKILL__
+root@yupei:/# cat /sys/kernel/debug/devices_deferred 2>&1 || true
+root@yupei:/# <basename $r): $(cat $r/name) $(cat $r/state)"; done
+remoteproc0: 3000000.remoteproc-adsp offline
+remoteproc1: 32300000.remoteproc-cdsp offline
+remoteproc2: 97000000.remoteproc-wpss running
+root@yupei:/# <ame) soft=$(cat $r/soft) type=$(cat $r/type)"; done
+rfkill0: name=bt_power soft=1 type=bluetooth
+root@yupei:/# echo __WIFI__
+__WIFI__
+root@yupei:/# ip -br link
+[36mlo               [0mUNKNOWN        [33m00:00:00:00:00:00 [0m<LOOPBACK,UP,LOWER_UP> 
+[36mdummy0           [0m[31mDOWN           [0m[33mba:ae:28:bc:45:84 [0m<BROADCAST,NOARP> 
+[36mifb0             [0m[31mDOWN           [0m[33m5a:bd:03:28:b0:84 [0m<BROADCAST,NOARP> 
+[36mifb1             [0m[31mDOWN           [0m[33m82:bf:2d:96:96:08 [0m<BROADCAST,NOARP> 
+[36mtunl0@NONE       [0m[31mDOWN           [0m[33m0.0.0.0 [0m<NOARP> 
+[36mgre0@NONE        [0m[31mDOWN           [0m[33m0.0.0.0 [0m<NOARP> 
+[36mgretap0@NONE     [0m[31mDOWN           [0m[33m00:00:00:00:00:00 [0m<BROADCAST,MULTICAST> 
+[36merspan0@NONE     [0m[31mDOWN           [0m[33m00:00:00:00:00:00 [0m<BROADCAST,MULTICAST> 
+[36mip_vti0@NONE     [0m[31mDOWN           [0m[33m0.0.0.0 [0m<NOARP> 
+[36mip6_vti0@NONE    [0m[31mDOWN           [0m[33m:: [0m<NOARP> 
+[36msit0@NONE        [0m[31mDOWN           [0m[33m0.0.0.0 [0m<NOARP> 
+[36mip6tnl0@NONE     [0m[31mDOWN           [0m[33m:: [0m<NOARP> 
+[36mip6gre0@NONE     [0m[31mDOWN           [0m[33m:: [0m<NOARP> 
+[36musb0             [0m[32mUP             [0m[33mb6:b4:b2:0c:75:6d [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+root@yupei:/# iw dev 2>&1 | head -30 || true
+nl80211 not found.
+root@yupei:/# <TE,CONNECTION device status 2>&1 | head -30 || true
+Error: NetworkManager is not running.
+root@yupei:/# ls -l /dev/wlan 2>&1 || true
+ls: cannot access '/dev/wlan': No such file or directory
+root@yupei:/# echo __BT__
+__BT__
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+ls: cannot access '/sys/class/bluetooth/hci0': No such file or directory
+root@yupei:/# btmgmt info 2>&1 | head -25 || true
+Unable to open mgmt_socket
+Unable to open mgmt_socket
+root@yupei:/# bluetoothctl show 2>&1 | head -25 || true
+Unable to open mgmt_socket
+Connection closed by foreign host.

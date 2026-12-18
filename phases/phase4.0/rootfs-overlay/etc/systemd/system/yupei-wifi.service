@@ -1,0 +1,14 @@
+[Unit]
+Description=Start WCN7750 Wi-Fi (WPSS + qca_cld3)
+After=yupei-firmware.service yupei-vendor-modules.service
+Requires=yupei-firmware.service yupei-vendor-modules.service
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yupei/wifi-up
+ExecStartPost=/usr/local/sbin/yupei-devnode scan
+
+[Install]
+WantedBy=multi-user.target

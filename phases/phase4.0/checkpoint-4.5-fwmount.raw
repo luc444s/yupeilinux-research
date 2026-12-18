@@ -1,0 +1,163 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __SLOT__
+__SLOT__
+root@yupei:/# grep -E 'slot_suffix' /proc/bootconfig /proc/cmdline | head
+root@yupei:/# <ame/modem /dev/block/by-name/bluetooth 2>&1 || true
+ls: cannot access '/dev/block/by-name/modem': No such file or directory
+ls: cannot access '/dev/block/by-name/bluetooth': No such file or directory
+lrwxrwxrwx 1 root root 10 Sep  9  1970 /dev/block/by-name/bluetooth_b -> /dev/sde40
+lrwxrwxrwx 1 root root 10 Sep  9  1970 /dev/block/by-name/modem_b -> /dev/sde39
+lrwxrwxrwx 1 root root  9 Sep  9  1970 /dev/block/by-name/persist -> /dev/sdf7
+root@yupei:/# <lock/sde10/uevent; cat /sys/class/block/sde8/uevent
+MAJOR=8
+MINOR=74
+DEVNAME=sde10
+DEVTYPE=partition
+DISKSEQ=38
+PARTN=10
+PARTNAME=dsp_a
+PARTUUID=f6c14328-fd5d-14f5-9773-1e0090fc8e7e
+MAJOR=8
+MINOR=72
+DEVNAME=sde8
+DEVTYPE=partition
+DISKSEQ=38
+PARTN=8
+PARTNAME=bluetooth_a
+PARTUUID=f2535edb-b21b-58ec-1ad3-74fa2014ff42
+root@yupei:/# <irmware_mnt /vendor/bt_firmware /mnt/vendor/persist
+root@yupei:/# <rmware_mnt && echo modem_mounted || echo modem_fail
+mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+modem_mounted
+root@yupei:/# <ndor/bt_firmware && echo bt_mounted || echo bt_fail
+mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+bt_mounted
+root@yupei:/# <ersist && echo persist_mounted || echo persist_fail
+mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+persist_mounted
+root@yupei:/# echo __MODEM__
+__MODEM__
+root@yupei:/# find /vendor/firmware_mnt -maxdepth 2 -type f | head -60
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b00
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b01
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b02
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b03
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b04
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b05
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b06
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b07
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.b08
+/vendor/firmware_mnt/image/05B04A44-BF30-42DF-9E2F-B366B980ED19.mdt
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b00
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b01
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b02
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b03
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b04
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b05
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b06
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b07
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.b08
+/vendor/firmware_mnt/image/32552B22-89FE-42B4-8A45-A0C4E2DB0326.mdt
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b00
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b01
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b02
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b03
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b04
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b05
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b06
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b07
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.b08
+/vendor/firmware_mnt/image/3D08821C-33A6-11E6-A1FA-089E01C83AA2.mdt
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b00
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b01
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b02
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b03
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b04
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b05
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b06
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b07
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.b08
+/vendor/firmware_mnt/image/8AAAF201-2460-0010-AABB-CCDD00000006.mdt
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b00
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b01
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b02
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b03
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b04
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b05
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b06
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b07
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.b08
+/vendor/firmware_mnt/image/FD719D50-FFFB-11EB-9A03-0242AC130003.mdt
+/vendor/firmware_mnt/image/adsp.b00
+/vendor/firmware_mnt/image/adsp.b01
+/vendor/firmware_mnt/image/adsp.b02
+/vendor/firmware_mnt/image/adsp.b03
+/vendor/firmware_mnt/image/adsp.b04
+/vendor/firmware_mnt/image/adsp.b05
+/vendor/firmware_mnt/image/adsp.b06
+/vendor/firmware_mnt/image/adsp.b07
+/vendor/firmware_mnt/image/adsp.b08
+/vendor/firmware_mnt/image/adsp.b09
+root@yupei:/# echo __BTFW__
+__BTFW__
+root@yupei:/# ls -lh /vendor/bt_firmware/image 2>/dev/null | head -30
+total 1.6M
+-rwxr-xr-x 1 root root 270K Nov 18  2026 hmtbtfw20.tlv
+-rwxr-xr-x 1 root root   53 Nov 18  2026 hmtbtfw20.ver
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b0202
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b0204
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b0205
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b104
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b105
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b106
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b107
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b108
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b109
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b10a
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b10b
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b10c
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b10d
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b10e
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b10f
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b110
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b111
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b112
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b113
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b11f
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b120
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b14
+-rwxr-xr-x 1 root root 9.4K Nov 18  2026 hmtnv20.b16
+-rwxr-xr-x 1 root root 9.4K Nov 18  2026 hmtnv20.b17
+-rwxr-xr-x 1 root root 9.4K Nov 18  2026 hmtnv20.b18
+-rwxr-xr-x 1 root root 9.4K Nov 18  2026 hmtnv20.b19
+-rwxr-xr-x 1 root root 9.5K Nov 18  2026 hmtnv20.b1e
+root@yupei:/# echo __PERSIST__
+__PERSIST__
+root@yupei:/# </bluetooth /mnt/vendor/persist/wlan 2>&1 | head -30
+/mnt/vendor/persist/bluetooth:
+total 32
+drwxr-xr-x.  2 1002  1002 4096 Jan 26 23:35 .
+drwxrwx--x. 31 root yupei 4096 Dec 12  2026 ..
+-rw-rw-rw-.  1 root root     6 Jan 26 15:35 .bt_nv.bin
+-rw-r--r--.  1 1002  1002    3 Nov 16 19:31 adjust_ble_rssi.txt
+
+/mnt/vendor/persist/wlan:
+total 24
+drwxrwx---.  2 yupei  1010 4096 Jan 26 23:35 .
+drwxrwx--x. 31 root  yupei 4096 Dec 12  2026 ..
+-rw-rw-rw-.  1 root  root    19 Jan 26 23:35 wlan_mac.bin
+root@yupei:/# <n 2>/dev/null | head -c 200 | od -An -tx1 | head -3
+ 77 6c 61 6e 30 3d 41 34 43 33 42 45 31 36 46 38
+ 41 35 0a
+root@yupei:/# <mnt/vendor/persist/bluetooth/.bt_nv.bin 2>/dev/null
+ a4 c3 be 1a 05 e5
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

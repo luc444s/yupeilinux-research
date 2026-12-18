@@ -1,0 +1,139 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __SYSTEM__
+__SYSTEM__
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < do echo "$u: $(systemctl is-active $u 2>&1)"; done
+yupei-firmware.service: active
+yupei-vendor-modules.service: active
+yupei-wifi.service: active
+NetworkManager.service: active
+wpa_supplicant.service: active
+yupei-bluetooth.service: active
+bluetooth.service: inactive
+yupei-gnome-shell.service: active
+root@yupei:/# echo __WIFI__
+__WIFI__
+root@yupei:/# ip -br link | grep -E 'wlan|usb0'
+usb0             UP             3a:11:77:6e:e2:63 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlan0            DOWN           9a:71:d5:3e:a4:68 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+root@yupei:/# < | grep -E 'Interface|addr|type' | head -12 || true
+        Interface wifi-aware0
+                addr a6:c3:be:98:f8:a5
+                type NAN
+        Interface p2p0
+                addr a6:c3:be:97:f8:a5
+                type P2P-device
+        Interface wlan0
+                addr 9a:71:d5:3e:a4:68
+                type managed
+root@yupei:/# <ce status 2>&1 | grep -E 'wlan|usb0|DEVICE' || true
+DEVICE         TYPE      STATE                   CONNECTION 
+wlan0          wifi      disconnected            --         
+p2p-dev-wlan0  wifi-p2p  disconnected            --         
+usb0           ethernet  unmanaged               --         
+root@yupei:/# timeout 8 nmcli dev wifi rescan 2>&1 || true
+root@yupei:/# sleep 4
+root@yupei:/# <li dev wifi list --rescan no 2>&1 | head -8 || true
+IN-USE  BSSID              SSID                 MODE   CHAN  RATE        SIGNAL  BARS  SECURITY  
+        64:85:05:DE:FD:5D  SILVIA_24            Infra  100   270 Mbit/s  64      ▂▄▆_  WPA2      
+        66:85:05:4E:FD:5D  --                   Infra  100   270 Mbit/s  64      ▂▄▆_  WPA1 WPA2 
+        EA:A3:4E:2A:8F:64  Pollos-2.4g          Infra  1     130 Mbit/s  62      ▂▄▆_  WPA2      
+        EA:A3:4E:2A:8F:68  Pollos-5g            Infra  36    270 Mbit/s  59      ▂▄▆_  WPA2      
+        EA:A3:4E:2A:8F:69  Pollos-2.4g          Infra  36    270 Mbit/s  59      ▂▄▆_  WPA2      
+        64:85:05:DE:FD:5C  SILVIA_24            Infra  7     130 Mbit/s  57      ▂▄▆_  WPA2      
+        8C:86:DD:BD:A2:7C  Skynet               Infra  10    270 Mbit/s  50      ▂▄__  WPA2      
+root@yupei:/# echo __SESSION__
+__SESSION__
+root@yupei:/# timeout 5 loginctl list-sessions --no-legend 2>&1 || true
+1 1000 yupei seat0 12462 user    - no -
+2 1000 yupei -     12466 manager - no -
+root@yupei:/# <ype -p Remote 2>/dev/null | tr '\n' ' '; echo; done
+Name=yupei Remote=no Type=wayland Active=yes State=active 
+Name=yupei Remote=no Type=unspecified Active=yes State=active 
+root@yupei:/# <ices/org.freedesktop.secrets.service 2>&1 | tail -2
+-rwxr-xr-x 1 root root 1254128 Mar 20  2025 /usr/bin/gnome-keyring-daemon
+-rw-r--r-- 1 root root     122 Mar 20  2025 /usr/share/dbus-1/services/org.freedesktop.secrets.service
+root@yupei:/# echo __BT_ON__
+__BT_ON__
+root@yupei:/# rfkill unblock bluetooth
+root@yupei:/# sleep 9
+root@yupei:/# rfkill list
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# timeout 5 btmgmt info 2>&1 | head -10 || true
+Index list with 1 item
+hci0:   Primary controller
+        addr A4:C3:BE:1A:05:E5 version 14 manufacturer 29 class 0x000000
+        supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral 
+        current settings: br/edr cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name 
+        short name 
+hci0:   Configuration options
+        supported options: public-address 
+        missing options: 
+root@yupei:/# <ice: $(systemctl is-active bluetooth.service 2>&1)"
+bluetooth.service: inactive
+root@yupei:/# < 'Controller|Powered|Alias|Class' | head -8 || true
+Terminated
+root@yupei:/# echo __BT_SCAN__
+__BT_SCAN__
+root@yupei:/# <toothctl --timeout 6 scan on 2>&1 | tail -8 || true
+root@yupei:/# echo __BT_TOGGLE__
+__BT_TOGGLE__
+root@yupei:/# rfkill block bluetooth
+root@yupei:/# sleep 4
+root@yupei:/# echo "after_off: $(rfkill list bluetooth 2>&1 | tr '\n' ' ')"
+after_off: 0: bt_power: Bluetooth       Soft blocked: yes       Hard blocked: no 2: hci0: Bluetooth     Soft blocked: yes       Hard blocked: no 
+root@yupei:/# rfkill unblock bluetooth
+root@yupei:/# sleep 9
+root@yupei:/# echo "after_on: $(rfkill list bluetooth 2>&1 | tr '\n' ' ')"
+after_on: 0: bt_power: Bluetooth        Soft blocked: no        Hard blocked: no 2: hci0: Bluetooth     Soft blocked: no        Hard blocked: no 
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# timeout 5 btmgmt info 2>&1 | head -8 || true
+Index list with 1 item
+hci0:   Primary controller
+        addr A4:C3:BE:1A:05:E5 version 14 manufacturer 29 class 0x000000
+        supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral 
+        current settings: br/edr cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name 
+        short name 
+hci0:   Configuration options
+root@yupei:/# echo __DMESG__
+__DMESG__
+root@yupei:/# < up|pinctrl: pin GPIO_80|bt_power_probe' | tail -40
+[   35.242505] [   T7844] bt_power_probe: Get FMD nvmem-cells
+[   35.242526] [   T7844] bt_power_probe: Got fmd_set nvmem-cells
+[   35.242532] [   T7844] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[   35.242537] [   T7844] bt_power_probe: Got fmd_cnt2_stop nvmem-cells
+[   35.242538] [   T7844] bt_power_probe: FMD nvmem-cells read completed
+[   35.242539] [   T7844] bt_power_probe: is_ganges_dt = 0
+[   35.243622] [   T7844]  bt_power_probe:send platform data of btpower
+[   35.292613] [   T7912] tuna-pinctrl f000000.pinctrl: pin GPIO_80 already requested by soc:bt_tuna; cannot claim for 17110040.qcom,wcn7750
+[   38.857699] [   T2342] icnss2: WLAN FW Initialization done: 0x10200483
+[   48.095612] [   T2342] icnss2: WLAN FW is ready: 0x10000487
+[   65.029181] [     T92] Bluetooth: hci0: setting up wcn7850
+[   65.051737] [     T92] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[   65.558190] [     T92] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[   65.809575] [     T92] Bluetooth: hci0: QCA setup on UART is completed
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

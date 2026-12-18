@@ -1,0 +1,200 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __SYSTEM__
+__SYSTEM__
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < echo "--- $u $(systemctl is-active $u 2>&1)"; done
+--- NetworkManager.service active
+--- yupei-gnome-shell.service active
+--- yupei-bluetooth.service active
+--- bluetooth.service inactive
+root@yupei:/# echo __WIFI__
+__WIFI__
+root@yupei:/# ip -br link | grep -E 'wlan|usb0' || true
+usb0             UP             b6:b4:b2:0c:75:6d <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlan0            DOWN           4e:3a:e6:3c:ad:ce <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+root@yupei:/# iw dev 2>&1 | head -30 || true
+phy#0
+        Interface wifi-aware0
+                ifindex 17
+                wdev 0x3
+                addr a6:c3:be:98:f8:a5
+                type NAN
+        Interface p2p0
+                ifindex 16
+                wdev 0x2
+                addr a6:c3:be:97:f8:a5
+                type P2P-device
+        Interface wlan0
+                ifindex 15
+                wdev 0x1
+                addr 4e:3a:e6:3c:ad:ce
+                type managed
+                txpower 0.00 dBm
+root@yupei:/# <TE,CONNECTION device status 2>&1 | head -30 || true
+DEVICE         TYPE      STATE                   CONNECTION 
+lo             loopback  connected (externally)  lo         
+wlan0          wifi      disconnected            --         
+p2p-dev-wlan0  wifi-p2p  disconnected            --         
+dummy0         dummy     unmanaged               --         
+erspan0        erspan    unmanaged               --         
+usb0           ethernet  unmanaged               --         
+ifb0           ifb       unmanaged               --         
+ifb1           ifb       unmanaged               --         
+gre0           iptunnel  unmanaged               --         
+gretap0        iptunnel  unmanaged               --         
+ip6_vti0       iptunnel  unmanaged               --         
+ip6gre0        iptunnel  unmanaged               --         
+ip6tnl0        iptunnel  unmanaged               --         
+ip_vti0        iptunnel  unmanaged               --         
+sit0           iptunnel  unmanaged               --         
+tunl0          iptunnel  unmanaged               --         
+root@yupei:/# nmcli dev wifi list --rescan no 2>&1 | head -20 || true
+IN-USE  BSSID              SSID                 MODE   CHAN  RATE        SIGNAL  BARS  SECURITY  
+        EA:A3:4E:2A:8F:69  Pollos-2.4g          Infra  36    270 Mbit/s  69      ▂▄▆_  WPA2      
+        EA:A3:4E:2A:8F:68  Pollos-5g            Infra  36    270 Mbit/s  69      ▂▄▆_  WPA2      
+        64:85:05:DE:FD:5D  SILVIA_24            Infra  100   270 Mbit/s  64      ▂▄▆_  WPA2      
+        66:85:05:4E:FD:5D  --                   Infra  100   270 Mbit/s  64      ▂▄▆_  WPA1 WPA2 
+        64:85:05:DE:FD:5C  SILVIA_24            Infra  7     130 Mbit/s  60      ▂▄▆_  WPA2      
+        9C:B2:E8:3E:F8:D4  Enigma               Infra  3     270 Mbit/s  59      ▂▄▆_  WPA1 WPA2 
+        EA:A3:4E:2A:8F:64  Pollos-2.4g          Infra  1     130 Mbit/s  57      ▂▄▆_  WPA2      
+        8C:86:DD:BD:A2:7C  Skynet               Infra  10    270 Mbit/s  54      ▂▄__  WPA2      
+        DC:62:79:51:39:2B  FMC                  Infra  5     270 Mbit/s  44      ▂▄__  WPA2 WPA3 
+        FE:62:79:51:39:2B  --                   Infra  5     270 Mbit/s  44      ▂▄__  WPA2      
+        6C:5A:B0:13:DA:4E  AP_Minchola          Infra  11    405 Mbit/s  44      ▂▄__  WPA1 WPA2 
+        4A:70:6F:17:EF:C8  BILLYZ               Infra  2     130 Mbit/s  42      ▂▄__  WPA1 WPA2 
+        9C:B2:E8:3E:F8:D8  Enigma 5G            Infra  149   270 Mbit/s  42      ▂▄__  WPA1 WPA2 
+        9C:B2:E8:3E:F8:D9  Enigma               Infra  149   270 Mbit/s  42      ▂▄__  WPA1 WPA2 
+        26:2F:D0:5C:22:F8  --                   Infra  9     270 Mbit/s  40      ▂▄__  WPA2      
+        A8:FF:BA:C2:46:A8  FamiliaMC-2.4g       Infra  5     270 Mbit/s  39      ▂▄__  WPA1 WPA2 
+        DC:62:79:51:39:2A  FMC                  Infra  36    270 Mbit/s  39      ▂▄__  WPA2 WPA3 
+        8C:DE:F9:0A:94:0F  FamiliaMC-2.4g_plus  Infra  5     270 Mbit/s  37      ▂▄__  WPA1 WPA2 
+        A8:FF:BA:C2:46:AD  FamiliaMC-2.4g       Infra  36    270 Mbit/s  37      ▂▄__  WPA1 WPA2 
+root@yupei:/# echo __BT_START__
+__BT_START__
+root@yupei:/# rfkill unblock bluetooth
+root@yupei:/# sleep 1
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# <-failed yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/# systemctl start --no-block yupei-bluetooth.service
+root@yupei:/# sleep 20
+root@yupei:/# <-bluetooth.service --no-pager -l | head -30 || true
+● yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach)
+     Loaded: loaded (/etc/systemd/system/yupei-bluetooth.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:39:31 UTC; 2min 39s ago
+ Invocation: 2998bcbc5c3a4c98bbd7cc5c10b65150
+   Main PID: 11826 (bluetooth-up)
+     Memory: 520K (peak: 1.7M)
+        CPU: 143ms
+     CGroup: /system.slice/yupei-bluetooth.service
+             ├─11826 /bin/sh /usr/lib/yupei/bluetooth-up
+             ├─12547 btattach -B /dev/ttyHS0 -P qca -S 3000000
+             ├─12550 btmgmt info
+             └─12551 grep -q ^hci0:
+
+Apr 13 19:39:31 yupei bluetooth-up[11838]: already loaded: rfkill
+Apr 13 19:39:31 yupei bluetooth-up[11838]: loaded: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko)
+Apr 13 19:39:31 yupei bluetooth-up[11838]: loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+Apr 13 19:39:31 yupei bluetooth-up[11838]: loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+Apr 13 19:39:31 yupei bluetooth-up[11838]: loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+root@yupei:/# echo __BT_CHECK__
+__BT_CHECK__
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:42 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# btmgmt info 2>&1 | head -25 || true
+Index list with 0 items
+root@yupei:/# bluetoothctl show 2>&1 | head -25 || true
+No default controller available
+root@yupei:/# echo __DMESG_BT__
+__DMESG_BT__
+root@yupei:/# <bluetooth' | grep -v 'Protected symbol' | tail -100
+[   12.767722] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb1: sync_state() pending due to soc:bt_tuna
+[   12.767726] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb2: sync_state() pending due to soc:bt_tuna
+[   12.767730] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb3: sync_state() pending due to soc:bt_tuna
+[   12.767800] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpg1: sync_state() pending due to soc:bt_tuna
+[   12.767810] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldog3: sync_state() pending due to soc:bt_tuna
+[   35.085785] [   T7989] tuna-pinctrl f000000.pinctrl: pin GPIO_80 already requested by 17110040.qcom,wcn7750; cannot claim for soc:bt_tuna
+[   35.085788] [   T7989] tuna-pinctrl f000000.pinctrl: pin-80 (soc:bt_tuna) status -22
+[   35.085792] [   T7989] bt_power soc:bt_tuna: Error applying setting, reverse things back
+[   35.085805] [   T7989]  bt_power_probe:send platform data of btpower
+[   35.086162] [   T7989] btpower_aop_mbox_init: failed to get qmp
+[   38.383912] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   39.005452] [   T2357] [19:38:10.606] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:-1
+[   99.484533] [  T11803] qca_cld3_wcn7750: Loading driver v5.2.1.119O
+[  119.776056] [      T1] systemd[1]: Failed to start yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[  119.778338] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  119.778544] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  119.819607] [  T11857] Bluetooth: Core ver 2.22
+[  119.819629] [  T11857] NET: Registered PF_BLUETOOTH protocol family
+[  119.819631] [  T11857] Bluetooth: HCI device and connection manager initialized
+[  119.819633] [  T11857] Bluetooth: HCI socket layer initialized
+[  119.819635] [  T11857] Bluetooth: L2CAP socket layer initialized
+[  119.819638] [  T11857] Bluetooth: SCO socket layer initialized
+[  119.870200] [  T11920] Bluetooth: HCI UART driver ver 2.3
+[  119.870204] [  T11920] Bluetooth: HCI UART protocol H4 registered
+[  119.870412] [  T11920] Bluetooth: HCI UART protocol LL registered
+[  119.870661] [  T11920] Bluetooth: HCI UART protocol Broadcom registered
+[  119.870671] [  T11920] Bluetooth: HCI UART protocol QCA registered
+[  259.547287] [      T1] systemd[1]: Starting bluetooth.service - Bluetooth service...
+[  259.552106] [  T12541] (uetoothd)[12541]: bluetooth.service: ConfigurationDirectory 'bluetooth' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 555)
+[  259.562412] [      T1] systemd[1]: Started bluetooth.service - Bluetooth service.
+[  264.156291] [  T12454] Bluetooth: hci0: setting up wcn7850
+[  264.160320] [  T12454] Bluetooth: hci0: QCA Product ID   :0x00000020
+[  264.160322] [  T12454] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[  264.160323] [  T12454] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[  264.160324] [  T12454] Bluetooth: hci0: QCA Patch Version:0x00007304
+[  264.176317] [  T12454] Bluetooth: hci0: QCA controller version 0x21000100
+[  264.176321] [  T12454] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[  264.683748] [  T12454] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[  266.752038] [     T93] Bluetooth: hci0: command 0xfc00 tx timeout
+[  266.752847] [  T12454] Bluetooth: hci0: QCA Failed to send TLV segment (-110)
+[  266.752862] [  T12454] Bluetooth: hci0: QCA Failed to download NVM (-110)
+[  266.752865] [  T12454] Bluetooth: hci0: Retry BT power ON:0
+[  268.767991] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  268.768013] [  T12454] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  268.768016] [  T12454] Bluetooth: hci0: Retry BT power ON:1
+[  270.783994] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  270.784009] [  T12454] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  270.784012] [  T12454] Bluetooth: hci0: Retry BT power ON:2
+[  272.799983] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  272.799999] [  T12454] Bluetooth: hci0: Reading QCA version information failed (-110)
+root@yupei:/# echo __DMESG_WIFI_ERR__
+__DMESG_WIFI_ERR__
+root@yupei:/# <.*(ERR|E:HDD)|icnss2:.*(fail|error)|DMS' | tail -40
+[   35.041232] [   T7922] icnss2: Failed to get cpumask for wlan txrx interrupts
+[  126.077127] [  T12166] icnss2: Fail to send FW shutdown Indication -107
+[  205.582903] [     T11] icnss2: Fail to get thermal zone. ret: -19
+[  207.837033] [   T2358] icnss2: Fail to get thermal zone. ret: -19
+[  217.129341] [   T2358] icnss2_qmi: DMS QMI connection not established
+[  217.129358] [   T2358] icnss2: Fail to get thermal zone. ret: -19
+[  218.264371] [     T11] [kworke][0x1033b3705][19:41:09.865389] wcn7750: [11:E:REGULATORY] reg_send_scheduler_msg_nb: error taking pdev ref cnt
+[  218.264445] [     T11] [kworke][0x1033b3c84][19:41:09.865463] wcn7750: [11:E:HDD] __wlan_hdd_validate_mac_address: MAC is all zero (via hdd_update_tgt_cfg)
+[  218.265222] [   T2358] [kworke][0x1033b74a7][19:41:09.866211] wcn7750: [2358:E:HDD] hdd_sysfs_create_max_chipset_log_size_interface: max_chipset_log_size feature is disabled/no supp
+[  218.298095] [   T2358] icnss2: Failed to get cooling device node
+[  218.311751] [  T11825] [Networ][0x103491882][19:41:09.912769] wcn7750: [11825:E:HDD] wlan_hdd_update_dbs_scan_and_fw_mode_config: DBS is not supported by HW
+[  218.311790] [  T11825] [Networ][0x103491b62][19:41:09.912808] wcn7750: [11825:E:HDD] hdd_sysfs_bmiss_create: could not create bmiss sysfs file
+[  218.411222] [  T11825] [Networ][0x103663cc7][19:41:10.012239] wcn7750: [11825:E:HDD] wlan_hdd_is_mlo_connection: invalid vdev
+[  218.431715] [  T11825] [Networ][0x1036c3dca][19:41:10.032733] wcn7750: [11825:E:HDD] wlan_hdd_update_dbs_scan_and_fw_mode_config: DBS is not supported by HW
+[  218.431737] [  T11825] [Networ][0x1036c3f69][19:41:10.032755] wcn7750: [11825:E:HDD] hdd_sysfs_bmiss_create: could not create bmiss sysfs file
+[  218.438534] [   T7027] [wpa_su][0x1036e3d38][19:41:10.039552] wcn7750: [7027:E:HDD] hdd_config_power: power attr and opm attr is null
+[  218.438540] [   T7027] [wpa_su][0x1036e3db2][19:41:10.039558] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[  218.438543] [   T7027] [wpa_su][0x1036e3de2][19:41:10.039561] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+[  218.438546] [   T7027] [wpa_su][0x1036e3e14][19:41:10.039563] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[  218.438548] [   T7027] [wpa_su][0x1036e3e3d][19:41:10.039566] wcn7750: [7027:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

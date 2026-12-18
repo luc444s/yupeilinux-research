@@ -1,0 +1,105 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __BASE__
+__BASE__
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < do echo "$u: $(systemctl is-active $u 2>&1)"; done
+yupei-firmware.service: active
+yupei-vendor-modules.service: active
+yupei-wifi.service: active
+NetworkManager.service: active
+wpa_supplicant.service: active
+yupei-bluetooth.service: active
+bluetooth.service: inactive
+yupei-gnome-shell.service: active
+root@yupei:/# ip -br link | grep -E 'wlan|usb0'
+usb0             UP             6a:e6:df:03:76:9c <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlan0            DOWN           46:7c:d3:76:5e:37 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+root@yupei:/# echo __BT_UNBLOCK__
+__BT_UNBLOCK__
+root@yupei:/# rfkill unblock bluetooth
+root@yupei:/# sleep 6
+root@yupei:/# <ice: $(systemctl is-active bluetooth.service 2>&1)"
+bluetooth.service: inactive
+root@yupei:/# rfkill list
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# < 'Controller|Powered|Alias|Class' | head -8 || true
+root@yupei:/# <toothctl --timeout 5 scan on 2>&1 | tail -6 || true
+[[0;93mCHG[0m] Controller A4:C3:BE:1A:05:E5 UUIDs: 0000110b-0000-1000-8000-00805f9b34fb
+[[0;93mCHG[0m] Controller A4:C3:BE:1A:05:E5 UUIDs: 0000110c-0000-1000-8000-00805f9b34fb
+[[0;93mCHG[0m] Controller A4:C3:BE:1A:05:E5 UUIDs: 00001800-0000-1000-8000-00805f9b34fb
+[[0;93mCHG[0m] Controller A4:C3:BE:1A:05:E5 UUIDs: 00001801-0000-1000-8000-00805f9b34fb
+[[0;93mCHG[0m] Controller A4:C3:BE:1A:05:E5 UUIDs: 0000180a-0000-1000-8000-00805f9b34fb
+[[0;93mCHG[0m] Controller A4:C3:BE:1A:05:E5 UUIDs: 03b80e5a-ede8-4b33-a751-6ce34ec4c700
+root@yupei:/# echo __JOURNAL_BT__
+__JOURNAL_BT__
+root@yupei:/# <rvice -u bluetooth.service --no-pager -n 40 || true
+Apr 13 19:38:21 yupei bluetooth-up[12266]: already loaded: rfkill
+Apr 13 19:38:21 yupei bluetooth-up[12266]: loaded: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12266]: loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12266]: loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12266]: loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+Apr 13 19:38:28 yupei bluetooth-up[12254]: yupei-bluetooth: hci0 up (A4:C3:BE:1A:05:E5, attached at 3000000)
+Apr 13 19:38:28 yupei bluetoothd[12637]: Bluetooth daemon 5.82
+Apr 13 19:38:28 yupei bluetoothd[12637]: Starting SDP server
+Apr 13 19:38:28 yupei bluetoothd[12637]: profiles/network/bnep.c:bnep_init() kernel lacks bnep-protocol support
+Apr 13 19:38:28 yupei bluetoothd[12637]: Bluetooth management interface 1.22 initialized
+Apr 13 19:38:28 yupei bluetoothd[12637]: Battery Provider Manager created
+Apr 13 19:38:28 yupei bluetoothd[12637]: profiles/sap/server.c:sap_server_register() Can't listen at channel 8.
+Apr 13 19:38:28 yupei bluetoothd[12637]: sap-server: Operation not permitted (1)
+Apr 13 19:38:28 yupei bluetoothd[12637]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free Voice gateway: socket(STREAM, RFCOMM): Protocol not supported (93)
+Apr 13 19:38:28 yupei bluetoothd[12637]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free unit: socket(STREAM, RFCOMM): Protocol not supported (93)
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/ldac
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/aptx_hd
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_hd
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/aptx
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/opus_g
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/opus_g
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/sbc
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/sbc
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/faststream
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/faststream_duplex
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/opus_05
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/opus_05
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Apr 13 19:38:28 yupei bluetoothd[12637]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+Apr 13 19:38:28 yupei bluetoothd[12637]: Failed to add UUID: Busy (0x0a)
+Apr 13 19:38:28 yupei bluetoothd[12637]: Failed to add UUID: Busy (0x0a)
+Apr 13 19:38:28 yupei bluetoothd[12637]: Failed to add UUID: Busy (0x0a)
+Apr 13 19:38:28 yupei bluetoothd[12637]: Failed to remove UUID: Busy (0x0a)
+Apr 13 19:38:28 yupei bluetoothd[12637]: Failed to add UUID: Busy (0x0a)
+Apr 13 19:38:28 yupei bluetoothd[12637]: Failed to set device class: Busy (0x0a)
+root@yupei:/# echo __DMESG__
+__DMESG__
+root@yupei:/# <FW Initialization done|WLAN FW is ready' | tail -20
+[   39.088121] [   T1029] icnss2: WLAN FW Initialization done: 0x10200483
+[   48.339905] [   T1029] icnss2: WLAN FW is ready: 0x10000487
+[   56.323675] [     T93] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[   56.833272] [     T93] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[   57.112015] [     T93] Bluetooth: hci0: QCA setup on UART is completed
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

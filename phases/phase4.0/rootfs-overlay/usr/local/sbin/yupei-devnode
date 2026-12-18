@@ -20,6 +20,9 @@ apply_node() {
         input/event*|uinput|xiaomi-touch)
                          group=input;  mode=0660 ;;
         fb[0-9]*)        group=video;  mode=0660 ;;
+        ttyHS*|ttyMSM*)  group=dialout; mode=0660 ;;
+        wlan|rfkill)     group=root;   mode=0660 ;;
+        uhid|hidraw*)    group=input;  mode=0660 ;;
         *) return 0 ;;
     esac
 

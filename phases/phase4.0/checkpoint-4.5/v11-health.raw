@@ -1,0 +1,152 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __SYSTEM__
+__SYSTEM__
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < echo "--- $u $(systemctl is-active $u 2>&1)"; done
+--- yupei-firmware.service active
+--- yupei-vendor-modules.service active
+--- yupei-wifi.service active
+--- NetworkManager.service active
+--- yupei-bluetooth.service active
+--- bluetooth.service inactive
+--- yupei-gnome-shell.service active
+root@yupei:/# echo __WIFI__
+__WIFI__
+root@yupei:/# ip -br link | grep -E 'wlan|usb0' || true
+usb0             UP             56:97:df:20:86:8d <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlan0            DOWN           1e:56:e5:46:56:21 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+root@yupei:/# iw dev 2>&1 | head -15 || true
+phy#0
+        Interface wifi-aware0
+                ifindex 17
+                wdev 0x3
+                addr a6:c3:be:98:f8:a5
+                type NAN
+        Interface p2p0
+                ifindex 16
+                wdev 0x2
+                addr a6:c3:be:97:f8:a5
+                type P2P-device
+        Interface wlan0
+                ifindex 15
+                wdev 0x1
+                addr 1e:56:e5:46:56:21
+root@yupei:/# <ce status 2>&1 | grep -E 'wlan|usb0|DEVICE' || true
+DEVICE         TYPE      STATE                   CONNECTION 
+wlan0          wifi      disconnected            --         
+p2p-dev-wlan0  wifi-p2p  disconnected            --         
+usb0           ethernet  unmanaged               --         
+root@yupei:/# echo __BT_STATE__
+__BT_STATE__
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+ls: cannot access '/sys/class/bluetooth/hci0': No such file or directory
+root@yupei:/# echo __DMESG_WIFI_BT__
+__DMESG_WIFI_BT__
+root@yupei:/# <io_80|bt_power|btpower|hmtnv|hci0|QCA ' | tail -160
+[   35.037108] [   T7775] bt_power_probe: Get FMD nvmem-cells
+[   35.037128] [   T7775] bt_power_probe: Got fmd_set nvmem-cells
+[   35.037134] [   T7775] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[   35.037139] [   T7775] bt_power_probe: Got fmd_cnt2_stop nvmem-cells
+[   35.037140] [   T7775] bt_power_probe: FMD nvmem-cells read completed
+[   35.037141] [   T7775] bt_power_probe: is_ganges_dt = 0
+[   35.037624] [   T7775]  bt_power_probe:send platform data of btpower
+[   35.038180] [   T7775] btpower_aop_mbox_init: failed to get qmp
+[   35.087604] [   T7843] tuna-pinctrl f000000.pinctrl: pin GPIO_80 already requested by soc:bt_tuna; cannot claim for 17110040.qcom,wcn7750
+[   35.087611] [   T7843] tuna-pinctrl f000000.pinctrl: could not request pin 80 (GPIO_80) from group gpio80  on device f000000.pinctrl
+[   38.387954] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   38.398888] [     T43] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[   38.512958] [     T43] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[   38.673753] [   T2320] icnss2: WLAN FW Initialization done: 0x10200483
+[   38.955876] [  T11195] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   38.956454] [   T1795] cfg80211: failed to load regulatory.db
+[   38.979628] [  T11200] qca_cld3_wcn7750: Loading driver v5.2.1.119O
+[   47.885219] [     T83] icnss2: WLAN FW is ready: 0x10000487
+[   49.505791] [      T1] systemd[1]: Finished yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[   49.599218] [  T12377] Bluetooth: HCI UART protocol QCA registered
+root@yupei:/# echo __UNBLOCK_BT__
+__UNBLOCK_BT__
+root@yupei:/# rfkill unblock bluetooth; sleep 1
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# <-failed yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/# systemctl restart --no-block yupei-bluetooth.service
+root@yupei:/# sleep 12
+root@yupei:/# <-bluetooth.service --no-pager -l | head -25 || true
+● yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach)
+     Loaded: loaded (/etc/systemd/system/yupei-bluetooth.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:26 UTC; 12s ago
+ Invocation: 77c32502ff484e1596cd8cd4f8d8f234
+   Main PID: 12664 (bluetooth-up)
+     Memory: 528K (peak: 1.7M)
+        CPU: 39ms
+     CGroup: /system.slice/yupei-bluetooth.service
+             ├─12664 /bin/sh /usr/lib/yupei/bluetooth-up
+             ├─12686 btattach -B /dev/ttyHS0 -P qca -S 3000000
+             ├─12690 btmgmt info
+             └─12691 grep -q ^hci0:
+
+Apr 13 19:38:26 yupei bluetooth-up[12676]: already loaded: bluetooth
+Apr 13 19:38:26 yupei bluetooth-up[12676]: already loaded: rfkill
+Apr 13 19:38:26 yupei bluetooth-up[12676]: already loaded: btbcm
+Apr 13 19:38:26 yupei bluetooth-up[12676]: already loaded: btqca
+Apr 13 19:38:26 yupei bluetooth-up[12676]: already loaded: hci_uart
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# btmgmt info 2>&1 | head -20 || true
+Index list with 0 items
+root@yupei:/# echo __DMESG_BT2__
+__DMESG_BT2__
+root@yupei:/# <mtnv|hci0|QCA |btpower|bt_power|rfkill' | tail -100
+[   35.037108] [   T7775] bt_power_probe: Get FMD nvmem-cells
+[   35.037128] [   T7775] bt_power_probe: Got fmd_set nvmem-cells
+[   35.037134] [   T7775] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[   35.037139] [   T7775] bt_power_probe: Got fmd_cnt2_stop nvmem-cells
+[   35.037140] [   T7775] bt_power_probe: FMD nvmem-cells read completed
+[   35.037141] [   T7775] bt_power_probe: is_ganges_dt = 0
+[   35.037624] [   T7775]  bt_power_probe:send platform data of btpower
+[   35.038180] [   T7775] btpower_aop_mbox_init: failed to get qmp
+[   49.599218] [  T12377] Bluetooth: HCI UART protocol QCA registered
+[   58.338579] [  T12358] Bluetooth: hci0: setting up wcn7850
+[   58.342630] [  T12358] Bluetooth: hci0: QCA Product ID   :0x00000020
+[   58.342633] [  T12358] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[   58.342634] [  T12358] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[   58.342634] [  T12358] Bluetooth: hci0: QCA Patch Version:0x00007304
+[   58.359152] [  T12358] Bluetooth: hci0: QCA controller version 0x21000100
+[   58.359154] [  T12358] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[   58.867347] [  T12358] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[   60.927940] [     T93] Bluetooth: hci0: command 0xfc00 tx timeout
+[   60.927954] [  T12358] Bluetooth: hci0: QCA Failed to send TLV segment (-110)
+[   60.927962] [  T12358] Bluetooth: hci0: QCA Failed to download NVM (-110)
+[   60.927964] [  T12358] Bluetooth: hci0: Retry BT power ON:0
+[   62.943935] [  T12689] Bluetooth: hci0: command 0xfc00 tx timeout
+[   62.943949] [  T12358] Bluetooth: hci0: Reading QCA version information failed (-110)
+[   62.943952] [  T12358] Bluetooth: hci0: Retry BT power ON:1
+[   64.959935] [  T12689] Bluetooth: hci0: command 0xfc00 tx timeout
+[   64.959949] [  T12358] Bluetooth: hci0: Reading QCA version information failed (-110)
+[   64.959952] [  T12358] Bluetooth: hci0: Retry BT power ON:2
+[   66.975238] [  T12689] Bluetooth: hci0: command 0xfc00 tx timeout
+[   66.975253] [  T12358] Bluetooth: hci0: Reading QCA version information failed (-110)
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

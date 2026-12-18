@@ -1,0 +1,42 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# ls -l /bin/systemctl /usr/bin/systemctl 2>&1 || true
+-rwxr-xr-x 1 root root 331504 Apr 13 19:38 /bin/systemctl
+-rwxr-xr-x 1 root root 331504 Apr 13 19:38 /usr/bin/systemctl
+root@yupei:/# grep -n 'systemctl start' /usr/lib/yupei/bluetooth-up
+49:                /bin/systemctl start --no-block bluetooth.service >/dev/null 2>&1 || true
+root@yupei:/# <-u yupei-bluetooth.service --no-pager -n 40 || true
+Apr 13 19:38:21 yupei bluetooth-up[12370]: already loaded: rfkill
+Apr 13 19:38:21 yupei bluetooth-up[12370]: loaded: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12370]: loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12370]: loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12370]: loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+root@yupei:/# echo __BT_SVC__
+__BT_SVC__
+root@yupei:/# < bluetooth.service --no-pager -l | head -25 || true
+○ bluetooth.service - Bluetooth service
+     Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; preset: enabled)
+     Active: inactive (dead)
+       Docs: man:bluetoothd(8)
+root@yupei:/# <iveState -p SubState -p ExecMainStatus 2>&1 || true
+ExecMainStatus=0
+ActiveState=inactive
+SubState=dead
+ConditionResult=no
+root@yupei:/# echo __TRY_MANUAL__
+__TRY_MANUAL__
+root@yupei:/# systemctl start --no-block bluetooth.service; echo rc=$?
+rc=0
+root@yupei:/# sleep 2
+root@yupei:/# systemctl is-active bluetooth.service || true
+active
+root@yupei:/# <rep -E 'Controller|Powered|Alias' | head -8 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Powered: no
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

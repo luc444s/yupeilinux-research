@@ -1,0 +1,57 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# pkill -9 btattach 2>/dev/null || true
+root@yupei:/# pkill -9 btmgmt 2>/dev/null || true
+root@yupei:/# systemctl stop yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# UART=$(readlink -f /sys/class/tty/ttyHS0/device 2>/dev/null)
+root@yupei:/# echo "UART=$UART"
+UART=/sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart
+root@yupei:/# </control" "$UART/power/runtime_status" 2>&1 || true
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/power/control
+-r--r--r-- 1 root root 4096 Apr 13 19:40 /sys/devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/power/runtime_status
+root@yupei:/# <l" "$UART/power/runtime_status" 2>/dev/null || true
+auto
+suspended
+root@yupei:/# echo on > "$UART/power/control"
+root@yupei:/# <l" "$UART/power/runtime_status" 2>/dev/null || true
+on
+active
+root@yupei:/# <uetooth; sleep 3; rfkill unblock bluetooth; sleep 1
+root@yupei:/# D=$(dmesg | wc -l)
+root@yupei:/# <dev/ttyHS0 -P qca -S 3000000 >/tmp/btpm.log 2>&1 &)
+root@yupei:/# sleep 8
+root@yupei:/# echo __DMESG_NEW__
+__DMESG_NEW__
+root@yupei:/# <(D+1)) | grep -iE 'hci0|QCA |Bluetooth' | tail -100
+[  204.655581] [  T12358] Bluetooth: hci0: setting up wcn7850
+[  204.659678] [  T12358] Bluetooth: hci0: QCA Product ID   :0x00000020
+[  204.659680] [  T12358] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[  204.659681] [  T12358] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[  204.659682] [  T12358] Bluetooth: hci0: QCA Patch Version:0x00007304
+[  204.675164] [  T12358] Bluetooth: hci0: QCA controller version 0x21000100
+[  204.675165] [  T12358] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[  205.180190] [  T12358] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[  205.450962] [  T12358] Bluetooth: hci0: QCA setup on UART is completed
+[  205.472280] [  T12665] Bluetooth: MGMT ver 1.22
+root@yupei:/# echo __HCI__
+__HCI__
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:40 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# btmgmt info 2>&1 | head -25 || true
+Index list with 1 item
+hci0:   Primary controller
+        addr A4:C3:BE:1A:05:E5 version 14 manufacturer 29 class 0x0c0000
+        supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral 
+        current settings: powered ssp br/edr le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name yupei
+        short name 
+hci0:   Configuration options
+        supported options: public-address 
+        missing options: 
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

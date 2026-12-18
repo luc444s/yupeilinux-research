@@ -1,0 +1,43 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# < -u yupei-firmware.service --no-pager -n 80 || true
+Apr 13 19:38:05 yupei mount-firmware[4549]: /usr/lib/yupei/mount-firmware: 22: 5: parameter not set
+root@yupei:/# echo __RUN_X__
+__RUN_X__
+root@yupei:/# /bin/sh -x /usr/lib/yupei/mount-firmware 2>&1 | tail -60
++ set -u
++ sed -n s/^androidboot\.slot_suffix = "\(.*\)"$/\1/p /proc/bootconfig
++ slot=
++ [ -n  ]
++ sed -n s/.*androidboot\.slot_suffix=\([^ ]*\).*/\1/p /proc/cmdline
++ slot=
++ [ -z  ]
++ [ -e /dev/block/by-name/modem_b ]
++ slot=_b
++ mkdir -p /vendor/firmware_mnt /vendor/bt_firmware /mnt/vendor/persist
++ mnt modem vfat /vendor/firmware_mnt ro,shortname=lower
++ p=vfat
++ fs=/vendor/firmware_mnt
++ target=ro,shortname=lower
+/usr/lib/yupei/mount-firmware: 22: 5: parameter not set
+root@yupei:/# echo __PART_CHECK__
+__PART_CHECK__
+root@yupei:/# <lock/by-name/bluetooth_b /dev/block/by-name/persist
+lrwxrwxrwx 1 root root 10 Sep  9  1970 /dev/block/by-name/bluetooth_b -> /dev/sde40
+lrwxrwxrwx 1 root root 10 Sep  9  1970 /dev/block/by-name/modem_b -> /dev/sde39
+lrwxrwxrwx 1 root root  9 Sep  9  1970 /dev/block/by-name/persist -> /dev/sdf7
+root@yupei:/# cat /sys/class/block/sde39/uevent
+MAJOR=259
+MINOR=42
+DEVNAME=sde39
+DEVTYPE=partition
+DISKSEQ=38
+PARTN=39
+PARTNAME=modem_b
+PARTUUID=5315e7ba-2736-ba8a-d80f-f64499bfa85b
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

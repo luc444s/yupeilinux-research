@@ -1,0 +1,21 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <unt-firmware http://172.16.42.2:8000/mount-firmware
+root@yupei:/# chmod 0755 /usr/lib/yupei/mount-firmware
+root@yupei:/# < yupei-wifi.service yupei-bluetooth.service || true
+root@yupei:/# systemctl start yupei-firmware.service
+root@yupei:/# echo __FW_STATUS__
+__FW_STATUS__
+root@yupei:/# systemctl is-active yupei-firmware.service
+active
+root@yupei:/# <0.tlv /mnt/vendor/persist/bluetooth/.bt_nv.bin 2>&1
+-rw-rw-rw-. 1 root root      6 Jan 26 15:35 /mnt/vendor/persist/bluetooth/.bt_nv.bin
+-rwxr-xr-x  1 root root 122755 Nov 18  2026 /vendor/bt_firmware/image/ornbtfw10.tlv
+-rwxr-xr-x  1 root root   4844 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.mdt
+root@yupei:/# echo __START_WIFI_BT__
+__START_WIFI_BT__
+root@yupei:/# systemctl start yupei-wifi.service
+Connection closed by foreign host.

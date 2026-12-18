@@ -1,0 +1,202 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __KILL_STUCK__
+__KILL_STUCK__
+root@yupei:/# pkill -9 -f '/usr/lib/yupei/wifi-up' 2>/dev/null || true
+root@yupei:/# systemctl reset-failed yupei-wifi.service 2>/dev/null || true
+root@yupei:/# echo __ICNSS_ATTRS__
+__ICNSS_ATTRS__
+root@yupei:/# ls -l /sys/kernel/icnss/ 2>&1 || true
+total 0
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 driver -> ../../../../bus/platform/drivers/icnss2
+-rw-r--r-- 1 root root 4096 Apr 13 19:39 driver_override
+--w------- 1 root root 4096 Apr 13 19:39 hw_trc_override
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 iommu -> ../15000000.apps-smmu/iommu/smmu.0x0000000015000000
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 iommu_group -> ../../../../kernel/iommu_groups/6
+-r--r--r-- 1 root root 4096 Apr 13 19:39 modalias
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 of_node -> ../../../../firmware/devicetree/base/soc/qcom,wcn7750
+drwxr-xr-x 2 root root    0 Apr 13 19:39 power
+--w------- 1 root root 4096 Apr 13 19:39 qdss_conf_download
+--w------- 1 root root 4096 Apr 13 19:39 qdss_tr_start
+--w------- 1 root root 4096 Apr 13 19:39 qdss_tr_stop
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 subsystem -> ../../../../bus/platform
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:15000000.apps-smmu -> ../../../virtual/devlink/platform:15000000.apps-smmu--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:16c0000.interconnect -> ../../../virtual/devlink/platform:16c0000.interconnect--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:17a00000.rsc:drv@2:rpmh-regulator-ldog2 -> ../../../virtual/devlink/platform:17a00000.rsc:drv@2:rpmh-regulator-ldog2--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:17a00000.rsc:drv@2:rpmh-regulator-ldog3 -> ../../../virtual/devlink/platform:17a00000.rsc:drv@2:rpmh-regulator-ldog3--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:17a00000.rsc:drv@2:rpmh-regulator-smpb1 -> ../../../virtual/devlink/platform:17a00000.rsc:drv@2:rpmh-regulator-smpb1--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:17a00000.rsc:drv@2:rpmh-regulator-smpb2 -> ../../../virtual/devlink/platform:17a00000.rsc:drv@2:rpmh-regulator-smpb2--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:17a00000.rsc:drv@2:rpmh-regulator-smpb3 -> ../../../virtual/devlink/platform:17a00000.rsc:drv@2:rpmh-regulator-smpb3--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:24100000.interconnect -> ../../../virtual/devlink/platform:24100000.interconnect--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:f000000.pinctrl -> ../../../virtual/devlink/platform:f000000.pinctrl--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:soc:interconnect@1 -> ../../../virtual/devlink/platform:soc:interconnect@1--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:regulator:regulator.3 -> ../../../virtual/devlink/regulator:regulator.3--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:regulator:regulator.4 -> ../../../virtual/devlink/regulator:regulator.4--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:regulator:regulator.5 -> ../../../virtual/devlink/regulator:regulator.5--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:regulator:regulator.61 -> ../../../virtual/devlink/regulator:regulator.61--platform:17110040.qcom,wcn7750
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:regulator:regulator.62 -> ../../../virtual/devlink/regulator:regulator.62--platform:17110040.qcom,wcn7750
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 uevent
+drwxr-xr-x 3 root root    0 Apr 13 19:38 wakeup
+-r--r--r-- 1 root root 4096 Apr 13 19:39 wcn_name
+--w------- 1 root root 4096 Apr 13 19:38 wlan_en_delay
+--w------- 1 root root 4096 Apr 13 19:38 wpss_boot
+root@yupei:/# <(basename $f)=$(head -c 80 "$f" 2>/dev/null)"; done
+driver_override=(null)
+hw_trc_override=
+modalias=of:Nqcom,wcn7750T(null)Cqcom,wcn7750
+qdss_conf_download=
+qdss_tr_start=
+qdss_tr_stop=
+uevent=DRIVER=icnss2
+OF_NAME=qcom,wcn7750
+OF_FULLNAME=/soc/qcom,wcn7750
+OF_COMPATIBLE_0
+wcn_name=wcn7750
+wlan_en_delay=
+wpss_boot=
+root@yupei:/# echo __GLINK__
+__GLINK__
+root@yupei:/# lsmod | grep -E 'glink|smd|qmi|smp2p' || true
+altmode_glink          24576  1 msm_drm
+smp2p_sleepstate       16384  0
+smp2p                  24576  0
+pmic_glink_debug       16384  0
+ucsi_qti_glink         24576  2 fsa4480_i2c,wcd_usbss_i2c
+qti_pmic_glink         24576  3 ucsi_qti_glink,altmode_glink,pmic_glink_debug
+pdr_interface          24576  2 qti_pmic_glink,icnss2
+rproc_qcom_common      45056  9 qcom_sysmon,qca_cld3_wcn7750,msm_hw_fence,qti_pmic_glink,qcom_q6v5_pas,qcom_q6v5,icnss2,pdr_interface,synx_driver
+qcom_glink_smem        20480  1 rproc_qcom_common
+qcom_glink             57344  2 rproc_qcom_common,qcom_glink_smem
+qcom_smd               28672  1 rproc_qcom_common
+qmi_helpers            32768  5 qcom_sysmon,qca_cld3_wcn7750,icnss2,pdr_interface,wlan_firmware_service
+qcom_ipc_logging       36864  26 qcom_aoss,ufs_qcom,smp2p,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+smem                   24576  11 smp2p,msm_qmp,rproc_qcom_common,qcom_glink_smem,socinfo,qcom_q6v5,qcom_smd,mi_power,msm_drm,smem_mailbox,minidump
+root@yupei:/# echo __STOP_WPSS__
+__STOP_WPSS__
+root@yupei:/# <sys/class/remoteproc/remoteproc2/state 2>&1 || true
+root@yupei:/# sleep 2
+root@yupei:/# cat /sys/class/remoteproc/remoteproc2/state 2>&1 || true
+offline
+root@yupei:/# echo __BOOT_WPSS_BG__
+__BOOT_WPSS_BG__
+root@yupei:/# <ernel/icnss/wpss_boot' >/tmp/wpss_boot.log 2>&1 &) 
+root@yupei:/# for i in $(seq 1 30); do
+> <on done'; then echo "init_done after $i"; break; fi
+>   sleep 0.5
+> done
+root@yupei:/# cat /tmp/wpss_boot.log 2>/dev/null || true
+root@yupei:/# cat /sys/class/remoteproc/remoteproc2/state 2>&1 || true
+running
+root@yupei:/# echo __DMESG_AFTER__
+__DMESG_AFTER__
+root@yupei:/# <N FW|qmi|glink|remoteproc|qca_cld|wlan' | tail -100
+[    0.094947] [      T1] /soc/modem-etm0: Fixed dependency cycle(s) with /soc/modem0-qmi
+[    0.094999] [      T1] /soc/modem2-etm0: Fixed dependency cycle(s) with /soc/modem2-qmi
+[    0.099345] [      T1] /soc/tpdm@10b34000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.100684] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.101214] [      T1] /soc/tpdm@10b46000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.101871] [      T1] /soc/tpdm@10b52000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.102612] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.110224] [      T1] /soc/tmc-modem: Fixed dependency cycle(s) with /soc/modem0-qmi
+[    0.111051] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.111160] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.111829] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112088] [      T1] /soc/tpdm@10b52000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112345] [      T1] /soc/tpdm@10b46000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112604] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112862] [      T1] /soc/tpdm@10b34000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112933] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b34000
+[    0.113003] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b52000
+[    0.113074] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b46000
+[    0.113144] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.113217] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.113270] [      T1] /soc/tmc-modem: Fixed dependency cycle(s) with /soc/modem0-qmi
+[    0.113316] [      T1] /soc/modem-etm0: Fixed dependency cycle(s) with /soc/modem0-qmi
+[    0.113361] [      T1] /soc/modem0-qmi: Fixed dependency cycle(s) with /soc/tmc-modem
+[    0.113405] [      T1] /soc/modem0-qmi: Fixed dependency cycle(s) with /soc/modem-etm0
+[    0.113420] [      T1] /soc/modem2-etm0: Fixed dependency cycle(s) with /soc/modem2-qmi
+[    0.113503] [      T1] /soc/modem2-qmi: Fixed dependency cycle(s) with /soc/modem2-etm0
+[    0.113885] [      T1] /soc/qcom,pmic_glink/qcom,ucsi/connector: Fixed dependency cycle(s) with /soc/ssusb@a600000
+[    0.113892] [      T1] /soc/ssusb@a600000: Fixed dependency cycle(s) with /soc/qcom,pmic_glink/qcom,ucsi/connector
+[    2.321674] [      T1] yupei-init: loaded qmi_helpers
+[    2.335944] [      T1] yupei-init: loaded qcom_glink
+[    2.343164] [      T1] yupei-init: loaded qcom_glink_smem
+[    2.364291] [      T1] yupei-init: loaded qti_pmic_glink
+[    2.370160] [      T1] yupei-init: loaded ucsi_qti_glink
+[    2.436231] [   T2357] pmic_glink soc:qcom,pmic_glink: Failed to create device link (0x180) with a600000.ssusb
+[    2.442022] [      T1] yupei-init: loaded pmic-glink-debug
+[   12.767395] [   T2282] qnoc-tuna soc:interconnect@1: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767397] [   T2282] qnoc-tuna soc:interconnect@1: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767402] [   T2282] qnoc-tuna 1700000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767404] [   T2282] qnoc-tuna 1700000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767408] [   T2282] qnoc-tuna 320c0000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767410] [   T2282] qnoc-tuna 7420000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767775] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-nsplvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767783] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxclvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767788] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lmxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767790] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767792] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767794] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767798] [   T2282] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lcxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   34.985889] [   T7834] qcom_q6v5_pas 3000000.remoteproc-adsp: Low SVS vote for ICC is not set.
+[   34.987391] [   T7834] remoteproc remoteproc0: 3000000.remoteproc-adsp is available
+[   34.987433] [   T2282] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[   34.987438] [   T2282] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[   34.987448] [   T2282] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[   34.987451] [   T2282] remoteproc remoteproc0: request_firmware failed: -2
+[   34.988692] [   T7834] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[   34.989235] [   T7834] remoteproc remoteproc1: 32300000.remoteproc-cdsp is available
+[   34.989345] [    T787] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[   34.989351] [    T787] remoteproc remoteproc1: powering up 32300000.remoteproc-cdsp
+[   34.989365] [    T787] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[   34.989368] [    T787] remoteproc remoteproc1: request_firmware failed: -2
+[   34.989675] [   T7834] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[   34.990884] [   T7834] remoteproc remoteproc2: 97000000.remoteproc-wpss is available
+[   35.040772] [   T7922] icnss2 17110040.qcom,wcn7750: Adding to iommu group 6
+[   35.041229] [   T7922] icnss2: Recursive recovery allowed for WLAN
+[   35.041232] [   T7922] icnss2: Failed to get cpumask for wlan txrx interrupts
+[   35.041895] [   T7922] icnss2: child node set for DDR type 8
+[   35.042093] [   T7922] icnss2: Platform driver probed successfully
+[   35.044735] [   T7922] icnss2_direct_link soc:qcom,icnss-direct-link: Adding to iommu group 6
+[   35.044780] [   T7922] icnss2: icnss direct link device probed!
+[   35.044955] [   T7922] icnss2: Direct link driver register status:0
+[   38.383912] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   38.389145] [   T2305] remoteproc remoteproc2: powering up 97000000.remoteproc-wpss
+[   38.394185] [   T2305] remoteproc remoteproc2: Booting fw image wcn7750/wpss.mdt, size 4844
+[   38.394195] [   T2305] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[   38.394198] [   T2305] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[   38.504397] [   T2305] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[   38.504402] [   T2305] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[   38.504405] [   T2305] remoteproc remoteproc2: remote processor 97000000.remoteproc-wpss is now up
+[   99.484533] [  T11803] qca_cld3_wcn7750: Loading driver v5.2.1.119O
+[   99.486474] [  T11803] wlan_hdd_state wlan major(482) initialized
+[  119.776056] [      T1] systemd[1]: Failed to start yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[  126.077105] [  T12166] icnss2: WPSS-Notify: event BEFORE_SHUTDOWN(2)
+[  126.077111] [  T12166] icnss2: WPSS went down, state: 0x10200080, crashed: 0
+[  126.077113] [  T12166] icnss2_qmi: Sending FW shutdown request, state: 0x10200080
+[  126.077118] [  T12166] failed to send QMI message
+[  126.077124] [  T12166] icnss2_qmi: Fail to send Shutdown req -107
+[  126.077127] [  T12166] icnss2: Fail to send FW shutdown Indication -107
+[  126.077162] [  T12166] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202080
+[  126.077165] [  T12166] qcom_q6v5_pas 97000000.remoteproc-wpss: Incrementing tid for wpss to 1
+[  126.591294] [  T12166] qcom_q6v5_pas 97000000.remoteproc-wpss: timeout waiting for ssctl service
+[  126.596712] [  T12166] icnss2: WPSS-Notify: event AFTER_SHUTDOWN(3)
+[  126.596714] [  T12166] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202080
+[  126.596717] [  T12166] remoteproc remoteproc2: stopped remote processor 97000000.remoteproc-wpss
+[  128.603048] [     T72] remoteproc remoteproc2: powering up 97000000.remoteproc-wpss
+[  128.603075] [     T72] remoteproc remoteproc2: Booting fw image wcn7750/wpss.mdt, size 4844
+[  128.603079] [     T72] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[  128.603080] [     T72] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202080
+[  128.708149] [     T72] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[  128.708152] [     T72] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10202080
+[  128.708153] [     T72] remoteproc remoteproc2: remote processor 97000000.remoteproc-wpss is now up
+root@yupei:/# echo __DEVWLAN__
+__DEVWLAN__
+root@yupei:/# ls -l /dev/wlan 2>&1 || true
+crw-rw---- 1 root root 482, 0 Apr 13 19:39 /dev/wlan
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

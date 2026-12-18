@@ -1,0 +1,77 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __WPSS_DMESG__
+__WPSS_DMESG__
+root@yupei:/# dmesg | grep -iE 'wpss|q6v5|remoteproc|icnss' | head -120
+[    0.000000] [      T0] OF: reserved mem: 0x0000000097000000..0x00000000988fffff (25600 KiB) nomap non-reusable wpss_region@97000000
+[    0.077775] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.077865] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.077955] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.085669] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.094112] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094215] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.094226] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094334] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.110684] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.110791] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[   12.767137] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767140] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767144] [   T1798] qnoc-tuna 1700000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767146] [   T1798] qnoc-tuna 1700000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767150] [   T1798] qnoc-tuna 320c0000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767152] [   T1798] qnoc-tuna 7420000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767551] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-nsplvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767560] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxclvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767566] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lmxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767568] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767570] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767572] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767577] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lcxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   33.300011] [      T1] systemd[1]: Dependency failed for yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[   34.441312] [   T6950] icnss2 17110040.qcom,wcn7750: Adding to iommu group 6
+[   34.441974] [   T6950] icnss2: Recursive recovery allowed for WLAN
+[   34.441978] [   T6950] icnss2: Failed to get cpumask for wlan txrx interrupts
+[   34.442931] [   T6950] icnss2: child node set for DDR type 8
+[   34.443329] [   T6950] icnss2: Platform driver probed successfully
+[   34.444857] [   T6950] icnss2_direct_link soc:qcom,icnss-direct-link: Adding to iommu group 6
+[   34.444888] [   T6950] icnss2: icnss direct link device probed!
+[   34.445018] [   T6950] icnss2: Direct link driver register status:0
+[   93.693137] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   93.698612] [   T1798] icnss2: rproc not found
+root@yupei:/# echo __LOAD_RFKILL_BTPOWER__
+__LOAD_RFKILL_BTPOWER__
+root@yupei:/# /usr/local/sbin/yupei-modload.sh rfkill
+insmod FAILED: rfkill (/opt/yupei/mods/kernel/rfkill.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/rfkill.ko: Permission denied 
+root@yupei:/# /usr/local/sbin/yupei-modload.sh btpower
+already loaded: cnss_utils
+already loaded: smem-mailbox
+insmod FAILED: btpower (/opt/yupei/mods/vendor_dlkm/btpower.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/btpower.ko: Unknown symbol in module 
+root@yupei:/# lsmod | grep -E 'rfkill|btpower|icnss' || true
+icnss2                229376  0
+qcom_ramdump           20480  2 qcom_q6v5_pas,icnss2
+cnss_prealloc          20480  1 icnss2
+wlan_firmware_service    98304  1 icnss2
+pdr_interface          24576  2 qti_pmic_glink,icnss2
+rproc_qcom_common      45056  8 qcom_sysmon,msm_hw_fence,qti_pmic_glink,qcom_q6v5_pas,qcom_q6v5,icnss2,pdr_interface,synx_driver
+qmi_helpers            32768  4 qcom_sysmon,icnss2,pdr_interface,wlan_firmware_service
+hwid                   20480  8 ufs_qcom,repeater_qti_pmic_eusb2,dwc3_msm,xiaomi_wifi_gpio,icnss2,msm_drm,phy_msm_ssusb_qmp,wcd_usbss_i2c
+qcom_iommu_util        86016  4 msm_kgsl,icnss2,msm_drm,arm_smmu
+qcom_aoss              24576  4 msm_qmp,msm_kgsl,qcom_q6v5,icnss2
+pinctrl_msm            40960  62 pinctrl_sun,pinctrl_kera,icnss2,pinctrl_tuna,mi_power,msm_drm,sdhci_msm
+socinfo                53248  5 msm_kgsl,sched_walt,icnss2,icc_rpmh,hwid
+qcom_ipc_logging       36864  25 qcom_aoss,ufs_qcom,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+root@yupei:/# ls /sys/class/rfkill 2>/dev/null || true
+root@yupei:/# <cat $r/soft 2>/dev/null)"; done 2>/dev/null || true
+/sys/class/rfkill/*  soft=
+root@yupei:/# /usr/local/sbin/yupei-devnode scan
+root@yupei:/# ls -l /dev/rfkill /dev/ttyHS0 2>&1 || true
+ls: cannot access '/dev/rfkill': No such file or directory
+crw-rw---- 1 root dialout 496, 0 Apr 13 19:38 /dev/ttyHS0
+root@yupei:/# echo __START_BT__
+__START_BT__
+root@yupei:/# systemctl start yupei-bluetooth.service
+root@yupei:/# sleep 12
+Connection closed by foreign host.

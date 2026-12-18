@@ -1,0 +1,112 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __SYSTEM__
+__SYSTEM__
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < do echo "$u: $(systemctl is-active $u 2>&1)"; done
+yupei-firmware.service: active
+yupei-vendor-modules.service: active
+yupei-wifi.service: active
+NetworkManager.service: active
+wpa_supplicant.service: active
+yupei-bluetooth.service: active
+bluetooth.service: inactive
+yupei-gnome-shell.service: active
+root@yupei:/# echo __FW_RPROC__
+__FW_RPROC__
+root@yupei:/# </vendor/persist/bluetooth/.bt_nv.bin 2>&1 | tail -4
+-rw-rw-rw-. 1 root root      6 Jan 26 15:35 /mnt/vendor/persist/bluetooth/.bt_nv.bin
+-rwxr-xr-x  1 root root 122755 Nov 18  2026 /vendor/bt_firmware/image/ornbtfw10.tlv
+-rwxr-xr-x  1 root root   4844 Nov 18  2026 /vendor/firmware_mnt/image/wcn7750/wpss.mdt
+root@yupei:/# <basename $r): $(cat $r/name) $(cat $r/state)"; done
+remoteproc0: 3000000.remoteproc-adsp offline
+remoteproc1: 32300000.remoteproc-cdsp offline
+remoteproc2: 97000000.remoteproc-wpss running
+root@yupei:/# echo __WIFI__
+__WIFI__
+root@yupei:/# ip -br link | grep -E 'wlan|usb0'
+usb0             UP             2e:06:a5:6e:1a:11 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlan0            DOWN           5a:49:64:3b:10:d3 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+root@yupei:/# iw dev | grep -E 'Interface|addr|type' | head -15
+        Interface wifi-aware0
+                addr a6:c3:be:98:f8:a5
+                type NAN
+        Interface p2p0
+                addr a6:c3:be:97:f8:a5
+                type P2P-device
+        Interface wlan0
+                addr 5a:49:64:3b:10:d3
+                type managed
+root@yupei:/# <NNECTION device status | grep -E 'wlan|usb0|DEVICE'
+DEVICE         TYPE      STATE                   CONNECTION 
+wlan0          wifi      disconnected            --         
+p2p-dev-wlan0  wifi-p2p  disconnected            --         
+usb0           ethernet  unmanaged               --         
+root@yupei:/# nmcli dev wifi rescan 2>&1 || true
+root@yupei:/# sleep 4
+root@yupei:/# nmcli dev wifi list --rescan no 2>&1 | head -12
+IN-USE  BSSID              SSID                 MODE   CHAN  RATE        SIGNAL  BARS  SECURITY  
+        EA:A3:4E:2A:8F:68  Pollos-5g            Infra  36    270 Mbit/s  65      ▂▄▆_  WPA2      
+        EA:A3:4E:2A:8F:69  Pollos-2.4g          Infra  36    270 Mbit/s  65      ▂▄▆_  WPA2      
+        64:85:05:DE:FD:5D  SILVIA_24            Infra  100   270 Mbit/s  64      ▂▄▆_  WPA2      
+        66:85:05:4E:FD:5D  --                   Infra  100   270 Mbit/s  62      ▂▄▆_  WPA1 WPA2 
+        EA:A3:4E:2A:8F:64  Pollos-2.4g          Infra  1     130 Mbit/s  59      ▂▄▆_  WPA2      
+        64:85:05:DE:FD:5C  SILVIA_24            Infra  7     130 Mbit/s  57      ▂▄▆_  WPA2      
+        9C:B2:E8:3E:F8:D4  Enigma               Infra  3     270 Mbit/s  50      ▂▄__  WPA1 WPA2 
+        8C:86:DD:BD:A2:7C  Skynet               Infra  10    270 Mbit/s  50      ▂▄__  WPA2      
+        A8:FF:BA:C2:46:A8  FamiliaMC-2.4g       Infra  5     270 Mbit/s  49      ▂▄__  WPA1 WPA2 
+        8C:DE:F9:0A:94:0F  FamiliaMC-2.4g_plus  Infra  5     270 Mbit/s  42      ▂▄__  WPA1 WPA2 
+        FE:62:79:51:39:2B  --                   Infra  5     270 Mbit/s  40      ▂▄__  WPA2      
+root@yupei:/# echo __SESSION__
+__SESSION__
+root@yupei:/# loginctl list-sessions --no-legend 2>&1 || true
+1 1000 yupei seat0 12475 user    - no -
+2 1000 yupei -     12479 manager - no -
+root@yupei:/# <ype -p Remote 2>/dev/null | tr '\n' ' '; echo; done
+Name=yupei Remote=no Type=wayland Active=yes State=active 
+Name=yupei Remote=no Type=unspecified Active=yes State=active 
+root@yupei:/# <bus-1/services/org.freedesktop.secrets.service 2>&1
+-rwxr-xr-x 1 root root 1254128 Mar 20  2025 /usr/bin/gnome-keyring-daemon
+-rw-r--r-- 1 root root     122 Mar 20  2025 /usr/share/dbus-1/services/org.freedesktop.secrets.service
+root@yupei:/# <ADDRESS|WAYLAND_DISPLAY|XDG_SESSION_TYPE)=' || true
+gnome_shell_pid=12507
+XDG_SESSION_TYPE=wayland
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-2gywKnZ4cR,guid=a01c1e301e90330091ec052c69dd462e
+XDG_RUNTIME_DIR=/run/yupei-desktop
+root@yupei:/# echo __BT_TOGGLE_ON__
+__BT_TOGGLE_ON__
+root@yupei:/# rfkill unblock bluetooth
+root@yupei:/# sleep 9
+root@yupei:/# rfkill list
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# btmgmt info 2>&1 | head -18 || true
+Index list with 1 item
+hci0:   Primary controller
+        addr A4:C3:BE:1A:05:E5 version 14 manufacturer 29 class 0x000000
+        supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral 
+        current settings: br/edr cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name 
+        short name 
+hci0:   Configuration options
+        supported options: public-address 
+        missing options: 
+root@yupei:/# <lias|UUID: Generic Access|Class' | head -12 || true
+Connection closed by foreign host.

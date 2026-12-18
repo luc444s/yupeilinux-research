@@ -1,0 +1,265 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __DL__
+__DL__
+root@yupei:/# cd /tmp
+root@yupei:/tmp# <mods-kernel.tar.gz && ls -l /tmp/mods-kernel.tar.gz
+-rw-r--r-- 1 root root 4384350 Apr 13 19:42 /tmp/mods-kernel.tar.gz
+root@yupei:/tmp# </mods-kernel.tar.gz && ls -l /opt/yupei/mods/kernel
+tar: kernel/hci_uart.ko: time stamp 2026-12-18 04:49:26 is 21459990.932951726 s in the future
+tar: kernel/btqca.ko: time stamp 2026-12-18 04:49:26 is 21459990.930875997 s in the future
+tar: kernel/btbcm.ko: time stamp 2026-12-18 04:49:26 is 21459990.928906413 s in the future
+tar: kernel/bluetooth.ko: time stamp 2026-12-18 04:49:26 is 21459990.891756049 s in the future
+tar: kernel/modules.softdep: time stamp 2026-12-18 04:36:54 is 21459238.891705007 s in the future
+tar: kernel/rfkill.ko: time stamp 2026-12-18 04:49:26 is 21459990.890191622 s in the future
+tar: kernel/modules.dep: time stamp 2026-12-18 04:36:54 is 21459238.890166778 s in the future
+tar: kernel: time stamp 2026-12-18 04:36:54 is 21459238.889979955 s in the future
+total 9144
+-rwxr-xr-x 1 root root 6732297 Dec 18  2026 bluetooth.ko
+-rwxr-xr-x 1 root root  362073 Dec 18  2026 btbcm.ko
+-rwxr-xr-x 1 root root  365609 Dec 18  2026 btqca.ko
+-rwxr-xr-x 1 root root 1614761 Dec 18  2026 hci_uart.ko
+-rw-r--r-- 1 root root     378 Dec 18  2026 modules.dep
+-rw-r--r-- 1 root root       0 Dec 18  2026 modules.softdep
+-rwxr-xr-x 1 root root  273737 Dec 18  2026 rfkill.ko
+root@yupei:/tmp# echo __LOAD__
+__LOAD__
+root@yupei:/tmp# /usr/local/sbin/yupei-modload.sh rfkill
+loaded: rfkill (/opt/yupei/mods/kernel/rfkill.ko)
+root@yupei:/tmp# echo rfkill_rc=$?
+rfkill_rc=0
+root@yupei:/tmp# /usr/local/sbin/yupei-modload.sh btpower
+already loaded: cnss_utils
+already loaded: smem-mailbox
+loaded: btpower (/opt/yupei/mods/vendor_dlkm/btpower.ko)
+root@yupei:/tmp# echo btpower_rc=$?
+btpower_rc=0
+root@yupei:/tmp# lsmod | grep -E 'rfkill|btpower|bluetooth|hci' || true
+btpower                69632  0
+rfkill                 36864  1 btpower
+cnss_utils             28672  1 btpower
+sdhci_msm              61440  0
+cqhci                  32768  1 sdhci_msm
+qcom_ice               20480  3 ufs_qcom,ufshcd_crypto_qti,sdhci_msm
+qcom_aoss              24576  5 msm_qmp,btpower,msm_kgsl,qcom_q6v5,icnss2
+pinctrl_msm            40960  63 pinctrl_sun,btpower,pinctrl_kera,icnss2,pinctrl_tuna,mi_power,msm_drm,sdhci_msm
+clk_qcom              249856  27 gpucc_sun,ufs_qcom,gpucc_kera,dispcc_sun,clk_dummy,dwc3_msm,gcc_tuna,camcc_kera,mist,gpucc_tuna,camcc_sun,msm_mmrm,msm_kgsl,cambistmclkcc_tuna,gcc_sun,camcc_tuna,cambistmclkcc_sun,videocc_sun,tcsrcc_sun,clk_rpmh,evacc_sun,mi_power,msm_drm,sdhci_msm,tcsrcc_tuna,dispcc_tuna,gcc_kera
+qcom_ipc_logging       36864  25 qcom_aoss,ufs_qcom,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+root@yupei:/tmp# /usr/local/sbin/yupei-devnode scan
+root@yupei:/tmp# ls -l /dev/rfkill 2>&1 || true
+crw-rw---- 1 root root 10, 242 Apr 13 19:42 /dev/rfkill
+root@yupei:/tmp# <2>/dev/null) soft=$(cat $r/soft 2>/dev/null)"; done
+root@yupei:/tmp# rfkill list 2>&1 || true
+root@yupei:/tmp# echo __BT_START__
+__BT_START__
+root@yupei:/tmp# <-failed yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/tmp# systemctl start --no-block yupei-bluetooth.service
+root@yupei:/tmp# sleep 22
+root@yupei:/tmp# <-bluetooth.service --no-pager -l | head -40 || true
+● yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach)
+     Loaded: loaded (/etc/systemd/system/yupei-bluetooth.service; enabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Mon 2026-04-13 19:43:16 UTC; 1s ago
+ Invocation: b6523bb4b0af44049e17b894706785aa
+    Process: 15876 ExecStart=/usr/lib/yupei/bluetooth-up (code=exited, status=2)
+   Main PID: 15876 (code=exited, status=2)
+   Mem peak: 1.7M
+        CPU: 19ms
+root@yupei:/tmp# <-u yupei-bluetooth.service --no-pager -n 60 || true
+Apr 13 19:42:14 yupei bluetooth-up[14228]: /usr/lib/yupei/bluetooth-up: 19: cannot create /sys/module/hci_uart/parameters/qca_memdump: Directory nonexistent
+Apr 13 19:42:14 yupei bluetooth-up[14228]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:42:14 yupei bluetooth-up[14228]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+Apr 13 19:42:24 yupei bluetooth-up[14359]: insmod FAILED: rfkill (/opt/yupei/mods/kernel/rfkill.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/rfkill.ko: Permission denied
+Apr 13 19:42:24 yupei bluetooth-up[14359]: insmod FAILED: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/bluetooth.ko: Permission denied
+Apr 13 19:42:24 yupei bluetooth-up[14359]: insmod FAILED: btbcm (/opt/yupei/mods/kernel/btbcm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btbcm.ko: Unknown symbol in module
+Apr 13 19:42:24 yupei bluetooth-up[14359]: insmod FAILED: btqca (/opt/yupei/mods/kernel/btqca.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btqca.ko: Unknown symbol in module
+Apr 13 19:42:24 yupei bluetooth-up[14359]: insmod FAILED: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/hci_uart.ko: Unknown symbol in module
+Apr 13 19:42:24 yupei bluetooth-up[14350]: /usr/lib/yupei/bluetooth-up: 15: cannot create /sys/module/btqca/parameters/bdaddr: Directory nonexistent
+Apr 13 19:42:24 yupei bluetooth-up[14350]: /usr/lib/yupei/bluetooth-up: 16: cannot create /sys/module/btqca/parameters/nosleep: Directory nonexistent
+Apr 13 19:42:24 yupei bluetooth-up[14350]: /usr/lib/yupei/bluetooth-up: 17: cannot create /sys/module/hci_uart/parameters/qca_soc: Directory nonexistent
+Apr 13 19:42:24 yupei bluetooth-up[14350]: /usr/lib/yupei/bluetooth-up: 18: cannot create /sys/module/hci_uart/parameters/qca_ibs: Directory nonexistent
+Apr 13 19:42:24 yupei bluetooth-up[14350]: /usr/lib/yupei/bluetooth-up: 19: cannot create /sys/module/hci_uart/parameters/qca_memdump: Directory nonexistent
+Apr 13 19:42:24 yupei bluetooth-up[14350]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:42:24 yupei bluetooth-up[14350]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+Apr 13 19:42:35 yupei bluetooth-up[14481]: insmod FAILED: rfkill (/opt/yupei/mods/kernel/rfkill.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/rfkill.ko: Permission denied
+Apr 13 19:42:35 yupei bluetooth-up[14481]: insmod FAILED: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/bluetooth.ko: Permission denied
+Apr 13 19:42:35 yupei bluetooth-up[14481]: insmod FAILED: btbcm (/opt/yupei/mods/kernel/btbcm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btbcm.ko: Unknown symbol in module
+Apr 13 19:42:35 yupei bluetooth-up[14481]: insmod FAILED: btqca (/opt/yupei/mods/kernel/btqca.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btqca.ko: Unknown symbol in module
+Apr 13 19:42:35 yupei bluetooth-up[14481]: insmod FAILED: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/hci_uart.ko: Unknown symbol in module
+Apr 13 19:42:35 yupei bluetooth-up[14472]: /usr/lib/yupei/bluetooth-up: 15: cannot create /sys/module/btqca/parameters/bdaddr: Directory nonexistent
+Apr 13 19:42:35 yupei bluetooth-up[14472]: /usr/lib/yupei/bluetooth-up: 16: cannot create /sys/module/btqca/parameters/nosleep: Directory nonexistent
+Apr 13 19:42:35 yupei bluetooth-up[14472]: /usr/lib/yupei/bluetooth-up: 17: cannot create /sys/module/hci_uart/parameters/qca_soc: Directory nonexistent
+Apr 13 19:42:35 yupei bluetooth-up[14472]: /usr/lib/yupei/bluetooth-up: 18: cannot create /sys/module/hci_uart/parameters/qca_ibs: Directory nonexistent
+Apr 13 19:42:35 yupei bluetooth-up[14472]: /usr/lib/yupei/bluetooth-up: 19: cannot create /sys/module/hci_uart/parameters/qca_memdump: Directory nonexistent
+Apr 13 19:42:35 yupei bluetooth-up[14472]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:42:35 yupei bluetooth-up[14472]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+Apr 13 19:42:45 yupei bluetooth-up[14603]: insmod FAILED: rfkill (/opt/yupei/mods/kernel/rfkill.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/rfkill.ko: Permission denied
+Apr 13 19:42:45 yupei bluetooth-up[14603]: insmod FAILED: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/bluetooth.ko: Permission denied
+Apr 13 19:42:45 yupei bluetooth-up[14603]: insmod FAILED: btbcm (/opt/yupei/mods/kernel/btbcm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btbcm.ko: Unknown symbol in module
+Apr 13 19:42:45 yupei bluetooth-up[14603]: insmod FAILED: btqca (/opt/yupei/mods/kernel/btqca.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/btqca.ko: Unknown symbol in module
+Apr 13 19:42:45 yupei bluetooth-up[14603]: insmod FAILED: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko): insmod: ERROR: could not insert module /opt/yupei/mods/kernel/hci_uart.ko: Unknown symbol in module
+Apr 13 19:42:45 yupei bluetooth-up[14594]: /usr/lib/yupei/bluetooth-up: 15: cannot create /sys/module/btqca/parameters/bdaddr: Directory nonexistent
+Apr 13 19:42:45 yupei bluetooth-up[14594]: /usr/lib/yupei/bluetooth-up: 16: cannot create /sys/module/btqca/parameters/nosleep: Directory nonexistent
+Apr 13 19:42:45 yupei bluetooth-up[14594]: /usr/lib/yupei/bluetooth-up: 17: cannot create /sys/module/hci_uart/parameters/qca_soc: Directory nonexistent
+Apr 13 19:42:45 yupei bluetooth-up[14594]: /usr/lib/yupei/bluetooth-up: 18: cannot create /sys/module/hci_uart/parameters/qca_ibs: Directory nonexistent
+Apr 13 19:42:45 yupei bluetooth-up[14594]: /usr/lib/yupei/bluetooth-up: 19: cannot create /sys/module/hci_uart/parameters/qca_memdump: Directory nonexistent
+Apr 13 19:42:45 yupei bluetooth-up[14594]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:42:45 yupei bluetooth-up[14594]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+Apr 13 19:42:55 yupei bluetooth-up[15776]: already loaded: rfkill
+Apr 13 19:42:55 yupei bluetooth-up[15776]: loaded: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko)
+Apr 13 19:42:55 yupei bluetooth-up[15776]: loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+Apr 13 19:42:55 yupei bluetooth-up[15776]: loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+Apr 13 19:42:55 yupei bluetooth-up[15776]: loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+Apr 13 19:42:55 yupei bluetooth-up[15764]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:42:55 yupei bluetooth-up[15764]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+Apr 13 19:43:05 yupei bluetooth-up[15869]: already loaded: bluetooth
+Apr 13 19:43:05 yupei bluetooth-up[15869]: already loaded: rfkill
+Apr 13 19:43:05 yupei bluetooth-up[15869]: already loaded: btbcm
+Apr 13 19:43:05 yupei bluetooth-up[15869]: already loaded: btqca
+Apr 13 19:43:05 yupei bluetooth-up[15869]: already loaded: hci_uart
+Apr 13 19:43:05 yupei bluetooth-up[15860]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:43:05 yupei bluetooth-up[15860]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+Apr 13 19:43:16 yupei bluetooth-up[15885]: already loaded: bluetooth
+Apr 13 19:43:16 yupei bluetooth-up[15885]: already loaded: rfkill
+Apr 13 19:43:16 yupei bluetooth-up[15885]: already loaded: btbcm
+Apr 13 19:43:16 yupei bluetooth-up[15885]: already loaded: btqca
+Apr 13 19:43:16 yupei bluetooth-up[15885]: already loaded: hci_uart
+Apr 13 19:43:16 yupei bluetooth-up[15876]: /usr/lib/yupei/bluetooth-up: 25: cannot open /soft: No such file
+Apr 13 19:43:16 yupei bluetooth-up[15876]: /usr/lib/yupei/bluetooth-up: 25: v: parameter not set
+root@yupei:/tmp# echo __BT_CHECK__
+__BT_CHECK__
+root@yupei:/tmp# ls -l /dev/ttyHS0 /sys/class/bluetooth/hci0 2>&1 || true
+ls: cannot access '/sys/class/bluetooth/hci0': No such file or directory
+crw-rw---- 1 root dialout 496, 0 Apr 13 19:38 /dev/ttyHS0
+root@yupei:/tmp# btmgmt info 2>&1 | head -25 || true
+Index list with 0 items
+root@yupei:/tmp# bluetoothctl show 2>&1 | head -25 || true
+No default controller available
+root@yupei:/tmp# echo __DMESG__
+__DMESG__
+root@yupei:/tmp# <|rfkill|ttyHS|qca|GKI|signature|module' | tail -120
+[  313.531224] [  T14640] bluetooth: Protected symbol: scm_detach_fds (err -13)
+[  313.531227] [  T14640] bluetooth: Protected symbol: __scm_destroy (err -13)
+[  313.531231] [  T14640] bluetooth: Protected symbol: vsprintf (err -13)
+[  313.531234] [  T14640] bluetooth: Protected symbol: ns_to_kernel_old_timeval (err -13)
+[  313.531236] [  T14640] bluetooth: Protected symbol: sock_no_connect (err -13)
+[  313.531243] [  T14640] bluetooth: Protected symbol: sock_no_shutdown (err -13)
+[  313.531248] [  T14640] bluetooth: Protected symbol: device_find_any_child (err -13)
+[  313.531251] [  T14640] bluetooth: Protected symbol: device_move (err -13)
+[  313.531273] [  T14640] bluetooth: Protected symbol: add_wait_queue_exclusive (err -13)
+[  313.531277] [  T14640] bluetooth: Protected symbol: __sock_queue_rcv_skb (err -13)
+[  313.531279] [  T14640] bluetooth: Protected symbol: security_sk_clone (err -13)
+[  313.531281] [  T14640] bluetooth: Protected symbol: sk_filter_trim_cap (err -13)
+[  313.531290] [  T14640] bluetooth: Protected symbol: crypto_alloc_kpp (err -13)
+[  313.531298] [  T14640] bluetooth: Protected symbol: crypto_shash_tfm_digest (err -13)
+[  313.531308] [  T14640] bluetooth: Protected symbol: crypto_ecdh_key_len (err -13)
+[  313.531310] [  T14640] bluetooth: Protected symbol: crypto_ecdh_encode_key (err -13)
+[  313.531319] [  T14640] bluetooth: Protected symbol: current_work (err -13)
+[  313.531326] [  T14640] bluetooth: Protected symbol: fwnode_property_read_u8_array (err -13)
+[  313.542851] [  T14661] btbcm: Unknown symbol __hci_cmd_sync (err -2)
+[  313.553708] [  T14682] btqca: Unknown symbol __hci_cmd_sync_ev (err -2)
+[  313.553729] [  T14682] btqca: Unknown symbol bt_info (err -2)
+[  313.553739] [  T14682] btqca: Unknown symbol bt_err (err -2)
+[  313.553758] [  T14682] btqca: Unknown symbol __hci_cmd_sync (err -2)
+[  313.553775] [  T14682] btqca: Unknown symbol hci_set_fw_info (err -2)
+[  313.553794] [  T14682] btqca: Unknown symbol __hci_cmd_send (err -2)
+[  313.553808] [  T14682] btqca: Unknown symbol hci_recv_frame (err -2)
+[  313.553813] [  T14682] btqca: Protected symbol: skb_pull_data (err -13)
+[  313.553822] [  T14682] btqca: Unknown symbol baswap (err -2)
+[  313.566358] [  T14705] hci_uart: Unknown symbol bt_info (err -2)
+[  313.566371] [  T14705] hci_uart: Protected symbol: _trace_android_vh_record_pcpu_rwsem_starttime (err -13)
+[  313.566381] [  T14705] hci_uart: Protected symbol: __percpu_down_read (err -13)
+[  313.566386] [  T14705] hci_uart: Protected symbol: rcuwait_wake_up (err -13)
+[  313.566406] [  T14705] hci_uart: Unknown symbol hci_register_dev (err -2)
+[  313.566418] [  T14705] hci_uart: Unknown symbol bt_err (err -2)
+[  313.566428] [  T14705] hci_uart: Unknown symbol hci_free_dev (err -2)
+[  313.566431] [  T14705] hci_uart: Protected symbol: bit_wait_timeout (err -13)
+[  313.566435] [  T14705] hci_uart: Protected symbol: out_of_line_wait_on_bit_timeout (err -13)
+[  313.566439] [  T14705] hci_uart: Protected symbol: serdev_device_set_flow_control (err -13)
+[  313.566442] [  T14705] hci_uart: Protected symbol: serdev_device_set_tiocm (err -13)
+[  313.566446] [  T14705] hci_uart: Protected symbol: tty_set_termios (err -13)
+[  313.566449] [  T14705] hci_uart: Protected symbol: tty_termios_encode_baud_rate (err -13)
+[  313.566451] [  T14705] hci_uart: Protected symbol: tty_register_ldisc (err -13)
+[  313.566453] [  T14705] hci_uart: Protected symbol: tty_unregister_ldisc (err -13)
+[  313.566459] [  T14705] hci_uart: Protected symbol: __percpu_init_rwsem (err -13)
+[  313.566462] [  T14705] hci_uart: Protected symbol: tty_driver_flush_buffer (err -13)
+[  313.566466] [  T14705] hci_uart: Protected symbol: percpu_down_write (err -13)
+[  313.566468] [  T14705] hci_uart: Protected symbol: percpu_up_write (err -13)
+[  313.566481] [  T14705] hci_uart: Unknown symbol hci_unregister_dev (err -2)
+[  313.566484] [  T14705] hci_uart: Protected symbol: percpu_free_rwsem (err -13)
+[  313.566494] [  T14705] hci_uart: Unknown symbol hci_alloc_dev_priv (err -2)
+[  313.566497] [  T14705] hci_uart: Protected symbol: n_tty_ioctl_helper (err -13)
+[  313.566499] [  T14705] hci_uart: Protected symbol: tty_unthrottle (err -13)
+[  313.566504] [  T14705] hci_uart: Protected symbol: tty_ldisc_flush (err -13)
+[  313.566515] [  T14705] hci_uart: Unknown symbol __hci_cmd_sync (err -2)
+[  313.566525] [  T14705] hci_uart: Unknown symbol btbcm_set_bdaddr (err -2)
+[  313.566535] [  T14705] hci_uart: Unknown symbol btbcm_check_bdaddr (err -2)
+[  313.566537] [  T14705] hci_uart: Protected symbol: serdev_device_open (err -13)
+[  313.566540] [  T14705] hci_uart: Protected symbol: serdev_device_close (err -13)
+[  313.566542] [  T14705] hci_uart: Protected symbol: serdev_device_write_buf (err -13)
+[  313.566544] [  T14705] hci_uart: Protected symbol: serdev_device_write_flush (err -13)
+[  313.566546] [  T14705] hci_uart: Protected symbol: serdev_device_set_baudrate (err -13)
+[  313.566562] [  T14705] hci_uart: Unknown symbol hci_recv_frame (err -2)
+[  313.566565] [  T14705] hci_uart: Protected symbol: __serdev_device_driver_register (err -13)
+[  313.566587] [  T14705] hci_uart: Unknown symbol baswap (err -2)
+[  313.566598] [  T14705] hci_uart: Protected symbol: serdev_device_get_tiocm (err -13)
+[  313.566610] [  T14705] hci_uart: Unknown symbol bt_warn (err -2)
+[  313.566614] [  T14705] hci_uart: Protected symbol: dev_kfree_skb_irq_reason (err -13)
+[  313.566624] [  T14705] hci_uart: Protected symbol: clk_is_match (err -13)
+[  313.566638] [  T14705] hci_uart: Protected symbol: device_property_read_u8_array (err -13)
+[  313.566652] [  T14705] hci_uart: Unknown symbol btbcm_initialize (err -2)
+[  313.566660] [  T14705] hci_uart: Unknown symbol btbcm_read_pcm_int_params (err -2)
+[  313.566669] [  T14705] hci_uart: Unknown symbol btbcm_write_pcm_int_params (err -2)
+[  313.566676] [  T14705] hci_uart: Unknown symbol btbcm_finalize (err -2)
+[  313.566691] [  T14705] hci_uart: Unknown symbol hci_recv_diag (err -2)
+[  313.566694] [  T14705] hci_uart: Protected symbol: serdev_device_wait_until_sent (err -13)
+[  313.566719] [  T14705] hci_uart: Unknown symbol qca_send_pre_shutdown_cmd (err -2)
+[  313.566721] [  T14705] hci_uart: Protected symbol: gpiod_get_value_cansleep (err -13)
+[  313.566736] [  T14705] hci_uart: Unknown symbol qca_read_soc_version (err -2)
+[  313.566746] [  T14705] hci_uart: Unknown symbol qca_uart_setup (err -2)
+[  313.566762] [  T14705] hci_uart: Unknown symbol qca_set_bdaddr (err -2)
+[  313.567194] [  T14705] hci_uart: Unknown symbol qca_set_bdaddr_rome (err -2)
+[  313.567204] [  T14705] hci_uart: Unknown symbol hci_devcd_register (err -2)
+[  313.567215] [  T14705] hci_uart: Unknown symbol hci_devcd_init (err -2)
+[  313.567226] [  T14705] hci_uart: Unknown symbol hci_devcd_append_pattern (err -2)
+[  313.567234] [  T14705] hci_uart: Unknown symbol hci_devcd_append (err -2)
+[  313.567242] [  T14705] hci_uart: Unknown symbol hci_devcd_complete (err -2)
+[  313.567250] [  T14705] hci_uart: Unknown symbol hci_reset_dev (err -2)
+[  313.567256] [  T14705] hci_uart: Unknown symbol hci_devcd_abort (err -2)
+[  313.567265] [  T14705] hci_uart: Unknown symbol __hci_cmd_send (err -2)
+[  313.572091] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  313.572236] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  313.573268] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  323.729906] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 16.
+[  323.730677] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  323.730748] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  323.737457] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[  323.759435] [  T15793] Bluetooth: Core ver 2.22
+[  323.759486] [  T15793] NET: Registered PF_BLUETOOTH protocol family
+[  323.759488] [  T15793] Bluetooth: HCI device and connection manager initialized
+[  323.759492] [  T15793] Bluetooth: HCI socket layer initialized
+[  323.759493] [  T15793] Bluetooth: L2CAP socket layer initialized
+[  323.759497] [  T15793] Bluetooth: SCO socket layer initialized
+[  323.796574] [  T15846] Bluetooth: HCI UART driver ver 2.3
+[  323.796579] [  T15846] Bluetooth: HCI UART protocol H4 registered
+[  323.796610] [  T15846] Bluetooth: HCI UART protocol LL registered
+[  323.796805] [  T15846] Bluetooth: HCI UART protocol Broadcom registered
+[  323.796809] [  T15846] Bluetooth: HCI UART protocol QCA registered
+[  323.801872] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  323.802028] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  323.803984] [      T1] systemd[1]: Starting bluetooth.service - Bluetooth service...
+[  323.809387] [  T15855] (uetoothd)[15855]: bluetooth.service: ConfigurationDirectory 'bluetooth' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 555)
+[  323.819590] [      T1] systemd[1]: Started bluetooth.service - Bluetooth service.
+[  333.997542] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 1.
+[  333.998736] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  334.014568] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  334.014713] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+[  344.248372] [      T1] systemd[1]: yupei-bluetooth.service: Scheduled restart job, restart counter is at 2.
+[  344.249526] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[  344.266402] [      T1] systemd[1]: yupei-bluetooth.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+[  344.266539] [      T1] systemd[1]: yupei-bluetooth.service: Failed with result 'exit-code'.
+root@yupei:/tmp# exit
+exit
+Connection closed by foreign host.

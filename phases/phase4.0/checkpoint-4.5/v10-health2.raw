@@ -1,0 +1,54 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __SYSTEM__
+__SYSTEM__
+root@yupei:/# systemctl is-system-running || true
+starting
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# echo __UNITS__
+__UNITS__
+root@yupei:/# < 2>&1 | grep -E 'Active:|Main PID:' | head -3; done
+--- yupei-wifi.service
+activating
+     Active: activating (start) since Mon 2026-04-13 19:38:09 UTC; 41s ago
+   Main PID: 10219 (wifi-up)
+--- yupei-bluetooth.service
+inactive
+     Active: inactive (dead)
+--- NetworkManager.service
+inactive
+     Active: inactive (dead)
+--- bluetooth.service
+inactive
+     Active: inactive (dead)
+--- yupei-gnome-shell.service
+inactive
+     Active: inactive (dead)
+root@yupei:/# echo __WIFI__
+__WIFI__
+root@yupei:/# ip -br link | grep -E 'wlan|usb0' || true
+usb0             UP             b6:b4:b2:0c:75:6d <BROADCAST,MULTICAST,UP,LOWER_UP> 
+root@yupei:/# iw dev 2>&1 | head -30 || true
+nl80211 not found.
+root@yupei:/# <TE,CONNECTION device status 2>&1 | head -30 || true
+Error: NetworkManager is not running.
+root@yupei:/# echo __BT__
+__BT__
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+ls: cannot access '/sys/class/bluetooth/hci0': No such file or directory
+root@yupei:/# btmgmt info 2>&1 | head -25 || true
+Unable to open mgmt_socket
+Unable to open mgmt_socket
+root@yupei:/# bluetoothctl show 2>&1 | head -25 || true
+Unable to open mgmt_socket
+Connection closed by foreign host.

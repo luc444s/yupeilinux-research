@@ -1,0 +1,101 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# pkill -9 btattach 2>/dev/null || true
+root@yupei:/# pkill -9 btmgmt 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# rmmod hci_uart 2>&1 || true
+root@yupei:/# rmmod btqca 2>&1 || true
+root@yupei:/# rmmod btbcm 2>&1 || true
+root@yupei:/# <tmp/btqca.ko http://172.16.42.2:8000/btqca-debug.ko
+root@yupei:/# cp /tmp/btqca.ko /opt/yupei/mods/kernel/btqca.ko
+root@yupei:/# /usr/local/sbin/yupei-modload.sh btqca btbcm hci_uart
+already loaded: bluetooth
+loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+root@yupei:/# echo A4:C3:BE:1A:05:E5 > /sys/module/btqca/parameters/bdaddr
+root@yupei:/# echo Y > /sys/module/btqca/parameters/nosleep
+root@yupei:/# echo wcn7850 > /sys/module/hci_uart/parameters/qca_soc
+root@yupei:/# echo N > /sys/module/hci_uart/parameters/qca_ibs
+root@yupei:/# echo N > /sys/module/hci_uart/parameters/qca_memdump
+root@yupei:/# <uetooth; sleep 3; rfkill unblock bluetooth; sleep 1
+root@yupei:/# DMSG_MARK=$(dmesg | wc -l)
+root@yupei:/# <ev/ttyHS0 -P qca -S 3000000 >/tmp/btdbg.log 2>&1 &)
+root@yupei:/# sleep 8
+root@yupei:/# echo __DMESG_NEW__
+__DMESG_NEW__
+root@yupei:/# <etooth: hci0|QCA Failed|QCA Downloading' | tail -80
+[  673.774488] [   T2480] Bluetooth: hci0: setting up wcn7850
+[  673.778516] [   T2480] Bluetooth: hci0: QCA Product ID   :0x00000020
+[  673.778519] [   T2480] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[  673.778520] [   T2480] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[  673.778521] [   T2480] Bluetooth: hci0: QCA Patch Version:0x00007304
+[  673.795221] [   T2480] Bluetooth: hci0: QCA controller version 0x21000100
+[  673.795223] [   T2480] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[  673.795280] [   T2480] QCA_DBG download qca/hmtbtfw10.tlv size=122755 mode=3 type=3 user_baud=14
+[  673.795546] [   T2480] QCA_DBG sync cmd0=1e cmd1=28 seg_size=40 event_type=0 rtype=30
+[  674.299407] [   T2480] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[  674.299438] [   T2480] QCA_DBG download qca/hmtnv10.bin size=9928 mode=0 type=0 user_baud=14
+[  674.299440] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.300531] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.301619] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.302709] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.303804] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.304909] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.305995] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.307081] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.308194] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.309274] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.310360] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.311445] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.312532] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.313611] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.314696] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.316617] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.317715] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.318797] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.320715] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.321814] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.322903] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.324968] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.326084] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.327255] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.328345] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.329424] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.330508] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.332425] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.333524] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.334606] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.336525] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.337621] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.338707] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.340618] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.341716] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.342802] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.344024] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.345114] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.346217] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.347304] [   T2480] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  674.348391] [   T2480] QCA_DBG sync cmd0=1e cmd1=d0 seg_size=208 event_type=0 rtype=30
+[  676.351993] [  T12841] Bluetooth: hci0: command 0xfc00 tx timeout
+[  676.352006] [   T2480] Bluetooth: hci0: QCA Failed to send TLV segment (-110)
+[  676.352017] [   T2480] Bluetooth: hci0: QCA Failed to download NVM (-110)
+[  676.352019] [   T2480] Bluetooth: hci0: Retry BT power ON:0
+[  678.367974] [  T12841] Bluetooth: hci0: command 0xfc00 tx timeout
+[  678.367988] [   T2480] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  678.367991] [   T2480] Bluetooth: hci0: Retry BT power ON:1
+[  680.383974] [  T12454] Bluetooth: hci0: command 0xfc00 tx timeout
+[  680.383986] [   T2480] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  680.383989] [   T2480] Bluetooth: hci0: Retry BT power ON:2
+root@yupei:/# echo __HCI__
+__HCI__
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:48 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# btmgmt info 2>&1 | head -25 || true
+Index list with 0 items
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

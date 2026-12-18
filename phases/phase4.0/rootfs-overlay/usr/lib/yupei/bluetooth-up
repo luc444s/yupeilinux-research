@@ -1,0 +1,72 @@
+#!/bin/sh
+# WCN7750 Bluetooth core (Qualcomm "Orne", /dev/ttyHS0).
+# Debian/Phase 4 adaptation of Yupei Arch's yupei-bluetooth: patched kernel
+# modules are in /opt/yupei/mods/kernel and loaded by yupei-modload.sh.
+set -u
+FW=/vendor/bt_firmware/image
+Q=/lib/firmware/qca
+mkdir -p "$Q"
+ln -sf "$FW/ornbtfw10.tlv" "$Q/hmtbtfw10.tlv"
+ln -sf "$FW/ornnv10.bin" "$Q/hmtnv10.bin"
+
+addr=$(od -An -tx1 -N6 /mnt/vendor/persist/bluetooth/.bt_nv.bin 2>/dev/null | tr -d ' \n' |
+       sed 's/../&:/g; s/:$//' | tr a-f A-F)
+/usr/local/sbin/yupei-modload.sh bluetooth rfkill btbcm btqca hci_uart
+[ -n "$addr" ] && echo "$addr" > /sys/module/btqca/parameters/bdaddr
+echo Y > /sys/module/btqca/parameters/nosleep
+echo wcn7850 > /sys/module/hci_uart/parameters/qca_soc
+echo N > /sys/module/hci_uart/parameters/qca_ibs
+echo N > /sys/module/hci_uart/parameters/qca_memdump
+
+UART=$(readlink -f /sys/class/tty/ttyHS0/device 2>/dev/null)
+[ -n "$UART" ] || { echo "yupei-bluetooth: ttyHS0 not present"; exit 1; }
+
+BTP=""
+for _i in $(seq 20); do
+    BTP=$(for r in /sys/class/rfkill/rfkill*; do [ -e "$r/name" ] && [ "$(cat "$r/name" 2>/dev/null)" = bt_power ] && echo "$r"; done | head -1)
+    [ -n "$BTP" ] && break
+    sleep 0.5
+done
+[ -n "$BTP" ] || { echo "yupei-bluetooth: bt_power rfkill not found"; exit 1; }
+blocked() { local v; read -r v < "$BTP/soft" 2>/dev/null || return 0; [ "$v" = 1 ]; }
+
+attach() {
+    for speed in 3000000 115200 3000000 115200; do
+        blocked && return 1
+        # Keep the GENI UART active across the whole setup: its runtime
+        # autosuspend (150 ms) can fire while the controller validates the
+        # final NVM segment, dropping the response and leaving it unresponsive.
+        echo on > "$UART/power/control"
+        echo 1 > "$BTP/soft"; sleep 2; echo 0 > "$BTP/soft"; sleep 1
+        mark=$(dmesg | wc -l)
+        btattach -B /dev/ttyHS0 -P qca -S "$speed" &
+        pid=$!
+        for i in $(seq 20); do
+            sleep 1
+            if dmesg | tail -n +$((mark + 1)) | grep -q 'QCA setup on UART is completed'; then
+                echo on > "$UART/power/control"
+                # bluetooth.service is skipped at boot (its ConditionPathIsDirectory
+                # /sys/class/bluetooth is false before the UART attach). Start it now.
+                /bin/systemctl start --no-block bluetooth.service >/dev/null 2>&1 || true
+                echo "yupei-bluetooth: hci0 up ($addr, attached at $speed)"
+                return 0
+            fi
+            kill -0 "$pid" 2>/dev/null || break
+        done
+        kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
+        echo "yupei-bluetooth: no controller at $speed, retrying"
+    done
+    return 1
+}
+
+while :; do
+    while blocked; do sleep 3; done
+    if attach; then
+        while ! blocked && kill -0 "$pid" 2>/dev/null; do sleep 3; done
+        echo "yupei-bluetooth: switched off, detaching"
+        kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
+        echo auto > "$UART/power/control"
+    else
+        blocked || { echo "yupei-bluetooth: giving up"; exit 1; }
+    fi
+done

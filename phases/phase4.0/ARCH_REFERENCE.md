@@ -22,3 +22,28 @@ nodes from sysfs/uevent major/minor data, retaining the Arch permission model.
 The Arch helper sources currently have no explicit repository LICENSE. Their
 provenance must remain documented and redistribution must wait for a license
 review or an independent reimplementation.
+
+Additional minimal Debian adaptations added in checkpoint 4.5 (connectivity):
+
+- **Firmware mounts**: `yupei-firmware.service` mounts active-slot `modem`,
+  `bluetooth` and `persist` read-only before udev/vendor modules; slot falls
+  back to `_b` because Phase 3 bootconfig exposes no `slot_suffix`.
+- **Kernel-signed BT modules**: Arch rebuilds `hci_uart`/`btqca` inside its
+  kernel; the preserved Phase 3 kernel enables GKI module-signature
+  protection, so the same two Arch Bluetooth patches are built as modules and
+  signed with the Phase 3 signing key (KMI/Module.symvers unchanged).
+- **Vendor module subset order**: `pinctrl-spmi-gpio`, `pinctrl-spmi-mpp`,
+  `smp2p`, `smp2p_sleepstate`, `rfkill`, `qcom_q6v5_pas`, `qrtr-smd`,
+  `btpower` and `icnss2` are loaded explicitly before the display/touch/GPU
+  set. `btpower` is ordered before `icnss2` to satisfy the shared `GPIO_80`
+  pinctrl; Arch's full stock list avoids the filtered-loader omissions.
+- **WCN7750 UART PM**: `bluetooth-up` keeps `ttyHS0`'s parent device at
+  `power/control=on` during firmware/NVM download (restoring `auto` when
+  detached); otherwise GENI runtime autosuspend drops the final NVM response.
+  It starts `bluetooth.service` after `hci0` appears because Debian's unit is
+  skipped at boot by `ConditionPathIsDirectory=/sys/class/bluetooth`.
+- **Network desktop integration**: Debian rootfs installs NetworkManager,
+  wpa_supplicant, BlueZ 5.82, bluez-tools, `iw`, `rfkill`,
+  `gnome-bluetooth-sendto` and `gnome-keyring` (Secret Service for GNOME's
+  Wi‑Fi password prompt); stock Android `/vendor/etc/wifi` configs are copied
+  read-only into the rootfs.

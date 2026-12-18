@@ -1,0 +1,157 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __LSMOD__
+__LSMOD__
+root@yupei:/# lsmod | grep -E 'btpower|rfkill|bluetooth|cnss' || true
+bluetooth             720896  11 btqca,hci_uart,btbcm
+btpower                69632  0
+rfkill                 36864  3 btpower,bluetooth
+cnss_nl                24576  0
+cnss_utils             28672  1 btpower
+smem_mailbox           20480  1 cnss_utils
+icnss2                229376  0
+qcom_ramdump           20480  2 qcom_q6v5_pas,icnss2
+cnss_prealloc          20480  1 icnss2
+wlan_firmware_service    98304  1 icnss2
+pdr_interface          24576  2 qti_pmic_glink,icnss2
+rproc_qcom_common      45056  8 qcom_sysmon,msm_hw_fence,qti_pmic_glink,qcom_q6v5_pas,qcom_q6v5,icnss2,pdr_interface,synx_driver
+qmi_helpers            32768  4 qcom_sysmon,icnss2,pdr_interface,wlan_firmware_service
+hwid                   20480  8 ufs_qcom,repeater_qti_pmic_eusb2,dwc3_msm,xiaomi_wifi_gpio,icnss2,msm_drm,phy_msm_ssusb_qmp,wcd_usbss_i2c
+qcom_iommu_util        86016  4 msm_kgsl,icnss2,msm_drm,arm_smmu
+qcom_aoss              24576  5 msm_qmp,btpower,msm_kgsl,qcom_q6v5,icnss2
+pinctrl_msm            40960  63 pinctrl_sun,btpower,pinctrl_kera,icnss2,pinctrl_tuna,mi_power,msm_drm,sdhci_msm
+socinfo                53248  5 msm_kgsl,sched_walt,icnss2,icc_rpmh,hwid
+qcom_ipc_logging       36864  25 qcom_aoss,ufs_qcom,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+root@yupei:/# <odule/btpower /sys/module/btpower/* 2>&1 | head -30
+drwxr-xr-x 6 root root    0 Apr 13 19:42 /sys/module/btpower
+-r--r--r-- 1 root root 4096 Apr 13 19:42 /sys/module/btpower/coresize
+drwxr-xr-x 2 root root    0 Apr 13 19:44 /sys/module/btpower/drivers
+drwxr-xr-x 2 root root    0 Apr 13 19:42 /sys/module/btpower/holders
+-r--r--r-- 1 root root 4096 Apr 13 19:44 /sys/module/btpower/initsize
+-r--r--r-- 1 root root 4096 Apr 13 19:44 /sys/module/btpower/initstate
+drwxr-xr-x 2 root root    0 Apr 13 19:44 /sys/module/btpower/notes
+-r--r--r-- 1 root root 4096 Apr 13 19:42 /sys/module/btpower/refcnt
+drwxr-xr-x 2 root root    0 Apr 13 19:44 /sys/module/btpower/sections
+-r--r--r-- 1 root root 4096 Apr 13 19:44 /sys/module/btpower/taint
+--w------- 1 root root 4096 Apr 13 19:44 /sys/module/btpower/uevent
+root@yupei:/# echo __DRIVERS__
+__DRIVERS__
+root@yupei:/# <orm/drivers | grep -iE 'bt|rfkill|power' | head -40
+bt_power
+ufs_qcom_phy_qrbtc_sdm845
+root@yupei:/# echo __DMESG_CLEAN__
+__DMESG_CLEAN__
+root@yupei:/# <ill|msm_bt' | grep -v 'Protected symbol' | tail -80
+[  159.873453] [  T12802] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  159.873464] [  T12802] bluetooth: Unknown symbol rfkill_register (err -2)
+[  159.873472] [  T12802] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  159.873484] [  T12802] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  159.873496] [  T12802] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  170.027777] [  T12924] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  170.027793] [  T12924] bluetooth: Unknown symbol rfkill_register (err -2)
+[  170.027803] [  T12924] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  170.027814] [  T12924] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  170.027826] [  T12924] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  180.283465] [  T13046] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  180.283476] [  T13046] bluetooth: Unknown symbol rfkill_register (err -2)
+[  180.283484] [  T13046] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  180.283495] [  T13046] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  180.283506] [  T13046] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  190.530455] [  T13176] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  190.530473] [  T13176] bluetooth: Unknown symbol rfkill_register (err -2)
+[  190.530481] [  T13176] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  190.530493] [  T13176] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  190.530505] [  T13176] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  200.781685] [  T13298] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  200.781699] [  T13298] bluetooth: Unknown symbol rfkill_register (err -2)
+[  200.781708] [  T13298] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  200.781719] [  T13298] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  200.781730] [  T13298] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  211.031855] [  T13420] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  211.031866] [  T13420] bluetooth: Unknown symbol rfkill_register (err -2)
+[  211.031874] [  T13420] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  211.031885] [  T13420] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  211.031896] [  T13420] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  221.279381] [  T13542] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  221.279398] [  T13542] bluetooth: Unknown symbol rfkill_register (err -2)
+[  221.279407] [  T13542] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  221.279418] [  T13542] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  221.279429] [  T13542] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  231.531353] [  T13664] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  231.531369] [  T13664] bluetooth: Unknown symbol rfkill_register (err -2)
+[  231.531377] [  T13664] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  231.531389] [  T13664] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  231.531399] [  T13664] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  241.781149] [  T13786] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  241.781159] [  T13786] bluetooth: Unknown symbol rfkill_register (err -2)
+[  241.781166] [  T13786] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  241.781177] [  T13786] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  241.781189] [  T13786] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  252.028967] [  T13908] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  252.028978] [  T13908] bluetooth: Unknown symbol rfkill_register (err -2)
+[  252.028986] [  T13908] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  252.028997] [  T13908] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  252.029008] [  T13908] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  262.281344] [  T14030] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  262.281363] [  T14030] bluetooth: Unknown symbol rfkill_register (err -2)
+[  262.281372] [  T14030] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  262.281383] [  T14030] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  262.281394] [  T14030] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  272.529653] [  T14152] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  272.529664] [  T14152] bluetooth: Unknown symbol rfkill_register (err -2)
+[  272.529671] [  T14152] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  272.529682] [  T14152] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  272.529693] [  T14152] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  282.780008] [  T14274] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  282.780020] [  T14274] bluetooth: Unknown symbol rfkill_register (err -2)
+[  282.780028] [  T14274] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  282.780038] [  T14274] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  282.780049] [  T14274] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  293.031738] [  T14396] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  293.031751] [  T14396] bluetooth: Unknown symbol rfkill_register (err -2)
+[  293.031760] [  T14396] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  293.031771] [  T14396] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  293.031782] [  T14396] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  303.278073] [  T14518] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  303.278085] [  T14518] bluetooth: Unknown symbol rfkill_register (err -2)
+[  303.278094] [  T14518] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  303.278104] [  T14518] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  303.278115] [  T14518] bluetooth: Unknown symbol rfkill_unregister (err -2)
+[  313.531022] [  T14640] bluetooth: Unknown symbol rfkill_alloc (err -2)
+[  313.531116] [  T14640] bluetooth: Unknown symbol rfkill_register (err -2)
+[  313.531125] [  T14640] bluetooth: Unknown symbol rfkill_blocked (err -2)
+[  313.531138] [  T14640] bluetooth: Unknown symbol rfkill_destroy (err -2)
+[  313.531151] [  T14640] bluetooth: Unknown symbol rfkill_unregister (err -2)
+root@yupei:/# echo __DT_SEARCH__
+__DT_SEARCH__
+root@yupei:/# <echo "${f%/compatible}: $c";; esac; done | head -60
+/proc/device-tree/soc/bt_tuna: qcom,wcn7750-bt 
+/proc/device-tree/soc/qcom,wcn7750: qcom,wcn7750 
+root@yupei:/# echo __ALIAS__
+__ALIAS__
+root@yupei:/# <o | grep -E 'alias|depends|name|description|author'
+filename:       /opt/yupei/mods/vendor_dlkm/btpower.ko
+description:    MSM Bluetooth power control driver
+name:           btpower
+depends:        cnss_utils,qcom_aoss,pinctrl-msm,rfkill
+root@yupei:/# <ompatible|qcom,|rfkill|gpio|vreg|supply' | head -60
+bash: strings: command not found
+root@yupei:/# echo __INITCALL_ERR__
+__INITCALL_ERR__
+root@yupei:/# dmesg | grep -iE 'btpower' | head -40
+[   34.489837] [   T7082] btpower: Unknown symbol rfkill_alloc (err -2)
+[   34.489853] [   T7082] btpower: Unknown symbol rfkill_init_sw_state (err -2)
+[   34.489862] [   T7082] btpower: Unknown symbol rfkill_register (err -2)
+[   34.489869] [   T7082] btpower: Unknown symbol rfkill_destroy (err -2)
+[   34.489879] [   T7082] btpower: Unknown symbol rfkill_unregister (err -2)
+[  150.471182] [  T11632] btpower: Unknown symbol rfkill_alloc (err -2)
+[  150.471198] [  T11632] btpower: Unknown symbol rfkill_init_sw_state (err -2)
+[  150.471209] [  T11632] btpower: Unknown symbol rfkill_register (err -2)
+[  150.471218] [  T11632] btpower: Unknown symbol rfkill_destroy (err -2)
+[  150.471230] [  T11632] btpower: Unknown symbol rfkill_unregister (err -2)
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -1,0 +1,51 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# pkill -9 -f '/usr/lib/yupei/bluetooth-up' 2>/dev/null || true
+root@yupei:/# pkill -9 btattach 2>/dev/null || true
+root@yupei:/# pkill -9 btmgmt 2>/dev/null || true
+root@yupei:/# <-failed yupei-bluetooth.service 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# D=$(dmesg | wc -l)
+root@yupei:/# <ev/ttyHS0 -P qca -S 115200 >/tmp/bt115b.log 2>&1 &)
+root@yupei:/# sleep 5
+root@yupei:/# echo __NEW_115200_NO_POWER_CYCLE__
+__NEW_115200_NO_POWER_CYCLE__
+root@yupei:/# dmesg | tail -n +$((D+1)) | grep -iE 'hci0|QCA ' | tail -30
+[  118.615941] [  T12358] Bluetooth: hci0: setting up wcn7850
+[  120.639933] [  T12689] Bluetooth: hci0: command 0xfc00 tx timeout
+[  120.639954] [  T12358] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  120.639957] [  T12358] Bluetooth: hci0: Retry BT power ON:0
+[  122.655936] [  T12689] Bluetooth: hci0: command 0xfc00 tx timeout
+[  122.655951] [  T12358] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  122.655953] [  T12358] Bluetooth: hci0: Retry BT power ON:1
+root@yupei:/# pkill -9 btattach 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# echo __POWER_CYCLE_115200__
+__POWER_CYCLE_115200__
+root@yupei:/# <uetooth; sleep 3; rfkill unblock bluetooth; sleep 1
+root@yupei:/# D=$(dmesg | wc -l)
+root@yupei:/# <ev/ttyHS0 -P qca -S 115200 >/tmp/bt115c.log 2>&1 &)
+root@yupei:/# sleep 5
+root@yupei:/# dmesg | tail -n +$((D+1)) | grep -iE 'hci0|QCA ' | tail -30
+[  128.871144] [  T12358] Bluetooth: hci0: setting up wcn7850
+[  128.875727] [  T12358] Bluetooth: hci0: QCA Product ID   :0x00000020
+[  128.875729] [  T12358] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[  128.875730] [  T12358] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[  128.875731] [  T12358] Bluetooth: hci0: QCA Patch Version:0x00007304
+[  128.892293] [  T12358] Bluetooth: hci0: QCA controller version 0x21000100
+[  128.892297] [  T12358] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[  128.893124] [  T12689] Bluetooth: hci0: unexpected event for opcode 0xfc48
+[  129.397096] [  T12358] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[  131.455932] [     T93] Bluetooth: hci0: command 0xfc00 tx timeout
+[  131.455947] [  T12358] Bluetooth: hci0: QCA Failed to send TLV segment (-110)
+[  131.455954] [  T12358] Bluetooth: hci0: QCA Failed to download NVM (-110)
+[  131.455956] [  T12358] Bluetooth: hci0: Retry BT power ON:0
+[  133.471931] [  T12689] Bluetooth: hci0: command 0xfc00 tx timeout
+[  133.471944] [  T12358] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  133.471946] [  T12358] Bluetooth: hci0: Retry BT power ON:1
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -1,0 +1,108 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# cat /proc/uptime
+131.28 1016.73
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# <-bluetooth.service --no-pager -l | head -80 || true
+● yupei-firmware.service - Mount Yupei firmware and persist partitions read-only
+     Loaded: loaded (/etc/systemd/system/yupei-firmware.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-04-13 19:39:05 UTC; 37s ago
+ Invocation: 67d78934f227430eb524eb7e9224878c
+    Process: 10627 ExecStart=/usr/lib/yupei/mount-firmware (code=exited, status=0/SUCCESS)
+   Main PID: 10627 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.7M
+        CPU: 444ms
+
+● yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)
+     Loaded: loaded (/etc/systemd/system/yupei-wifi.service; enabled; preset: enabled)
+     Active: activating (start) since Mon 2026-04-13 19:39:05 UTC; 37s ago
+        Job: 578
+ Invocation: 186da51e3b7a456cbd5048b58f3e3f69
+   Main PID: 11230 (wifi-up)
+     Memory: 380K (peak: 1.7M)
+        CPU: 716ms
+     CGroup: /system.slice/yupei-wifi.service
+             ├─11230 /bin/sh /usr/lib/yupei/wifi-up
+             └─11459 sleep 0.5
+
+○ yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach)
+     Loaded: loaded (/etc/systemd/system/yupei-bluetooth.service; enabled; preset: enabled)
+     Active: inactive (dead)
+root@yupei:/# <u yupei-bluetooth.service --no-pager -n 100 || true
+-- No entries --
+root@yupei:/# ip -br link | grep -E 'wlan|usb0' || true
+usb0             UP             1e:23:b0:cb:bf:5b <BROADCAST,MULTICAST,UP,LOWER_UP> 
+root@yupei:/# ls -l /dev/wlan /dev/rfkill 2>&1 || true
+ls: cannot access '/dev/wlan': No such file or directory
+ls: cannot access '/dev/rfkill': No such file or directory
+root@yupei:/# <kill|btpower|wpss|panic|crash|watchdog' | tail -120
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081ca0000..0x0000000081cdffff (256 KiB) nomap non-reusable tme_crash_dump_region@81ca0000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000097000000..0x00000000988fffff (25600 KiB) nomap non-reusable wpss_region@97000000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000a6400000..0x00000000a6ffffff (12288 KiB) nomap non-reusable wlan_msa_region@a6400000
+[    0.000000] [      T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 \
+[    0.000000] [      T0] Kernel command line: yupeilinux.marker=phase3.0.native yupei.root=ram root=/dev/nbd0 rw msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff firmware_class.path=/lib/firmware log_buf_len=4M panic=20 systemd.log_target=kmsg systemd.log_level=info debug_ext.initrd_size=39167 bootinfo.pureason=0x40001 bootinfo.pdreason=0x2 hwid.hwid_value=1638400 hwid.project=10 hwid.build_adc=51328 hwid.project_adc=13168 msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff log_buf_len=2M loglevel=6 console=ttynull block2mtd.block2mtd=/dev/block/by-name/oops,2097152,0 mtdoops.mtddev=0 mtdoops.record_size=2097152 mtdoops.dump_oops=1 printk.always_kmsg_dump=1 mtdoops.boot_mode=0 mtdoops.boot_index=217 mca_log.charge_boot_mode=0 bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001 
+[    0.074798] [      T1] OF: /soc/qcom,wcn7750: could not get #gpio-cells for /soc/clocks/pcie_0_pipe_clk
+[    0.074802] [      T1] OF: /soc/qcom,wcn7750: could not get #gpio-cells for /cpus/cpu@200
+[    0.074806] [      T1] OF: /soc/qcom,wcn7750: could not get #gpio-cells for /reserved-memory/va_md_mem_region
+[    0.074810] [      T1] OF: /soc/qcom,wcn7750: could not get #gpio-cells for /cpus/cpu@500
+[    0.077775] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.077865] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.077955] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.085669] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.094112] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094215] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.094226] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094334] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.110684] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.110791] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.142275] [      T1] sdhci: Secure Digital Host Controller Interface driver
+[    0.142276] [      T1] sdhci: Copyright(c) Pierre Ossman
+[    0.142277] [      T1] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.146904] [     T90] watchdog: Delayed init of the lockup detector failed: -19
+[    0.146905] [     T90] watchdog: Hard watchdog permanently disabled
+[    1.731288] [      T1] yupei-init: loaded cqhci
+[    1.734840] [      T1] yupei-init: loaded sdhci-msm
+[    1.785172] [   T2132] gh-watchdog hypervisor:qcom,gh-watchdog: QCOM Apps Watchdog Initialized
+[   12.767470] [   T1798] qnoc-tuna soc:interconnect@1: sync_state() pending due to 17110040.qcom,wcn7750
+[   12.767472] [   T1798] qnoc-tuna 24100000.interconnect: sync_state() pending due to 17110040.qcom,wcn7750
+[   12.767474] [   T1798] qnoc-tuna 16c0000.interconnect: sync_state() pending due to 17110040.qcom,wcn7750
+[   12.767493] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb1: sync_state() pending due to 17110040.qcom,wcn7750
+[   12.767498] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb2: sync_state() pending due to 17110040.qcom,wcn7750
+[   12.767502] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-smpb3: sync_state() pending due to 17110040.qcom,wcn7750
+[   12.767570] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767572] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767584] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldog2: sync_state() pending due to 17110040.qcom,wcn7750
+[   12.767586] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldog3: sync_state() pending due to 17110040.qcom,wcn7750
+[   33.160767] [      T1] yupei-init: started yupei-watchdog pid=4503 timeout=150s
+[   33.300011] [      T1] systemd[1]: Dependency failed for yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[   33.300057] [      T1] systemd[1]: Dependency failed for yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[   33.300086] [      T1] systemd[1]: yupei-bluetooth.service: Job yupei-bluetooth.service/start failed with result 'dependency'.
+[   34.194916] [      T1] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[   34.441312] [   T6950] icnss2 17110040.qcom,wcn7750: Adding to iommu group 6
+[   34.441974] [   T6950] icnss2: Recursive recovery allowed for WLAN
+[   34.441978] [   T6950] icnss2: Failed to get cpumask for wlan txrx interrupts
+[   34.442931] [   T6950] icnss2: child node set for DDR type 8
+[   34.443329] [   T6950] icnss2: Platform driver probed successfully
+[   34.444857] [   T6950] icnss2_direct_link soc:qcom,icnss-direct-link: Adding to iommu group 6
+[   34.444888] [   T6950] icnss2: icnss direct link device probed!
+[   34.445018] [   T6950] icnss2: Direct link driver register status:0
+[   34.489837] [   T7082] btpower: Unknown symbol rfkill_alloc (err -2)
+[   34.489853] [   T7082] btpower: Unknown symbol rfkill_init_sw_state (err -2)
+[   34.489862] [   T7082] btpower: Unknown symbol rfkill_register (err -2)
+[   34.489869] [   T7082] btpower: Unknown symbol rfkill_destroy (err -2)
+[   34.489879] [   T7082] btpower: Unknown symbol rfkill_unregister (err -2)
+[   34.919658] [   T7705] [drm:sde_dbg_init:2841] evtlog_status: enable:11, panic:1, dump:2
+[   38.483138] [   T2342] [19:38:10.312] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:-1
+[   93.693137] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   93.698612] [   T1798] icnss2: rproc not found
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

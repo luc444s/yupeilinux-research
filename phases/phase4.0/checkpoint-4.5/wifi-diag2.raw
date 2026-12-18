@@ -1,0 +1,181 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __STATUS__
+__STATUS__
+root@yupei:/# <yupei-wifi.service --no-pager -l | head -30 || true
+● yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)
+     Loaded: loaded (/etc/systemd/system/yupei-wifi.service; enabled; preset: enabled)
+     Active: activating (start) since Mon 2026-04-13 19:47:40 UTC; 38s ago
+        Job: 3465
+ Invocation: 9b1f972c0eaa450fa0091a0f7b593835
+   Main PID: 17401 (wifi-up)
+     Memory: 480K (peak: 1.7M)
+        CPU: 1.096s
+     CGroup: /system.slice/yupei-wifi.service
+             ├─17401 /bin/sh /usr/lib/yupei/wifi-up
+             └─17640 sleep 0.5
+root@yupei:/# journalctl -b -u yupei-wifi.service --no-pager -n 30 || true
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: icnss2
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: wlan_firmware_service
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: cnss_prealloc
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: cnss_utils
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: smem-mailbox
+Apr 13 19:40:06 yupei wifi-up[12651]: loaded: cnss_nl (/opt/yupei/mods/vendor_dlkm/cnss_nl.ko)
+Apr 13 19:40:06 yupei wifi-up[12651]: insmod FAILED: cfg80211 (/opt/yupei/mods/vendor_dlkm/cfg80211.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/cfg80211.ko: Unknown symbol in module
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_ramdump
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_va_minidump
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: pdr_interface
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qmi_helpers
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: rproc_qcom_common
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_smd
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_glink_smem
+Apr 13 19:40:06 yupei wifi-up[12651]: already loaded: qcom_glink
+Apr 13 19:40:06 yupei wifi-up[12651]: insmod FAILED: qca_cld3_wcn7750 (/opt/yupei/mods/vendor_dlkm/qca_cld3_wcn7750.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/qca_cld3_wcn7750.ko: Unknown symbol in module
+Apr 13 19:40:11 yupei wifi-up[11230]: yupei-wifi: /dev/wlan did not appear
+root@yupei:/# echo __CFG_DMESG__
+__CFG_DMESG__
+root@yupei:/# <c80211|qca_cld|WLAN FW|wpss|icnss|wlan' | tail -180
+[    0.000000] [      T0] OF: reserved mem: 0x0000000097000000..0x00000000988fffff (25600 KiB) nomap non-reusable wpss_region@97000000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000a6400000..0x00000000a6ffffff (12288 KiB) nomap non-reusable wlan_msa_region@a6400000
+[    0.077775] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.077865] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.077955] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.085669] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.094112] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094215] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.094226] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/wpss-qmi
+[    0.094334] [      T1] /soc/wpss-qmi: Fixed dependency cycle(s) with /soc/wpss_etm0
+[    0.110684] [      T1] /soc/wpss_etm0: Fixed dependency cycle(s) with /soc/funnel@10883000
+[    0.110791] [      T1] /soc/funnel@10883000: Fixed dependency cycle(s) with /soc/wpss_etm0
+[   12.767570] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   12.767572] [   T1798] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxlvl: sync_state() pending due to 97000000.remoteproc-wpss
+[   33.300011] [      T1] systemd[1]: Dependency failed for yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[   34.441312] [   T6950] icnss2 17110040.qcom,wcn7750: Adding to iommu group 6
+[   34.441974] [   T6950] icnss2: Recursive recovery allowed for WLAN
+[   34.441978] [   T6950] icnss2: Failed to get cpumask for wlan txrx interrupts
+[   34.442931] [   T6950] icnss2: child node set for DDR type 8
+[   34.443329] [   T6950] icnss2: Platform driver probed successfully
+[   34.444857] [   T6950] icnss2_direct_link soc:qcom,icnss-direct-link: Adding to iommu group 6
+[   34.444888] [   T6950] icnss2: icnss direct link device probed!
+[   34.445018] [   T6950] icnss2: Direct link driver register status:0
+[   93.693137] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[   93.698612] [   T1798] icnss2: rproc not found
+[  154.790310] [  T12721] cfg80211: Unknown symbol rfkill_alloc (err -2)
+[  154.790335] [  T12721] cfg80211: Unknown symbol rfkill_register (err -2)
+[  154.790347] [  T12721] cfg80211: Unknown symbol rfkill_destroy (err -2)
+[  154.790355] [  T12721] cfg80211: Unknown symbol rfkill_resume_polling (err -2)
+[  154.790372] [  T12721] cfg80211: Unknown symbol rfkill_unregister (err -2)
+[  154.790393] [  T12721] cfg80211: Unknown symbol rfkill_set_hw_state_reason (err -2)
+[  154.790436] [  T12721] cfg80211: Unknown symbol rfkill_blocked (err -2)
+[  154.804383] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_get_channel_khz (err -2)
+[  154.804415] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_connect_done (err -2)
+[  154.804428] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_disconnected (err -2)
+[  154.804440] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_alloc_event_skb (err -2)
+[  154.804452] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_send_event_skb (err -2)
+[  154.804462] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_pmksa_candidate_notify (err -2)
+[  154.804472] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_roamed (err -2)
+[  154.804482] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_scan_done (err -2)
+[  154.804490] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_inform_bss_frame_data (err -2)
+[  154.804498] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_unlink_bss (err -2)
+[  154.804506] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_sched_scan_results (err -2)
+[  154.804519] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_put_bss (err -2)
+[  154.804527] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_get_bss (err -2)
+[  154.804740] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_michael_mic_failure (err -2)
+[  154.804749] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_rx_unprot_mlme_mgmt (err -2)
+[  154.804757] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_external_auth_request (err -2)
+[  154.804769] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_register (err -2)
+[  154.804779] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_gtk_rekey_notify (err -2)
+[  154.804789] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_update_owe_info_event (err -2)
+[  154.804798] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_vendor_cmd_reply (err -2)
+[  154.804808] [  T12728] qca_cld3_wcn7750: Unknown symbol __cfg80211_alloc_reply_skb (err -2)
+[  154.804816] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_vendor_cmd_get_sender (err -2)
+[  154.804825] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_new_nm (err -2)
+[  154.804837] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_new_sta (err -2)
+[  154.804847] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_chandef_create (err -2)
+[  154.804854] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ch_switch_started_notify (err -2)
+[  154.804861] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ch_switch_notify (err -2)
+[  154.804868] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_del_sta_sinfo (err -2)
+[  154.804877] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_freq_khz_to_channel (err -2)
+[  154.804900] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_free (err -2)
+[  154.804911] [  T12728] qca_cld3_wcn7750: Unknown symbol wiphy_unregister (err -2)
+[  154.804920] [  T12728] qca_cld3_wcn7750: Unknown symbol ieee80211_hdrlen (err -2)
+[  154.804941] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_register_netdevice (err -2)
+[  154.804951] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_unregister_wdev (err -2)
+[  154.804961] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_stop_iface (err -2)
+[  154.805010] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_rx_mgmt_ext (err -2)
+[  154.805026] [  T12728] qca_cld3_wcn7750: Unknown symbol regulatory_set_wiphy_regd (err -2)
+[  154.805039] [  T12728] qca_cld3_wcn7750: Unknown symbol regulatory_set_wiphy_regd_sync (err -2)
+[  154.805191] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_ready_on_channel (err -2)
+[  154.805198] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_remain_on_channel_expired (err -2)
+[  154.805206] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_mgmt_tx_status_ext (err -2)
+[  154.805222] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_calculate_bitrate (err -2)
+[  154.805244] [  T12728] qca_cld3_wcn7750: Unknown symbol cfg80211_tdls_oper_request (err -2)
+[  159.838833] [      T1] systemd[1]: Failed to start yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3).
+[  461.131603] [  T17202] BTON: WLAN OFF waiting for 100ms delay
+[  461.235589] [  T17202] BTON: WLAN OFF Asserting BT_EN to high
+[  464.479612] [  T17209] BTON: WLAN OFF waiting for 100ms delay
+[  464.582776] [  T17209] BTON: WLAN OFF Asserting BT_EN to high
+[  606.603693] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.603701] [  T17323] icnss2 17110040.qcom,wcn7750: Failed to create device link (0x180) with soc:qcom,smp2p-wpss
+[  606.610960] [   T2342] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[  606.611707] [   T2342] remoteproc remoteproc2: 97000000.remoteproc-wpss is available
+[  608.666933] [      T1] systemd[1]: Starting yupei-wifi.service - Start WCN7750 Wi-Fi (WPSS + qca_cld3)...
+[  608.671934] [  T15906] remoteproc remoteproc2: powering up 97000000.remoteproc-wpss
+[  608.674136] [  T15906] remoteproc remoteproc2: Booting fw image wcn7750/wpss.mdt, size 4844
+[  608.674143] [  T15906] icnss2: WPSS-Notify: event BEFORE_POWERUP(0)
+[  608.674145] [  T15906] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[  608.783926] [  T15906] icnss2: WPSS-Notify: event AFTER_POWERUP(1)
+[  608.783928] [  T15906] icnss2: Exit icnss_wpss_notifier_nb,state: 0x10200080
+[  608.783930] [  T15906] remoteproc remoteproc2: remote processor 97000000.remoteproc-wpss is now up
+root@yupei:/# echo __LSMOD__
+__LSMOD__
+root@yupei:/# lsmod | grep -iE 'cfg80211|rfkill|smp2p|icnss|qca' || true
+smp2p_sleepstate       16384  0
+smp2p                  24576  0
+btqca                  24576  1 hci_uart
+bluetooth             720896  11 btqca,hci_uart,btbcm
+rfkill                 36864  3 btpower,bluetooth
+icnss2                229376  0
+qcom_ramdump           20480  2 qcom_q6v5_pas,icnss2
+cnss_prealloc          20480  1 icnss2
+wlan_firmware_service    98304  1 icnss2
+pdr_interface          24576  2 qti_pmic_glink,icnss2
+rproc_qcom_common      45056  8 qcom_sysmon,msm_hw_fence,qti_pmic_glink,qcom_q6v5_pas,qcom_q6v5,icnss2,pdr_interface,synx_driver
+qmi_helpers            32768  4 qcom_sysmon,icnss2,pdr_interface,wlan_firmware_service
+hwid                   20480  8 ufs_qcom,repeater_qti_pmic_eusb2,dwc3_msm,xiaomi_wifi_gpio,icnss2,msm_drm,phy_msm_ssusb_qmp,wcd_usbss_i2c
+qcom_iommu_util        86016  4 msm_kgsl,icnss2,msm_drm,arm_smmu
+qcom_aoss              24576  5 msm_qmp,btpower,msm_kgsl,qcom_q6v5,icnss2
+pinctrl_msm            40960  63 pinctrl_sun,btpower,pinctrl_kera,icnss2,pinctrl_tuna,mi_power,msm_drm,sdhci_msm
+socinfo                53248  5 msm_kgsl,sched_walt,icnss2,icc_rpmh,hwid
+qcom_ipc_logging       36864  26 qcom_aoss,ufs_qcom,smp2p,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+smem                   24576  11 smp2p,msm_qmp,rproc_qcom_common,qcom_glink_smem,socinfo,qcom_q6v5,qcom_smd,mi_power,msm_drm,smem_mailbox,minidump
+root@yupei:/# echo __MODINFO_CFG__
+__MODINFO_CFG__
+root@yupei:/# modinfo /opt/yupei/mods/vendor_dlkm/cfg80211.ko | head -25
+filename:       /opt/yupei/mods/vendor_dlkm/cfg80211.ko
+author:         Johannes Berg
+license:        GPL
+description:    wireless configuration support
+alias:          net-pf-16-proto-16-family-nl80211
+firmware:       regulatory.db.p7s
+firmware:       regulatory.db
+vermagic:       6.6.57-android15-8-gac38060c57b2-4k SMP preempt mod_unload modversions aarch64
+name:           cfg80211
+intree:         Y
+scmversion:     gac38060c57b2
+depends:        rfkill
+parm:           bss_entries_limit:limit to number of scan BSS entries (per wiphy, default 1000) (int)
+parm:           ieee80211_regdom:IEEE 802.11 regulatory domain code (charp)
+parm:           cfg80211_disable_40mhz_24ghz:Disable 40MHz support in the 2.4GHz band (bool)
+root@yupei:/# echo __DEP__
+__DEP__
+root@yupei:/# <.ko' /opt/yupei/mods/vendor_dlkm/modules.dep | head
+/vendor/lib/modules/qca_cld3_wcn7750.ko: /vendor/lib/modules/icnss2.ko /vendor/lib/modules/wlan_firmware_service.ko /vendor/lib/modules/cnss_prealloc.ko /vendor/lib/modules/cnss_utils.ko /vendor/lib/modules/smem-mailbox.ko /vendor/lib/modules/cnss_nl.ko /vendor/lib/modules/cfg80211.ko /vendor/lib/modules/qcom_ramdump.ko /vendor/lib/modules/qcom_va_minidump.ko /vendor/lib/modules/pdr_interface.ko /vendor/lib/modules/qmi_helpers.ko /vendor/lib/modules/rproc_qcom_common.ko /vendor/lib/modules/qcom_smd.ko /vendor/lib/modules/qcom_glink_smem.ko /vendor/lib/modules/qcom_glink.ko
+/vendor/lib/modules/cfg80211.ko:
+/vendor/lib/modules/mac80211.ko: /vendor/lib/modules/cfg80211.ko
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

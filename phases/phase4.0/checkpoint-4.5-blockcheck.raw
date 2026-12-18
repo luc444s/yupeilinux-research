@@ -1,0 +1,390 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __PARTS__
+__PARTS__
+root@yupei:/# cat /proc/partitions
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8        0  256671744 sda
+   8        1          8 sda1
+   8        2         32 sda2
+   8        3         32 sda3
+   8        4         32 sda4
+   8        5        128 sda5
+   8        6        256 sda6
+   8        7        512 sda7
+   8        8        512 sda8
+   8        9        512 sda9
+   8       10       1024 sda10
+   8       11       1024 sda11
+   8       12       4096 sda12
+   8       13       8192 sda13
+   8       14       8192 sda14
+   8       15       8192 sda15
+ 259        0      32768 sda16
+ 259        1      65536 sda17
+ 259        2          8 sda18
+ 259        3        128 sda19
+ 259        4        128 sda20
+ 259        5       4856 sda21
+ 259        6       1024 sda22
+ 259        7     167936 sda23
+ 259        8      16384 sda24
+ 259        9     307200 sda25
+ 259       10      20480 sda26
+ 259       11       4096 sda27
+ 259       12      32768 sda28
+ 259       13     131072 sda29
+ 259       14      20480 sda30
+ 259       15      20480 sda31
+ 259       16     106496 sda32
+ 259       17   13631488 sda33
+ 259       18  242075628 sda34
+   8       16      12288 sdb
+   8       17       8192 sdb1
+   8       18        512 sdb2
+   8       19         32 sdb3
+   8       20         32 sdb4
+   8       21        256 sdb5
+   8       48       8192 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       32      12288 sdc
+   8       33       8192 sdc1
+   8       34        512 sdc2
+   8       35         32 sdc3
+   8       36         32 sdc4
+   8       37        256 sdc5
+   8       64    1515520 sde
+   8       65       5120 sde1
+   8       66        512 sde2
+   8       67        512 sde3
+   8       68        512 sde4
+   8       69       5120 sde5
+   8       70       8192 sde6
+   8       71     206848 sde7
+   8       72       8192 sde8
+   8       73       8192 sde9
+   8       74      65536 sde10
+   8       75        512 sde11
+   8       76        128 sde12
+   8       77      98304 sde13
+   8       78        256 sde14
+   8       79        128 sde15
+ 259       19        128 sde16
+ 259       20      24576 sde17
+ 259       21       2048 sde18
+ 259       22      49152 sde19
+ 259       23        256 sde20
+ 259       24       1024 sde21
+ 259       25        128 sde22
+ 259       26      98304 sde23
+ 259       27      30720 sde24
+ 259       28        256 sde25
+ 259       29     102400 sde26
+ 259       30       2048 sde27
+ 259       31       8192 sde28
+ 259       32         64 sde29
+ 259       33       1024 sde30
+ 259       34        512 sde31
+ 259       35         24 sde32
+ 259       36       5120 sde33
+ 259       37        512 sde34
+ 259       38        512 sde35
+ 259       39        512 sde36
+ 259       40       5120 sde37
+ 259       41       8192 sde38
+ 259       42     206848 sde39
+ 259       43       8192 sde40
+ 259       44       8192 sde41
+ 259       45      65536 sde42
+ 259       46        512 sde43
+ 259       47        128 sde44
+ 259       48      98304 sde45
+ 259       49        256 sde46
+ 259       50        128 sde47
+ 259       51        128 sde48
+ 259       52      24576 sde49
+ 259       53       2048 sde50
+ 259       54      49152 sde51
+ 259       55        256 sde52
+ 259       56       1024 sde53
+ 259       57        128 sde54
+ 259       58      98304 sde55
+ 259       59        256 sde56
+ 259       60     102400 sde57
+ 259       61       2048 sde58
+ 259       62       8192 sde59
+ 259       63         64 sde60
+ 259       64       1024 sde61
+ 259       65        512 sde62
+ 259       66         24 sde63
+ 259       67       1024 sde64
+ 259       68      16384 sde65
+ 259       69        128 sde66
+ 259       70        512 sde67
+ 259       71         32 sde68
+ 259       72      20480 sde69
+ 259       73        128 sde70
+ 259       74        128 sde71
+ 259       75      32768 sde72
+ 259       76         64 sde73
+ 259       77        128 sde74
+ 259       78          8 sde75
+   8       80      65536 sdf
+   8       81        104 sdf1
+   8       82        896 sdf2
+   8       83       8192 sdf3
+   8       84       8192 sdf4
+   8       85       8192 sdf5
+   8       86       1024 sdf6
+   8       87      32768 sdf7
+root@yupei:/# echo __BYNAME__
+__BYNAME__
+root@yupei:/# ls -l /dev/block/by-name 2>&1 | head -40 || true
+total 0
+lrwxrwxrwx 1 root root  9 Sep  9  1970 ALIGN_TO_128K_1 -> /dev/sdd1
+lrwxrwxrwx 1 root root  9 Sep  9  1970 ALIGN_TO_128K_2 -> /dev/sdf1
+lrwxrwxrwx 1 root root  9 Sep  9  1970 abl_a -> /dev/sde9
+lrwxrwxrwx 1 root root 10 Sep  9  1970 abl_b -> /dev/sde41
+lrwxrwxrwx 1 root root  9 Sep  9  1970 aop_a -> /dev/sde3
+lrwxrwxrwx 1 root root 10 Sep  9  1970 aop_b -> /dev/sde35
+lrwxrwxrwx 1 root root  9 Sep  9  1970 aop_config_a -> /dev/sde4
+lrwxrwxrwx 1 root root 10 Sep  9  1970 aop_config_b -> /dev/sde36
+lrwxrwxrwx 1 root root  9 Sep  9  1970 apdp -> /dev/sdb5
+lrwxrwxrwx 1 root root  9 Sep  9  1970 apdpb -> /dev/sdc5
+lrwxrwxrwx 1 root root  9 Sep  9  1970 bk01 -> /dev/sda4
+lrwxrwxrwx 1 root root  9 Sep  9  1970 bk03 -> /dev/sda6
+lrwxrwxrwx 1 root root  9 Sep  9  1970 bk04 -> /dev/sda7
+lrwxrwxrwx 1 root root 10 Sep  9  1970 bk05 -> /dev/sda13
+lrwxrwxrwx 1 root root 10 Sep  9  1970 bk07 -> /dev/sda21
+lrwxrwxrwx 1 root root  9 Sep  9  1970 bk51 -> /dev/sdf2
+lrwxrwxrwx 1 root root 10 Sep  9  1970 blackbox -> /dev/sda23
+lrwxrwxrwx 1 root root  9 Sep  9  1970 bluetooth_a -> /dev/sde8
+lrwxrwxrwx 1 root root 10 Sep  9  1970 bluetooth_b -> /dev/sde40
+lrwxrwxrwx 1 root root 10 Sep  9  1970 boot_a -> /dev/sde13
+lrwxrwxrwx 1 root root 10 Sep  9  1970 boot_b -> /dev/sde45
+lrwxrwxrwx 1 root root  9 Sep  9  1970 cdt -> /dev/sdd2
+lrwxrwxrwx 1 root root 10 Sep  9  1970 charger -> /dev/sda22
+lrwxrwxrwx 1 root root 10 Sep  9  1970 connsec -> /dev/sde70
+lrwxrwxrwx 1 root root 10 Sep  9  1970 countrycode_a -> /dev/sda10
+lrwxrwxrwx 1 root root 10 Sep  9  1970 countrycode_b -> /dev/sda11
+lrwxrwxrwx 1 root root 10 Sep  9  1970 cpucp_a -> /dev/sde21
+lrwxrwxrwx 1 root root 10 Sep  9  1970 cpucp_b -> /dev/sde53
+lrwxrwxrwx 1 root root 10 Sep  9  1970 cpucp_dtb_a -> /dev/sde29
+lrwxrwxrwx 1 root root 10 Sep  9  1970 cpucp_dtb_b -> /dev/sde60
+lrwxrwxrwx 1 root root  9 Sep  9  1970 dbg -> /dev/sda3
+lrwxrwxrwx 1 root root  9 Sep  9  1970 ddr -> /dev/sdd3
+lrwxrwxrwx 1 root root 10 Sep  9  1970 devcfg_a -> /dev/sde14
+lrwxrwxrwx 1 root root 10 Sep  9  1970 devcfg_b -> /dev/sde46
+lrwxrwxrwx 1 root root 10 Sep  9  1970 devinfo -> /dev/sda18
+lrwxrwxrwx 1 root root 10 Sep  9  1970 dpm -> /dev/sde75
+lrwxrwxrwx 1 root root 10 Sep  9  1970 dsp_a -> /dev/sde10
+lrwxrwxrwx 1 root root 10 Sep  9  1970 dsp_b -> /dev/sde42
+lrwxrwxrwx 1 root root 10 Sep  9  1970 dtbo_a -> /dev/sde17
+root@yupei:/# <'^---|DEVNAME=|PARTNAME=|MAJOR=|MINOR=' | head -120
+--- /sys/class/block/loop0/uevent
+MAJOR=7
+MINOR=0
+DEVNAME=loop0
+--- /sys/class/block/loop1/uevent
+MAJOR=7
+MINOR=8
+DEVNAME=loop1
+--- /sys/class/block/loop10/uevent
+MAJOR=7
+MINOR=80
+DEVNAME=loop10
+--- /sys/class/block/loop11/uevent
+MAJOR=7
+MINOR=88
+DEVNAME=loop11
+--- /sys/class/block/loop12/uevent
+MAJOR=7
+MINOR=96
+DEVNAME=loop12
+--- /sys/class/block/loop13/uevent
+MAJOR=7
+MINOR=104
+DEVNAME=loop13
+--- /sys/class/block/loop14/uevent
+MAJOR=7
+MINOR=112
+DEVNAME=loop14
+--- /sys/class/block/loop15/uevent
+MAJOR=7
+MINOR=120
+DEVNAME=loop15
+--- /sys/class/block/loop2/uevent
+MAJOR=7
+MINOR=16
+DEVNAME=loop2
+--- /sys/class/block/loop3/uevent
+MAJOR=7
+MINOR=24
+DEVNAME=loop3
+--- /sys/class/block/loop4/uevent
+MAJOR=7
+MINOR=32
+DEVNAME=loop4
+--- /sys/class/block/loop5/uevent
+MAJOR=7
+MINOR=40
+DEVNAME=loop5
+--- /sys/class/block/loop6/uevent
+MAJOR=7
+MINOR=48
+DEVNAME=loop6
+--- /sys/class/block/loop7/uevent
+MAJOR=7
+MINOR=56
+DEVNAME=loop7
+--- /sys/class/block/loop8/uevent
+MAJOR=7
+MINOR=64
+DEVNAME=loop8
+--- /sys/class/block/loop9/uevent
+MAJOR=7
+MINOR=72
+DEVNAME=loop9
+--- /sys/class/block/ram0/uevent
+MAJOR=1
+MINOR=0
+DEVNAME=ram0
+--- /sys/class/block/ram1/uevent
+MAJOR=1
+MINOR=1
+DEVNAME=ram1
+--- /sys/class/block/ram10/uevent
+MAJOR=1
+MINOR=10
+DEVNAME=ram10
+--- /sys/class/block/ram11/uevent
+MAJOR=1
+MINOR=11
+DEVNAME=ram11
+--- /sys/class/block/ram12/uevent
+MAJOR=1
+MINOR=12
+DEVNAME=ram12
+--- /sys/class/block/ram13/uevent
+MAJOR=1
+MINOR=13
+DEVNAME=ram13
+--- /sys/class/block/ram14/uevent
+MAJOR=1
+MINOR=14
+DEVNAME=ram14
+--- /sys/class/block/ram15/uevent
+MAJOR=1
+MINOR=15
+DEVNAME=ram15
+--- /sys/class/block/ram2/uevent
+MAJOR=1
+MINOR=2
+DEVNAME=ram2
+--- /sys/class/block/ram3/uevent
+MAJOR=1
+MINOR=3
+DEVNAME=ram3
+--- /sys/class/block/ram4/uevent
+MAJOR=1
+MINOR=4
+DEVNAME=ram4
+--- /sys/class/block/ram5/uevent
+MAJOR=1
+MINOR=5
+DEVNAME=ram5
+--- /sys/class/block/ram6/uevent
+MAJOR=1
+MINOR=6
+DEVNAME=ram6
+--- /sys/class/block/ram7/uevent
+MAJOR=1
+MINOR=7
+DEVNAME=ram7
+root@yupei:/# echo __DEV__
+__DEV__
+root@yupei:/# ls -l /dev | head -50
+total 0
+crw-rw---- 1 root root     10, 259 Apr 13 19:38 ashmem
+drwxr-xr-x 3 root root        3420 Apr 13 19:38 block
+drwxr-xr-x 2 root root         240 Sep  9  1970 bsg
+drwxr-xr-x 2 root root        2380 Apr 13 19:48 char
+crw-rw---- 1 root root      5,   1 Apr 13 19:38 console
+crw-rw---- 1 root root     10, 262 Apr 13 19:38 cpu_dma_latency
+crw-rw---- 1 root root    502,   0 Apr 13 19:38 dcc_sram
+drwxr-xr-x 9 root root         180 Apr 13 19:38 disk
+drwxr-xr-x 2 root root         200 Sep  9  1970 dma_heap
+drwxr-xr-x 3 root root         100 Apr 13 19:38 dri
+lrwxrwxrwx 1 root root          13 Apr 13 19:38 fd -> /proc/self/fd
+crw-rw-rw- 1 root root      1,   7 Apr 13 19:38 full
+crw-rw-rw- 1 root root     10, 229 Apr 13 19:38 fuse
+crw-rw---- 1 root root    254,   0 Apr 13 19:38 gpiochip0
+crw-rw---- 1 root root     10, 260 Apr 13 19:38 gunyah
+crw-rw---- 1 root root     10, 183 Apr 13 19:38 hwrng
+lrwxrwxrwx 1 root root          12 Apr 13 19:38 initctl -> /run/initctl
+drwxr-xr-x 2 root root         240 Apr 13 19:38 input
+crw-rw-rw- 1 root root     10, 269 Apr 13 19:38 io_monitor
+crw-rw---- 1 root render  489,   0 Apr 13 19:38 kgsl-3d0
+crw-r--r-- 1 root root      1,  11 Apr 13 19:38 kmsg
+lrwxrwxrwx 1 root root          28 Apr 13 19:38 log -> /run/systemd/journal/dev-log
+crw-rw---- 1 root disk     10, 237 Apr 13 19:38 loop-control
+brw-rw---- 1 root disk      7,   0 Apr 13 19:38 loop0
+brw-rw---- 1 root disk      7,   8 Apr 13 19:38 loop1
+brw-rw---- 1 root disk      7,  80 Apr 13 19:38 loop10
+brw-rw---- 1 root disk      7,  88 Apr 13 19:38 loop11
+brw-rw---- 1 root disk      7,  96 Apr 13 19:38 loop12
+brw-rw---- 1 root disk      7, 104 Apr 13 19:38 loop13
+brw-rw---- 1 root disk      7, 112 Apr 13 19:38 loop14
+brw-rw---- 1 root disk      7, 120 Apr 13 19:38 loop15
+brw-rw---- 1 root disk      7,  16 Apr 13 19:38 loop2
+brw-rw---- 1 root disk      7,  24 Apr 13 19:38 loop3
+brw-rw---- 1 root disk      7,  32 Apr 13 19:38 loop4
+brw-rw---- 1 root disk      7,  40 Apr 13 19:38 loop5
+brw-rw---- 1 root disk      7,  48 Apr 13 19:38 loop6
+brw-rw---- 1 root disk      7,  56 Apr 13 19:38 loop7
+brw-rw---- 1 root disk      7,  64 Apr 13 19:38 loop8
+brw-rw---- 1 root disk      7,  72 Apr 13 19:38 loop9
+drwxr-xr-x 2 root root          60 Jan  1  1970 mapper
+drwxr-xr-x 2 root root         360 Sep  9  1970 mem_buf_vm
+crw-rw---- 1 root root    501,   0 Apr 13 19:38 membuf
+crw-rw---- 1 root root    498,   1 Apr 13 19:38 mi_memory_device
+crw-rw---- 1 root root    500,   1 Apr 13 19:38 mi_power_device
+crw-rw---- 1 root root     10, 267 Apr 13 19:38 mi_sw_sync
+crw-rw---- 1 root root    499,   0 Apr 13 19:38 miev
+crw-rw---- 1 root root     10, 265 Apr 13 19:38 migt
+crw-rw---- 1 root root    503,   0 Apr 13 19:38 migt_reset
+drwxrwxrwt 2 root root          40 Jan  1  1970 mqueue
+root@yupei:/# echo __FW__
+__FW__
+root@yupei:/# <vendor/bt_firmware /mnt/vendor/persist 2>&1 || true
+ls: cannot access '/vendor/firmware_mnt': No such file or directory
+ls: cannot access '/vendor/bt_firmware': No such file or directory
+ls: cannot access '/mnt/vendor/persist': No such file or directory
+/vendor:
+total 0
+lrwxrwxrwx 1 root root 13 Sep  9  1970 firmware -> /lib/firmware
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

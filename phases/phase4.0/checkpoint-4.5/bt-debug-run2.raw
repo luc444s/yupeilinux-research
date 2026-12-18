@@ -1,0 +1,131 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# pkill -9 btattach 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# <uetooth; sleep 3; rfkill unblock bluetooth; sleep 1
+root@yupei:/# DMSG_MARK=$(dmesg | wc -l)
+root@yupei:/# <ev/ttyHS0 -P qca -S 3000000 >/tmp/btdbg.log 2>&1 &)
+root@yupei:/# sleep 9
+root@yupei:/# echo __DMESG_NEW__
+__DMESG_NEW__
+root@yupei:/# < grep -E 'QCA_DBG|Bluetooth: hci0|QCA ' | tail -260
+[  624.182974] [  T12552] Bluetooth: hci0: setting up wcn7850
+[  624.187006] [  T12552] Bluetooth: hci0: QCA Product ID   :0x00000020
+[  624.187009] [  T12552] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[  624.187009] [  T12552] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[  624.187010] [  T12552] Bluetooth: hci0: QCA Patch Version:0x00007304
+[  624.203225] [  T12552] Bluetooth: hci0: QCA controller version 0x21000100
+[  624.203227] [  T12552] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[  624.203274] [  T12552] QCA_DBG download qca/hmtbtfw10.tlv size=122755 mode=3 type=3 user_baud=14
+[  624.203276] [  T12552] QCA_DBG seg qca/hmtbtfw10.tlv idx=0 size=243 remain=122755 mode=3
+[  624.203536] [  T12552] QCA_DBG seg qca/hmtbtfw10.tlv idx=64 size=243 remain=107203 mode=3
+[  624.203559] [  T12552] QCA_DBG seg qca/hmtbtfw10.tlv idx=128 size=243 remain=91651 mode=3
+[  624.203581] [  T12552] QCA_DBG seg qca/hmtbtfw10.tlv idx=192 size=243 remain=76099 mode=3
+[  624.203598] [  T12552] QCA_DBG seg qca/hmtbtfw10.tlv idx=256 size=243 remain=60547 mode=3
+[  624.203616] [  T12552] QCA_DBG seg qca/hmtbtfw10.tlv idx=320 size=243 remain=44995 mode=3
+[  624.203634] [  T12552] QCA_DBG seg qca/hmtbtfw10.tlv idx=384 size=243 remain=29443 mode=3
+[  624.203651] [  T12552] QCA_DBG seg qca/hmtbtfw10.tlv idx=448 size=243 remain=13891 mode=3
+[  624.203669] [  T12552] QCA_DBG sync cmd0=1e cmd1=28 seg_size=40 event_type=0 rtype=30
+[  624.204000] [   T2480] Bluetooth: hci0: unexpected event for opcode 0xfc48
+[  624.708241] [  T12552] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[  624.708277] [  T12552] QCA_DBG download qca/hmtnv10.bin size=9928 mode=0 type=0 user_baud=14
+[  624.708278] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=0 size=243 remain=9928 mode=0
+[  624.708279] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.709369] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=1 size=243 remain=9685 mode=0
+[  624.709370] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.710455] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=2 size=243 remain=9442 mode=0
+[  624.710456] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.712392] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=3 size=243 remain=9199 mode=0
+[  624.712397] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.713494] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=4 size=243 remain=8956 mode=0
+[  624.713496] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.714592] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=5 size=243 remain=8713 mode=0
+[  624.714593] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.715682] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=6 size=243 remain=8470 mode=0
+[  624.715683] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.716769] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=7 size=243 remain=8227 mode=0
+[  624.716770] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.717855] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=8 size=243 remain=7984 mode=0
+[  624.717856] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.718933] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=9 size=243 remain=7741 mode=0
+[  624.718934] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.720799] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=10 size=243 remain=7498 mode=0
+[  624.720803] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.721900] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=11 size=243 remain=7255 mode=0
+[  624.721902] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.722987] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=12 size=243 remain=7012 mode=0
+[  624.722988] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.724066] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=13 size=243 remain=6769 mode=0
+[  624.724068] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.725153] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=14 size=243 remain=6526 mode=0
+[  624.725154] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.726235] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=15 size=243 remain=6283 mode=0
+[  624.726236] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.727319] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=16 size=243 remain=6040 mode=0
+[  624.727320] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.728396] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=17 size=243 remain=5797 mode=0
+[  624.728397] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.729480] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=18 size=243 remain=5554 mode=0
+[  624.729480] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.730562] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=19 size=243 remain=5311 mode=0
+[  624.730563] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.731648] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=20 size=243 remain=5068 mode=0
+[  624.731649] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.732726] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=21 size=243 remain=4825 mode=0
+[  624.732727] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.733828] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=22 size=243 remain=4582 mode=0
+[  624.733829] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.734911] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=23 size=243 remain=4339 mode=0
+[  624.734912] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.736823] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=24 size=243 remain=4096 mode=0
+[  624.736827] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.737915] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=25 size=243 remain=3853 mode=0
+[  624.737916] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.739000] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=26 size=243 remain=3610 mode=0
+[  624.739001] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.740911] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=27 size=243 remain=3367 mode=0
+[  624.740915] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.742011] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=28 size=243 remain=3124 mode=0
+[  624.742012] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.743089] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=29 size=243 remain=2881 mode=0
+[  624.743090] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.744998] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=30 size=243 remain=2638 mode=0
+[  624.745003] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.746097] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=31 size=243 remain=2395 mode=0
+[  624.746098] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.747254] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=32 size=243 remain=2152 mode=0
+[  624.747255] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.748334] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=33 size=243 remain=1909 mode=0
+[  624.748335] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.749418] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=34 size=243 remain=1666 mode=0
+[  624.749419] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.750502] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=35 size=243 remain=1423 mode=0
+[  624.750503] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.751718] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=36 size=243 remain=1180 mode=0
+[  624.751722] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.752813] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=37 size=243 remain=937 mode=0
+[  624.752814] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.753915] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=38 size=243 remain=694 mode=0
+[  624.753916] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.754998] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=39 size=243 remain=451 mode=0
+[  624.754999] [  T12552] QCA_DBG sync cmd0=1e cmd1=f3 seg_size=243 event_type=0 rtype=30
+[  624.756083] [  T12552] QCA_DBG seg qca/hmtnv10.bin idx=40 size=208 remain=208 mode=0
+[  624.756084] [  T12552] QCA_DBG sync cmd0=1e cmd1=d0 seg_size=208 event_type=0 rtype=30
+[  626.783975] [  T12454] Bluetooth: hci0: command 0xfc00 tx timeout
+[  626.783989] [  T12552] Bluetooth: hci0: QCA Failed to send TLV segment (-110)
+[  626.783996] [  T12552] Bluetooth: hci0: QCA Failed to download NVM (-110)
+[  626.783998] [  T12552] Bluetooth: hci0: Retry BT power ON:0
+[  628.799974] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  628.799989] [  T12552] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  628.799991] [  T12552] Bluetooth: hci0: Retry BT power ON:1
+[  630.815157] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  630.815169] [  T12552] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  630.815172] [  T12552] Bluetooth: hci0: Retry BT power ON:2
+[  632.831162] [   T2480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  632.831173] [  T12552] Bluetooth: hci0: Reading QCA version information failed (-110)
+root@yupei:/# exit
+exit
+Connection closed by foreign host.
