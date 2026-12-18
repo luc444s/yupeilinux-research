@@ -1,0 +1,27 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# for dev in /dev/input/event*; do
+>   name=$(cat /sys/class/input/$(basename $dev)/device/name 2>/dev/null)
+>   for code in BTN_LEFT BTN_RIGHT BTN_MIDDLE BTN_TOUCH BTN_TOOL_FINGER; do
+>     out=$(evtest --query $dev EV_KEY $code 2>/dev/null || true)
+>     [ -n "$out" ] && [ "$out" != "0" ] && echo "$dev $name $code=$out"
+>   done
+> done
+root@yupei:/# echo __MOUSE_QUERY__
+__MOUSE_QUERY__
+root@yupei:/# evtest --query /dev/input/event11 EV_KEY BTN_LEFT 2>&1 || true
+root@yupei:/# evtest --query /dev/input/event11 EV_KEY BTN_RIGHT 2>&1 || true
+root@yupei:/# echo __GNOME_EVENT_GRABS__
+__GNOME_EVENT_GRABS__
+root@yupei:/# <ies.Get org.gnome.Shell Eval 2>&1 | head -5 || true
+Error connecting: Cannot autolaunch D-Bus without X11 $DISPLAY
+root@yupei:/# echo __ACTIVE_WINDOW__
+__ACTIVE_WINDOW__
+root@yupei:/# <display.focus_window.get_title() : 0"' 2>&1 || true
+Error: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.Shell was not provided by any .service files
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

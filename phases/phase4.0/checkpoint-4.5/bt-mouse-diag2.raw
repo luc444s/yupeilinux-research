@@ -1,0 +1,207 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __STATE__
+__STATE__
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# <ooth.service yupei-gnome-shell.service 2>&1 || true
+active
+active
+active
+root@yupei:/# echo __BLUEZ__
+__BLUEZ__
+root@yupei:/# timeout 5 bluetoothctl devices Connected 2>&1 || true
+Device D1:0F:D8:81:02:BC Logi M196
+root@yupei:/# timeout 5 bluetoothctl devices 2>&1 | head -30 || true
+Device 70:EA:D0:28:5C:E1 70-EA-D0-28-5C-E1
+Device D1:0F:D8:81:02:BC Logi M196
+Device 48:90:A5:2A:3E:11 48-90-A5-2A-3E-11
+Device 41:42:36:3D:F7:0A 联想thinkplus-TS33-B
+Device 12:00:01:22:01:06 Ulanzi light(0106)
+root@yupei:/# <&1 | grep -E 'Controller|Powered' | head -5 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Powered: yes
+root@yupei:/# echo __MODULES__
+__MODULES__
+root@yupei:/# lsmod | grep -iE 'hidp|hid|uhid|rfcomm|bnep|uhid' || true
+root@yupei:/# ls -l /dev/uhid /dev/hidraw* 2>&1 | head -30
+crw-rw---- 1 root input 508,   0 Apr 13 19:38 /dev/hidraw0
+crw-rw---- 1 root input 508,   1 Apr 13 19:38 /dev/hidraw1
+crw-rw---- 1 root input 508,   2 Apr 13 19:38 /dev/hidraw2
+crw-rw---- 1 root input 508,   3 Apr 13 19:38 /dev/hidraw3
+crw-rw---- 1 root input 508,   4 Apr 13 19:39 /dev/hidraw4
+crw-rw---- 1 root input  10, 239 Apr 13 19:38 /dev/uhid
+root@yupei:/# echo __INPUT_DEVICES__
+__INPUT_DEVICES__
+root@yupei:/# <ename $e): $(cat $e/device/name 2>/dev/null)"; done
+event0: NVTCapacitiveTouchScreen
+event1: NVTCapacitivePenM80p
+event10: yupei-thp-touch
+event11: Logi M196 Mouse
+event2: NVTCapacitivePenP81c
+event3: NVTCapacitivePenQ83c
+event4: Xiaomi Keyboard
+event5: Xiaomi Mouse
+event6: Xiaomi Touch
+event7: Xiaomi Consumer
+event8: xiaomi keyboard WakeUp
+event9: gpio-keys
+root@yupei:/# echo __NANOSIC_LAST__
+__NANOSIC_LAST__
+root@yupei:/# <E 'hid|uhid|hidp|bluetooth|input|mouse' | tail -120
+[    0.142686] [      T1] hid: raw HID events driver (C) Jiri Kosina
+[    0.142870] [      T1] usbcore: registered new interface driver usbhid
+[    0.142871] [      T1] usbhid: USB HID core driver
+[    0.146973] [      T1]     input device check on
+[    1.958745] [    T740] [UFSEUA]current project eua_hide flags is 2
+[    2.592914] [     T84] msm-dwc3 a600000.ssusb: undefined state, mdwc->inputs is 3
+[    2.649407] [     T84] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 3
+[    2.649441] [    T740] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 3
+[    2.945712] [    T740] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 13
+[    3.058318] [    T740] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 13
+[   35.738312] [   T8415] input: NVTCapacitiveTouchScreen as /devices/virtual/input/input0
+[   35.738358] [   T8415] input: NVTCapacitivePenM80p as /devices/virtual/input/input1
+[   35.738384] [   T8415] input: NVTCapacitivePenP81c as /devices/virtual/input/input2
+[   35.738409] [   T8415] input: NVTCapacitivePenQ83c as /devices/virtual/input/input3
+[   35.910269] [   T8657] [19:38:07.282] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitiveTouchScreen
+[   35.910270] [   T8657] input: failed to attach handler xiaomi_keyboard to device input0, error: -22
+[   35.910274] [   T8657] [19:38:07.282] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenM80p
+[   35.910275] [   T8657] input: failed to attach handler xiaomi_keyboard to device input1, error: -22
+[   35.910277] [   T8657] [19:38:07.282] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenP81c
+[   35.910278] [   T8657] input: failed to attach handler xiaomi_keyboard to device input2, error: -22
+[   35.910280] [   T8657] [19:38:07.282] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenQ83c
+[   35.910281] [   T8657] input: failed to attach handler xiaomi_keyboard to device input3, error: -22
+[   35.931693] [   T8680] input: Xiaomi Keyboard as /devices/0006:15D9:00A3.0001/input/input4
+[   35.931755] [   T8680] [19:38:07.303] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Keyboard!
+[   35.931769] [   T8680] hid-generic 0006:15D9:00A3.0001: input,hidraw0: VIRTUAL HID v0.00 Keyboard [Xiaomi Keyboard] on 
+[   35.931845] [   T8680] input: Xiaomi Mouse as /devices/0006:15D9:00A2.0002/input/input5
+[   35.931856] [   T8680] [19:38:07.303] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Xiaomi Mouse
+[   35.931857] [   T8680] input: failed to attach handler xiaomi_keyboard to device input5, error: -22
+[   35.931870] [   T8680] hid-generic 0006:15D9:00A2.0002: input,hidraw1: VIRTUAL HID v0.00 Mouse [Xiaomi Mouse] on 
+[   35.931987] [   T8680] input: Xiaomi Touch as /devices/0006:15D9:00A1.0003/input/input6
+[   35.931998] [   T8680] [19:38:07.303] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Touch!
+[   35.932009] [   T8680] hid-multitouch 0006:15D9:00A1.0003: input,hidraw2: VIRTUAL HID v0.00 Device [Xiaomi Touch] on 
+[   35.932094] [   T8680] input: Xiaomi Consumer as /devices/0006:15D9:00A4.0004/input/input7
+[   35.932104] [   T8680] [19:38:07.303] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Consumer!
+[   35.932114] [   T8680] hid-generic 0006:15D9:00A4.0004: input,hidraw3: VIRTUAL HID v0.00 Device [Xiaomi Consumer] on 
+[   37.971806] [   T8680] input: xiaomi keyboard WakeUp as /devices/virtual/input/input8
+[   37.971831] [   T8680] [19:38:09.343] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi keyboard WakeUp
+[   37.971833] [   T8680] input: failed to attach handler xiaomi_keyboard to device input8, error: -22
+[   37.993837] [     T84] input: gpio-keys as /devices/platform/soc/soc:gpio_key/input/input9
+[   37.993876] [     T84] [19:38:09.365] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: gpio-keys
+[   37.993878] [     T84] input: failed to attach handler xiaomi_keyboard to device input9, error: -22
+[   38.593773] [      T1] systemd[1]: Starting yupei-touchd.service - Xiaomi THP frames to standard multi-touch input...
+[   38.594345] [      T1] systemd[1]: Starting yupei-display-quirks.service - Hide SDE writeback connectors from the compositor...
+[   38.599956] [      T1] systemd[1]: Finished yupei-display-quirks.service - Hide SDE writeback connectors from the compositor.
+[   38.985531] [    T740] [19:38:10.357] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:-1
+[   39.031035] [      T1] systemd[1]: Started yupei-touchd.service - Xiaomi THP frames to standard multi-touch input.
+[   39.034239] [  T11122] input: yupei-thp-touch as /devices/virtual/input/input10
+[   39.034260] [  T11122] [19:38:10.406] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: yupei-thp-touch
+[   39.034261] [  T11122] input: failed to attach handler xiaomi_keyboard to device input10, error: -22
+[   49.672011] [      T1] systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+[   49.709618] [  T12323] Bluetooth: Core ver 2.22
+[   49.709685] [  T12323] NET: Registered PF_BLUETOOTH protocol family
+[   49.709688] [  T12323] Bluetooth: HCI device and connection manager initialized
+[   49.709692] [  T12323] Bluetooth: HCI socket layer initialized
+[   49.709694] [  T12323] Bluetooth: L2CAP socket layer initialized
+[   49.709699] [  T12323] Bluetooth: SCO socket layer initialized
+[   49.756737] [  T12383] Bluetooth: HCI UART driver ver 2.3
+[   49.756741] [  T12383] Bluetooth: HCI UART protocol H4 registered
+[   49.756862] [  T12383] Bluetooth: HCI UART protocol LL registered
+[   49.757022] [  T12383] Bluetooth: HCI UART protocol Broadcom registered
+[   49.757027] [  T12383] Bluetooth: HCI UART protocol QCA registered
+[   53.115581] [   T2441] Bluetooth: hci0: setting up wcn7850
+[   53.119982] [   T2441] Bluetooth: hci0: QCA Product ID   :0x00000020
+[   53.119984] [   T2441] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[   53.119985] [   T2441] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[   53.119985] [   T2441] Bluetooth: hci0: QCA Patch Version:0x00007304
+[   53.135225] [   T2441] Bluetooth: hci0: QCA controller version 0x21000100
+[   53.135226] [   T2441] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[   53.652143] [   T2441] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[   54.019303] [   T2441] Bluetooth: hci0: QCA setup on UART is completed
+[   54.128389] [      T1] systemd[1]: Starting bluetooth.service - Bluetooth service...
+[   54.133038] [  T12461] (uetoothd)[12461]: bluetooth.service: ConfigurationDirectory 'bluetooth' already exists but the mode is different. (File system: 755 ConfigurationDirectoryMode: 555)
+[   54.143042] [      T1] systemd[1]: Started bluetooth.service - Bluetooth service.
+[   54.145513] [  T12461] Bluetooth: MGMT ver 1.22
+[   55.754441] [   T2441] [19:38:27.126] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  100.665833] [   T2313] input: Logi M196 Mouse as /devices/virtual/misc/uhid/0005:046D:B03F.0005/input/input11
+[  100.665858] [   T2313] [19:39:12.037] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Logi M196 Mouse
+[  100.665860] [   T2313] input: failed to attach handler xiaomi_keyboard to device input11, error: -22
+[  100.665883] [   T2313] hid-generic 0005:046D:B03F.0005: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+root@yupei:/# echo __BT_JOURNAL__
+__BT_JOURNAL__
+root@yupei:/# journalctl -b -u bluetooth.service --no-pager -n 160 || true
+Apr 13 19:38:25 yupei bluetoothd[12461]: Bluetooth daemon 5.82
+Apr 13 19:38:25 yupei bluetoothd[12461]: Starting SDP server
+Apr 13 19:38:25 yupei bluetoothd[12461]: profiles/network/bnep.c:bnep_init() kernel lacks bnep-protocol support
+Apr 13 19:38:25 yupei bluetoothd[12461]: Bluetooth management interface 1.22 initialized
+Apr 13 19:38:25 yupei bluetoothd[12461]: Battery Provider Manager created
+Apr 13 19:38:25 yupei bluetoothd[12461]: profiles/sap/server.c:sap_server_register() Can't listen at channel 8.
+Apr 13 19:38:25 yupei bluetoothd[12461]: sap-server: Operation not permitted (1)
+Apr 13 19:38:25 yupei bluetoothd[12461]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free Voice gateway: socket(STREAM, RFCOMM): Protocol not supported (93)
+Apr 13 19:38:25 yupei bluetoothd[12461]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free unit: socket(STREAM, RFCOMM): Protocol not supported (93)
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/ldac
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSink/aptx_hd
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_hd
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSink/aptx
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSink/opus_g
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/opus_g
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSink/sbc
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/sbc
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/faststream
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/faststream_duplex
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSink/opus_05
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/opus_05
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.18 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/ldac
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSink/aptx_hd
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_hd
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSink/aptx
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSink/opus_g
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/opus_g
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSink/sbc
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/sbc
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/faststream
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/faststream_duplex
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSink/opus_05
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/opus_05
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint unregistered: sender=:1.18 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+Apr 13 19:38:25 yupei bluetoothd[12461]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free Voice gateway: socket(STREAM, RFCOMM): Protocol not supported (93)
+Apr 13 19:38:25 yupei bluetoothd[12461]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free unit: socket(STREAM, RFCOMM): Protocol not supported (93)
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/ldac
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSink/aptx_hd
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/aptx_hd
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSink/aptx
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/aptx
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSink/opus_g
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/opus_g
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSink/sbc
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/sbc
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/faststream
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/faststream_duplex
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSink/opus_05
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/opus_05
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Apr 13 19:38:25 yupei bluetoothd[12461]: Endpoint registered: sender=:1.26 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

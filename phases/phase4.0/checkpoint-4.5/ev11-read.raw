@@ -1,0 +1,131 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# wc -l /tmp/ev11.log 2>/dev/null || true
+742 /tmp/ev11.log
+root@yupei:/# <SYN_' /tmp/ev11.log 2>/dev/null | tail -120 || true
+Event: time 1776109247.384876, type 2 (EV_REL), code 0 (REL_X), value -4
+Event: time 1776109247.384876, -------------- SYN_REPORT ------------
+Event: time 1776109247.392383, type 2 (EV_REL), code 0 (REL_X), value -3
+Event: time 1776109247.392383, -------------- SYN_REPORT ------------
+Event: time 1776109247.399890, type 2 (EV_REL), code 0 (REL_X), value -1
+Event: time 1776109247.399890, -------------- SYN_REPORT ------------
+Event: time 1776109247.407385, type 2 (EV_REL), code 1 (REL_Y), value -1
+Event: time 1776109247.407385, -------------- SYN_REPORT ------------
+Event: time 1776109247.474977, type 2 (EV_REL), code 1 (REL_Y), value -1
+Event: time 1776109247.474977, -------------- SYN_REPORT ------------
+Event: time 1776109247.504889, type 2 (EV_REL), code 1 (REL_Y), value -1
+Event: time 1776109247.504889, -------------- SYN_REPORT ------------
+Event: time 1776109247.625134, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109247.625134, type 1 (EV_KEY), code 272 (BTN_LEFT), value 1
+Event: time 1776109247.625134, -------------- SYN_REPORT ------------
+Event: time 1776109247.737475, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109247.737475, type 1 (EV_KEY), code 272 (BTN_LEFT), value 0
+Event: time 1776109247.737475, -------------- SYN_REPORT ------------
+Event: time 1776109247.782457, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109247.782457, type 1 (EV_KEY), code 272 (BTN_LEFT), value 1
+Event: time 1776109247.782457, -------------- SYN_REPORT ------------
+Event: time 1776109247.857468, type 2 (EV_REL), code 0 (REL_X), value -1
+Event: time 1776109247.857468, type 2 (EV_REL), code 1 (REL_Y), value 1
+Event: time 1776109247.857468, -------------- SYN_REPORT ------------
+Event: time 1776109247.917463, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109247.917463, type 1 (EV_KEY), code 272 (BTN_LEFT), value 0
+Event: time 1776109247.917463, -------------- SYN_REPORT ------------
+Event: time 1776109247.939884, type 2 (EV_REL), code 1 (REL_Y), value -1
+Event: time 1776109247.939884, -------------- SYN_REPORT ------------
+Event: time 1776109248.059971, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.059971, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109248.059971, -------------- SYN_REPORT ------------
+Event: time 1776109248.142439, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.142439, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109248.142439, -------------- SYN_REPORT ------------
+Event: time 1776109248.232463, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.232463, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109248.232463, -------------- SYN_REPORT ------------
+Event: time 1776109248.322463, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.322463, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109248.322463, -------------- SYN_REPORT ------------
+Event: time 1776109248.419962, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.419962, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109248.419962, -------------- SYN_REPORT ------------
+Event: time 1776109248.472457, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.472457, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109248.472457, -------------- SYN_REPORT ------------
+Event: time 1776109248.569972, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.569972, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109248.569972, -------------- SYN_REPORT ------------
+Event: time 1776109248.659962, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.659962, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109248.659962, -------------- SYN_REPORT ------------
+Event: time 1776109248.764880, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.764880, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109248.764880, -------------- SYN_REPORT ------------
+Event: time 1776109248.854967, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.854967, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109248.854967, -------------- SYN_REPORT ------------
+Event: time 1776109248.914966, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109248.914966, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109248.914966, -------------- SYN_REPORT ------------
+Event: time 1776109249.184957, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109249.184957, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109249.184957, -------------- SYN_REPORT ------------
+Event: time 1776109249.252382, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109249.252382, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109249.252382, -------------- SYN_REPORT ------------
+Event: time 1776109249.259878, type 2 (EV_REL), code 1 (REL_Y), value 1
+Event: time 1776109249.259878, -------------- SYN_REPORT ------------
+Event: time 1776109249.267418, type 2 (EV_REL), code 0 (REL_X), value -1
+Event: time 1776109249.267418, type 2 (EV_REL), code 1 (REL_Y), value 2
+Event: time 1776109249.267418, -------------- SYN_REPORT ------------
+Event: time 1776109249.274877, type 2 (EV_REL), code 0 (REL_X), value -1
+Event: time 1776109249.274877, type 2 (EV_REL), code 1 (REL_Y), value 1
+Event: time 1776109249.274877, -------------- SYN_REPORT ------------
+Event: time 1776109249.282380, type 2 (EV_REL), code 1 (REL_Y), value 1
+Event: time 1776109249.282380, -------------- SYN_REPORT ------------
+Event: time 1776109249.297375, type 2 (EV_REL), code 0 (REL_X), value -1
+Event: time 1776109249.297375, -------------- SYN_REPORT ------------
+Event: time 1776109249.357463, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109249.357463, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109249.357463, -------------- SYN_REPORT ------------
+Event: time 1776109249.544971, type 2 (EV_REL), code 1 (REL_Y), value -1
+Event: time 1776109249.544971, -------------- SYN_REPORT ------------
+Event: time 1776109249.649964, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109249.649964, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109249.649964, -------------- SYN_REPORT ------------
+Event: time 1776109249.747465, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109249.747465, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109249.747465, -------------- SYN_REPORT ------------
+Event: time 1776109249.837471, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109249.837471, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 1
+Event: time 1776109249.837471, -------------- SYN_REPORT ------------
+Event: time 1776109249.949966, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90002
+Event: time 1776109249.949966, type 1 (EV_KEY), code 273 (BTN_RIGHT), value 0
+Event: time 1776109249.949966, -------------- SYN_REPORT ------------
+Event: time 1776109250.174965, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109250.174965, type 1 (EV_KEY), code 272 (BTN_LEFT), value 1
+Event: time 1776109250.174965, -------------- SYN_REPORT ------------
+Event: time 1776109250.182383, type 2 (EV_REL), code 1 (REL_Y), value -1
+Event: time 1776109250.182383, -------------- SYN_REPORT ------------
+Event: time 1776109250.317545, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109250.317545, type 1 (EV_KEY), code 272 (BTN_LEFT), value 0
+Event: time 1776109250.317545, -------------- SYN_REPORT ------------
+Event: time 1776109250.903358, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109250.903358, type 1 (EV_KEY), code 272 (BTN_LEFT), value 1
+Event: time 1776109250.903358, -------------- SYN_REPORT ------------
+Event: time 1776109251.044961, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109251.044961, type 1 (EV_KEY), code 272 (BTN_LEFT), value 0
+Event: time 1776109251.044961, -------------- SYN_REPORT ------------
+Event: time 1776109251.142501, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109251.142501, type 1 (EV_KEY), code 272 (BTN_LEFT), value 1
+Event: time 1776109251.142501, -------------- SYN_REPORT ------------
+Event: time 1776109251.224963, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109251.224963, type 1 (EV_KEY), code 272 (BTN_LEFT), value 0
+Event: time 1776109251.224963, -------------- SYN_REPORT ------------
+Event: time 1776109251.329965, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90001
+Event: time 1776109251.329965, type 1 (EV_KEY), code 272 (BTN_LEFT), value 1
+Event: time 1776109251.329965, -------------- SYN_REPORT ------------
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

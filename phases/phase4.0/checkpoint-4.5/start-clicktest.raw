@@ -1,0 +1,37 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# cat > /home/yupei/clicktest.js <<'JS'
+> imports.gi.versions.Gtk = '4.0';
+> const {Gtk, GLib} = imports.gi;
+> Gtk.init();
+> const w = new Gtk.Window({title: 'CLICK TEST'});
+> w.set_default_size(500, 300);
+> <gin_bottom: 40, margin_start: 40, margin_end: 40});
+> const l = new Gtk.Label({label: 'Haz clic en el boton'});
+> const b = new Gtk.Button({label: 'CLICK AQUI'});
+> b.connect('clicked', () => { print('CLICKED'); });
+> const r = new Gtk.Button({label: 'BOTON DERECHO?'});
+> r.connect('clicked', () => { print('RIGHTBUTTON'); });
+> box.append(l); box.append(b); box.append(r);
+> w.set_child(box);
+> w.connect('close-request', () => { loop.quit(); return false; });
+> const loop = GLib.MainLoop.new(null, false);
+> w.present();
+> loop.run();
+> JS
+root@yupei:/# <l-center'); do kill -9 $p 2>/dev/null || true; done
+root@yupei:/# gpid=$(pgrep -x gnome-shell | head -1)
+root@yupei:/# <environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+root@yupei:/# <pei/clicktest.js >/home/yupei/clicktest.log 2>&1 &"
+root@yupei:/# sleep 3
+root@yupei:/# ps -ef | grep clicktest | grep -v grep || true
+yupei      13201       1  5 19:42 ?        00:00:00 gjs /home/yupei/clicktest.js
+root@yupei:/# cat /home/yupei/clicktest.log 2>/dev/null | head -20 || true
+
+(gjs:13201): Gtk-WARNING **: 19:42:25.027: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

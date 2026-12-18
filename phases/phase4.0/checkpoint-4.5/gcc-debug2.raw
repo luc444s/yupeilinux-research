@@ -1,0 +1,144 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# gpid=$(pgrep -x gnome-shell | head -1)
+root@yupei:/# <environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+root@yupei:/# pkill -f '/usr/bin/gnome-control-center' 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# <e-control-center bluetooth" >/tmp/gcc-bt.log 2>&1 &
+[1] 17844
+root@yupei:/# sleep 6
+root@yupei:/# echo __GCC_LOG__
+__GCC_LOG__
+root@yupei:/# head -120 /tmp/gcc-bt.log 2>/dev/null || true
+23:37:16.4612    cc-object-storage[17848]:   DEBUG: Initializing object storage
+23:37:16.4683             GLib-GIO[17848]:   DEBUG: _g_io_module_get_default: Found default implementation dconf (DConfSettingsBackend) for ‘gsettings-backend’
+23:37:16.4684                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/interface/" (establishing: 0, active: 0)
+23:37:16.4684                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/peripherals/mouse/" (establishing: 0, active: 0)
+23:37:16.4685                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/sound/" (establishing: 0, active: 0)
+23:37:16.4685                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/privacy/" (establishing: 0, active: 0)
+23:37:16.4685                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/wm/preferences/" (establishing: 0, active: 0)
+23:37:16.4685                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/settings-daemon/plugins/xsettings/" (establishing: 0, active: 0)
+23:37:16.4685                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/a11y/" (establishing: 0, active: 0)
+23:37:16.4685                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/a11y/interface/" (establishing: 0, active: 0)
+23:37:16.4697                dconf[17848]:   DEBUG: watch_established: "/org/gnome/desktop/interface/" (establishing: 1)
+23:37:16.4699                dconf[17848]:   DEBUG: watch_established: "/org/gnome/desktop/peripherals/mouse/" (establishing: 1)
+23:37:16.4700                dconf[17848]:   DEBUG: watch_established: "/org/gnome/desktop/sound/" (establishing: 1)
+23:37:16.4701                dconf[17848]:   DEBUG: watch_established: "/org/gnome/desktop/privacy/" (establishing: 1)
+23:37:16.4702                dconf[17848]:   DEBUG: watch_established: "/org/gnome/desktop/wm/preferences/" (establishing: 1)
+23:37:16.4702                dconf[17848]:   DEBUG: watch_established: "/org/gnome/settings-daemon/plugins/xsettings/" (establishing: 1)
+23:37:16.4703                dconf[17848]:   DEBUG: watch_established: "/org/gnome/desktop/a11y/" (establishing: 1)
+23:37:16.4703                dconf[17848]:   DEBUG: watch_established: "/org/gnome/desktop/a11y/interface/" (establishing: 1)
+23:37:16.4719                  Gtk[17848]:   DEBUG: Connecting to session manager
+23:37:16.4721                  Gtk[17848]:   DEBUG: Failed to get the GNOME session proxy: The name org.gnome.SessionManager is not owned
+23:37:16.4723                  Gtk[17848]:   DEBUG: Failed to get the Xfce session proxy: The name org.xfce.SessionManager is not owned
+23:37:16.4742             GLib-GIO[17848]:   DEBUG: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
+23:37:16.4891              Adwaita[17848]:   DEBUG: Portal not found: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+23:37:16.4893              Adwaita[17848]:   DEBUG: Portal not found: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+23:37:16.4895              Adwaita[17848]:   DEBUG: Portal not found: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+23:37:16.4898              Adwaita[17848]:   DEBUG: Portal not found: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+23:37:16.4898                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/interface/" (establishing: 0, active: 1)
+23:37:16.4898                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/desktop/a11y/interface/" (establishing: 0, active: 1)
+23:37:16.5087                  Gtk[17848]: WARNING: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+23:37:16.5116                dconf[17848]:   DEBUG: watch_fast: "/org/gnome/control-center/" (establishing: 0, active: 0)
+23:37:16.5131                dconf[17848]:   DEBUG: watch_established: "/org/gnome/control-center/" (establishing: 1)
+23:37:16.5133     cc-network-panel[17848]:   DEBUG: Monitoring NetworkManager for Wi-Fi devices
+23:37:16.5212    cc-object-storage[17848]:   DEBUG: Adding object NMClient (CcObjectStorage::nm-client → 0x55c567bf20) to the storage
+23:37:16.5212     cc-network-panel[17848]:   DEBUG: Wi-Fi panel visible: yes
+23:37:16.5212     cc-sharing-panel[17848]:   DEBUG: Sharing panel visible: no
+23:37:16.5244       cc-wacom-panel[17848]:   DEBUG: Wacom panel visible: yes
+23:37:16.5256    cc-object-storage[17848]:   DEBUG: Adding object MMManager (CcObjectStorage::mm-manager → 0x55c583cb80) to the storage
+23:37:16.5256        cc-wwan-panel[17848]:   DEBUG: Monitoring ModemManager for WWAN devices
+23:37:16.5257        cc-wwan-panel[17848]:   DEBUG: WWAN panel visible: no
+23:37:16.5672                  Gdk[17848]:    INFO: Vulkan: Loader Message: linux_read_sorted_physical_devices:
+23:37:16.5672                  Gdk[17848]:    INFO: Vulkan: Loader Message:      Original order:
+23:37:16.5672                  Gdk[17848]:    INFO: Vulkan: Loader Message:            [0] Turnip Adreno (TM) 825
+23:37:16.5672                  Gdk[17848]:    INFO: Vulkan: Loader Message:      Sorted order:
+23:37:16.5672                  Gdk[17848]:    INFO: Vulkan: Loader Message:            [0] Turnip Adreno (TM) 825  
+23:37:16.5673                  Gdk[17848]:    INFO: Vulkan: Loader Message: linux_read_sorted_physical_devices:
+23:37:16.5673                  Gdk[17848]:    INFO: Vulkan: Loader Message:      Original order:
+23:37:16.5673                  Gdk[17848]:    INFO: Vulkan: Loader Message:            [0] Turnip Adreno (TM) 825
+23:37:16.5673                  Gdk[17848]:    INFO: Vulkan: Loader Message:      Sorted order:
+23:37:16.5673                  Gdk[17848]:    INFO: Vulkan: Loader Message:            [0] Turnip Adreno (TM) 825  
+23:37:16.5673                  Gdk[17848]:   DEBUG: Vulkan: Loader Message: Copying old device 0 into new device 0
+23:37:16.5674                  Gdk[17848]:    INFO: Vulkan: Loader Message: vkCreateDevice layer callstack setup to:
+23:37:16.5674                  Gdk[17848]:    INFO: Vulkan: Loader Message:    <Application>
+23:37:16.5674                  Gdk[17848]:    INFO: Vulkan: Loader Message:      ||
+23:37:16.5674                  Gdk[17848]:    INFO: Vulkan: Loader Message:    <Loader>
+23:37:16.5674                  Gdk[17848]:    INFO: Vulkan: Loader Message:      ||
+23:37:16.5674                  Gdk[17848]:    INFO: Vulkan: Loader Message:    <Device>
+23:37:16.5674                  Gdk[17848]:    INFO: Vulkan: Loader Message:        Using "Turnip Adreno (TM) 825" with driver: "/opt/yupei/graphics/mesa/lib/libvulkan_freedreno.so"
+23:37:16.5780                   **[17848]:   DEBUG: No extra argument
+23:37:16.5821            Bluetooth[17848]:   DEBUG: Default adapter changed to: (none)
+23:37:16.5821            Bluetooth[17848]:   DEBUG: Stopping discovery requested, but no default adapter
+23:37:16.5832    cc-object-storage[17848]:   DEBUG: Creating D-Bus proxy for CcObjectStorage::dbus-proxy(org.gnome.SettingsDaemon.Rfkill,/org/gnome/SettingsDaemon/Rfkill,org.gnome.SettingsDaemon.Rfkill)
+23:37:16.5845    cc-object-storage[17848]:   DEBUG: Adding object GDBusProxy (CcObjectStorage::dbus-proxy(org.gnome.SettingsDaemon.Rfkill,/org/gnome/SettingsDaemon/Rfkill,org.gnome.SettingsDaemon.Rfkill) → 0x55c5e144a0) to the storage
+23:37:16.5845    cc-object-storage[17848]:   DEBUG: Creating D-Bus proxy for CcObjectStorage::dbus-proxy(org.gnome.SettingsDaemon.Rfkill,/org/gnome/SettingsDaemon/Rfkill,org.freedesktop.DBus.Properties)
+23:37:16.5849    cc-object-storage[17848]:   DEBUG: Adding object GDBusProxy (CcObjectStorage::dbus-proxy(org.gnome.SettingsDaemon.Rfkill,/org/gnome/SettingsDaemon/Rfkill,org.freedesktop.DBus.Properties) → 0x55c591f950) to the storage
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_get_type: assertion 'value != NULL' failed
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_type_is_subtype_of: assertion 'g_variant_type_check (type)' failed
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_get_boolean: assertion 'g_variant_is_of_type (value, G_VARIANT_TYPE_BOOLEAN)' failed
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_get_type: assertion 'value != NULL' failed
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_type_is_subtype_of: assertion 'g_variant_type_check (type)' failed
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_get_boolean: assertion 'g_variant_is_of_type (value, G_VARIANT_TYPE_BOOLEAN)' failed
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_get_type: assertion 'value != NULL' failed
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_type_is_subtype_of: assertion 'g_variant_type_check (type)' failed
+23:37:16.5849                 GLib[17848]:CRITICAL: g_variant_get_boolean: assertion 'g_variant_is_of_type (value, G_VARIANT_TYPE_BOOLEAN)' failed
+23:37:16.5850                 GLib[17848]:CRITICAL: g_variant_get_type: assertion 'value != NULL' failed
+23:37:16.5850                 GLib[17848]:CRITICAL: g_variant_type_is_subtype_of: assertion 'g_variant_type_check (type)' failed
+23:37:16.5850                 GLib[17848]:CRITICAL: g_variant_get_boolean: assertion 'g_variant_is_of_type (value, G_VARIANT_TYPE_BOOLEAN)' failed
+23:37:16.5850   cc-bluetooth-panel[17848]:   DEBUG: Updating airplane mode: BluetoothHasAirplaneMode 0, BluetoothHardwareAirplaneMode 0, BluetoothAirplaneMode 0, AirplaneMode 0
+23:37:16.5850   cc-bluetooth-panel[17848]:   DEBUG: No Bluetooth available
+23:37:16.5852            cc-window[17848]:   DEBUG: Time to open panel 'Bluetooth': 0.007183s
+23:37:16.5852                dconf[17848]:   DEBUG: change_fast
+23:37:16.5886            Bluetooth[17848]:   DEBUG: Successfully created UpClient
+23:37:16.5887            Bluetooth[17848]:   DEBUG: Adding adapters from ObjectManager
+23:37:16.5887            Bluetooth[17848]:   DEBUG: Inserting adapter :1.22 /org/bluez/hci0 org.bluez.Adapter1
+23:37:16.5887            Bluetooth[17848]:   DEBUG: Setting '/org/bluez/hci0' as the new default adapter
+23:37:16.5887            Bluetooth[17848]:   DEBUG: Emptying list store as default adapter changed
+23:37:16.5887            Bluetooth[17848]:   DEBUG: Coldplugging devices for new default adapter
+23:37:16.5887            Bluetooth[17848]:   DEBUG: Unhandled UUID 0000ae00-0000-1000-8000-00805f9b34fb (0xae00)
+23:37:16.5887            Bluetooth[17848]:   DEBUG: Adding device '12:00:01:22:01:06' on adapter '/org/bluez/hci0' to list store
+23:37:16.5890            Bluetooth[17848]:   DEBUG: Saving device type Unknown for 12:00:01:22:01:06
+23:37:16.5890            Bluetooth[17848]:   DEBUG: Adding device Ulanzi light(0106) (/org/bluez/hci0/dev_12_00_01_22_01_06)
+23:37:16.5891            Bluetooth[17848]:   DEBUG: Adding device '48:90:A5:2A:3E:11' on adapter '/org/bluez/hci0' to list store
+23:37:16.5893            Bluetooth[17848]:   DEBUG: Saving device type Unknown for 48:90:A5:2A:3E:11
+23:37:16.5893            Bluetooth[17848]:   DEBUG: Adding device 48-90-A5-2A-3E-11 (/org/bluez/hci0/dev_48_90_A5_2A_3E_11)
+23:37:16.5893            Bluetooth[17848]:   DEBUG: Adding device '4A:76:0F:3D:14:B5' on adapter '/org/bluez/hci0' to list store
+23:37:16.5895            Bluetooth[17848]:   DEBUG: Saving device type Unknown for 4A:76:0F:3D:14:B5
+23:37:16.5895            Bluetooth[17848]:   DEBUG: Adding device 4A-76-0F-3D-14-B5 (/org/bluez/hci0/dev_4A_76_0F_3D_14_B5)
+23:37:16.5895            Bluetooth[17848]:   DEBUG: Adding device 'AC:1C:26:E6:B9:66' on adapter '/org/bluez/hci0' to list store
+23:37:16.5897            Bluetooth[17848]:   DEBUG: Saving device type Unknown for AC:1C:26:E6:B9:66
+23:37:16.5897            Bluetooth[17848]:   DEBUG: Adding device AC-1C-26-E6-B9-66 (/org/bluez/hci0/dev_AC_1C_26_E6_B9_66)
+23:37:16.5898            Bluetooth[17848]:   DEBUG: Adding device '41:42:36:3D:F7:0A' on adapter '/org/bluez/hci0' to list store
+23:37:16.5899            Bluetooth[17848]:   DEBUG: Saving device type Headphones for 41:42:36:3D:F7:0A
+23:37:16.5899            Bluetooth[17848]:   DEBUG: Adding device 联想thinkplus-TS33-B (/org/bluez/hci0/dev_41_42_36_3D_F7_0A)
+23:37:16.5900            Bluetooth[17848]:   DEBUG: New default adapter so invalidating all the default-adapter* properties
+23:37:16.5900            Bluetooth[17848]:   DEBUG: Default adapter changed to: /org/bluez/hci0
+23:37:16.5900   cc-bluetooth-panel[17848]:   DEBUG: Updating airplane mode: BluetoothHasAirplaneMode 0, BluetoothHardwareAirplaneMode 0, BluetoothAirplaneMode 0, AirplaneMode 0
+23:37:16.5900   cc-bluetooth-panel[17848]:   DEBUG: No Bluetooth available
+23:37:16.5900            Bluetooth[17848]:   DEBUG: Default adapter changed to: /org/bluez/hci0
+23:37:16.5900   cc-bluetooth-panel[17848]:   DEBUG: Updating airplane mode: BluetoothHasAirplaneMode 0, BluetoothHardwareAirplaneMode 0, BluetoothAirplaneMode 0, AirplaneMode 0
+23:37:16.5900   cc-bluetooth-panel[17848]:   DEBUG: No Bluetooth available
+23:37:16.5901            Bluetooth[17848]:   DEBUG: Property 'pairable' changed on default adapter '/org/bluez/hci0'
+23:37:16.6033                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6034                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6035                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6035                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6035                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6036                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6036                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6036                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6037                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+23:37:16.6037                  Gtk[17848]:   DEBUG: snapshot symbolic icon using mask
+root@yupei:/# echo __GCC_PS__
+__GCC_PS__
+root@yupei:/# ps -ef | grep -E 'gnome-control-center' | grep -v grep || true
+root       17844   17834  0 23:37 pts/0    00:00:00 su -s /bin/sh yupei -c XDG_RUNTIME_DIR=/run/yupei-desktop WAYLAND_DISPLAY=wayland-0 XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_TYPE=wayland DBUS_SESSION_BUS_ADDRESS='unix:path=/tmp/dbus-8G2ZnOwMwx,guid=5f3532578d49e35e5a6c026d69dd4632' HOME=/home/yupei USER=yupei G_MESSAGES_DEBUG=all gnome-control-center bluetooth
+yupei      17847   17844  0 23:37 ?        00:00:00 sh -c XDG_RUNTIME_DIR=/run/yupei-desktop WAYLAND_DISPLAY=wayland-0 XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_TYPE=wayland DBUS_SESSION_BUS_ADDRESS='unix:path=/tmp/dbus-8G2ZnOwMwx,guid=5f3532578d49e35e5a6c026d69dd4632' HOME=/home/yupei USER=yupei G_MESSAGES_DEBUG=all gnome-control-center bluetooth
+yupei      17848   17847  3 23:37 ?        00:00:00 gnome-control-center bluetooth
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

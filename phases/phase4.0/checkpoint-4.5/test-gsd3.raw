@@ -1,0 +1,41 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <d-rfkill'); do kill -9 $p 2>/dev/null || true; done
+root@yupei:/# <l-center'); do kill -9 $p 2>/dev/null || true; done
+root@yupei:/# sleep 1
+root@yupei:/# chgrp input /dev/rfkill
+root@yupei:/# chmod 0660 /dev/rfkill
+root@yupei:/# ls -l /dev/rfkill
+crw-rw---- 1 root input 10, 242 Apr 13 19:38 /dev/rfkill
+root@yupei:/# gpid=$(pgrep -x gnome-shell | head -1)
+root@yupei:/# <environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+root@yupei:/# echo "bus=$bus"
+bus=unix:path=/tmp/dbus-8G2ZnOwMwx,guid=5f3532578d49e35e5a6c026d69dd4632
+root@yupei:/# <exec/gsd-rfkill >/home/yupei/gsd-rfkill.log 2>&1 &"
+root@yupei:/# sleep 3
+root@yupei:/# ps -ef | grep -E 'gsd-rfkill' | grep -v grep || true
+yupei      18062       1  0 23:39 ?        00:00:00 /usr/libexec/gsd-rfkill
+root@yupei:/# cat /home/yupei/gsd-rfkill.log 2>/dev/null | head -20 || true
+
+(gsd-rfkill:18062): rfkill-plugin-WARNING **: 23:39:17.530: Unable to register client: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.SessionManager was not provided by any .service files
+root@yupei:/# echo __NAMES__
+__NAMES__
+root@yupei:/# <es" 2>&1 | grep -iE 'SettingsDaemon|Rfkill' || true
+      string "org.gnome.SettingsDaemon.Rfkill"
+root@yupei:/# echo __PROP__
+__PROP__
+root@yupei:/# <aemon.Rfkill BluetoothHasAirplaneMode" 2>&1 || true
+(<true>,)
+root@yupei:/# <gsDaemon.Rfkill BluetoothAirplaneMode" 2>&1 || true
+(<false>,)
+root@yupei:/# <ol-center bluetooth" >/home/yupei/gcc-bt.log 2>&1 &
+[1] 18098
+root@yupei:/# sleep 5
+[1]+  Done                    su -s /bin/sh yupei -c "XDG_RUNTIME_DIR=/run/yupei-desktop WAYLAND_DISPLAY=wayland-0 XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_TYPE=wayland DBUS_SESSION_BUS_ADDRESS='$bus' HOME=/home/yupei USER=yupei G_MESSAGES_DEBUG=all gnome-control-center bluetooth" > /home/yupei/gcc-bt.log 2>&1
+root@yupei:/# < adapter' /home/yupei/gcc-bt.log | head -40 || true
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -1,0 +1,36 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# gpid=$(pgrep -x gnome-shell | head -1)
+root@yupei:/# <environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+root@yupei:/# echo "bus=$bus"
+bus=unix:path=/tmp/dbus-8G2ZnOwMwx,guid=5f3532578d49e35e5a6c026d69dd4632
+root@yupei:/# <usr/libexec/gsd-rfkill >/tmp/gsd-rfkill.log 2>&1 &"
+sh: 1: cannot create /tmp/gsd-rfkill.log: Permission denied
+root@yupei:/# sleep 3
+root@yupei:/# ps -ef | grep -E 'gsd-rfkill' | grep -v grep || true
+root       17924       1  0 23:38 ?        00:00:00 su -s /bin/sh yupei -c XDG_RUNTIME_DIR=/run/yupei-desktop DBUS_SESSION_BUS_ADDRESS='unix:path=/tmp/dbus-8G2ZnOwMwx,guid=5f3532578d49e35e5a6c026d69dd4632' /usr/libexec/gsd-rfkill
+yupei      17927   17924  0 23:38 ?        00:00:00 sh -c XDG_RUNTIME_DIR=/run/yupei-desktop DBUS_SESSION_BUS_ADDRESS='unix:path=/tmp/dbus-8G2ZnOwMwx,guid=5f3532578d49e35e5a6c026d69dd4632' /usr/libexec/gsd-rfkill
+yupei      17928   17927  0 23:38 ?        00:00:00 /usr/libexec/gsd-rfkill
+root@yupei:/# <s="$bus" list 2>&1 | grep -i SettingsDaemon || true
+root@yupei:/# <Daemon.Rfkill BluetoothHasAirplaneMode 2>&1 || true
+Failed to get property BluetoothHasAirplaneMode on interface org.gnome.SettingsDaemon.Rfkill: Transport endpoint is not connected
+root@yupei:/# <ngsDaemon.Rfkill BluetoothAirplaneMode 2>&1 || true
+Failed to get property BluetoothAirplaneMode on interface org.gnome.SettingsDaemon.Rfkill: Transport endpoint is not connected
+root@yupei:/# cat /tmp/gsd-rfkill.log 2>/dev/null | head -20 || true
+
+(gsd-rfkill:17928): rfkill-plugin-WARNING **: 23:38:01.387: Could not open rfkill device: Could not open RFKILL control device, please verify your installation
+
+(gsd-rfkill:17928): rfkill-plugin-WARNING **: 23:38:01.420: Unable to register client: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.SessionManager was not provided by any .service files
+root@yupei:/# pkill -f '/usr/bin/gnome-control-center' 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# <-control-center bluetooth" >/tmp/gcc-bt3.log 2>&1 &
+[1] 18021
+root@yupei:/# sleep 5
+[1]+  Done                    su -s /bin/sh yupei -c "XDG_RUNTIME_DIR=/run/yupei-desktop WAYLAND_DISPLAY=wayland-0 XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_TYPE=wayland DBUS_SESSION_BUS_ADDRESS='$bus' HOME=/home/yupei USER=yupei G_MESSAGES_DEBUG=all gnome-control-center bluetooth" > /tmp/gcc-bt3.log 2>&1
+root@yupei:/# <efault adapter' /tmp/gcc-bt3.log | head -40 || true
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

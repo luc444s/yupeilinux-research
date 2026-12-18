@@ -1,0 +1,57 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __PS__
+__PS__
+root@yupei:/# <ol|gnome-settings|mutter' | grep -v grep | head -20
+yupei      12465       1  0 19:38 ?        00:00:00 dbus-run-session -- sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+yupei      12472   12465  0 19:38 ?        00:00:00 sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+yupei      12474   12472  5 19:38 ?        00:00:10 gnome-shell --wayland --mode=user
+yupei      12575       1  0 19:38 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+yupei      12679   12474  2 19:38 ?        00:00:05 /usr/bin/gnome-control-center
+root@yupei:/# echo __GNOME_LOG__
+__GNOME_LOG__
+root@yupei:/# <tton|click' /tmp/yupei-gnome.log | tail -80 || true
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+root@yupei:/# echo __GSETTINGS__
+__GSETTINGS__
+root@yupei:/# <.applications screen-keyboard-enabled' 2>&1 || true
+false
+0.0
+No such key “keys-enabled”
+true
+root@yupei:/# echo __INPUT_PERMS__
+__INPUT_PERMS__
+root@yupei:/# ls -l /dev/input/event11 /dev/uhid /dev/hidraw4
+crw-rw---- 1 root input 508,   4 Apr 13 19:39 /dev/hidraw4
+crw-rw---- 1 root input  13,  75 Apr 13 19:39 /dev/input/event11
+crw-rw---- 1 root input  10, 239 Apr 13 19:38 /dev/uhid
+root@yupei:/# echo __LIBINPUT_FILES__
+__LIBINPUT_FILES__
+root@yupei:/# <xdepth 4 -iname '*libinput*' 2>/dev/null | head -30
+/usr/share/libinput
+/usr/share/doc/libinput-bin
+/usr/share/doc/libinput10
+/usr/lib/udev/libinput-fuzz-extract
+/usr/lib/udev/libinput-device-group
+/usr/lib/udev/rules.d/80-libinput-device-groups.rules
+/usr/lib/udev/rules.d/90-libinput-fuzz-override.rules
+/usr/lib/udev/libinput-fuzz-to-zero
+/usr/lib/aarch64-linux-gnu/libinput.so.10.13.0
+/usr/lib/aarch64-linux-gnu/libinput.so.10
+root@yupei:/# echo __CAPS_DECODE__
+__CAPS_DECODE__
+root@yupei:/# python3 - <<'PY'
+> import syst
+> PY
+Traceback (most recent call last):
+  File [35m"<stdin>"[0m, line [35m1[0m, in [35m<module>[0m
+[1;35mModuleNotFoundError[0m: [35mNo module named 'syst'[0m
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

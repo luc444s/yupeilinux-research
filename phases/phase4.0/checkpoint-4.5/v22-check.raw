@@ -1,0 +1,40 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < do echo "$u: $(systemctl is-active $u 2>&1)"; done
+yupei-display-prime.service: inactive
+yupei-wifi.service: active
+yupei-bluetooth.service: active
+bluetooth.service: active
+yupei-gnome-shell.service: active
+root@yupei:/# ls -l /dev/rfkill
+crw-rw---- 1 root input 10, 242 Apr 13 19:38 /dev/rfkill
+root@yupei:/# ps -ef | grep -E 'gsd-rfkill' | grep -v grep || true
+yupei      12465       1  0 19:38 ?        00:00:00 dbus-run-session -- sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+yupei      12472   12465  0 19:38 ?        00:00:00 sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+yupei      12473   12472  0 19:38 ?        00:00:00 /usr/libexec/gsd-rfkill
+root@yupei:/# gpid=$(pgrep -x gnome-shell | head -1)
+root@yupei:/# <environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+root@yupei:/# <aemon.Rfkill BluetoothHasAirplaneMode" 2>&1 || true
+(<true>,)
+root@yupei:/# <gsDaemon.Rfkill BluetoothAirplaneMode" 2>&1 || true
+(<false>,)
+root@yupei:/# <rep -E 'Controller|Powered|Alias' | head -6 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Powered: yes
+root@yupei:/# echo "gnome-shell pids: $(pgrep -x gnome-shell | tr '\n' ' ')"
+gnome-shell pids: 12474 
+root@yupei:/# <ill-plugin' /tmp/yupei-gnome.log | tail -10 || true
+(gsd-rfkill:12473): rfkill-plugin-WARNING **: 19:38:25.910: Unable to register client: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.SessionManager was not provided by any .service files
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

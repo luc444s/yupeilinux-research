@@ -1,0 +1,51 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+
+
+BusyBox v1.37.0 (Debian 1:1.37.0-6+b9) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+~ # [6necho __STATE__
+__STATE__
+~ # cat /proc/uptime
+9.39 70.53
+~ # systemctl is-active bluetooth.service yupei-bluetooth.service yupei-gnome-sh
+ell.service 2>&1 || true
+/yupei/bin/sh: systemctl: not found
+~ # timeout 5 bluetoothctl devices Connected 2>&1 || true
+timeout: can't execute 'bluetoothctl': No such file or directory
+~ # timeout 5 bluetoothctl devices 2>&1 | head -20 || true
+timeout: can't execute 'bluetoothctl': No such file or directory
+~ # timeout 5 bluetoothctl show 2>&1 | grep -E 'Controller|Powered' | head -5 ||
+ true
+~ # echo __MODULES__
+__MODULES__
+~ # lsmod | grep -iE 'hidp|hid|uhid|uhid|rfcomm|bnep' || true
+~ # ls -l /dev/uhid /dev/hidraw* /dev/input/event* 2>&1 | head -40
+ls: /dev/hidraw*: No such file or directory
+ls: /dev/input/event*: No such file or directory
+crw-rw----    1 0        0          10, 239 Jan  1  1970 /dev/uhid
+~ # echo __DEVICES__
+__DEVICES__
+~ # cat /proc/bus/input/devices | head -240
+~ # echo __JOURNAL__
+__JOURNAL__
+~ # journalctl -b -u bluetooth.service --no-pager -n 120 || true
+/yupei/bin/sh: journalctl: not found
+~ # echo __DMESG__
+__DMESG__
+~ # dmesg | grep -iE 'bluetooth|hid|uhid|hidp|input|mouse' | tail -100
+[    0.142686][    T1] hid: raw HID events driver (C) Jiri Kosina
+[    0.142870][    T1] usbcore: registered new interface driver usbhid
+[    0.142871][    T1] usbhid: USB HID core driver
+[    0.146973][    T1]     input device check on
+[    1.958745][  T740] [UFSEUA]current project eua_hide flags is 2
+[    2.592914][   T84] msm-dwc3 a600000.ssusb: undefined state, mdwc->inputs is 3
+[    2.649407][   T84] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 3
+[    2.649441][  T740] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 3
+[    2.945712][  T740] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 13
+[    3.058318][  T740] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 13
+~ # exit
+Connection closed by foreign host.

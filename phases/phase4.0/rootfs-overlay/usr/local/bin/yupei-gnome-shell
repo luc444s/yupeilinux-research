@@ -22,4 +22,9 @@ mkdir -p "$MESA_SHADER_CACHE_DIR" "${HOME:-/tmp}/.cache/dconf"
 
 exec >>/tmp/yupei-gnome.log 2>&1
 
-exec dbus-run-session -- gnome-shell --wayland --mode=user
+exec dbus-run-session -- sh -c '
+    /usr/libexec/gsd-rfkill &
+    gsd_pid=$!
+    trap "kill $gsd_pid 2>/dev/null || true" EXIT
+    gnome-shell --wayland --mode=user
+'

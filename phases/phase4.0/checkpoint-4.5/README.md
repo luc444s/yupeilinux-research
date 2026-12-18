@@ -4,13 +4,13 @@
 
 On the Xiaomi Pad 8 (`yupei_global`, HyperOS OS4.0.2.0, active slot `_b`),
 booted only with `fastboot boot` and the unchanged Phase 3 kernel/KMI, the
-final rootfs v21 boots to `systemd is-system-running = running` with **0 failed
+final rootfs v22 boots to `systemd is-system-running = running` with **0 failed
 units** and both WCN7750 radios working.
 
-Rootfs v21 (final; panel-prime + Bluetooth adapter visible to GNOME at boot):
+Rootfs v22 (final; adds GNOME `gsd-rfkill` + `/dev/rfkill` access so Settings shows Bluetooth):
 
-- SHA-256: `05987cc089d1c553df43d97cfbabf35a423df86efa49b32be64ba189327374ec`
-- Size: `636711474` bytes (see `rootfs-v21.stat`)
+- SHA-256: `d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a`
+- Size: `636711832` bytes (see `rootfs-v22.stat`)
 - Served during validation as `/tmp/opencode/phase4/http/rootfs.tar.gz`
 - KMI untouched: `Module.symvers` SHA-256
   `5fb33787e8a144b47344b532f18b3d9e5e885bc4b868630135afdb67bf82808c`
@@ -101,8 +101,8 @@ Rootfs v21 (final; panel-prime + Bluetooth adapter visible to GNOME at boot):
    D-Bus activation) in the rootfs; NetworkManager + `wpa_supplicant` and the
    stock Android Wi‑Fi configs are enabled.
 
-8. **GNOME "No Bluetooth Found"**: GNOME Shell started before `hci0`/`bluetoothd` and initialized `GnomeBluetooth.Client` without an adapter (restarting GNOME also left the old pam_systemd-scoped shell alive). `yupei-gnome-shell.service` now waits in `ExecStartPre` for `/sys/class/bluetooth/hci0` and active `bluetooth.service`, and `ExecStopPost` kills stale `gnome-shell` processes; the udev/libgnome-bluetooth client then resolves `default_adapter=/org/bluez/hci0`.
-9. **Panel adapter visibility / GNOME "No Bluetooth Found"**: Debian's
+8. **GNOME "No Bluetooth Found" (Settings panel) and shell ordering**: GNOME Shell started before `hci0`/`bluetoothd` and initialized `GnomeBluetooth.Client` without an adapter (restarting GNOME also left the old pam_systemd-scoped shell alive). `yupei-gnome-shell.service` now waits in `ExecStartPre` for `/sys/class/bluetooth/hci0` and active `bluetooth.service`, and `ExecStopPost` kills stale `gnome-shell` processes; the udev/libgnome-bluetooth client then resolves `default_adapter=/org/bluez/hci0`.
+9. **GNOME Settings Bluetooth panel dependencies**: the Bluetooth panel in `gnome-control-center` requires `org.gnome.SettingsDaemon.Rfkill` (`gsd-rfkill`), not just BlueZ. GNOME Shell starts standalone under `dbus-run-session` instead of `gnome-session`, so `yupei-gnome-shell` now launches `/usr/libexec/gsd-rfkill` inside the session bus before `gnome-shell`; `yupei-devnode` creates `/dev/rfkill` as `root:input 0660` (user `yupei` is in `input`). With this, `BluetoothHasAirplaneMode=true` and the Settings panel shows the adapter. Verified with a Bluetooth Logitech M196 mouse (`event11`, `hidraw4`, `BTN_LEFT`/`BTN_RIGHT` received by the kernel and buttons working in GTK/Wayland apps; GNOME Desktop itself has no right-click menu by design).: Debian's
    `bluetooth.service` is skipped at boot while `/sys/class/bluetooth` is
    missing, and `btpower` registers `bt_power` soft-blocked, so `hci0` did
    not exist and GNOME reported no Bluetooth adapter. `bluetooth-up` now

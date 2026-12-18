@@ -1,0 +1,91 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __CAPS__
+__CAPS__
+root@yupei:/# <t/event11/device/capabilities/key 2>/dev/null; echo
+key=70000 0 0 0 0
+
+root@yupei:/# <t/event11/device/capabilities/rel 2>/dev/null; echo
+rel=903
+
+root@yupei:/# <t/event11/device/capabilities/abs 2>/dev/null; echo
+abs=0
+
+root@yupei:/# echo __UDEV__
+__UDEV__
+root@yupei:/# <-p /sys/class/input/event11 2>&1 | head -30 || true
+DEVPATH=/devices/virtual/misc/uhid/0005:046D:B03F.0005/input/input11/event11
+DEVNAME=/dev/input/event11
+MAJOR=13
+MINOR=75
+SUBSYSTEM=input
+USEC_INITIALIZED=100663424
+ID_INPUT=1
+ID_INPUT_MOUSE=1
+ID_BUS=bluetooth
+LIBINPUT_DEVICE_GROUP=5/46d/b03f:a4:c3:be:1a:05:e5
+root@yupei:/# echo __LIBINPUT_TOOLS__
+__LIBINPUT_TOOLS__
+root@yupei:/# <input /usr/bin/evtest /usr/bin/python3 2>&1 || true
+ls: cannot access '/usr/bin/libinput': No such file or directory
+-rwxr-xr-x 1 root root 67672 Oct 28  2024 /usr/bin/evtest
+lrwxrwxrwx 1 root root    10 Sep  9  1970 /usr/bin/python3 -> python3.13
+root@yupei:/# <st-devices 2>&1 | grep -A12 -B2 'Logi M196' || true
+root@yupei:/# echo __HID_DESC__
+__HID_DESC__
+root@yupei:/# ls -l /sys/kernel/debug/hid 2>&1 | head -20 || true
+total 0
+drwxr-xr-x 2 root root 0 Apr 13 19:39 0005:046D:B03F.0005
+drwxr-xr-x 2 root root 0 Apr 13 19:38 0006:15D9:00A1.0003
+drwxr-xr-x 2 root root 0 Apr 13 19:38 0006:15D9:00A2.0002
+drwxr-xr-x 2 root root 0 Apr 13 19:38 0006:15D9:00A3.0001
+drwxr-xr-x 2 root root 0 Apr 13 19:38 0006:15D9:00A4.0004
+root@yupei:/# < ' | cut -c1-500; echo; done 2>/dev/null | head -20
+== /sys/kernel/debug/hid/0005:046D:B03F.0005/rdesc
+05 01 09 02 a1 01 85 03 09 01 a1 00 05 09 19 01 29 03 15 00 25 01 75 01 95 05 81 02 75 03 95 01 81 01 05 01 09 30 09 31 16 01 80 26 ff 7f 75 10 95 02 81 06 09 38 15 81 25 7f 75 08 95 01 81 06 c0 c0 06 01 ff 09 01 a1 01 85 05 09 05 15 00 26 ff 00 75 08 95 0a b1 02 c0     INPUT(3)[INPUT]     Field(0)       Physical(GenericDesktop.Pointer)       Application(GenericDesktop.Mouse)       Usage(5)         Button.0001         Button.0002         Button.0003         Button.0003         Button.0003       
+
+== /sys/kernel/debug/hid/0006:15D9:00A1.0003/rdesc
+05 0d 09 05 a1 01 85 19 15 00 25 01 35 00 45 01 75 01 95 02 05 09 09 01 09 02 81 02 95 06 81 01 05 0d 09 22 a1 02 09 42 15 00 25 01 75 01 95 01 81 02 09 32 81 02 09 47 81 02 95 05 81 03 75 08 09 51 95 01 81 02 15 00 26 ff ff 75 10 09 30 95 01 81 02 05 01 15 00 26 7f 0c 75 10 55 0f 65 11 09 30 35 00 46 5e 00 81 02 09 31 26 57 08 46 2a 00 81 02 c0 a1 02 05 0d 09 42 15 00 25 01 75 01 95 01 81 02 09 32 81 02 09 47 81 02 95 05 81 03 75 08 09 51 95 01 81 02 15 00 26 ff ff 75 10 09 30 95 01 81 02 05 01
+
+== /sys/kernel/debug/hid/0006:15D9:00A2.0002/rdesc
+05 01 09 02 a1 01 85 02 09 01 a1 00 05 09 19 01 29 05 15 00 25 01 95 05 75 01 81 02 95 01 75 03 81 01 05 01 09 30 09 31 09 38 16 00 80 26 ff 7f 75 10 95 03 81 06 c0 c0     INPUT(2)[INPUT]     Field(0)       Physical(GenericDesktop.Pointer)       Application(GenericDesktop.Mouse)       Usage(5)         Button.0001         Button.0002         Button.0003         Button.0004         Button.0005       Logical Minimum(0)       Logical Maximum(1)       Report Size(1)       Report Count(5)       Report
+
+== /sys/kernel/debug/hid/0006:15D9:00A3.0001/rdesc
+05 01 09 06 a1 01 85 05 05 07 19 e0 29 e7 15 00 25 01 75 01 95 08 81 02 81 03 95 05 05 08 19 01 29 05 91 02 95 01 75 03 91 01 95 06 75 08 15 00 26 a4 00 05 07 19 00 2a a4 00 81 00 c0     INPUT(5)[INPUT]     Field(0)       Application(GenericDesktop.Keyboard)       Usage(8)         Keyboard.00e0         Keyboard.00e1         Keyboard.00e2         Keyboard.00e3         Keyboard.00e4         Keyboard.00e5         Keyboard.00e6         Keyboard.00e7       Logical Minimum(0)       Logical Maximum(1) 
+
+== /sys/kernel/debug/hid/0006:15D9:00A4.0004/rdesc
+05 0c 09 01 a1 01 85 06 15 00 26 80 03 19 00 2a 80 03 75 10 95 01 81 00 c0     INPUT(6)[INPUT]     Field(0)       Application(Consumer.0001)       Usage(897)         Consumer.0000         Consumer.0001         Consumer.0002         Consumer.ProgrammableButtons         Consumer.0004         Consumer.0005         Consumer.0006         Consumer.0007         Consumer.0008         Consumer.0009         Consumer.000a         Consumer.000b         Consumer.000c         Consumer.000d         Consumer.00
+
+root@yupei:/# echo __BLUETOOTH_INFO__
+__BLUETOOTH_INFO__
+root@yupei:/# <hctl info D1:0F:D8:81:02:BC 2>&1 | head -40 || true
+Device D1:0F:D8:81:02:BC (random)
+        Name: Logi M196
+        Alias: Logi M196
+        Appearance: 0x03c2 (962)
+        Icon: input-mouse
+        Paired: yes
+        Bonded: yes
+        Trusted: yes
+        Blocked: no
+        Connected: yes
+        WakeAllowed: no
+        LegacyPairing: no
+        UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+        UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+        UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+        UUID: Battery Service           (0000180f-0000-1000-8000-00805f9b34fb)
+        UUID: Human Interface Device    (00001812-0000-1000-8000-00805f9b34fb)
+        Modalias: usb:v046DpB03Fd0008
+        ManufacturerData.Key: 0x0006 (6)
+        ManufacturerData.Value:
+  03 00 80                                         ...             
+        AdvertisingFlags:
+  05                                               .               
+        Battery Percentage: 0x56 (86)
+root@yupei:/# exit
+exit
+Connection closed by foreign host.
