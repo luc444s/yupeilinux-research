@@ -34,7 +34,7 @@ wifi_link_count() {
 
 check_display_off() {
     bl=$(cat /sys/class/backlight/panel0-backlight/bl_power 2>/dev/null || true)
-    drm=$(grep -m1 'active=' /sys/kernel/debug/dri/0/state 2>/dev/null | tr -d ' ' || true)
+    drm=$(grep -m1 'active=' /sys/kernel/debug/dri/0/state 2>/dev/null | tr -d '[:space:]' || true)
     if [ "$bl" = "0" ] || [ "$drm" != "active=0" ]; then
         log "ABORT_DISPLAY_NOT_OFF bl_power=$bl drm=$drm"
         exit 10
@@ -103,6 +103,9 @@ fi
 /usr/local/sbin/yupei-modload.sh qcom_stats
 /usr/local/sbin/yupei-modload.sh qcom_lpm
 echo 0 > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
+if [ "$(cat /sys/devices/system/cpu/cpuidle/current_governor 2>/dev/null)" != "qcom-cpu-lpm" ]; then
+    echo qcom-cpu-lpm > /sys/devices/system/cpu/cpuidle/current_governor
+fi
 test "$(cat /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled)" = 0
 test "$(cat /sys/devices/system/cpu/cpuidle/current_governor)" = "qcom-cpu-lpm"
 test -r /sys/kernel/debug/qcom_stats/apss
