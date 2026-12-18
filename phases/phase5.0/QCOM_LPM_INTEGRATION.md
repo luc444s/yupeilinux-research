@@ -2,7 +2,7 @@
 
 ## Estado
 
-**A/B/C medidos con `qcom_lpm`; D descartado por el usuario y no medido.** v22 permanece intacta y `qcom_lpm` sigue siendo una carga runtime reversible (no integrada en rootfs).
+**A/B/C medidos con `qcom_lpm`; D descartado por el usuario y no medido. Perfil persistente v1 creado y verificado en dos arranques; v22 y la imagen de boot siguen intactas.** La suspensión completa del sistema **no está validada** por estas pruebas.
 
 ## Preparación realizada
 
@@ -11,6 +11,35 @@
 - Carga reversible de `qcom_stats` y `qcom_lpm`; exige `sleep_disabled=0`, `prediction_disabled=0`, governor `qcom-cpu-lpm` y USB físicamente desconectado (UDC `not attached`, carrier 0, `dwc3`/`ssusb` en `suspended`).
 - Preflight exige ADSP `running`, UCSI `online=1`, Wi‑Fi asociado y, para C/D, HID conectado.
 - Rollback: `sleep_disabled=1`, governor `menu`, restaurar radios/display; reinicio limpio para descargar `qcom_lpm`.
+
+## Perfil persistente y verificación de reinicio
+
+**Artefacto experimental separado (no es v22):** `/mnt/no-tocar/yupei-archive-20261217/phase5.0/phase5.8-qcom-lpm-persist-v1/rootfs-phase5.8-qcom-lpm-persist-v1.tar.gz`
+
+- SHA256: `01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556`; tamaño: 581 575 067 bytes. Construido añadiendo archivos al flujo tar de v22 y recomprimiendo; el archivo base y la imagen de boot no se modificaron.
+- Integridad preservada: `rootfs-v22.tar.gz` SHA256 `d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a`; `boot-p30-ram4.img` SHA256 `d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc`. Verificado con sus `SHA256SUMS`.
+- Scripts: `scripts/phase58_build_persist_profile.sh` (construcción reproducible) y `scripts/phase58_verify_persist_state.sh` (verificación remota de solo lectura).
+- Archivos añadidos al perfil:
+  - `/etc/yupei-profile`: marcador `profile=phase5.8-qcom-lpm-persist-v1` y SHA de v22.
+  - `/usr/local/sbin/yupei-qcom-lpm-enable.sh`: ejecuta `/usr/local/sbin/yupei-modload.sh qcom_lpm`, escribe `0` en `sleep_disabled`, asegura `current_governor=qcom-cpu-lpm` y verifica `sleep_disabled=0`, `prediction_disabled=0`.
+  - `/etc/systemd/system/yupei-qcom-lpm.service`: `Type=oneshot`, `RemainAfterExit=yes`, ordenado `After`/`Wants=yupei-vendor-modules.service` y habilitado en `multi-user.target.wants`.
+- No se persiste `qcom_stats` (solo telemetría RPMh usada en las corridas); `qcom_lpm` sigue sin `module_exit`, así que el rollback limpio requiere reinicio.
+- El servidor HTTP del host sirve este perfil como `/tmp/opencode/phase4/http/rootfs.tar.gz` (mismo SHA256 `01e946f9…`); el initramfs lo descarga a RAM en cada arranque.
+
+### Verificación en dos arranques
+
+Secuencia por arranque: `sync; reboot -f` desde la sesión → Android stock → `adb reboot bootloader` → `fastboot boot boot-p30-ram4.img` (no destructivo, slot `b` sin tocar) → initramfs descarga el perfil servido por HTTP → systemd ejecuta `yupei-qcom-lpm.service`.
+
+| Arranque | `boot_id` | Perfil / servicio | `qcom_lpm` | `sleep_disabled` | `prediction_disabled` | Governor CPUIdle | systemd / fallidas |
+|---|---|---|---|---|---|---|---|
+| 1 | `92748854-23bc-4b89-b253-2c846c3faccf` | `phase5.8-qcom-lpm-persist-v1` / enabled+active | cargado `[permanent]` | **0** | 0 | `qcom-cpu-lpm` (`psci_idle`) | `running` / 0 |
+| 2 | `7a3081b2-dc74-4043-a25f-cb7a50f61d2d` | `phase5.8-qcom-lpm-persist-v1` / enabled+active | cargado `[permanent]` | **0** | 0 | `qcom-cpu-lpm` (`psci_idle`) | `running` / 0 |
+
+En ambos arranques: `cluster-pd/D{0,1,2}/disable=0`, pantalla encendida (`bl_power=0`, `drm active=1`), `graphical`/`multi-user` activos, Bluetooth HCI presente y Wi‑Fi en `down/link=0` (estado por defecto del arranque limpio, no se forzó). El segundo arranque parte del mismo artefacto y reconstruye el estado solo: **la carga de `qcom_lpm` y `sleep_disabled=0` sobreviven al reinicio**.
+
+Evidencia cruda y metadatos: `evidence/phase5.8_persist_20261218T234000Z/` (`boot1_state.txt`, `boot2_state.txt`, `PROFILE_METADATA.json`, `ARTIFACT_STAT.txt`, `reboot_verification.txt`, `SHA256SUMS`).
+
+**Límite explícito:** esto valida únicamente persistencia de carga de `qcom_lpm` + `sleep_disabled=0` a través de reinicios. **No valida la suspensión completa** (`freeze`/`mem`/`deep`), ni estabilidad de larga duración, ni reemplaza Fase 5.8.3. Las únicas pruebas de suspensión son sondas preliminares de 5 s de Fase 5.7, con el `WARNING` de `deep` (`mi_power`/timekeeping) aún sin resolver; ver `SUSPEND_RESUME.md`.
 
 ## Mediciones válidas (2026-04-13, USB físicamente desconectado)
 
@@ -51,6 +80,7 @@ Observaciones:
 
 ## Pendiente / siguientes pasos
 
-- Decidir si se repite B en una ventana Wi‑Fi tranquila para separar el efecto de red de `qcom_lpm`.
-- Completar Fase 5.8.3 (estabilidad: arranques, idle 1 h, cargas CPU/GPU, Wi‑Fi/BT/USB, batería) antes de integrar `qcom_lpm` en un rootfs versionado.
-- Mantener v22 y boot image estables intactos; para descargar `qcom_lpm` de forma limpia se requiere reinicio (no tiene `module_exit`).
+- **Suspensión completa NO validada:** solo hay sondas puntuales de 5 s de Fase 5.7; `deep` tiene dos `WARNING` de `mi_power`/timekeeping sin resolver. No hay pruebas largas, repetidas, de soak ni de ciclos; el perfil persistente 5.8 no añade ni valida suspensión del sistema.
+- Decidir si se repite B en una ventana Wi‑Fi tranquila para separar el efecto de red de `qcom_lpm` (la anomalía de B sigue sin explicar).
+- Completar Fase 5.8.3 (estabilidad: 10 arranques, idle/carga, Wi‑Fi/BT/USB, batería, temperatura) antes de considerar este perfil como rootfs versionado de producción.
+- Mantener v22 y boot image estables intactos; para volver a v22 basta arrancar el `rootfs-v22.tar.gz` archivado, o en runtime escribir `sleep_disabled=1` + governor `menu` y reiniciar (no hay `module_exit`).

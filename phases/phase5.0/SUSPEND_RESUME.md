@@ -2,7 +2,7 @@
 
 ## Estado
 
-**`freeze`, `s2idle` vía `mem` y `deep` de 5 s completaron con RTC y UCSI/ADSP activos (`suspend_stats.success=3`). `deep` deja dos WARNING de `mi_power`/timekeeping pendientes de análisis; no se declara `deep` limpio ni listo para producción.**
+**La suspensión completa del sistema NO está validada.** Solo existen sondas preliminares de 5 s (`freeze`, `s2idle` vía `mem` y `deep`) que completaron con RTC y UCSI/ADSP activos (`suspend_stats.success=3`), pero `deep` deja dos `WARNING` de `mi_power`/timekeeping sin resolver. No hay pruebas largas, repetidas, de soak/stabilidad ni ciclos de suspensión/resume; estos resultados no son una validación de suspensión completa ni de producción.
 
 Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/`, `evidence/phase5.7_s2idle5_success_ucsi/` y `evidence/phase5.7_deep5_success_ucsi/`; resúmenes en `evidence/phase5.7.2_yupeilinux_freeze5_success_ucsi.txt`, `evidence/phase5.7.3_yupeilinux_s2idle5_success_ucsi.txt` y `evidence/phase5.7.4_yupeilinux_deep5_success_warn_ucsi.txt`. Captura inicial: `evidence/phase5.7_suspend_audit_initial.txt`.
 
@@ -45,4 +45,4 @@ Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/`, `evidence/phase5
 
 ## Próximo criterio de avance
 
-Phase 5.7 queda validada en pruebas guardadas de 5 s para `freeze`, `s2idle` y `deep`, con `deep` pendiente de analizar los WARNING de `mi_power`/timekeeping antes de declararlo limpio. No se repetirán automáticamente pruebas de mayor duración ni `deep` adicionales sin revisar esos WARNING. El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable; las siguientes mediciones de Fase 5.8 (`qcom_lpm`) son independientes.
+Las pruebas guardadas de 5 s son **sondas preliminares**, no una validación de suspensión completa: `freeze`, `s2idle` y `deep` despertaron por RTC en pruebas puntuales, pero `deep` tiene los dos `WARNING` de `mi_power`/timekeeping pendientes de análisis y no hubo duración mayor, repetición, soak ni ciclos. No se declarará suspensión completa validada hasta resolver esos warnings, investigar los callbacks/riesgos listados y ejecutar un plan de estabilidad explícito (sin repetir pruebas `deep` automáticamente). El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable; el perfil persistente 5.8 de `qcom_lpm` solo persiste `qcom_lpm` + `sleep_disabled=0` y tampoco valida suspensión del sistema.

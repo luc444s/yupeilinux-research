@@ -1,5 +1,9 @@
 # Phase 5.7 — Bloqueadores de suspensión
 
+## Estado de validación
+
+**Suspensión completa NO validada.** `freeze`, `s2idle` y `deep` solo tienen sondas puntuales de 5 s; `deep` emite dos `WARNING` de `mi_power`/timekeeping sin resolver. No hay pruebas largas, repetidas, de soak, de estrés ni ciclos de suspensión; el perfil persistente 5.8 (`qcom_lpm` + `sleep_disabled=0`) no valida ni implementa suspensión completa. No usar estos resultados como validación de producción.
+
 ## Resueltos / condiciones observadas
 
 1. **DWC3 bloqueaba `freeze` (resuelto con UCSI/ADSP activos):** en el primer intento `a600000.dwc3` devolvía `-16` (`-EBUSY`) desde `dwc3_core_prepare` en `device_prepare`, incluso con cable fuera y gadget UDC desvinculado. La causa observada es que en arranque limpio v22 ADSP está offline y UCSI no registra Type-C; el init fuerza `role=device` y deja `vbus_active=true`, por lo que el desenchufe físico no llega al DRD. Al ejecutar `scripts/bootstrap_telemetry.sh` (ADSP `running`, UCSI/Type-C presentes), el desenchufe se propagó (`state=not attached`, `carrier=0`, `dwc3`/`ssusb` `runtime_status=suspended`) y `freeze` 5 s completó con `suspend_rc=0`, `suspend_stats.success=1` y despertar por IRQ 36 `pm8xxx_rtc_alarm` tras 5787 ms. Evidencia: `evidence/phase5.7_freeze5_success_ucsi/` y `phase5.7_freeze5_blocker.txt`.
@@ -18,4 +22,4 @@
 
 ## Decisión
 
-`freeze`, `s2idle` vía `mem` y `deep` de 5 s quedan validados con evidencia raw; `deep` tiene la salvedad de los dos WARNING de `mi_power`/timekeeping. No se repiten pruebas `deep` más largas automáticamente; primero debe revisarse el warning. El siguiente trabajo independiente es Fase 5.8 (`qcom_lpm` awake-idle) con Wi-Fi asociado y telemetría estable. Mantener el resguardo de ADSP/UCSI, desenchufe físico confirmado, `dwc3`/`ssusb` en runtime suspended, alarma RTC armada y sin forzar `power/control` ni desvincular el UDC a ciegas.
+Solo hay **sondas preliminares de 5 s** para `freeze`, `s2idle` vía `mem` y `deep`, con evidencia raw; `deep` tiene la salvedad de los dos WARNING de `mi_power`/timekeeping. La **suspensión completa no está validada** y no se repiten pruebas `deep` más largas automáticamente; primero debe revisarse el warning. Fase 5.8 (`qcom_lpm` awake-idle) tiene A/B/C medidos, D descartado, y un perfil persistente separado verificado en dos arranques (`QCOM_LPM_INTEGRATION.md`), pero Fase 5.8.3 de estabilidad sigue pendiente. Mantener el resguardo de ADSP/UCSI, desenchufe físico confirmado, `dwc3`/`ssusb` en runtime suspended, alarma RTC armada y sin forzar `power/control` ni desvincular el UDC a ciegas.

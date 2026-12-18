@@ -158,6 +158,8 @@ No habilitar automáticamente módulos experimentales que hayan fallado previame
 Repetir los escenarios A–D con qcom_lpm habilitado y USB físicamente desconectado.
 
 > **Estado 2026-04-13:** A, B y C medidos (5×300 s cada uno, evidencia en `evidence/phase5.8_lpm_*`). D descartado por el usuario y no medido. Ver `QCOM_LPM_INTEGRATION.md` para resultados, anomalía de B y limitaciones.
+>
+> **Estado 2026-12-18:** perfil persistente separado `phase5.8-qcom-lpm-persist-v1` construido (SHA256 `01e946f9…f05556`) y verificado en dos arranques (`evidence/phase5.8_persist_20261218T234000Z/`): `qcom_lpm` cargado y `sleep_disabled=0` persisten tras reinicio. v22 y la imagen de boot siguen intactas. **La suspensión completa del sistema NO está validada**; solo hay sondas preliminares de 5 s y el `WARNING` de `deep` sigue sin resolver. Fase 5.8.3 (estabilidad) y la repetición de B quedan pendientes.
 
 A: Wi-Fi OFF, Bluetooth OFF.
 

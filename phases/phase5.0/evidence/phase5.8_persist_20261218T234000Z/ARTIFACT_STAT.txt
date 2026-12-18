@@ -1,0 +1,5 @@
+path=/mnt/no-tocar/yupei-archive-20261217/phase5.0/phase5.8-qcom-lpm-persist-v1/rootfs-phase5.8-qcom-lpm-persist-v1.tar.gz
+bytes=581575067
+sha256=01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556
+built_utc=2026-12-18T23:39:03Z
+baseline_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a

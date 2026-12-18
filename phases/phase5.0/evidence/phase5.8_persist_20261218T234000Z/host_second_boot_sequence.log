@@ -1,0 +1,17 @@
+=== host second reboot start 2026-12-18T23:44:23Z
+root@yupei:/# 2026-04-13T19:40:43Z
+ 19:40:43 up 3 min,  1 user,  load average: 1.33, 0.64, 0.25
+boot_id=92748854-23bc-4b89-b253-2c846c3faccf
+profile_before=profile=phase5.8-qcom-lpm-persist-v1
+REBOOT2_SCHEDULED
+List of devices attached
+33449f2c               device usb:1-2 product:yupei_global model:25097RP43G device:yupei transport_id:11898
+
+=== 2026-12-18T23:44:46Z adb reboot bootloader
+bootloader ready at 17 2026-12-18T23:44:57Z
+d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc  /mnt/no-tocar/yupei-archive-20261217/phase5.0/baseline/boot-p30-ram4.img
+=== 2026-12-18T23:44:57Z fastboot boot
+Sending 'boot.img' (37032 KB)                      OKAY [  0.775s]
+Booting                                            OKAY [  0.233s]
+Finished. Total time: 1.051s
+NCM/telnet ready at try=7 2026-12-18T23:45:04Z

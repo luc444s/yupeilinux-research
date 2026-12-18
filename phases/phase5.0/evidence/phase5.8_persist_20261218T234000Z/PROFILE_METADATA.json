@@ -1,0 +1,15 @@
+{
+  "profile": "phase5.8-qcom-lpm-persist-v1",
+  "baseline": "/mnt/no-tocar/yupei-archive-20261217/phase5.0/baseline/rootfs-v22.tar.gz",
+  "baseline_sha256": "d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a",
+  "artifact": "/mnt/no-tocar/yupei-archive-20261217/phase5.0/phase5.8-qcom-lpm-persist-v1/rootfs-phase5.8-qcom-lpm-persist-v1.tar.gz",
+  "artifact_sha256": "01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556",
+  "artifact_bytes": 581575067,
+  "added_paths": [
+    "/etc/yupei-profile",
+    "/usr/local/sbin/yupei-qcom-lpm-enable.sh",
+    "/etc/systemd/system/yupei-qcom-lpm.service",
+    "/etc/systemd/system/multi-user.target.wants/yupei-qcom-lpm.service"
+  ],
+  "note": "Appends profile files to the v22 tar stream; baseline archive and boot image untouched."
+}

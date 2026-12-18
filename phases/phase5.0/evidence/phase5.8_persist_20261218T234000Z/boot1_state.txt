@@ -1,0 +1,53 @@
+root@yupei:/# root@yupei:/# === identity
+device_utc=2026-04-13T19:40:35Z
+uptime=182.25 1412.15
+boot_id=92748854-23bc-4b89-b253-2c846c3faccf
+Linux yupei 6.6.118-4k #20 SMP PREEMPT Thu Dec 17 15:06:36 -05 2026 aarch64 GNU/Linux
+=== profile files
+profile=phase5.8-qcom-lpm-persist-v1
+baseline_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+purpose=persist qcom_lpm load + sleep_disabled=0 via systemd
+b6662f088c65e523928f1e3bb253f990cbf4e3233049c3c7584daedaeecba5b6  /etc/yupei-profile
+859278800ccc49b19b55cb34a4e2cdc54bf822ca604f20e40c9700b9feecdbca  /usr/local/sbin/yupei-qcom-lpm-enable.sh
+7a802927177195683112abf4df5b6c90f3ba1a5edc4889bc455d8974c924f617  /etc/systemd/system/yupei-qcom-lpm.service
+lrwxrwxrwx 1 root root  42 Sep 10  1970 /etc/systemd/system/multi-user.target.wants/yupei-qcom-lpm.service -> /etc/systemd/system/yupei-qcom-lpm.service
+-rw-r--r-- 1 root root 305 Dec 18  2026 /etc/systemd/system/yupei-qcom-lpm.service
+-rw-r--r-- 1 root root 179 Dec 18  2026 /etc/yupei-profile
+-rwxr-xr-x 1 root root 737 Dec 18  2026 /usr/local/sbin/yupei-qcom-lpm-enable.sh
+=== modules
+qcom_lpm 65536 0 [permanent], Live 0xffffffdadb1ef000
+qcom_pdc 20480 0 [permanent], Live 0xffffffdad7add000
+sched_walt 618496 8 qca_cld3_wcn7750,qcom_lpm,msm_performance,ufs_qcom,thermal_pause,perf_helper,cpucp_fast,mi_game,[permanent], Live 0xffffffdad79ce000
+qcom_rpmh 69632 4 icc_bcm_voter,rpmh_regulator,clk_rpmh,dcvs_fp,[permanent], Live 0xffffffdad797e000
+=== lpm and cpuidle
+sleep_disabled=0
+prediction_disabled=0
+current_driver=psci_idle
+current_governor=qcom-cpu-lpm
+available_governors=menu teo qcom-cpu-lpm 
+cluster_pd_disable=D0=0 D1=0 D2=0 
+=== systemd
+systemd_state=running
+failed_units=0
+service_enabled=enabled
+service_active=active
+● yupei-qcom-lpm.service - Load qcom_lpm and enable deep CPU idle (Phase 5.8 profile)
+     Loaded: loaded (/etc/systemd/system/yupei-qcom-lpm.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-04-13 19:38:10 UTC; 2min 25s ago
+ Invocation: 6574cb69787e4f5aaa40cc5801b694ed
+    Process: 10100 ExecStart=/usr/local/sbin/yupei-qcom-lpm-enable.sh (code=exited, status=0/SUCCESS)
+   Main PID: 10100 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.6M
+        CPU: 36ms
+
+Apr 13 19:38:10 yupei yupei-qcom-lpm-enable.sh[10108]: loaded: qcom_lpm (/opt/yupei/mods/vendor_dlkm/qcom_lpm.ko)
+Apr 13 19:38:10 yupei yupei-qcom-lpm-enable.sh[10108]: loaded: qcom_lpm (/opt/yupei/mods/vendor_dlkm/qcom_lpm.ko)
+=== display/net/health
+bl_power=0 drm=active=1
+wifi_oper=down link=0
+bluetooth_hci=1
+graphical=active multi_user=active
+=== dmesg lpm
+[   36.903082] [      T1] systemd[1]: Starting yupei-qcom-lpm.service - Load qcom_lpm and enable deep CPU idle (Phase 5.8 profile)...
+[   36.934791] [  T10166] cpuidle: using governor qcom-cpu-lpm
+[   36.944477] [      T1] systemd[1]: Finished yupei-qcom-lpm.service - Load qcom_lpm and enable deep CPU idle (Phase 5.8 profile).

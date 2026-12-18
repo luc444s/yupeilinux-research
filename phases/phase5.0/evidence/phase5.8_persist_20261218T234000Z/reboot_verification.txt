@@ -1,0 +1,45 @@
+Phase 5.8 persistent profile reboot verification
+Host date: 2026-12-18 (UTC)
+Profile: phase5.8-qcom-lpm-persist-v1
+Artifact: /mnt/no-tocar/yupei-archive-20261217/phase5.0/phase5.8-qcom-lpm-persist-v1/rootfs-phase5.8-qcom-lpm-persist-v1.tar.gz
+Artifact SHA256: 01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556 (581575067 bytes)
+Baseline v22 SHA256 unchanged: d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+Boot image SHA256 unchanged: d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc
+Host HTTP server: /tmp/opencode/phase4/http/rootfs.tar.gz served at :8000, same profile SHA256.
+
+Boot sequence used for each verification boot:
+  device Debian session: sync; reboot -f
+  -> Android stock boot (adb device 33449f2c)
+  -> adb -s 33449f2c reboot bootloader
+  -> fastboot -s 33449f2c boot boot-p30-ram4.img (non-destructive; slot b untouched)
+  -> initramfs downloads rootfs.tar.gz from host over USB-NCM
+  -> profile marker + yupei-qcom-lpm.service
+
+Boot 1:
+  boot_id=92748854-23bc-4b89-b253-2c846c3faccf
+  uptime at verification=182.25 s
+  profile=phase5.8-qcom-lpm-persist-v1
+  qcom_lpm permanent loaded; qcom_stats absent
+  sleep_disabled=0; prediction_disabled=0; current_driver=psci_idle; current_governor=qcom-cpu-lpm
+  cluster-pd disable D0=0 D1=0 D2=0
+  systemd_state=running; failed_units=0
+  yupei-qcom-lpm.service enabled + active (loaded qcom_lpm from /opt/yupei/mods/vendor_dlkm/qcom_lpm.ko)
+  display bl_power=0 drm=active=1; graphical/multi-user active; bluetooth HCI present; Wi-Fi down/link=0 (clean-boot default)
+  Raw: boot1_state.txt
+
+Boot 2 (after a second full reboot + non-destructive boot of same stable image):
+  boot_id=7a3081b2-dc74-4043-a25f-cb7a50f61d2d (different from boot 1 -> real reboot)
+  uptime at verification=60.75 s
+  profile=phase5.8-qcom-lpm-persist-v1
+  qcom_lpm permanent loaded; qcom_stats absent
+  sleep_disabled=0; prediction_disabled=0; current_driver=psci_idle; current_governor=qcom-cpu-lpm
+  cluster-pd disable D0=0 D1=0 D2=0
+  systemd_state=running; failed_units=0
+  yupei-qcom-lpm.service enabled + active (loaded qcom_lpm from /opt/yupei/mods/vendor_dlkm/qcom_lpm.ko)
+  display bl_power=0 drm=active=1; graphical/multi-user active; bluetooth HCI present; Wi-Fi down/link=0 (clean-boot default)
+  Raw: boot2_state.txt
+
+Conclusion: the persistent profile causes qcom_lpm to be loaded and sleep_disabled=0 to be applied
+automatically on both boots after reboot. This verifies config persistence only, not full system
+suspend; full suspend remains unvalidated (only preliminary 5 s probes; deep has unresolved
+mi_power/timekeeping WARNINGs; no long/repeated/soak suspend tests).

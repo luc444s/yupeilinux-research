@@ -1,0 +1,4 @@
+-rw-r--r-- 0/0             179 2026-12-18 18:37 ./etc/yupei-profile
+-rwxr-xr-x 0/0             737 2026-12-18 18:37 ./usr/local/sbin/yupei-qcom-lpm-enable.sh
+-rw-r--r-- 0/0             305 2026-12-18 18:37 ./etc/systemd/system/yupei-qcom-lpm.service
+lrwxrwxrwx 0/0               0 2026-12-18 18:37 ./etc/systemd/system/multi-user.target.wants/yupei-qcom-lpm.service -> /etc/systemd/system/yupei-qcom-lpm.service
