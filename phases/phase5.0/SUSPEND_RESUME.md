@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Auditoría inicial completada y corregida; ciclos suspend/resume aún no ejecutados.** No se ha escrito en `/sys/power/state`.
+**Auditoría RTC completada; `freeze` bloqueado por DWC3. System suspend NO validado.**
 
 Captura inicial: `evidence/phase5.7_suspend_audit_initial.txt`.
 
@@ -19,8 +19,9 @@ Captura inicial: `evidence/phase5.7_suspend_audit_initial.txt`.
 - `ramoops` está activo: 4 MiB en `0xa3500000`, montado mediante pstore.
 - La imagen estable y el rootfs v22 archivado permanecen sin cambios.
 - La afirmación inicial «no hay RTC» era un falso negativo: `find` no seguía el symlink de clase. HyperOS y el initramfs de v22 registran `rtc0` mediante `rtc-pm8xxx` sobre PMK8550 `rtc@6100`; el módulo está en el vendor boot de v22.
-- HyperOS validó `wakealarm` despierto: una alarma `+5` incrementó la IRQ `pm8xxx_rtc_alarm` de 0 a 1 y después se limpió.
-- Falta repetir esa validación después de que v22 complete el cambio al rootfs, antes de usarla como recuperación de suspend.
+- Validado en v22 con systemd running y 0 unidades fallidas: `rtc0`, `rtc_pm8xxx`, wakeup enabled, reloj avanzando y cinco alarmas relativas de 5 s con IRQ `pm8xxx_rtc_alarm` 0→5.
+- `freeze` 5 s se intentó con USB fuera y UDC desvinculado de forma reversible: `a600000.dwc3` devuelve `-EBUSY` en `device_prepare`. `suspend_stats`: 4 fallos de prepare, `last_failed_dev=a600000.dwc3`, `success=0`.
+- No se alcanzó tiempo suspendido; no se ejecutaron s2idle/deep ni duraciones mayores. Evidencia: `evidence/phase5.7_freeze5_blocker.txt` y `phase5.7_freeze5_first/`.
 - USB y UART son wakeup sources activas. No deben considerarse una recuperación autónoma garantizada.
 
 El script `scripts/phase57_suspend_cycle.sh` sigue fallando de forma segura si no existe RTC, si no se arma explícitamente o si se solicita un modo no permitido.
