@@ -1,0 +1,46 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl restart yupei-gnome-shell.service
+root@yupei:/# sleep 8
+root@yupei:/# systemctl is-active yupei-gnome-shell.service bluetooth.service
+active
+active
+root@yupei:/# <rep -E 'Controller|Powered|Alias' | head -6 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Powered: yes
+root@yupei:/# <EAD|ktz8866 backlight|esd irq is enable' | tail -15
+[   38.961272] [   T8244] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   38.986355] [   T8244] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   38.986381] [   T8238] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   38.986849] [   T8239] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   39.004410] [   T8238] [drm:_sde_connector_report_panel_dead:3747] [sde error]esd check failed report PANEL_DEAD conn_id: 68 enc_id: 67
+[   41.070110] [   T8244] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   51.800862] [   T8244] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   51.841728] [   T8244] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+root@yupei:/# echo __GNOME_LOG_TAIL__
+__GNOME_LOG_TAIL__
+root@yupei:/# <started|librsvg|gnome-bluetooth' | tail -30 || true
+(gnome-shell:13210): libmutter-WARNING **: 19:51:24.708: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+(gnome-shell:13210): libmutter-WARNING **: 19:51:24.709: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+(gnome-shell:13210): dbind-WARNING **: 19:51:24.827: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+(gnome-shell:13210): libmutter-WARNING **: 19:51:24.829: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+(gnome-shell-calendar-server:13266): ShellCalendarServer-WARNING **: 19:51:25.035: Failed to start evolution-source-registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+(gnome-shell:13210): libmutter-WARNING **: 19:51:25.075: Failed to create colord device for 'xrandr-QCM-0x0001-0x00000001': device id 'xrandr-QCM-0x0001-0x00000001' already exists
+GNOME Shell-Message: 19:51:25.077: Error loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1
+GNOME Shell-Message: 19:51:25.325: Failed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered
+MESA: warning: zink: PERF WARNING! > 100 copy boxes detected for 0x559302ee80
+(gnome-shell:13210): libmutter-WARNING **: 19:51:25.375: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+GNOME Shell-Message: 19:51:25.384: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+GNOME Shell-Message: 19:51:25.628: GNOME Shell started at Mon Apr 13 2026 19:51:25 GMT+0000 (Coordinated Universal Time)
+GNOME Shell-Message: 19:51:25.629: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -1,0 +1,50 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <kill /sys/class/rfkill/rfkill*/name 2>&1 | head -20
+crw-rw---- 1 root root 10, 242 Apr 13 19:38 /dev/rfkill
+-r--r--r-- 1 root root    4096 Apr 13 19:38 /sys/class/rfkill/rfkill0/name
+-r--r--r-- 1 root root    4096 Apr 13 19:38 /sys/class/rfkill/rfkill1/name
+-r--r--r-- 1 root root    4096 Apr 13 19:38 /sys/class/rfkill/rfkill2/name
+lrwxrwxrwx 1 root root      11 Sep  9  1970 /usr/bin/gjs -> gjs-console
+root@yupei:/# echo __USER_SYS__
+__USER_SYS__
+root@yupei:/# <how | grep -E "Controller|Powered"' 2>&1 | head -20
+crw-rw---- 1 root root 10, 242 Apr 13 19:38 /dev/rfkill
+/sys/class/rfkill/rfkill0/name=bt_power
+/sys/class/rfkill/rfkill1/name=phy0
+/sys/class/rfkill/rfkill2/name=hci0
+Controller A4:C3:BE:1A:05:E5 (public)
+        Powered: yes
+root@yupei:/# echo __GCC_ENV__
+__GCC_ENV__
+root@yupei:/# <'^(XDG|WAYLAND|DISPLAY|DBUS|HOME|USER)=' | head -20
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+pid=
+root@yupei:/# echo __GJS_BT__
+__GJS_BT__
+root@yupei:/# <SON.stringify(c.get_adapters()));"' 2>&1 | head -30
+default=null
+
+(gjs:13590): Gjs-CRITICAL **: 19:53:23.774: JS ERROR: TypeError: c.get_adapters is not a function
+@<command line>:1:134
+
+
+(gjs:13590): Gjs-CRITICAL **: 19:53:23.774: Script <command line> threw an exception
+root@yupei:/# echo __GCC_RUN__
+__GCC_RUN__
+root@yupei:/# pkill -x gnome-control-center 2>/dev/null || true
+root@yupei:/# sleep 1
+root@yupei:/# <control-center bluetooth' >/tmp/gcc-bt.log 2>&1 & )
+root@yupei:/# sleep 5
+root@yupei:/# head -80 /tmp/gcc-bt.log 2>/dev/null || true
+19:53:24.8645    cc-object-storage[13620]:   DEBUG: Initializing object storage
+Running gnome-control-center is only supported under GNOME and Unity, exiting
+19:53:24.8646    cc-object-storage[13620]:   DEBUG: Destroying cached objects
+root@yupei:/# pkill -x gnome-control-center 2>/dev/null || true
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

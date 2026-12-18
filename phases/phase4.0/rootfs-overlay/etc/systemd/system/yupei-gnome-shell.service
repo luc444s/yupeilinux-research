@@ -9,10 +9,16 @@ Wants=yupei-display-quirks.service
 Type=simple
 PAMName=yupei-desktop
 User=yupei
+# Wait until the WCN7750 Bluetooth adapter exists and bluetoothd is running,
+# otherwise GNOME's BluetoothClient initialises with no adapter.
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 40); do [ -e /sys/class/bluetooth/hci0 ] && systemctl is-active --quiet bluetooth.service && exit 0; sleep 0.5; done; exit 0'
 RuntimeDirectory=yupei-desktop
 RuntimeDirectoryMode=0700
 Environment=XDG_SESSION_TYPE=wayland XDG_SESSION_CLASS=user XDG_SEAT=seat0 XDG_SESSION_DESKTOP=gnome XDG_CURRENT_DESKTOP=GNOME
 ExecStart=/usr/local/bin/yupei-gnome-shell
+# pam_systemd moves gnome-shell into its own user scope, so KillMode does not
+# reach it on restart; clean up the old shell explicitly.
+ExecStopPost=-/bin/sh -c 'pkill -u yupei -x gnome-shell || true'
 Restart=on-failure
 RestartSec=3
 KillMode=control-group

@@ -1,0 +1,203 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __STATE__
+__STATE__
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# <ooth.service yupei-gnome-shell.service 2>&1 || true
+active
+active
+active
+root@yupei:/# <wered|Alias|Class|UUID: Generic' | head -10 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Class: 0x000c0000 (786432)
+        Powered: yes
+        UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+        UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+root@yupei:/# echo __DBUS__
+__DBUS__
+root@yupei:/# timeout 5 busctl --system list 2>&1 | grep -i blue || true
+:1.31                          12795 bluetoothd      root    :1.31         bluetooth.service       -       -
+org.bluez                      12795 bluetoothd      root    :1.31         bluetooth.service       -       -
+root@yupei:/# <ctl --system tree org.bluez 2>&1 | head -40 || true
+└─ /org
+  └─ /org/bluez
+    └─ /org/bluez/hci0
+      ├─ /org/bluez/hci0/dev_12_00_01_22_01_06
+      ├─ /org/bluez/hci0/dev_41_42_36_3D_F7_0A
+      ├─ /org/bluez/hci0/dev_44_0F_B4_18_AA_CD
+      ├─ /org/bluez/hci0/dev_62_4B_63_5D_99_2F
+      ├─ /org/bluez/hci0/dev_63_6C_48_35_9C_7A
+      ├─ /org/bluez/hci0/dev_6C_C3_6E_1B_C1_DC
+      ├─ /org/bluez/hci0/dev_70_2F_F9_4F_98_42
+      ├─ /org/bluez/hci0/dev_78_05_41_67_8B_45
+      ├─ /org/bluez/hci0/dev_AC_1C_26_E6_B9_66
+      └─ /org/bluez/hci0/dev_FC_70_2E_4C_41_7C
+root@yupei:/# echo __GNOME_LOG__
+__GNOME_LOG__
+root@yupei:/# tail -150 /tmp/yupei-gnome.log 2>/dev/null | tail -80 || true
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:38:21.931: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+libmutter-Message: 19:38:21.935: Enabling experimental feature 'scale-monitor-framebuffer'
+libmutter-Message: 19:38:21.935: Enabling experimental feature 'xwayland-native-scaling'
+
+(gnome-shell:12577): libmutter-WARNING **: 19:38:21.947: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:12577): libmutter-WARNING **: 19:38:21.947: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:38:21.947: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:38:22.045: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:38:22.049: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:38:22.049: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event6  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event1  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event2  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:12577): dbind-WARNING **: 19:38:22.142: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:38:22.143: Using Wayland display name 'wayland-0'
+
+(gnome-shell:12577): libmutter-WARNING **: 19:38:22.144: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gnome.Shell.CalendarServer' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Sources5' requested by ':1.4' (uid=1000 pid=12668 comm="/usr/libexec/gnome-shell-calendar-server" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activated service 'org.gnome.evolution.dataserver.Sources5' failed: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+
+(gnome-shell-calendar-server:12668): ShellCalendarServer-WARNING **: 19:38:22.378: Failed to start evolution-source-registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activated service 'org.gnome.Shell.CalendarServer' failed: Process org.gnome.Shell.CalendarServer exited with status 1
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+GNOME Shell-Message: 19:38:22.427: Error loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1
+GNOME Shell-Message: 19:38:22.430: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.10' (uid=1000 pid=12727 comm="/usr/libexec/gvfs-goa-volume-monitor" label="kernel")
+goa-daemon-Message: 19:38:22.513: goa-daemon version 3.54.5 starting
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.11' (uid=1000 pid=12732 comm="/usr/libexec/goa-daemon" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+** Message: 19:38:22.603: Failed to start camera monitor
+GNOME Shell-Message: 19:38:22.631: Failed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered
+GNOME Shell-Message: 19:38:22.638: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+MESA: warning: zink: PERF WARNING! > 100 copy boxes detected for 0x55ba6e5280
+
+(gnome-shell:12577): libmutter-WARNING **: 19:38:22.931: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+GNOME Shell-Message: 19:38:23.176: GNOME Shell started at Mon Apr 13 2026 19:38:22 GMT+0000 (Coordinated Universal Time)
+GNOME Shell-Message: 19:38:23.178: Registering session with GDM
+GNOME Shell-Message: 19:38:23.188: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+
+(gnome-shell:12577): libmutter-WARNING **: 19:38:25.166: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:12577): libmutter-WARNING **: 19:38:25.166: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:12577): libmutter-WARNING **: 19:38:25.182: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:12577): libmutter-WARNING **: 19:38:25.188: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+GNOME Shell-Message: 19:38:47.351: Error connecting to the screencast service
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Activating service name='org.gtk.vfs.Metadata' requested by ':1.0' (uid=1000 pid=12577 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+dbus-daemon[12576]: [session uid=1000 pid=12576 pidfd=5] Failed to activate service 'org.gnome.Shell.Screencast': timed out (service_start_timeout=120000ms)
+root@yupei:/# echo __GNOME_BT_PKGS__
+__GNOME_BT_PKGS__
+root@yupei:/# <ull | grep -iE 'bluetooth|bluez' | head -30 || true
+ii  bluez                                5.82-1.1                             arm64        Bluetooth tools and daemons
+ii  bluez-obexd                          5.82-1.1                             arm64        bluez obex daemon
+ii  bluez-tools                          2.0~20170911.0.7cb788c-4+b2          arm64        Set of tools to manage Bluetooth devices for linux
+ii  gir1.2-gnomebluetooth-3.0:arm64      47.1-1                               arm64        Introspection data for GnomeBluetooth
+ii  gnome-bluetooth-3-common             47.1-1                               all          GNOME Bluetooth 3 common files
+ii  gnome-bluetooth-sendto               47.1-1                               arm64        GNOME Bluetooth Send To app
+ii  libbluetooth3:arm64                  5.82-1.1                             arm64        Library to use the BlueZ Linux Bluetooth stack
+ii  libgnome-bluetooth-3.0-13:arm64      47.1-1                               arm64        GNOME Bluetooth 3 support library
+ii  libgnome-bluetooth-ui-3.0-13:arm64   47.1-1                               arm64        GNOME Bluetooth 3 UI support library
+ii  libldacbt-abr2:arm64                 2.0.2.3+git20200429+ed310a0-5        arm64        LDAC Bluetooth ABR library (shared library)
+ii  libldacbt-enc2:arm64                 2.0.2.3+git20200429+ed310a0-5        arm64        LDAC Bluetooth encoder library (shared library)
+ii  libspa-0.2-bluetooth:arm64           1.4.2-1                              arm64        libraries for the PipeWire multimedia server - bluetooth plugins
+root@yupei:/# <linux-gnu/girepository-1.0/*Bluetooth* 2>&1 || true
+-rw-r--r-- 1 root root   5384 Oct 17  2024 /usr/lib/aarch64-linux-gnu/girepository-1.0/GnomeBluetooth-3.0.typelib
+lrwxrwxrwx 1 root root     32 Sep  9  1970 /usr/lib/aarch64-linux-gnu/libgnome-bluetooth-3.0.so.13 -> libgnome-bluetooth-3.0.so.13.2.0
+-rw-r--r-- 1 root root 198584 Oct 17  2024 /usr/lib/aarch64-linux-gnu/libgnome-bluetooth-3.0.so.13.2.0
+lrwxrwxrwx 1 root root     35 Sep  9  1970 /usr/lib/aarch64-linux-gnu/libgnome-bluetooth-ui-3.0.so.13 -> libgnome-bluetooth-ui-3.0.so.13.2.0
+-rw-r--r-- 1 root root 264328 Oct 17  2024 /usr/lib/aarch64-linux-gnu/libgnome-bluetooth-ui-3.0.so.13.2.0
+root@yupei:/# echo __JOURNAL__
+__JOURNAL__
+root@yupei:/# <-u yupei-bluetooth.service --no-pager -n 80 || true
+Apr 13 19:38:21 yupei bluetooth-up[12452]: already loaded: rfkill
+Apr 13 19:38:21 yupei bluetooth-up[12452]: loaded: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12452]: loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12452]: loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12452]: loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+Apr 13 19:38:25 yupei bluetooth-up[12443]: yupei-bluetooth: hci0 up (A4:C3:BE:1A:05:E5, attached at 3000000)
+Apr 13 19:38:25 yupei bluetoothd[12795]: Bluetooth daemon 5.82
+Apr 13 19:38:25 yupei bluetoothd[12795]: Starting SDP server
+Apr 13 19:38:25 yupei bluetoothd[12795]: profiles/network/bnep.c:bnep_init() kernel lacks bnep-protocol support
+Apr 13 19:38:25 yupei bluetoothd[12795]: Bluetooth management interface 1.22 initialized
+Apr 13 19:38:25 yupei bluetoothd[12795]: Battery Provider Manager created
+Apr 13 19:38:25 yupei bluetoothd[12795]: profiles/sap/server.c:sap_server_register() Can't listen at channel 8.
+Apr 13 19:38:25 yupei bluetoothd[12795]: sap-server: Operation not permitted (1)
+Apr 13 19:38:25 yupei bluetoothd[12795]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free Voice gateway: socket(STREAM, RFCOMM): Protocol not supported (93)
+Apr 13 19:38:25 yupei bluetoothd[12795]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free unit: socket(STREAM, RFCOMM): Protocol not supported (93)
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/ldac
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/aptx_hd
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_hd
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/aptx
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/opus_g
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/opus_g
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/sbc
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/sbc
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/faststream
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/faststream_duplex
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/opus_05
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/opus_05
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Apr 13 19:38:25 yupei bluetoothd[12795]: Endpoint registered: sender=:1.19 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+Apr 13 19:38:25 yupei bluetoothd[12795]: Failed to add UUID: Busy (0x0a)
+root@yupei:/# echo __USER_BT__
+__USER_BT__
+root@yupei:/# <upei -c 'bluetoothctl show' 2>&1 | head -15 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Manufacturer: 0x001d (29)
+        Version: 0x0e (14)
+        Name: yupei
+        Alias: yupei
+        Class: 0x000c0000 (786432)
+        Powered: yes
+        PowerState: on
+        Discoverable: yes
+        DiscoverableTimeout: 0x000000b4 (180)
+        Pairable: yes
+        UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+        UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
+        UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+        UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

@@ -4,13 +4,13 @@
 
 On the Xiaomi Pad 8 (`yupei_global`, HyperOS OS4.0.2.0, active slot `_b`),
 booted only with `fastboot boot` and the unchanged Phase 3 kernel/KMI, the
-final rootfs v20 boots to `systemd is-system-running = running` with **0 failed
+final rootfs v21 boots to `systemd is-system-running = running` with **0 failed
 units** and both WCN7750 radios working.
 
-Rootfs v20 (final; v18 panel-prime fix + Bluetooth adapter visible at boot):
+Rootfs v21 (final; panel-prime + Bluetooth adapter visible to GNOME at boot):
 
-- SHA-256: `da588fc9c8c92d2cf52152f8ad6afb5a51fce43395b1bbe4252cae10770431f4`
-- Size: `636710996` bytes (see `rootfs-v20.stat`)
+- SHA-256: `05987cc089d1c553df43d97cfbabf35a423df86efa49b32be64ba189327374ec`
+- Size: `636711474` bytes (see `rootfs-v21.stat`)
 - Served during validation as `/tmp/opencode/phase4/http/rootfs.tar.gz`
 - KMI untouched: `Module.symvers` SHA-256
   `5fb33787e8a144b47344b532f18b3d9e5e885bc4b868630135afdb67bf82808c`
@@ -101,13 +101,14 @@ Rootfs v20 (final; v18 panel-prime fix + Bluetooth adapter visible at boot):
    D-Bus activation) in the rootfs; NetworkManager + `wpa_supplicant` and the
    stock Android Wi‑Fi configs are enabled.
 
-8. **Panel adapter visibility / GNOME "No Bluetooth Found"**: Debian's
+8. **GNOME "No Bluetooth Found"**: GNOME Shell started before `hci0`/`bluetoothd` and initialized `GnomeBluetooth.Client` without an adapter (restarting GNOME also left the old pam_systemd-scoped shell alive). `yupei-gnome-shell.service` now waits in `ExecStartPre` for `/sys/class/bluetooth/hci0` and active `bluetooth.service`, and `ExecStopPost` kills stale `gnome-shell` processes; the udev/libgnome-bluetooth client then resolves `default_adapter=/org/bluez/hci0`.
+9. **Panel adapter visibility / GNOME "No Bluetooth Found"**: Debian's
    `bluetooth.service` is skipped at boot while `/sys/class/bluetooth` is
    missing, and `btpower` registers `bt_power` soft-blocked, so `hci0` did
    not exist and GNOME reported no Bluetooth adapter. `bluetooth-up` now
    unblocks Bluetooth at service start, detects setup completion from the
    kernel log, and starts `bluetooth.service` after `hci0` appears.
-9. **Black screen / false ESD on first GNOME unblank**: on the clean v18
+10. **Black screen / false ESD on first GNOME unblank**: on the clean v18
    boot the panel ESD error lines (TLMM GPIO 47 and 116, active-high level
    IRQ) were fetched high on the first DSI unblank, so `msm_drm` logged
    `esd irq trigging` and `PANEL_DEAD`, leaving the backlight off while KMS

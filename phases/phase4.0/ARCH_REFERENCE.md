@@ -59,3 +59,7 @@ Additional minimal Debian adaptations added in checkpoint 4.5 (connectivity):
   UART attach. `bluetooth-up` therefore unblocks `bt_power` at start and starts
   `bluetooth.service` once `hci0` exists (the service still detaches when the
   user blocks Bluetooth again).
+- **GNOME wait/cleanup**: `yupei-gnome-shell.service` waits for `hci0` and
+  active BlueZ before launching the shell (otherwise libgnome-bluetooth caches
+  no default adapter) and kills leftover user-scope `gnome-shell` processes on
+  stop/restart.

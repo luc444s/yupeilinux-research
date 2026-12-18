@@ -1,0 +1,38 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __ROOT_GJS__
+__ROOT_GJS__
+root@yupei:/# <root default="+c.default_adapter);' 2>&1 | head -20
+root default=null
+root@yupei:/# echo __USER_GJS_DEBUG__
+__USER_GJS_DEBUG__
+root@yupei:/# <er default=\"+c.default_adapter);"' 2>&1 | head -40
+(gjs:13657): GLib-GIO-DEBUG: 19:53:53.810: Failed to initialize portal (GMemoryMonitorPortal) for gio-memory-monitor: Not using portals
+(gjs:13657): GLib-GIO-DEBUG: 19:53:53.810: _g_io_module_get_default: Found default implementation dbus (GMemoryMonitorDBus) for ‘gio-memory-monitor’
+(gjs:13657): GLib-GIO-DEBUG: 19:53:53.814: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
+user default=null
+root@yupei:/# echo __RFKILL_RULE__
+__RFKILL_RULE__
+root@yupei:/# <ev/rules.d /etc/udev/rules.d 2>/dev/null | head -20
+/usr/lib/udev/rules.d/61-gnome-settings-daemon-rfkill.rules:1:# Get access to /dev/rfkill for users
+/usr/lib/udev/rules.d/61-gnome-settings-daemon-rfkill.rules:8:KERNEL=="rfkill", SUBSYSTEM=="misc", TAG+="uaccess"
+/usr/lib/udev/rules.d/99-systemd.rules:80:# Pull in rfkill save/restore for all rfkill devices
+/usr/lib/udev/rules.d/99-systemd.rules:81:SUBSYSTEM=="rfkill", ENV{SYSTEMD_RFKILL}="1"
+/usr/lib/udev/rules.d/99-systemd.rules:82:SUBSYSTEM=="rfkill", IMPORT{builtin}="path_id"
+/usr/lib/udev/rules.d/99-systemd.rules:83:SUBSYSTEM=="misc", KERNEL=="rfkill", TAG+="systemd", ENV{SYSTEMD_WANTS}+="systemd-rfkill.socket"
+/usr/lib/udev/rules.d/70-uaccess.rules:100:# rfkill / radio killswitches
+/usr/lib/udev/rules.d/70-uaccess.rules:101:KERNEL=="rfkill", SUBSYSTEM=="misc", TAG+="uaccess"
+/usr/lib/udev/rules.d/50-udev-default.rules:105:KERNEL=="rfkill", MODE="0664"
+root@yupei:/# echo __TRY_RF_PERM__
+__TRY_RF_PERM__
+root@yupei:/# chmod 0666 /dev/rfkill
+root@yupei:/# <fter chmod=\"+c.default_adapter);"' 2>&1 | head -20
+user default after chmod=null
+root@yupei:/# chmod 0660 /dev/rfkill
+root@yupei:/# chown root:root /dev/rfkill
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

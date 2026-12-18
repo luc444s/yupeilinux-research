@@ -1,0 +1,27 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# cat > /tmp/btloop.js <<'JS'
+> const {GLib} = imports.gi;
+> const Bl = imports.gi.GnomeBluetooth;
+> const loop = GLib.MainLoop.new(null, false);
+> const c = new Bl.Client();
+> let done = false;
+> function check() {
+> <int("adapter=" + c.default_adapter); loop.quit(); }
+>     return false;
+> }
+> GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1500, check);
+> loop.run();
+> JS
+root@yupei:/# <sktop timeout 5 gjs /tmp/btloop.js' 2>&1 | head -20
+adapter=/org/bluez/hci0
+root@yupei:/# echo __ROOT__
+__ROOT__
+root@yupei:/# <esktop timeout 5 gjs /tmp/btloop.js 2>&1 | head -10
+adapter=/org/bluez/hci0
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

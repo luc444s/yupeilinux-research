@@ -1,0 +1,29 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# which dbus-monitor busctl 2>&1 || true
+/usr/bin/dbus-monitor
+/usr/bin/busctl
+root@yupei:/# <destination='org.bluez'" > /tmp/bt-dbus.log 2>&1 &)
+root@yupei:/# sleep 1
+root@yupei:/# <int("default="+c.default_adapter);' 2>&1 | head -10
+default=null
+root@yupei:/# sleep 4
+root@yupei:/# echo __DBUS_LOG__
+__DBUS_LOG__
+root@yupei:/# head -160 /tmp/bt-dbus.log 2>/dev/null || true
+signal time=1776110057.875397 sender=org.freedesktop.DBus -> destination=:1.71 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.71"
+signal time=1776110057.875716 sender=org.freedesktop.DBus -> destination=:1.71 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.71"
+root@yupei:/# echo __OBJECTMANAGER__
+__OBJECTMANAGER__
+root@yupei:/# <ctManager GetManagedObjects 2>&1 | head -20 || true
+a{oa{sa{sv}}} 7 "/org/bluez" 4 "org.freedesktop.DBus.Introspectable" 0 "org.bluez.AgentManager1" 0 "org.bluez.ProfileManager1" 0 "org.bluez.HealthManager1" 0 "/org/bluez/hci0" 7 "org.freedesktop.DBus.Introspectable" 0 "org.bluez.Adapter1" 18 "Address" s "A4:C3:BE:1A:05:E5" "AddressType" s "public" "Name" s "yupei" "Alias" s "yupei" "Class" u 786432 "Connectable" b true "Powered" b true "PowerState" s "on" "Discoverable" b true "DiscoverableTimeout" u 180 "Pairable" b true "PairableTimeout" u 0 "Discovering" b true "UUIDs" as 9 "0000110e-0000-1000-8000-00805f9b34fb" "0000110a-0000-1000-8000-00805f9b34fb" "00001200-0000-1000-8000-00805f9b34fb" "0000110b-0000-1000-8000-00805f9b34fb" "0000110c-0000-1000-8000-00805f9b34fb" "00001800-0000-1000-8000-00805f9b34fb" "00001801-0000-1000-8000-00805f9b34fb" "0000180a-0000-1000-8000-00805f9b34fb" "03b80e5a-ede8-4b33-a751-6ce34ec4c700" "Modalias" s "usb:v1D6Bp0246d0552" "Roles" as 2 "central" "peripheral" "Manufacturer" q 29 "Version" y 14 "org.freedesktop.DBus.Properties" 0 "org.bluez.BatteryProviderManager1" 0 "org.bluez.GattManager1" 0 "org.bluez.Media1" 1 "SupportedUUIDs" as 2 "0000110a-0000-1000-8000-00805f9b34fb" "0000110b-0000-1000-8000-00805f9b34fb" "org.bluez.LEAdvertisingManager1" 6 "ActiveInstances" y 0 "SupportedInstances" y 16 "SupportedIncludes" as 3 "tx-power" "appearance" "local-name" "SupportedSecondaryChannels" as 3 "1M" "2M" "Coded" "SupportedFeatures" as 2 "CanSetTxPower" "HardwareOffload" "SupportedCapabilities" a{sv} 4 "MinTxPower" n -28 "MaxTxPower" n 19 "MaxAdvLen" y 251 "MaxScnRspLen" y 251 "/org/bluez/hci0/dev_70_2F_F9_4F_98_42" 3 "org.freedesktop.DBus.Introspectable" 0 "org.bluez.Device1" 15 "Address" s "70:2F:F9:4F:98:42" "AddressType" s "random" "Alias" s "70-2F-F9-4F-98-42" "Paired" b false "Bonded" b false "Trusted" b false "Blocked" b false "LegacyPairing" b false "RSSI" n -103 "Connected" b false "UUIDs" as 0 "Adapter" o "/org/bluez/hci0" "ManufacturerData" a{qv} 1 76 ay 10 22 8 0 249 232 112 35 39 171 238 "ServicesResolved" b false "AdvertisingFlags" ay 1 26 "org.freedesktop.DBus.Properties" 0 "/org/bluez/hci0/dev_AC_1C_26_E6_B9_66" 3 "org.freedesktop.DBus.Introspectable" 0 "org.bluez.Device1" 15 "Address" s "AC:1C:26:E6:B9:66" "AddressType" s "public" "Alias" s "AC-1C-26-E6-B9-66" "Paired" b false "Bonded" b false "Trusted" b false "Blocked" b false "LegacyPairing" b false "RSSI" n -105 "Connected" b false "UUIDs" as 0 "Adapter" o "/org/bluez/hci0" "ManufacturerData" a{qv} 1 11033 ay 17 1 15 72 54 99 45 82 50 48 48 45 49 81 53 87 70 76 "ServicesResolved" b false "AdvertisingFlags" ay 1 6 "org.freedesktop.DBus.Properties" 0 "/org/bluez/hci0/dev_63_6C_48_35_9C_7A" 3 "org.freedesktop.DBus.Introspectable" 0 "org.bluez.Device1" 16 "Address" s "63:6C:48:35:9C:7A" "AddressType" s "random" "Alias" s "63-6C-48-35-9C-7A" "Paired" b false "Bonded" b false "Trusted" b false "Blocked" b false "LegacyPairing" b false "RSSI" n -103 "Connected" b false "UUIDs" as 0 "Adapter" o "/org/bluez/hci0" "ManufacturerData" a{qv} 1 76 ay 7 16 5 50 28 142 197 19 "TxPower" n 0 "ServicesResolved" b false "AdvertisingFlags" ay 1 26 "org.freedesktop.DBus.Properties" 0 "/org/bluez/hci0/dev_12_00_01_22_01_06" 3 "org.freedesktop.DBus.Introspectable" 0 "org.bluez.Device1" 16 "Address" s "12:00:01:22:01:06" "AddressType" s "public" "Name" s "Ulanzi light(0106)" "Alias" s "Ulanzi light(0106)" "Paired" b false "Bonded" b false "Trusted" b false "Blocked" b false "LegacyPairing" b false "RSSI" n -106 "Connected" b false "UUIDs" as 1 "0000ae00-0000-1000-8000-00805f9b34fb" "Adapter" o "/org/bluez/hci0" "ManufacturerData" a{qv} 2 0 ay 0 65295 ay 14 60 1 60 13 3 19 0 0 18 0 1 34 1 6 "ServicesResolved" b false "AdvertisingFlags" ay 1 6 "org.freedesktop.DBus.Properties" 0 "/org/bluez/hci0/dev_41_42_36_3D_F7_0A" 3 "org.freedesktop.DBus.Introspectable" 0 "org.bluez.Device1" 16 "Address" s "41:42:36:3D:F7:0A" "AddressType" s "public" "Name" s "\350\201\224\346\203\263thinkplus-TS33-B" "Alias" s "\350\201\224\346\203\263thinkplus-TS33-B" "Class" u 2360344 "Icon" s "audio-headphones" "Paired" b false "Bonded" b false "Trusted" b false "Blocked" b false "LegacyPairing" b false "RSSI" n -99 "Connected" b false "UUIDs" as 0 "Adapter" o "/org/bluez/hci0" "ServicesResolved" b false "org.freedesktop.DBus.Properties" 0
+root@yupei:/# <ctManager GetManagedObjects 2>&1 | head -20 || true
+Call failed: Method "GetManagedObjects" with signature "" on interface "org.freedesktop.DBus.ObjectManager" doesn't exist
+root@yupei:/# exit
+exit
+Connection closed by foreign host.
