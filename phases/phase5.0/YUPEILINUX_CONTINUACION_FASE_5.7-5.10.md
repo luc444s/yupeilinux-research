@@ -157,6 +157,8 @@ No habilitar automáticamente módulos experimentales que hayan fallado previame
 
 Repetir los escenarios A–D con qcom_lpm habilitado y USB físicamente desconectado.
 
+> **Estado 2026-04-13:** A, B y C medidos (5×300 s cada uno, evidencia en `evidence/phase5.8_lpm_*`). D descartado por el usuario y no medido. Ver `QCOM_LPM_INTEGRATION.md` para resultados, anomalía de B y limitaciones.
+
 A: Wi-Fi OFF, Bluetooth OFF.
 
 B: Wi-Fi asociada, Bluetooth OFF.

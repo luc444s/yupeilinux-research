@@ -1,0 +1,55 @@
+timestamp=2026-04-13T20:54:47Z uptime=4635.77 36816.53
+battery_vbatt=3854 ibatt=202000 rsoc=48 temp=330
+display bl_power=4 brightness=307
+drm: 
+wifi: oper=down link=0 ps=Power save: on
+rfkill: 0: bt_power: Bluetooth|	Soft blocked: no|	Hard blocked: no|1: phy0: Wireless LAN|	Soft blocked: yes|	Hard blocked: no|7: hci0: Bluetooth|	Soft blocked: no|	Hard blocked: no|
+bt: hci=1 mouse=1
+ttyHS0: status=active control=on usage=1 active_ms=757450 suspended_ms=3826917
+usb: udc=[a600000.dwc3] state=not attached usb0=down carrier=0 dwc3_runtime=suspended/auto/0 ssusb_runtime=suspended/auto/0
+typec: port0  data_role=host [device] power_supplies=ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1=0 
+remoteproc adsp=running cdsp=offline wpss=running
+qcom_lpm: sleep_disabled=0 prediction_disabled=0 cluster_pd=D0=0 D1=0 D2=0 
+governors=performance/performance/performance/performance/
+cpuidle=psci_idle/qcom-cpu-lpm
+pm_qos_cpu=0/0/0/0/0/0/0/0/ usb_pm_qos=0x3c19ab18
+cnss_runtime_pm:
+subsystem_sleep_state:
+apss:
+Count = 67322
+Last Entered At = 89161627794
+Last Exited At = 89161814329
+Accumulated Duration = 51710498669
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 1943
+Last Entered At = 89164862083
+Last Exited At = 89164853783
+Accumulated Duration = 84599203965
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+aosd:aosd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+cxsd:cxsd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+ddr:ddr 
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+failed_units=0 systemd=running

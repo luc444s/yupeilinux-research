@@ -10,6 +10,7 @@ INTERVAL=${INTERVAL_OVERRIDE:-10}
 SETTLE=${SETTLE_OVERRIDE:-120}
 RUNS=${RUNS:-5}
 WAIT_UNPLUG=${WAIT_UNPLUG:-600}
+SCENARIOS=${SCENARIOS:-A B C D}
 mkdir -p "$OUTDIR"
 exec >>"$OUTDIR/run.log" 2>&1
 
@@ -87,6 +88,13 @@ check_scenario() {
     esac
 }
 
+scenario_enabled() {
+    case " $SCENARIOS " in
+        *" $1 "*) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
 # Preflight: telemetry, ADSP/UCSI, modules, and a saved/associated Wi-Fi before unplug.
 [ -x /tmp/bootstrap_telemetry.sh ] || { log "ABORT_MISSING_BOOTSTRAP"; exit 2; }
 /tmp/bootstrap_telemetry.sh
@@ -99,6 +107,13 @@ test "$ucsi_online" -ge 1
 if [ "$(wifi_link_count)" != "1" ]; then
     log "ABORT_PREFLIGHT_WIFI_NOT_ASSOCIATED oper=$(cat /sys/class/net/wlan0/operstate 2>/dev/null || true) link=$(wifi_link_count)"
     exit 3
+fi
+if scenario_enabled C || scenario_enabled D; then
+    mouse=$(bluetoothctl info 2>/dev/null | grep -c 'Connected: yes' || true)
+    if [ "$mouse" != "1" ]; then
+        log "ABORT_PREFLIGHT_HID_NOT_CONNECTED mouse_connected=$mouse"
+        exit 6
+    fi
 fi
 /usr/local/sbin/yupei-modload.sh qcom_stats
 /usr/local/sbin/yupei-modload.sh qcom_lpm
@@ -113,8 +128,15 @@ log "PREFLIGHT_OK wifi_link=1 ucsi_online=$ucsi_online governor=$(cat /sys/devic
 
 display_off
 check_display_off
-bt_off
-check_bt_off
+if scenario_enabled A || scenario_enabled B; then
+    bt_off
+    check_bt_off
+else
+    # C/D-only: keep the HID link alive while waiting for the unplug so it
+    # does not have to reconnect after BT is re-enabled in the measured block.
+    bt_on_idle
+    check_bt_on_hid
+fi
 wifi_off
 log "READY_UNPLUG wait_timeout=${WAIT_UNPLUG}s (waiting for real UDC/carrier disconnect; no blind UDC unbind)"
 log "USB_BEFORE_UNPLUG $(usb_pm_state)"
@@ -162,12 +184,20 @@ run_five() {
     done
 }
 
-log "SCENARIO A begin"
-display_off; wifi_off; bt_off; check_scenario A; conditions A_before; sleep "$SETTLE"; run_five A_lpm_usb_off A; conditions A_after; log "SCENARIO A done"
-log "SCENARIO B begin"
-display_off; wifi_on;  bt_off; check_scenario B; conditions B_before; sleep "$SETTLE"; run_five B_lpm_usb_off B; conditions B_after; log "SCENARIO B done"
-log "SCENARIO C begin"
-display_off; wifi_off; bt_on_idle; check_scenario C; conditions C_before; sleep "$SETTLE"; run_five C_lpm_usb_off C; conditions C_after; log "SCENARIO C done"
-log "SCENARIO D begin"
-display_off; wifi_on;  bt_on_idle; check_scenario D; conditions D_before; sleep "$SETTLE"; run_five D_lpm_usb_off D; conditions D_after; log "SCENARIO D done"
-log "PHASE58_COMPLETE reconnect USB and collect $OUTDIR"
+if scenario_enabled A; then
+    log "SCENARIO A begin"
+    display_off; wifi_off; bt_off; check_scenario A; conditions A_before; sleep "$SETTLE"; run_five A_lpm_usb_off A; conditions A_after; log "SCENARIO A done"
+fi
+if scenario_enabled B; then
+    log "SCENARIO B begin"
+    display_off; wifi_on;  bt_off; check_scenario B; conditions B_before; sleep "$SETTLE"; run_five B_lpm_usb_off B; conditions B_after; log "SCENARIO B done"
+fi
+if scenario_enabled C; then
+    log "SCENARIO C begin"
+    display_off; wifi_off; bt_on_idle; check_scenario C; conditions C_before; sleep "$SETTLE"; run_five C_lpm_usb_off C; conditions C_after; log "SCENARIO C done"
+fi
+if scenario_enabled D; then
+    log "SCENARIO D begin"
+    display_off; wifi_on;  bt_on_idle; check_scenario D; conditions D_before; sleep "$SETTLE"; run_five D_lpm_usb_off D; conditions D_after; log "SCENARIO D done"
+fi
+log "PHASE58_COMPLETE scenarios=$SCENARIOS reconnect USB and collect $OUTDIR"

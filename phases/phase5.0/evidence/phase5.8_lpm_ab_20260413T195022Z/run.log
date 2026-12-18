@@ -1,0 +1,64 @@
+already loaded: mca_qcom_battery_gauge
+remoteproc0=running
+fg_master vbatt=3848 ibatt=1003000 rsoc=51 temp=340
+already loaded: qcom_stats
+already loaded: qcom_lpm
+[19:50:23] PREFLIGHT_OK wifi_link=1 ucsi_online=1 governor=qcom-cpu-lpm sleep_disabled=0 prediction_disabled=0
+[19:50:25] display_off bl_power=4 drm=	active=0
+[19:50:28] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[19:50:28] wifi_off oper=down link=0
+[19:50:28] READY_UNPLUG wait_timeout=600s (waiting for real UDC/carrier disconnect; no blind UDC unbind)
+[19:50:28] USB_BEFORE_UNPLUG udc=[a600000.dwc3] state=configured carrier=1 dwc3_pm=active/auto/11 ssusb_pm=active/auto/1
+[19:50:57] UNPLUG_DETECTED after=29s udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+[19:50:57] USB_AFTER_UNPLUG udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+[19:50:57] SCENARIO A begin
+[19:50:59] display_off bl_power=4 drm=	active=0
+[19:50:59] wifi_off oper=down link=0
+[19:50:59] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[19:52:59] RUN_BEGIN A_lpm_usb_off_run1 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_A_lpm_usb_off_run1 726312
+[19:58:00] RUN_END A_lpm_usb_off_run1
+[19:58:10] RUN_BEGIN A_lpm_usb_off_run2 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_A_lpm_usb_off_run2 726907
+[20:03:10] RUN_END A_lpm_usb_off_run2
+[20:03:20] RUN_BEGIN A_lpm_usb_off_run3 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_A_lpm_usb_off_run3 727793
+[20:08:20] RUN_END A_lpm_usb_off_run3
+[20:08:30] RUN_BEGIN A_lpm_usb_off_run4 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_A_lpm_usb_off_run4 727191
+[20:13:30] RUN_END A_lpm_usb_off_run4
+[20:13:40] RUN_BEGIN A_lpm_usb_off_run5 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_A_lpm_usb_off_run5 727226
+[20:18:40] RUN_END A_lpm_usb_off_run5
+[20:18:50] SCENARIO A done
+[20:18:50] SCENARIO B begin
+[20:18:52] display_off bl_power=4 drm=	active=0
+[20:18:59] wifi_on oper=up link=1 ps=Power save: on
+[20:18:59] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[20:21:00] RUN_BEGIN B_lpm_usb_off_run1 scenario=B usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_B_lpm_usb_off_run1 772856
+[20:26:00] RUN_END B_lpm_usb_off_run1
+[20:26:10] RUN_BEGIN B_lpm_usb_off_run2 scenario=B usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_B_lpm_usb_off_run2 772797
+[20:31:10] RUN_END B_lpm_usb_off_run2
+[20:31:20] RUN_BEGIN B_lpm_usb_off_run3 scenario=B usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_B_lpm_usb_off_run3 773067
+[20:36:20] RUN_END B_lpm_usb_off_run3
+[20:36:30] RUN_BEGIN B_lpm_usb_off_run4 scenario=B usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_B_lpm_usb_off_run4 772661
+[20:41:30] RUN_END B_lpm_usb_off_run4
+[20:41:40] RUN_BEGIN B_lpm_usb_off_run5 scenario=B usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase5.8_B_lpm_usb_off_run5 773469
+[20:46:40] RUN_END B_lpm_usb_off_run5
+[20:46:50] SCENARIO B done
+[20:46:50] SCENARIO C begin
+[20:46:52] display_off bl_power=4 drm=	active=0
+[20:46:53] wifi_off oper=down link=0
+[20:47:23] bt_on hci=1 mouse_connected=0 ttyhs=active/on
+[20:47:23] ABORT_BT_HID_NOT_CONNECTED hci=1 mouse_connected=0
+[20:47:26] usb_on udc=[a600000.dwc3] state=not attached pm=suspended
+[20:47:33] wifi_on oper=up link=1 ps=Power save: on
+[20:47:58] bt_on hci=1 mouse_connected=0 ttyhs=active/on
+[20:48:00] display_on bl_power=0 drm=	active=1
+[20:48:00] gov=performance readback=performance/performance/performance/performance
+[20:48:00] CLEANUP_COMPLETE
