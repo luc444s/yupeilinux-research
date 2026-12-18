@@ -1,0 +1,57 @@
+~ # ~ # === before ===
+crw-rw----    1 0        0         247,   0 Sep  9 20:51 /dev/rtc0
+
+/sys/class/rtc:
+total 0
+drwxr-xr-x    2 0        0                0 Sep  9 20:51 .
+drwxr-xr-x   85 0        0                0 Jan  1  1970 ..
+lrwxrwxrwx    1 0        0                0 Sep  9 20:51 rtc0 -> ../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100/rtc/rtc0
+rtc_time        : 20:51:17
+rtc_date        : 1970-09-09
+alrm_time       : 00:00:00
+alrm_date       : 1970-01-01
+alarm_IRQ       : no
+alrm_pending    : no
+update IRQ enabled      : no
+periodic IRQ enabled    : no
+periodic IRQ frequency  : 1
+max user IRQ frequency  : 64
+24hr            : yes
+=== config ===
+CONFIG_RTC_LIB=y
+CONFIG_RTC_CLASS=y
+CONFIG_RTC_HCTOSYS=y
+CONFIG_RTC_HCTOSYS_DEVICE="rtc0"
+CONFIG_RTC_SYSTOHC=y
+CONFIG_RTC_SYSTOHC_DEVICE="rtc0"
+CONFIG_RTC_LIB_KUNIT_TEST=m
+CONFIG_RTC_NVMEM=y
+CONFIG_RTC_INTF_SYSFS=y
+CONFIG_RTC_INTF_PROC=y
+CONFIG_RTC_INTF_DEV=y
+CONFIG_RTC_I2C_AND_SPI=y
+CONFIG_RTC_DRV_PL030=y
+CONFIG_RTC_DRV_PL031=y
+=== module files ===
+/lib/modules/rtc-pm8xxx.ko
+=== module lists ===
+=== DT rtc ===
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100
+---/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100
+compatible=od: invalid type string 'x1c'; 4294967295-byte integral type is not supported
+reg=od: invalid type string 'x1c'; 4294967295-byte integral type is not supported
+interrupts=od: invalid type string 'x1c'; 4294967295-byte integral type is not supported
+=== deferred ===
+cat: can't open '/sys/kernel/debug/devices_deferred': No such file or directory
+=== relevant loaded ===
+nvmem_qcom_spmi_sdam    16384  3 
+rtc_pm8xxx             20480  1 
+spmi_pmic_arb          36864  0 
+qcom_spmi_pmic         20480  0 
+mi_power               45056  1 qcom_spmi_pmic
+qti_regmap_debugfs     24576  2 wcd_usbss_i2c,qcom_spmi_pmic
+qcom_aoss              24576  1 msm_qmp
+qcom_pdc               20480  0 [permanent]
+qcom_ipc_logging       36864 17 dwc3_msm,ucsi_qti_glink,qti_pmic_glink,qcom_glink_smem,qcom_glink,qrtr,msm_qmp,ufs_qcom,sdhci_msm,bcl_pmic5,qcom_tsens,rpmh_regulator,pmic_pon_log,qcom_aoss,qcom_pdc,qcom_rpmh,crm_v2,[permanent]
+qcom_scm               98304 17 phy_msm_snps_eusb2,phy_msm_m31_eusb2,eud,qrtr_gunyah,gunyah_loader,qcom_dload_mode,mi_power,arm_smmu,qcom_iommu_util,qcom_ice,memory_dump_v2,qcom_wdt_core,mdt_loader,pinctrl_msm,qcom_pdc,qcom_dma_heaps,secure_buffer
+pm8941_pwrkey          20480  1 mtdoops

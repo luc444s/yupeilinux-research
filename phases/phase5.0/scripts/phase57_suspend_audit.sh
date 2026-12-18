@@ -22,7 +22,8 @@ run 'find /sys/kernel/debug/qcom_stats -maxdepth 1 -type f -print -exec head -30
 run 'find /sys/devices/system/cpu -name pm_qos_resume_latency_us -exec sh -c '\''printf "%s=" "$1"; cat "$1"'\'' sh {} \;'
 run 'cat /proc/interrupts'
 run 'zcat /proc/config.gz | grep -E "^CONFIG_(SUSPEND|SUSPEND_FREEZER|HIBERNATION|PM_SLEEP|PM_SLEEP_SMP|PM_ADVANCED_DEBUG|PM_DEBUG|ARM_PSCI_FW|PSTORE|PSTORE_RAM|RTC_CLASS|RTC_HCTOSYS)="'
-run 'find /sys/class/rtc -maxdepth 2 -type f \( -name wakealarm -o -name name \) -print -exec cat {} \;'
+# /sys/class/rtc/rtcN is a symlink; -L is mandatory or this falsely reports no RTC.
+run 'find -L /sys/class/rtc -maxdepth 3 -type f \( -name wakealarm -o -name name -o -name wakeup \) -print -exec cat {} \;'
 run 'find /sys/fs/pstore -maxdepth 1 -type f -ls'
 run 'dmesg | grep -Ei "ramoops|pstore|psci|suspend|wakeup" | tail -150'
 run 'systemctl is-system-running; systemctl --failed --no-legend'

@@ -12,7 +12,7 @@ case "$MODE" in freeze|mem) ;; *) echo "Unsupported MODE=$MODE" >&2; exit 2;; es
 case "$SECONDS" in *[!0-9]*|'') exit 2;; esac
 [ "$SECONDS" -ge 5 ] || exit 2
 
-RTC=$(find /sys/class/rtc -maxdepth 2 -name wakealarm -print -quit)
+RTC=$(find -L /sys/class/rtc -maxdepth 3 -name wakealarm -print -quit)
 [ -n "$RTC" ] && [ -w "$RTC" ] || {
     echo "Refusing: no writable RTC wakealarm; do not rely on USB/network" >&2
     exit 3

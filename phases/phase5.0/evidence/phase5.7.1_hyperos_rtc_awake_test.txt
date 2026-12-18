@@ -1,0 +1,21 @@
+2026-12-18T20:34:43Z
+===before
+rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100
+enabled
+ 77:          0          0          0          0          0          0          0          0  pmic_arb 102825990 Edge      pm8xxx_rtc_alarm
+===armed
+21761835
+===after
+ 77:          1          0          0          0          0          0          0          0  pmic_arb 102825990 Edge      pm8xxx_rtc_alarm
+rtc_time	: 20:57:17
+rtc_date	: 1970-09-09
+alrm_time	: 20:57:15
+alrm_date	: 1970-09-09
+alarm_IRQ	: no
+alrm_pending	: no
+update IRQ enabled	: no
+periodic IRQ enabled	: no
+periodic IRQ frequency	: 1
+max user IRQ frequency	: 64
+24hr		: yes
+===cleared

@@ -1,0 +1,1879 @@
+=== host timestamp / identity ===
+2026-12-18T20:25:50Z
+Xiaomi/yupei_global/yupei:17/CP2A.260605.016/OS4.0.2.0.XPZMIXM:user/release-keys
+Linux localhost 6.6.118-android15-8-g0908354dac1b-ab16143355-4k #1 SMP PREEMPT Thu Aug 20 09:40:32 UTC 2026 aarch64 Toybox
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+=== RTC interfaces ===
+crw-rw---- 1 system system 247,   0 1970-09-09 15:46 /dev/rtc0
+
+/sys/class/rtc:
+total 0
+drwxr-xr-x   2 root root 0 1970-09-09 15:46 .
+drwxr-xr-x 143 root root 0 1970-09-09 15:46 ..
+lrwxrwxrwx   1 root root 0 2026-12-18 15:25 rtc0 -> ../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100/rtc/rtc0
+rtc_time	: 20:48:18
+rtc_date	: 1970-09-09
+alrm_time	: 00:00:00
+alrm_date	: 1970-01-01
+alarm_IRQ	: no
+alrm_pending	: no
+update IRQ enabled	: no
+periodic IRQ enabled	: no
+periodic IRQ frequency	: 1
+max user IRQ frequency	: 64
+24hr		: yes
+---/sys/class/rtc/rtc0
+name=rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100
+since_epoch=21761298
+wakealarm=
+date=1970-09-09
+time=20:48:18
+hctosys=1
+max_user_freq=64
+device/power/wakeup=enabled
+=== wakeup sources ===
+cat: /sys/kernel/debug/wakeup_sources: No such file or directory
+=== interrupts relevant ===
+ 49:        513          0          0          0          0          0          0          0      ipcc   0 Edge      aoss-qmp
+ 77:          0          0          0          0          0          0          0          0  pmic_arb 102825990 Edge      pm8xxx_rtc_alarm
+ 78:          0          0          0          0          0          0          0          0  pmic_arb 342884383 Edge      bcl-lvl0
+ 79:          0          0          0          0          0          0          0          0  pmic_arb 342949919 Edge      bcl-lvl1
+ 80:          0          0          0          0          0          0          0          0  pmic_arb 343015455 Edge      bcl-lvl2
+107:          0          0          0          0          0          0          0          0  pmic_arb 1953497169 Edge      bcl-lvl0
+159:          0          0          0          0          0          0          0          0  pmic_arb 1953562705 Edge      bcl-lvl1
+194:          0          0          0          0          0          0          0          0  pmic_arb 1953628241 Edge      bcl-lvl2
+210:          0          0          0          0          0          0          0          0  spmi-gpio   5 Edge      volume_up
+221:          0          0          0          0          0          0          0          0       PDC  11 Level     eud_irq
+223:          0          0          0          0          0          0          0          0       PDC   6 Edge      q6v5 wdog
+253:          0          0          0          0          0          0          0          0  pmic_arb 20381699 Edge      pmic_pwrkey
+255:          0          0          0          0          0          0          0          0  pmic_arb 20316163 Edge      pmic_resin
+256:          0          0          0          0          0          0          0          0  pmic_arb 19922947 Edge      pmic_pwrkey_bark
+259:          0          0          0          0          0          0          0          0  pmic_arb 20054019 Edge      pmic_pwrkey_resin_bark
+268:       1199          0          0          0          0          0          0          0  pmic_arb 151060497 Edge      adc-sdam0
+269:          0          0          0          0          0          0          0          0  pmic_arb 152109074 Edge      adc-sdam1
+270:          0          0          0          0          0          0          0          0  pmic_arb 815792175 Edge      pm8550vs-d-temp-alarm
+271:          0          0          0          0          0          0          0          0  pmic_arb 1621098566 Edge      pm8550vs-g-temp-alarm
+272:          0          0          0          0          0          0          0          0  pmic_arb 1352663102 Edge      pm8550ve-f-temp-alarm
+273:          0          0          0          0          0          0          0          0  pmic_arb 1889534031 Edge      qcom,temp-alarm
+274:          0          0          0          0          0          0          0          0     GICv3 162 Level     pwr_event_irq
+275:          0          0          0          0          0          0          0          0       PDC  14 Edge      dp_hs_phy_irq
+276:          0          0          0          0          0          0          0          0  pmic_arb 278921246 Edge      pmxr2230-temp-alarm
+277:          0          0          0          0          0          0          0          0       PDC  15 Edge      dm_hs_phy_irq
+278:          0          0          0          0          0          0          0          0       PDC  17 Level     ss_phy_irq
+322:          0          0          0          0          0          0          0          0  pmic_arb 518258733 Edge      flash_all_ramp_up
+323:          0          0          0          0          0          0          0          0  pmic_arb 518193197 Edge      flash_all_ramp_down
+324:          0          0          0          0          0          0          0          0  pmic_arb 517996589 Edge      flash_fault
+=== suspend stats ===
+cat: /sys/kernel/debug/suspend_stats: No such file or directory
+0
+0
+0
+0
+0
+0
+0
+
+0
+0
+0
+0
+
+/sys/power/suspend_stats/failed_resume
+/sys/power/suspend_stats/last_failed_errno
+/sys/power/suspend_stats/failed_suspend_noirq
+/sys/power/suspend_stats/failed_freeze
+/sys/power/suspend_stats/failed_resume_early
+/sys/power/suspend_stats/success
+/sys/power/suspend_stats/failed_suspend_late
+/sys/power/suspend_stats/last_failed_step
+/sys/power/suspend_stats/failed_resume_noirq
+/sys/power/suspend_stats/failed_prepare
+/sys/power/suspend_stats/failed_suspend
+/sys/power/suspend_stats/fail
+/sys/power/suspend_stats/last_failed_dev
+=== kernel config ===
+CONFIG_SUSPEND=y
+CONFIG_SUSPEND_FREEZER=y
+CONFIG_PM_SLEEP=y
+CONFIG_PM_SLEEP_SMP=y
+CONFIG_PM_SLEEP_DEBUG=y
+CONFIG_SPMI=y
+CONFIG_RTC_LIB=y
+CONFIG_RTC_CLASS=y
+CONFIG_RTC_HCTOSYS=y
+CONFIG_RTC_HCTOSYS_DEVICE="rtc0"
+CONFIG_RTC_SYSTOHC=y
+CONFIG_RTC_SYSTOHC_DEVICE="rtc0"
+CONFIG_RTC_LIB_KUNIT_TEST=m
+CONFIG_RTC_NVMEM=y
+CONFIG_RTC_INTF_SYSFS=y
+CONFIG_RTC_INTF_PROC=y
+CONFIG_RTC_INTF_DEV=y
+CONFIG_RTC_I2C_AND_SPI=y
+CONFIG_RTC_DRV_PL030=y
+CONFIG_RTC_DRV_PL031=y
+=== modules/drivers ===
+qcom_spmi_adc5_gen3 45056 0 - Live 0x0000000000000000
+qcom_vadc_common 32768 1 qcom_spmi_adc5_gen3, Live 0x0000000000000000
+spmi_pmic_arb_debug 16384 0 - Live 0x0000000000000000
+radio_i2c_rtc6226_qca 49152 0 - Live 0x0000000000000000 (O)
+qcom_spmi_temp_alarm 24576 0 - Live 0x0000000000000000
+qcom_pon 16384 0 - Live 0x0000000000000000
+reboot_mode 16384 1 qcom_pon, Live 0x0000000000000000
+pm8941_pwrkey 20480 2 msm_drm,mtdoops, Live 0x0000000000000000
+pinctrl_spmi_mpp 28672 0 - Live 0x0000000000000000
+pcie_pdc 20480 1 pci_msm_drv, Live 0x0000000000000000
+pinctrl_spmi_gpio 36864 10 - Live 0x0000000000000000
+qcom_spmi_pmic 20480 0 - Live 0x0000000000000000
+mi_power 45056 2 qcom_stats,qcom_spmi_pmic, Live 0x0000000000000000
+qcom_aoss 24576 114 msm_kgsl,icnss2,qcom_spss,btpower,sys_pm_vx,mem_offline,qcom_q6v5,qcom_stats,msm_qmp, Live 0x0000000000000000
+pmic_pon_log 24576 0 - Live 0x0000000000000000
+qcom_pdc 20480 0 [permanent], Live 0x0000000000000000
+qcom_ipc_logging 36864 52 ipanetm,rmnet_ctl,msm_drm,ipam,spcom,usb_f_gsi,nxp_nci,usb_f_qdss,audio_pkt_dlkm,dwc3_msm,icnss2,slim_qcom_ngd_ctrl,charger_ulog_glink,snd_usb_audio_qmi,qcom_spmi_adc5_gen3,altmode_glink,gsim,ucsi_qti_glink,q2spi_geni,cnss_plat_ipc_qmi_svc,glink_pkt,qti_pmic_glink,i2c_msm_geni,f_fs_ipc_log,mhi_dev_uci,mhi_dev_satellite,glink_probe,i3c_master_msm_geni,spi_msm_geni,qti_ocp_notifier,mhi,msm_geni_serial,sps_drv,qsee_ipc_irq_bridge,pci_msm_drv,smp2p,msm_gpi,bam_dma,qcom_glink_smem,qcom_glink,ufs_qcom,msm_qmp,sdhci_msm,bcl_pmic5,qcom_aoss,pmic_pon_log,qcom_pdc,qcom_tsens,qrtr,rpmh_regulator,qcom_rpmh,crm_v2,[permanent], Live 0x0000000000000000
+qcom_scm 98304 42 camera,msm_drm,ipam,msm_eva,msm_kgsl,hdcp_qseecom_dlkm,coresight_tpdm,qcom_spss,coresight_tmc_sec,msm_video,frpc_adsprpc,smcinvoke_dlkm,msm_hw_fence,mem_object,dmesg_dumper,governor_msm_adreno_tz,audpkt_ion_dlkm,tz_log_dlkm,msm_sharedmem,mitee_dlkm,si_core_module,phy_msm_m31_eusb2,gh_panic_notifier,phy_msm_snps_eusb2,qcom_q6v5_pas,eud,qcom_cpuss_sleep_stats,msm_memshare,qrtr_gunyah,arm_smmu,gunyah_loader,mi_power,qcom_iommu_util,qcom_wdt_core,mdt_loader,memory_dump_v2,pinctrl_msm,qcom_dload_mode,qcom_ice,qcom_pdc,qcom_dma_heaps,secure_buffer, Live 0x0000000000000000
+nvmem_qcom_spmi_sdam 16384 8 - Live 0x0000000000000000
+qti_regmap_debugfs 24576 11 wcd9378_dlkm,wcd938x_dlkm,wcd939x_dlkm,lpass_cdc_dlkm,fsa4480_i2c,wcd_usbss_i2c,wsa884x_dlkm,wsa883x_dlkm,qmp_dlkm,qcom_i2c_pmic,qcom_spmi_pmic, Live 0x0000000000000000
+rtc_pm8xxx 20480 1 - Live 0x0000000000000000
+spmi_pmic_arb 36864 1 msm_drm, Live 0x0000000000000000
+/sys/bus/platform/drivers/pm8916-pon/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+/sys/bus/platform/drivers/pm8916-pon/module
+/sys/bus/platform/drivers/pm8941-pwrkey/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+/sys/bus/platform/drivers/pm8941-pwrkey/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark
+/sys/bus/platform/drivers/pm8941-pwrkey/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark
+/sys/bus/platform/drivers/pm8941-pwrkey/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+/sys/bus/platform/drivers/pm8941-pwrkey/module
+/sys/bus/platform/drivers/qcom-pcie-pdc/b360000.pdc
+/sys/bus/platform/drivers/qcom-pcie-pdc/module
+/sys/bus/platform/drivers/qcom-spmi-gpio/c42d000.qcom,spmi:qcom,pm8550ve@5:pinctrl@8800
+/sys/bus/platform/drivers/qcom-spmi-gpio/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800
+/sys/bus/platform/drivers/qcom-spmi-gpio/c42d000.qcom,spmi:qcom,pm8550vs@6:pinctrl@8800
+/sys/bus/platform/drivers/qcom_aoss_qmp/c300000.power-controller
+/sys/bus/platform/drivers/qcom_aoss_qmp/module
+/sys/bus/platform/drivers/qcom_pdc/b220000.interrupt-controller
+/sys/bus/platform/drivers/qcom_pdc/module
+/sys/bus/platform/drivers/qti-pmic-pon-log/module
+/sys/bus/platform/drivers/qti-pmic-pon-log/soc:pmic-pon-log
+/sys/bus/platform/drivers/rtc-pm8xxx/c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100
+/sys/bus/platform/drivers/rtc-pm8xxx/module
+/sys/bus/platform/drivers/spmi-temp-alarm/c42d000.qcom,spmi:qcom,pm8550ve@5:pm8550ve-f-temp-alarm@a00
+/sys/bus/platform/drivers/spmi-temp-alarm/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00
+/sys/bus/platform/drivers/spmi-temp-alarm/c42d000.qcom,spmi:qcom,pm8550vs@6:pm8550vs-g-temp-alarm@a00
+=== DT matching nodes/properties ===
+/sys/firmware/devicetree/base/__symbols__/alarm_log
+/sys/firmware/devicetree/base/__symbols__/aoss_qmp
+/sys/firmware/devicetree/base/__symbols__/fmd_chg_pon
+/sys/firmware/devicetree/base/__symbols__/fmd_cont_after_pon
+/sys/firmware/devicetree/base/__symbols__/funnel_aoss
+/sys/firmware/devicetree/base/__symbols__/funnel_aoss_in_funnel_in0
+/sys/firmware/devicetree/base/__symbols__/funnel_aoss_in_funnel_lpass_lpi_0
+/sys/firmware/devicetree/base/__symbols__/funnel_aoss_in_tpda_aoss
+/sys/firmware/devicetree/base/__symbols__/funnel_aoss_in_tpdm_ddr_lpi
+/sys/firmware/devicetree/base/__symbols__/funnel_aoss_out_tmc_etf
+/sys/firmware/devicetree/base/__symbols__/funnel_in0_out_funnel_aoss
+/sys/firmware/devicetree/base/__symbols__/funnel_lpass_lpi_0_out_funnel_aoss
+/sys/firmware/devicetree/base/__symbols__/pcie_pdc
+/sys/firmware/devicetree/base/__symbols__/pdc
+/sys/firmware/devicetree/base/__symbols__/pm8550ve_d_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550ve_f_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550ve_g_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550ve_i_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550vs_c_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550vs_d_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550vs_e_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550vs_f_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550vs_g_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pm8550vs_j_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pmk8550_rtc
+/sys/firmware/devicetree/base/__symbols__/pmr735d_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/pmxr2230_temp_alarm
+/sys/firmware/devicetree/base/__symbols__/spmi0_bus
+/sys/firmware/devicetree/base/__symbols__/spmi0_debug_bus
+/sys/firmware/devicetree/base/__symbols__/spmi1_bus
+/sys/firmware/devicetree/base/__symbols__/spmi_bus
+/sys/firmware/devicetree/base/__symbols__/spmi_tgu0
+/sys/firmware/devicetree/base/__symbols__/spmi_tgu1
+/sys/firmware/devicetree/base/__symbols__/tmc_etf_in_funnel_aoss
+/sys/firmware/devicetree/base/__symbols__/tpda_aoss
+/sys/firmware/devicetree/base/__symbols__/tpda_aoss_in_tpdm_swao
+/sys/firmware/devicetree/base/__symbols__/tpda_aoss_in_tpdm_swao_prio0
+/sys/firmware/devicetree/base/__symbols__/tpda_aoss_in_tpdm_swao_prio1
+/sys/firmware/devicetree/base/__symbols__/tpda_aoss_in_tpdm_swao_prio2
+/sys/firmware/devicetree/base/__symbols__/tpda_aoss_in_tpdm_swao_prio3
+/sys/firmware/devicetree/base/__symbols__/tpda_aoss_out_funnel_aoss
+/sys/firmware/devicetree/base/__symbols__/tpdm_ddr_lpi_out_funnel_aoss
+/sys/firmware/devicetree/base/__symbols__/tpdm_swao_out_tpda_aoss
+/sys/firmware/devicetree/base/__symbols__/tpdm_swao_prio0_out_tpda_aoss
+/sys/firmware/devicetree/base/__symbols__/tpdm_swao_prio1_out_tpda_aoss
+/sys/firmware/devicetree/base/__symbols__/tpdm_swao_prio2_out_tpda_aoss
+/sys/firmware/devicetree/base/__symbols__/tpdm_swao_prio3_out_tpda_aoss
+/sys/firmware/devicetree/base/soc/interrupt-controller@b220000/qcom,pdc-ranges
+/sys/firmware/devicetree/base/soc/modem-etm0/qcom,secure-component
+/sys/firmware/devicetree/base/soc/pdc@b360000/compatible
+/sys/firmware/devicetree/base/soc/pdc@b360000/name
+/sys/firmware/devicetree/base/soc/pdc@b360000/phandle
+/sys/firmware/devicetree/base/soc/pdc@b360000/reg
+/sys/firmware/devicetree/base/soc/pmic-pon-log/compatible
+/sys/firmware/devicetree/base/soc/pmic-pon-log/depends-on-supply
+/sys/firmware/devicetree/base/soc/pmic-pon-log/name
+/sys/firmware/devicetree/base/soc/pmic-pon-log/nvmem
+/sys/firmware/devicetree/base/soc/pmic-pon-log/nvmem-names
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_cmd_sim_panel_au/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@10/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@11/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@12/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@13/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@14/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@15/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@16/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@17/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@2/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@3/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@4/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@5/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@6/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@7/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@8/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_dual_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@9/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_amoled_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_amoled_dsc_10b_vid/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@2/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@3/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@4/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_qsync_wqhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_qsync_wqhd_plus_cmd_cphy/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_qsync_wqhd_plus_vid/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_qsync_wqhd_plus_vid_cphy/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@2/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@3/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@4/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy/qcom,mdss-dsi-display-timings/timing@2/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd_ddicspr/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_cmd_spr/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_vid/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_vid_cphy/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_vid_ddicspr/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_nt37801_wqhd_plus_vid_spr/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_p82_35_02_0b_dualdsi_dsc_vid/qcom,mdss-dsi-display-timings/timing@120/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_p82_35_02_0b_dualdsi_dsc_vid/qcom,mdss-dsi-display-timings/timing@144/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_p82_35_02_0b_dualdsi_dsc_vid/qcom,mdss-dsi-display-timings/timing@90/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid/qcom,mdss-dsi-display-timings/timing@120/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid/qcom,mdss-dsi-display-timings/timing@144/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid/qcom,mdss-dsi-display-timings/timing@90/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sharp_4k_dsc_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sharp_4k_dsc_video/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sharp_qhd_plus_dsc_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sharp_qhd_plus_dsc_video/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@10/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@11/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@12/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@13/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@14/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@15/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@16/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@17/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@18/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@2/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@3/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@4/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@5/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@6/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@7/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@8/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_cmd/qcom,mdss-dsi-display-timings/timing@9/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@10/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@11/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@2/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@3/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@4/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@5/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@6/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@7/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@8/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_10b_cmd/qcom,mdss-dsi-display-timings/timing@9/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_dsc_375_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_sim_video/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_cmd/qcom,mdss-dsi-display-timings/timing@2/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_vid/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_60hz_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_60hz_vid/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_90hz_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_90hz_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_90hz_vid/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@1/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@2/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_cmd/qcom,mdss-dsi-display-timings/timing@3/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_fhd_plus_vid/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_qsync_fhd_plus_144hz_cmd/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_vtdr6130_qsync_fhd_plus_144hz_video/qcom,mdss-dsi-display-timings/timing@0/qcom,mdss-dsc-bit-per-component
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/name
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/phandle
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/qcom,pm7550ba-debug@7/compatible
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/qcom,pm7550ba-debug@7/name
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/qcom,pm7550ba-debug@7/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/qcom,pm7550ba-debug@7/reg
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/reg
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/name
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/phandle
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/qcom,bus-type
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/qcom,smb1510@d/compatible
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/qcom,smb1510@d/name
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/qcom,smb1510@d/phandle
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/qcom,smb1510@d/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/qcom,smb1510@d/reg
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/qcom,smb1510@d/status
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@200/reg
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@88c000/bq25960-charger@65/ti,bq25960,bat-ocp-alarm-disable
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@88c000/bq25960-charger@65/ti,bq25960,bat-ovp-alarm-threshold
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@88c000/bq25960-charger@65/ti,bq25960,bus-ocp-alarm-threshold
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@88c000/bq25960-charger@65/ti,bq25960,bus-ovp-alarm-threshold
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@88c000/sc8541_master@6a/bat-ovp-alarm-threshold
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/clock-names
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/clocks
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/depends-on-supply
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@c/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@c/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@c/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@c/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@c/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@c/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@d/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@d/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@d/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@d/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@d/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@d/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550ve@5/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550ve@5/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550ve@5/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550ve@5/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550ve@5/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550ve@5/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@3/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@3/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@3/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@3/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@3/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@3/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@6/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@6/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@6/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@6/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@6/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@6/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmd802x@4/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmd802x@4/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmd802x@4/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmd802x@4/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmd802x@4/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmd802x@4/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@8/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@8/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@8/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@8/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@8/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@8/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@8/status
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@9/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@9/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@9/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@9/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@9/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@9/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@9/status
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmk8550@0/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmk8550@0/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmk8550@0/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmk8550@0/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmk8550@0/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmk8550@0/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmr735d@a/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmr735d@a/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmr735d@a/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmr735d@a/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmr735d@a/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmr735d@a/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmxr2230@1/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmxr2230@1/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmxr2230@1/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmxr2230@1/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmxr2230@1/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmxr2230@1/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/qcom,fuse-enable-bit
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/qcom,pm7550ba-debug@7/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/qcom,pm7550ba-debug@7/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/qcom,pm7550ba-debug@7/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/qcom,pm7550ba-debug@7/name
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/qcom,pm7550ba-debug@7/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/qcom,pm7550ba-debug@7/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/cell-index
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/interrupt-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/interrupts-extended
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,bus-id
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,channel
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,ee
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl-soc/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl-soc/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl-soc/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl-soc/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/interrupt-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/nvmem-cell-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/nvmem-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/qcom,pmic7-threshold
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/bcl@4700/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/qcom,host-param-override-seq
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/qcom,param-override-seq
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/qcom,param-override-seq-host-ms
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/vdd18-supply
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/eusb2-repeater@fd00/vdd3-supply
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/backlight_therm/backlight_therm_default/bias-high-impedance
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/backlight_therm/backlight_therm_default/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/backlight_therm/backlight_therm_default/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/backlight_therm/backlight_therm_default/pins
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/backlight_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/charger_therm/charger_therm_default/bias-high-impedance
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/charger_therm/charger_therm_default/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/charger_therm/charger_therm_default/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/charger_therm/charger_therm_default/pins
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/charger_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/display_therm/display_therm_default/bias-high-impedance
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/display_therm/display_therm_default/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/display_therm/display_therm_default/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/display_therm/display_therm_default/pins
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/display_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/wifi_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/wifi_therm/wifi_therm_default/bias-high-impedance
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/wifi_therm/wifi_therm_default/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/wifi_therm/wifi_therm_default/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/pinctrl@8800/wifi_therm/wifi_therm_default/pins
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/interrupt-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/nvmem
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/nvmem-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled-ecm@f900/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ab@f900/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ab@f900/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ab@f900/qcom,swire-control
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ab@f900/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ab@f900/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ab@f900/regulator-max-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ab@f900/regulator-min-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ab@f900/regulator-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/qcom,swire-control
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/regulator-allow-set-load
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/regulator-max-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/regulator-min-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/ibb@f800/regulator-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/oledb@fa00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/oledb@fa00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/oledb@fa00/qcom,swire-control
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/oledb@fa00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/oledb@fa00/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/oledb@fa00/regulator-max-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/oledb@fa00/regulator-min-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/oledb@fa00/regulator-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,amoled/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,temp-alarm@a00/io-channel-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,temp-alarm@a00/io-channels
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,vibrator@df00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,vibrator@df00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,vibrator@df00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,vibrator@df00/qcom,disable-overdrive
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,vibrator@df00/qcom,vib-ldo-volt-uv
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,vibrator@df00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/qcom,vibrator@df00/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7000/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7000/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7000/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7000/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7100/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7200/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7200/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7200/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7200/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7300/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7300/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7300/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7/sdam@7300/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pm8010m-temp-alarm@2400/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pm8010m-temp-alarm@2400/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pm8010m-temp-alarm@2400/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pm8010m-temp-alarm@2400/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pm8010m-temp-alarm@2400/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pm8010m-temp-alarm@2400/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@c/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pm8010n-temp-alarm@2400/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pm8010n-temp-alarm@2400/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pm8010n-temp-alarm@2400/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pm8010n-temp-alarm@2400/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pm8010n-temp-alarm@2400/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pm8010n-temp-alarm@2400/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pm8550ve-d-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pm8550ve-d-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pm8550ve-d-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pm8550ve-d-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pm8550ve-d-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pm8550ve-d-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@3/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pm8550ve-f-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pm8550ve-f-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pm8550ve-f-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pm8550ve-f-temp-alarm@a00/io-channel-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pm8550ve-f-temp-alarm@a00/io-channels
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pm8550ve-f-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pm8550ve-f-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pm8550ve-f-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pm8550ve-g-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pm8550ve-g-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pm8550ve-g-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pm8550ve-g-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pm8550ve-g-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pm8550ve-g-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@6/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pm8550ve-i-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pm8550ve-i-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pm8550ve-i-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pm8550ve-i-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pm8550ve-i-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pm8550ve-i-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@8/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pm8550vs-c-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pm8550vs-c-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pm8550vs-c-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pm8550vs-c-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pm8550vs-c-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pm8550vs-c-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@2/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00/io-channel-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00/io-channels
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pm8550vs-e-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pm8550vs-e-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pm8550vs-e-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pm8550vs-e-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pm8550vs-e-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pm8550vs-e-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@4/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pm8550vs-f-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pm8550vs-f-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pm8550vs-f-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pm8550vs-f-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pm8550vs-f-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pm8550vs-f-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@5/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en/bias-disable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en/function
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en/input-disable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en/output-enable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en/pins
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_en/power-source
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_fmd_clk_en/bias-disable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_fmd_clk_en/function
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_fmd_clk_en/input-enable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_fmd_clk_en/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_fmd_clk_en/output-disable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_fmd_clk_en/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_fmd_clk_en/pins
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/bt_fmd_clk_en/power-source
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00/io-channel-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00/io-channels
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pm8550vs-g-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pm8550vs-j-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pm8550vs-j-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pm8550vs-j-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pm8550vs-j-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pm8550vs-j-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pm8550vs-j-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@9/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/amoled-ecm@f900/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/amoled-ecm@f900/interrupt-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/amoled-ecm@f900/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/amoled-ecm@f900/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/amoled-ecm@f900/nvmem
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/amoled-ecm@f900/nvmem-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/amoled-ecm@f900/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pinctrl@8800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pinctrl@8800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pinctrl@8800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pinctrl@8800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pinctrl@8800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pinctrl@8800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pinctrl@8800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pinctrl@8800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmd802x-temp-alarm@a00/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmd802x-temp-alarm@a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmd802x-temp-alarm@a00/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmd802x-temp-alarm@a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmd802x-temp-alarm@a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmd802x-temp-alarm@a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/elvdd@f900/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/elvdd@f900/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/elvdd@f900/qcom,swire-control
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/elvdd@f900/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/elvdd@f900/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/elvdd@f900/regulator-max-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/elvdd@f900/regulator-min-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/elvdd@f900/regulator-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/qcom,swire-control
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/regulator-allow-set-load
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/regulator-max-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/regulator-min-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/ibb@f800/regulator-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/nvmem-cell-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/nvmem-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/oledb@fa00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/oledb@fa00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/oledb@fa00/qcom,swire-control
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/oledb@fa00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/oledb@fa00/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/oledb@fa00/regulator-max-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/oledb@fa00/regulator-min-microvolt
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/oledb@fa00/regulator-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/qcom-amoled/status
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/#gpio-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/#interrupt-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default/bias-disable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default/function
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default/input-disable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default/output-enable
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default/pins
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default/power-source
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/gpio-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/interrupt-controller
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/pinctrl-0
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/pinctrl-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmic-ecid@100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmic-ecid@100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmic-ecid@100/qcom,pmic-name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmic-ecid@100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmk8550-pwm/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmk8550-pwm/#pwm-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmk8550-pwm/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmk8550-pwm/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pmk8550-pwm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-bark/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-bark/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-bark/linux,code
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-bark/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-resin-bark/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-resin-bark/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-resin-bark/linux,code
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-resin-bark/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey/linux,code
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/resin/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/resin/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/resin/linux,code
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/resin/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100/reg-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/ocp-log@76/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/ocp-log@76/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/ocp-log@76/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/sm1510_present@5d/bits
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/sm1510_present@5d/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/sm1510_present@5d/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7000/sm1510_present@5d/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/alarm-log@76/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/alarm-log@76/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/alarm-log@76/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-chg-pon@9f/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-chg-pon@9f/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-chg-pon@9f/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-cnt2-stop@a2/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-cnt2-stop@a2/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-cnt2-stop@a2/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-cont-after-pon@9c/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-cont-after-pon@9c/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-cont-after-pon@9c/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-set@9a/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-set@9a/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-set@9a/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/restart@48/bits
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/restart@48/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/restart@48/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/restart@48/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/wr_thermal-flag@58/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/wr_thermal-flag@58/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/wr_thermal-flag@58/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/xo_calib-data@59/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/xo_calib-data@59/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/xo_calib-data@59/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7400/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7400/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7400/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7400/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7500/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7500/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7500/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7500/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7c00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7c00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7c00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7c00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7d00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7d00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7d00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7d00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@8400/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@8400/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@8400/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@8400/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@8500/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@8500/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@8500/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@8500/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9800/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9800/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9800/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9800/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/sqm-timer@b8/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/sqm-timer@b8/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9a00/sqm-timer@b8/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9d00/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9d00/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9d00/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@9d00/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@b600/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@b600/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@b600/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@b600/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@b600/usb-mode@50/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@b600/usb-mode@50/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@b600/usb-mode@50/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/#address-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/#io-channel-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/#size-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/#thermal-sensor-cells
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/compatible
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/interrupt-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/interrupts
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/io-channel-ranges
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/phandle
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pinctrl-0
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pinctrl-names
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_backlight_therm/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_backlight_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_backlight_therm/qcom,adc-tm-type
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_backlight_therm/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_backlight_therm/qcom,ratiometric
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_backlight_therm/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_batt_therm/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_batt_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_batt_therm/qcom,adc-tm-type
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_batt_therm/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_batt_therm/qcom,ratiometric
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_batt_therm/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_charger_therm/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_charger_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_charger_therm/qcom,adc-tm-type
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_charger_therm/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_charger_therm/qcom,ratiometric
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_charger_therm/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_chg_temp/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_chg_temp/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_chg_temp/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_conn_therm/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_conn_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_conn_therm/qcom,adc-tm-type
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_conn_therm/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_conn_therm/qcom,ratiometric
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_conn_therm/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_die_temp/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_die_temp/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_die_temp/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_die_temp/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_display_therm/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_display_therm/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_display_therm/qcom,adc-tm-type
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_display_therm/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_display_therm/qcom,ratiometric
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_display_therm/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_ichg_fb/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_ichg_fb/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_ichg_fb/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_iin_fb/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_iin_fb/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_iin_fb/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_offset_ref/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_offset_ref/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_offset_ref/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_offset_ref/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vph_pwr/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vph_pwr/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vph_pwr/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vph_pwr/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vref_1p25/label
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vref_1p25/name
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vref_1p25/qcom,pre-scaling
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vref_1p25/reg
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_wifi_therm/label
+/sys/firmware/devicetree/base/soc/power-controller@c300000/compatible
+/sys/firmware/devicetree/base/soc/interrupt-controller@b220000/compatible
+=== deferred probes ===
+cat: /sys/kernel/debug/devices_deferred: No such file or directory
+=== alarmtimer ===
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ #0: <00000000c3870c0d>, alarmtimer_fired, S:01
+ # expires at 127236337288-127236337288 nsecs [in 42866999405 to 42866999405 nsecs]
+ clock 3:
+  .base:       00000000847b7da0
+  .index:      3
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797625469146457190 nsecs
+active timers:
+--
+active timers:
+ #0: <0000000002cb6e4f>, timerfd_tmrproc, S:01
+ # expires at 90853000000-90853000000 nsecs [in 6483662117 to 6483662117 nsecs]
+ #1: <0000000041a9669f>, alarmtimer_fired, S:01
+ # expires at 103038000000-103038000000 nsecs [in 18668662117 to 18668662117 nsecs]
+ clock 3:
+  .base:       00000000758eb219
+  .index:      3
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797625469146457190 nsecs
+active timers:
+--
+  .get_time:   ktime_get_boottime
+  .offset:     0 nsecs
+active timers:
+ #0: <00000000c51848ae>, alarmtimer_fired, S:01
+ # expires at 3610396257182-3610396257182 nsecs [in 3526026919299 to 3526026919299 nsecs]
+ clock 3:
+  .base:       00000000ee291301
+  .index:      3
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797625469146457190 nsecs
+active timers:
+--
+active timers:
+ #0: <00000000e1668526>, timerfd_tmrproc, S:01
+ # expires at 509931968536-509931968536 nsecs [in 425562630653 to 425562630653 nsecs]
+ #1: <000000007f60356e>, alarmtimer_fired, S:01
+ # expires at 901017967390-901017967390 nsecs [in 816648629507 to 816648629507 nsecs]
+ clock 3:
+  .base:       000000006ff53743
+  .index:      3
+  .resolution: 1 nsecs
+  .get_time:   ktime_get_clocktai
+  .offset:     1797625469146457190 nsecs
+active timers:
+ls: /sys/kernel/debug/alarm*: No such file or directory
+=== Android SystemSuspend ===
+ 1110 android.system.suspend-service android.system.suspend-service
+11348 grep                        grep -i suspend
+87	android.system.suspend.ISystemSuspend/default: [android.system.suspend.ISystemSuspend]
+326	suspend_control: [android.system.suspend.ISuspendControlService]
+327	suspend_control_internal: [android.system.suspend.internal.ISuspendControlServiceInternal]
+  mWakefulness=Asleep
+  mWakefulnessChanging=false
+  mUseAutoSuspend=true
+  mHalAutoSuspendModeEnabled=true
+  mWakeLockSummary=0x0
+  mHoldingWakeLockSuspendBlocker=false
+  mDecoupleHalAutoSuspendModeFromDisplayConfig=true
+  mGlobalForceDisableWakelocks=false
+  mGroupsToForceDisableWakelocks={}
+  mDrawWakeLockOverrideFromSidekick=false
+Suspend Blockers: size=5
+  PowerManagerService.WakeLocks: ref count=0 []
+mWakeLockSummary=0x0
+mWakefulness=0
+Partial Wakelock Log:
+Full Wakelock Log:
+Wakefulness Session Observer:
+  Wakefulness Session Power Group powerGroupId: 0
+    current wakefulness: 3
+ disable_frozen_process_wakelocks:                     true (def:true)
+ partial_sleep_wakelocks:                              true (def:true)
+=== AlarmManager ===
+    delay_nonwakeup_alarms_while_screen_off=true 
+  Max wakeup delay: +2m0s0ms
+  Next non-wakeup delivery time: +2m53s801ms
+  Next non-wakeup alarm: +5s716ms = 90853 = 2026-12-18 15:25:59.999
+  Next wakeup alarm: +17s901ms = 103038 = 2026-12-18 15:26:12.184
+  Next kernel non-wakeup alarm: +5s715ms
+  Next kernel wakeup alarm: +17s900ms
+  Last wakeup: -6s199ms = 78938
+  Next alarm clock information: 
+  53 pending alarms: 
+      policyWhenElapsed: requester=+5s716ms app_standby=-54s280ms device_idle=-- battery_saver=-- ssru=-54s280ms power_pending=--
+    ELAPSED_WAKEUP #2: Alarm{308e168 type 2 origWhen 103038 whenElapsed 103038 android}
+      type=ELAPSED_WAKEUP origWhen=+17s901ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+17s901ms app_standby=-12s96ms device_idle=-- battery_saver=-- ssru=-12s96ms power_pending=--
+      operation=PendingIntent{c09cfc5: PendingIntentRecord{4d9ad1a android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+4m0s239ms app_standby=-59s760ms device_idle=-- battery_saver=-- ssru=-59s760ms power_pending=--
+      operation=PendingIntent{2102ffb: PendingIntentRecord{6a51818 com.miui.powerkeeper startService}}
+      policyWhenElapsed: requester=+19m9s920ms app_standby=-50s80ms device_idle=-- battery_saver=-- ssru=-50s80ms power_pending=--
+      operation=PendingIntent{c32c271: PendingIntentRecord{d416856 com.miui.powerkeeper broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+28m34s863ms app_standby=-1m11s909ms device_idle=-- battery_saver=-- ssru=-1m11s909ms power_pending=--
+      operation=PendingIntent{b27d0d7: PendingIntentRecord{edf9dc4 android broadcastIntent}}
+      policyWhenElapsed: requester=+28m43s644ms app_standby=-1m16s356ms device_idle=-- battery_saver=-- ssru=-1m16s356ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+28m44s518ms app_standby=-1m15s482ms device_idle=-- battery_saver=-- ssru=-1m15s482ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+28m44s532ms app_standby=-1m5s702ms device_idle=-- battery_saver=-- ssru=-1m5s702ms power_pending=--
+      operation=PendingIntent{da882aa: PendingIntentRecord{20b9e9b android broadcastIntent}}
+    ELAPSED_WAKEUP #9: Alarm{89ad997 type 2 origWhen 1817878 whenElapsed 1817878 com.google.android.networkstack}
+      type=ELAPSED_WAKEUP origWhen=+28m52s741ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+28m52s741ms app_standby=-1m7s255ms device_idle=-- battery_saver=-- ssru=-1m7s255ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #10: Alarm{99a3598 type 2 origWhen 1895052 whenElapsed 1895052 android}
+      type=ELAPSED_WAKEUP origWhen=+30m9s915ms window=+5m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+30m9s915ms app_standby=-50s85ms device_idle=-- battery_saver=-- ssru=-50s85ms power_pending=--
+    ELAPSED_WAKEUP #11: Alarm{b9fac57 type 2 origWhen 1895055 whenElapsed 1895055 android}
+      type=ELAPSED_WAKEUP origWhen=+30m9s918ms window=+5m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+30m9s918ms app_standby=-50s82ms device_idle=-- battery_saver=-- ssru=-50s82ms power_pending=--
+    ELAPSED_WAKEUP #12: Alarm{ff0a03e type 2 origWhen 2130858 whenElapsed 2130858 com.miui.securitycenter}
+      type=ELAPSED_WAKEUP origWhen=+34m5s721ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+34m5s721ms app_standby=-1m8s979ms device_idle=-- battery_saver=-- ssru=-1m8s979ms power_pending=--
+      operation=PendingIntent{8ad2c2e: PendingIntentRecord{ec603cf com.miui.securitycenter startService}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #13: Alarm{d430f0c type 2 origWhen 2409949 whenElapsed 2409949 android}
+      type=ELAPSED_WAKEUP origWhen=+38m44s812ms window=+29m59s352ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+38m44s812ms app_standby=-1m14s325ms device_idle=-- battery_saver=-- ssru=-1m14s325ms power_pending=--
+    ELAPSED_WAKEUP #14: Alarm{a04d784 type 2 origWhen 3167875 whenElapsed 3167875 com.google.android.networkstack}
+      type=ELAPSED_WAKEUP origWhen=+51m22s738ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+51m22s738ms app_standby=-1m7s254ms device_idle=-- battery_saver=-- ssru=-1m7s254ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #15: Alarm{6297833 type 2 origWhen 3617875 whenElapsed 3617875 com.google.android.networkstack}
+      type=ELAPSED_WAKEUP origWhen=+58m52s738ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+58m52s738ms app_standby=-1m7s254ms device_idle=-- battery_saver=-- ssru=-1m7s254ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+1h58m45s137ms app_standby=-1m14s862ms device_idle=-- battery_saver=-- ssru=-1m14s862ms power_pending=--
+      operation=PendingIntent{6490deb: PendingIntentRecord{e1ab748 com.android.bluetooth broadcastIntent}}
+    RTC_WAKEUP #17: Alarm{38f8fa5 type 0 origWhen 1797634854173 whenElapsed 9385027 com.miui.powerkeeper}
+      type=RTC_WAKEUP origWhen=2026-12-18 18:00:54.173 window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x8
+      policyWhenElapsed: requester=+2h34m59s890ms app_standby=-1m0s110ms device_idle=-- battery_saver=-- ssru=-1m0s110ms power_pending=--
+      operation=PendingIntent{ee829e1: PendingIntentRecord{aa29306 com.miui.powerkeeper startService}}
+      policyWhenElapsed: requester=+2h58m44s35ms app_standby=-12s95ms device_idle=-- battery_saver=-- ssru=-12s95ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+3h34m5s717ms app_standby=-1m14s370ms device_idle=-- battery_saver=-- ssru=-1m14s370ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+3h58m44s849ms app_standby=-1m15s151ms device_idle=-- battery_saver=-- ssru=-1m15s151ms power_pending=--
+      policyWhenElapsed: requester=+3h58m48s614ms app_standby=-1m11s229ms device_idle=-- battery_saver=-- ssru=-1m11s229ms power_pending=--
+    ELAPSED_WAKEUP #22: Alarm{9ef6b92 type 2 origWhen 21600000 whenElapsed 21600000 com.android.providers.calendar}
+      type=ELAPSED_WAKEUP origWhen=+5h58m34s863ms window=+4h30m0s0ms repeatInterval=21600000 count=0 flags=0x0
+      policyWhenElapsed: requester=+5h58m34s863ms app_standby=-1m9s529ms device_idle=-- battery_saver=-17s482ms ssru=-1m9s529ms power_pending=--
+      operation=PendingIntent{844d992: PendingIntentRecord{8874f63 com.android.providers.calendar broadcastIntent}}
+    ELAPSED_WAKEUP #23: Alarm{ebb0cc6 type 2 origWhen 21610367 whenElapsed 21610367 com.android.bluetooth}
+      type=ELAPSED_WAKEUP origWhen=+5h58m45s230ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+5h58m45s230ms app_standby=-1m14s769ms device_idle=-- battery_saver=-- ssru=-1m14s769ms power_pending=--
+    RTC_WAKEUP #24: Alarm{f92409e type 0 origWhen 1797651000000 whenElapsed 25530853 android}
+      type=RTC_WAKEUP origWhen=2026-12-18 22:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+7h4m5s716ms app_standby=-50s474ms device_idle=-- battery_saver=-- ssru=-50s474ms power_pending=--
+      operation=PendingIntent{bc33419: PendingIntentRecord{52fcde android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+7h34m5s717ms app_standby=-1m0s88ms device_idle=-- battery_saver=-- ssru=-1m0s88ms power_pending=--
+      operation=PendingIntent{e157ebf: PendingIntentRecord{27f598c com.miui.powerkeeper broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+7h34m5s813ms app_standby=-1m0s186ms device_idle=-- battery_saver=-- ssru=-1m0s186ms power_pending=--
+      operation=PendingIntent{bc9f8d5: PendingIntentRecord{88e08ea com.miui.powerkeeper broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+7h34m51s978ms app_standby=-1m8s22ms device_idle=-- battery_saver=-- ssru=-1m8s22ms power_pending=--
+      policyWhenElapsed: requester=+7h35m14s287ms app_standby=-1m9s162ms device_idle=-- battery_saver=-- ssru=-1m9s162ms power_pending=--
+      operation=PendingIntent{f8e8278: PendingIntentRecord{c3e4d51 com.miui.securitycenter broadcastIntent}}
+      policyWhenElapsed: requester=+8h34m5s717ms app_standby=-1m15s715ms device_idle=-- battery_saver=-- ssru=-1m15s715ms power_pending=--
+      operation=PendingIntent{fbbc9b6: PendingIntentRecord{32e86b7 android broadcastIntent}}
+    RTC_WAKEUP #30: Alarm{3e70f96 type 0 origWhen 1797667200000 whenElapsed 41730854 android}
+      type=RTC_WAKEUP origWhen=2026-12-19 03:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+11h34m5s717ms app_standby=-1m15s887ms device_idle=-- battery_saver=-- ssru=-1m15s887ms power_pending=--
+      operation=PendingIntent{654e24: PendingIntentRecord{cc96d8d android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #31: Alarm{2fdcde0 type 0 origWhen 1797667200412 whenElapsed 41731265 android}
+      type=RTC_WAKEUP origWhen=2026-12-19 03:00:00.412 window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x8
+      policyWhenElapsed: requester=+11h34m6s128ms app_standby=-1m11s871ms device_idle=-- battery_saver=-- ssru=-1m11s871ms power_pending=--
+      operation=PendingIntent{932cb42: PendingIntentRecord{b9ad753 android broadcastIntent}}
+    ELAPSED_WAKEUP #32: Alarm{b345889 type 2 origWhen 43209402 whenElapsed 43209402 android}
+      type=ELAPSED_WAKEUP origWhen=+11h58m44s265ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+11h58m44s265ms app_standby=-1m15s734ms device_idle=-- battery_saver=-- ssru=-1m15s734ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+11h58m44s403ms app_standby=-1m15s597ms device_idle=-- battery_saver=-- ssru=-1m15s597ms power_pending=--
+      operation=PendingIntent{46c5589: PendingIntentRecord{526598e android broadcastIntent}}
+    RTC_WAKEUP #34: Alarm{9f58259 type 0 origWhen 1797668679409 whenElapsed 43210263 com.android.bluetooth}
+      type=RTC_WAKEUP origWhen=2026-12-19 03:24:39.409 window=+9h0m0s0ms repeatInterval=43200000 count=0 flags=0x8
+      policyWhenElapsed: requester=+11h58m45s126ms app_standby=-1m14s874ms device_idle=-- battery_saver=-- ssru=-1m14s874ms power_pending=--
+      operation=PendingIntent{27195af: PendingIntentRecord{a523dbc com.android.bluetooth broadcastIntent}}
+    RTC_WAKEUP #35: Alarm{2158153 type 0 origWhen 1797681600000 whenElapsed 56130854 com.miui.securitycenter}
+      type=RTC_WAKEUP origWhen=2026-12-19 07:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+15h34m5s717ms app_standby=-1m9s514ms device_idle=-- battery_saver=-- ssru=-1m9s514ms power_pending=--
+      operation=PendingIntent{f3bc145: PendingIntentRecord{1b2809a com.miui.securitycenter startService}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+17h58m52s946ms app_standby=-1m7s52ms device_idle=-- battery_saver=-- ssru=-1m7s52ms power_pending=--
+    ELAPSED_WAKEUP #37: Alarm{840a83d type 2 origWhen 86409052 whenElapsed 86409052 android}
+      type=ELAPSED_WAKEUP origWhen=+23h58m43s915ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+      policyWhenElapsed: requester=+23h58m43s915ms app_standby=-1m16s84ms device_idle=-- battery_saver=-- ssru=-1m16s84ms power_pending=--
+    ELAPSED_WAKEUP #38: Alarm{6254bca type 2 origWhen 86409274 whenElapsed 86409274 android}
+      type=ELAPSED_WAKEUP origWhen=+23h58m44s137ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+23h58m44s137ms app_standby=-1m15s863ms device_idle=-- battery_saver=-- ssru=-1m15s863ms power_pending=--
+      operation=PendingIntent{bdc2cc1: PendingIntentRecord{a80c66 android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+23h58m44s146ms app_standby=-1m15s854ms device_idle=-- battery_saver=-- ssru=-1m15s854ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #40: Alarm{35624eb type 0 origWhen 1797711878503 whenElapsed 86409357 android}
+      type=RTC_WAKEUP origWhen=2026-12-19 15:24:38.503 window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x8
+      policyWhenElapsed: requester=+23h58m44s220ms app_standby=-1m5s702ms device_idle=-- battery_saver=-- ssru=-1m5s702ms power_pending=--
+      operation=PendingIntent{337ccb6: PendingIntentRecord{9e5cdb7 android broadcastIntent}}
+      policyWhenElapsed: requester=+23h58m44s344ms app_standby=-1m15s656ms device_idle=-- battery_saver=-- ssru=-1m15s656ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+23h58m44s348ms app_standby=-1m15s652ms device_idle=-- battery_saver=-- ssru=-1m15s652ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #43: Alarm{ff8b0e6 type 2 origWhen 86412900 whenElapsed 86412900 android}
+      type=ELAPSED_WAKEUP origWhen=+23h58m47s763ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+23h58m47s763ms app_standby=-1m12s237ms device_idle=-- battery_saver=-- ssru=-1m12s237ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #44: Alarm{d452ad5 type 2 origWhen 86412925 whenElapsed 86412925 android}
+      type=ELAPSED_WAKEUP origWhen=+23h58m47s788ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+23h58m47s788ms app_standby=-1m12s212ms device_idle=-- battery_saver=-- ssru=-1m12s212ms power_pending=--
+      operation=PendingIntent{f3a9f51: PendingIntentRecord{226b3b6 android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+23h58m47s808ms app_standby=-1m12s192ms device_idle=-- battery_saver=-- ssru=-1m12s192ms power_pending=--
+      operation=PendingIntent{7583b43: PendingIntentRecord{b71d5c0 android broadcastIntent}}
+      policyWhenElapsed: requester=+23h58m47s856ms app_standby=-1m5s703ms device_idle=-- battery_saver=-- ssru=-1m5s703ms power_pending=--
+      operation=PendingIntent{e7b8977: PendingIntentRecord{785f9e4 android broadcastIntent}}
+      policyWhenElapsed: requester=+23h58m47s883ms app_standby=-1m12s109ms device_idle=-- battery_saver=-- ssru=-1m12s109ms power_pending=--
+      policyWhenElapsed: requester=+23h58m50s339ms app_standby=-1m5s703ms device_idle=-- battery_saver=-- ssru=-1m5s703ms power_pending=--
+      operation=PendingIntent{e108924: PendingIntentRecord{cab8c8d com.miui.securitycenter broadcastIntent}}
+    RTC_WAKEUP #49: Alarm{e5faacf type 0 origWhen 1797685200290 whenElapsed 86417144 com.android.settings}
+      type=RTC_WAKEUP origWhen=2026-12-19 08:00:00.290 window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x8
+      policyWhenElapsed: requester=+23h58m52s7ms app_standby=-1m5s704ms device_idle=-- battery_saver=-- ssru=-1m5s704ms power_pending=--
+      operation=PendingIntent{a368319: PendingIntentRecord{37d9fde com.android.settings startService}}
+    ELAPSED_WAKEUP #50: Alarm{8d89801 type 2 origWhen 259210470 whenElapsed 259210470 android}
+      type=ELAPSED_WAKEUP origWhen=+2d23h58m45s333ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+2d23h58m45s333ms app_standby=-1m14s667ms device_idle=-- battery_saver=-- ssru=-1m14s667ms power_pending=--
+      operation=PendingIntent{3a2423e: PendingIntentRecord{639489f android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #51: Alarm{53252d0 type 2 origWhen 259212755 whenElapsed 259212755 com.android.systemui}
+      type=ELAPSED_WAKEUP origWhen=+2d23h58m47s618ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+2d23h58m47s618ms app_standby=-1m12s362ms device_idle=-- battery_saver=-58s678ms ssru=-1m12s362ms power_pending=--
+      operation=PendingIntent{47e8dec: PendingIntentRecord{9a885b5 com.android.systemui broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+      policyWhenElapsed: requester=+23h58m50s998ms app_standby=-1m9s2ms device_idle=-- battery_saver=-17s446ms ssru=-1m9s2ms power_pending=+3d23h58m50s998ms
+      operation=PendingIntent{47c444a: PendingIntentRecord{f3cfbb com.google.android.configupdater broadcastIntent}}
+      policyWhenElapsed: requester=+5d1h41m59s742ms app_standby=-1m11s319ms device_idle=-- battery_saver=-- ssru=-1m11s319ms power_pending=--
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    GET_NEXT_WAKEUP_DELIVERY_TIME: count=131, total=0.2ms, avg=0.002ms, max calls/s=25 max dur/s=0.1ms max time=0.1ms
+  Pending user blocked background alarms: 
+  Pending alarms per uid: [1000:45, 1002:3, 1073:3, u0a104:1, u0a148:1, u0a241:1]
+  Past-due non-wakeup alarms: 1
+      policyWhenElapsed: requester=-6s200ms app_standby=-9s942ms device_idle=-- battery_saver=-- ssru=-9s942ms power_pending=--
+  PendingIntent send count: 10
+  PendingIntent finish count: 10
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-50s695ms app_standby=-1m5s690ms device_idle=-- battery_saver=-- ssru=-1m5s690ms power_pending=--
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-52s805ms app_standby=-1m7s804ms device_idle=-- battery_saver=-- ssru=-1m7s804ms power_pending=--
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          policyWhenElapsed: requester=-52s890ms app_standby=-1m7s886ms device_idle=-- battery_saver=-- ssru=-1m7s886ms power_pending=--
+          type=ELAPSED_WAKEUP tag=*walarm*:WifiAwareStateManager HAL Command Timeout 
+          policyWhenElapsed: requester=-1m2s859ms app_standby=-1m7s859ms device_idle=-- battery_saver=-- ssru=-1m7s859ms power_pending=--
+          type=ELAPSED_WAKEUP tag=*walarm*:WriteBufferAlarm 
+          policyWhenElapsed: requester=-1m5s689ms app_standby=-1m15s689ms device_idle=-- battery_saver=-- ssru=-1m15s689ms power_pending=--
+          type=ELAPSED_WAKEUP tag=*walarm*:IpClient.wlan0.EVENT_PROVISIONING_TIMEOUT 
+          policyWhenElapsed: requester=-49s368ms app_standby=-1m7s367ms device_idle=-- battery_saver=-- ssru=-1m7s367ms power_pending=--
+          type=ELAPSED_WAKEUP tag=*walarm*:IpClient.wlan0.EVENT_DHCPACTION_TIMEOUT 
+          policyWhenElapsed: requester=-49s308ms app_standby=-1m7s307ms device_idle=-- battery_saver=-- ssru=-1m7s307ms power_pending=--
+    +93ms running, 1 wakeups, 1 alarms: u0a245:com.qti.ltebc
+    +27ms running, 2 wakeups, 2 alarms: 1000:android
+    +22ms running, 0 wakeups, 1 alarms: 1000:android
+    +22ms running, 0 wakeups, 1 alarms: 1000:android
+    +19ms running, 1 wakeups, 1 alarms: 1000:android
+    +16ms running, 0 wakeups, 1 alarms: 1000:android
+    +16ms running, 1 wakeups, 1 alarms: 1000:android
+    +16ms running, 0 wakeups, 1 alarms: 1000:com.miui.securitycenter
+    +15ms running, 1 wakeups, 1 alarms: u0a104:com.android.providers.calendar
+    +15ms running, 0 wakeups, 1 alarms: 1000:android
+  1000:com.miui.securitycenter +16ms running, 0 wakeups:
+  1000:android +78ms running, 6 wakeups:
+  1000:com.android.settings +13ms running, 1 wakeups:
+  1073:com.google.android.networkstack +7ms running, 2 wakeups:
+  u0a104:com.android.providers.calendar +15ms running, 1 wakeups:
+  u0a245:com.qti.ltebc +93ms running, 1 wakeups:
+=== AOSS/PDC sysfs/debugfs ===
+=== dmesg relevant ===
+[    0.257025] init: Loading module /lib/modules/nvmem_qcom-spmi-sdam.ko with args ''
+[    0.257886] init: Loaded kernel module /lib/modules/nvmem_qcom-spmi-sdam.ko
+[    0.431545] init: Loading module /lib/modules/qcom-pdc.ko with args ''
+[    0.434510] init: Loading module /lib/modules/pmic-pon-log.ko with args ''
+[    0.435616] init: Loaded kernel module /lib/modules/pmic-pon-log.ko
+[    0.436104] init: Loaded kernel module /lib/modules/qcom-pdc.ko
+[    0.436231] init: Loading module /lib/modules/qcom_aoss.ko with args ''
+[    0.438349] spmi spmi-0: PMIC arbiter version v7 (0x70020000)
+[    0.444333] init: Loaded kernel module /lib/modules/qcom_aoss.ko
+[    0.552880] init: Loading module /lib/modules/qcom-spmi-pmic.ko with args ''
+[    0.557748] PMIC PON log: Reset Trigger: PS_HOLD
+[    0.557761] PMIC PON log: Reset Type: HARD_RESET
+[    0.557797] PMIC PON log: PON Trigger: HARD_RESET
+[    0.557809] PMIC PON log: PON Trigger: USB_CHARGER
+[    0.557816] /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800: Fixed dependency cycle(s) with /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default
+[    0.557890] PMIC PON log: Reset Trigger: PS_HOLD
+[    0.557902] PMIC PON log: Reset Type: HARD_RESET
+[    0.557936] PMIC PON log: PON Trigger: USB_CHARGER
+[    0.557948] PMIC PON log: PON Trigger: HARD_RESET
+[    0.558052] PMIC PON log: Reset Trigger: PS_HOLD
+[    0.558074] PMIC PON log: Reset Type: HARD_RESET
+[    0.558142] PMIC PON log: PON Trigger: HARD_RESET
+[    0.558165] PMIC PON log: PON Trigger: USB_CHARGER
+[    0.558295] PMIC PON log: Reset Trigger: PS_HOLD
+[    0.558307] PMIC PON log: Reset Type: HARD_RESET
+[    0.558351] rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100: registered as rtc0
+[    0.558353] PMIC PON log: PON Trigger: HARD_RESET
+[    0.558377] PMIC PON log: PON Trigger: USB_CHARGER
+[    0.558393] rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100: setting system clock to 1970-09-09T20:46:56 UTC (21761216)
+[    0.558628] PMIC PON log: Reset Trigger: PS_HOLD
+[    0.558640] PMIC PON log: Reset Type: HARD_RESET
+[    0.558677] PMIC PON log: PON Trigger: HARD_RESET
+[    0.558689] PMIC PON log: PON Trigger: USB_CHARGER
+[    0.565600] spmi spmi-0: pmic_arb_wait_for_done: 0xa 0x104: transaction failed (0x3)
+[    0.565634] WARNING: CPU: 7 PID: 119 at drivers/spmi/spmi-pmic-arb.c:313 pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb]
+[    0.565645] Modules linked in: ufs_qcom qnoc_kera qnoc_tuna qnoc_sun qcom_spmi_pmic(+) qrtr_gunyah arm_smmu msm_qmp pinctrl_tuna gh_virt_wdt gunyah_loader ufshcd_crypto_qti icc_rpmh millet_binder pinctrl_kera mem_buf pinctrl_sun sdhci_msm mi_power qcom_iommu_util bcl_pmic5 binder_gki cambistmclkcc_sun cambistmclkcc_tuna camcc_kera camcc_sun camcc_tuna clk_dummy clk_rpmh dispcc_tuna cpucp_fast cpq dispcc_sun dcc_v2 debug_ext(O) evacc_sun gcc_kera gcc_sun gcc_tuna qcom_wdt_core gpucc_tuna
+[    0.565667] mdt_loader hwid icc_bcm_voter memory_dump_v2 mem_buf_msgq pinctrl_msm mi_wq_dynamic_priority millet_hs millet_pkg millet_sig node_cache qcom_aoss perf_helper phy_qcom_ufs_qmp_v4_niobe phy_qcom_ufs_qmp_v4_sun phy_qcom_ufs_qrbtc_sdm845 pmic_pon_log qcom_dload_mode qcom_ice qcom_logbuf_boot_log qcom_logbuf_vendor_hooks qcom_pdc qcom_tsens qrtr zram rpmh_regulator thermal_pause stub_regulator tcsrcc_sun tcsrcc_tuna videocc_sun msm_performance sched_walt xr_qs mist qcom_dcvs dcvs_fp qcom_rpmh qcom_pmu_lib qcom_llcc_pmu rtg socinfo clk_qcom gdsc_regulator crm_v2 qcom_ipc_logging minidump qcom_dma_heaps mem_buf_dev secure_buffer qcom_scm gh_rm_drv xr_qi gh_arm_drv vip_sched millet_core bootinfo(O) boottime cmd_db cpu_hotplug cqhci debug_regulator debug_symbol dynamic_readahead proxy_consumer plat_common gh_dbl gh_msgq gic_intr_routing smem icc_debug io_monitor iommu_logger cpu_phys_log_map ipclite(O) kshrink_slabd llcc_qcom mi_rmap_efficiency(C) mi_sw_sync mi_ubt miev(C) qcom_scmi_client millet_oem_cgroup
+[    0.565700] msm_dma_iommu_mapping zsmalloc nvmem_qcom_spmi_sdam perf_actuator phy_qcom_ufs printk_enhance qcom_scmi_vendor qcom_cpu_vendor_hooks qcom_cpufreq_hw qcom_hwspinlock qcom_cpufreq_thermal qcom_ipcc qcom_reboot_reason qcom_cpucp qnoc_qos qti_regmap_debugfs sg qti_thermal_vendor_hooks rtc_pm8xxx rt_mod spmi_pmic_arb sched_penalty xm_power
+[    0.565720] pc : pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb]
+[    0.565725] lr : pmic_arb_wait_for_done+0x134/0x17c [spmi_pmic_arb]
+[    0.565756] pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb 769ea04a5cacd1f816f1231effa8e98a5f9b488f]
+[    0.565762] pmic_arb_read_cmd+0x148/0x23c [spmi_pmic_arb 769ea04a5cacd1f816f1231effa8e98a5f9b488f]
+[    0.565767] spmi_read_cmd+0xa8/0x218
+[    0.565771] spmi_ext_register_readl+0x40/0x50
+[    0.565773] regmap_spmi_ext_read+0xa0/0xd8
+[    0.565789] pmic_spmi_probe+0x148/0x344 [qcom_spmi_pmic f6ba9bd568fbbc47fc96167ba0f086855ce1df4b]
+[    0.565796] spmi_drv_probe+0x60/0x108
+[    0.565816] __spmi_driver_register+0x1c/0x2c
+[    0.565817] init_module+0x20/0xfe4 [qcom_spmi_pmic f6ba9bd568fbbc47fc96167ba0f086855ce1df4b]
+[    0.565850] pmic-spmi: probe of 0-0a failed with error -5
+[    0.566052] spmi spmi-0: pmic_arb_wait_for_done: 0xd 0x104: transaction failed (0x3)
+[    0.566055] pmic-spmi: probe of 0-0d failed with error -5
+[    0.573867] spmi spmi-0: pmic_arb_wait_for_done: 0x4 0x104: transaction failed (0x3)
+[    0.573870] pmic-spmi: probe of 0-04 failed with error -5
+[    0.573887] BOOTTIME:       573.887032:initcall: init_module [qcom_spmi_pmic]    19.074688ms
+[    0.573970] init: Loaded kernel module /lib/modules/qcom-spmi-pmic.ko
+[    1.479665] init: No user specified for service 'vendor.power_off_alarm', so it is root.
+[    1.494172] init: Parsing file /vendor/etc/init/vendor.qti.hardware.alarm-service.rc...
+[    2.002947] BOOTTIME:      2002.946411:initcall: init_module [pcie_pdc]    22.482812ms
+[    2.034011] BOOTTIME:      2034.010734:initcall: init_module [pinctrl_spmi_gpio]    59.545677ms
+[    2.112227] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: Sysfs nodes created under /sys/class/usb_enhance/usb_enhance
+[    2.159990] BOOTTIME:      2159.989172:initcall: init_module [pm8941_pwrkey]    40.679063ms
+[    2.396008] input: pmic_pwrkey as /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey/input/input1
+[    2.396300] spmi_pmic_arb_debug 10b14000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+[    2.414085] input: pmic_resin as /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin/input/input2
+[    2.420543] input: pmic_pwrkey_bark as /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark/input/input3
+[    2.427665] input: pmic_pwrkey_resin_bark as /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark/input/input4
+[    2.428259] BOOTTIME:      2428.258548:initcall: init_module [qcom_pon]    99.303490ms
+[    2.472308] spmi spmi-0: disallowed SPMI write to sid=7, addr=0x8A41
+[    2.472314] qcom-spmi-gpio c42d000.qcom,spmi:qcom,pm7550ba@7:pinctrl@8800: write 0x41 failed
+[    2.472317] qcom-spmi-gpio c42d000.qcom,spmi:qcom,pm7550ba@7:pinctrl@8800: pin_config_group_set op failed for group 2
+[    2.530804] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[    2.546618] BOOTTIME:      2546.617871:initcall: init_module [qcom_spmi_adc5_gen3]    74.983438ms
+[    2.605067] msm_vidc_v4l2 aa00000.qcom,vidc: bound aa00000.qcom,vidc:non_secure_pixel_cb (ops msm_vidc_component_ops [msm_video])
+[    2.605157] msm_vidc_v4l2 aa00000.qcom,vidc: bound aa00000.qcom,vidc:non_secure_cb (ops msm_vidc_component_ops [msm_video])
+[    2.605201] msm_vidc_v4l2 aa00000.qcom,vidc: bound aa00000.qcom,vidc:secure_non_pixel_cb (ops msm_vidc_component_ops [msm_video])
+[    2.605241] msm_vidc_v4l2 aa00000.qcom,vidc: bound aa00000.qcom,vidc:secure_bitstream_cb (ops msm_vidc_component_ops [msm_video])
+[    2.605279] msm_vidc_v4l2 aa00000.qcom,vidc: bound aa00000.qcom,vidc:secure_pixel_cb (ops msm_vidc_component_ops [msm_video])
+[    2.634616] SELinux: Multiple same specifications for android.hardware.media.c2.IComponentStore/default2.
+[    3.104143] [20:46:59:045-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 1 times retry 
+[    3.114904] [20:46:59:056-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 2 times retry 
+[    3.128352] [20:46:59:069-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 3 times retry 
+[    3.139505] [20:46:59:081-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 1 times retry 
+[    3.149638] [20:46:59:091-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 2 times retry 
+[    3.159773] [20:46:59:101-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 3 times retry 
+[    3.163278] servicemanager: Caller(pid=1062,uid=1000,sid=u:r:vendor_hal_keymint_qti:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+[    3.169933] [20:46:59:111-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 1 times retry 
+[    3.180063] [20:46:59:121-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 2 times retry 
+[    3.190202] [20:46:59:131-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 3 times retry 
+[    3.193134] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu (ops kgsl_mmu_component_ops [msm_kgsl])
+[    3.194629] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[    3.194868] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_lpac (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[    3.195079] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_secure (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[    3.197014] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d37000.qcom,gmu (ops gen8_gmu_component_ops [msm_kgsl])
+[    3.200357] [20:46:59:141-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 1 times retry 
+[    3.208096] [20:46:59:149-E][ 1230][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 0
+[    3.210488] [20:46:59:152-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 2 times retry 
+[    3.220621] [20:46:59:162-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 3 times retry 
+[    3.226273] CAM_INFO: CAM-UTIL: camera_init: 303: Camera-Banner: (builder@pangu-build-component-vendor-699991-kd6k5-9n180-d7tlb) (Fri Nov 13 02:00:30 CST 2026) 
+[    3.230771] [20:46:59:172-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 1 times retry 
+[    3.240899] [20:46:59:182-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 2 times retry 
+[    3.251030] [20:46:59:192-E][ 1008][onewire_acl16_slg2]ow_reset:335 no slave responsed, do the 3 times retry 
+[    3.257462] hw_item_add_child: pingpong_timeout_times:0
+[    3.259214] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam-sync (ops cam_sync_component_ops [camera])
+[    3.259501] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam_smmu (ops cam_smmu_component_ops [camera])
+[    3.259650] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam_smmu:msm_cam_smmu_ife (ops cam_smmu_cb_component_ops [camera])
+[    3.259781] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam_smmu:msm_cam_smmu_jpeg (ops cam_smmu_cb_component_ops [camera])
+[    3.259929] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam_smmu:msm_cam_smmu_icp (ops cam_smmu_cb_component_ops [camera])
+[    3.260041] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam_smmu:msm_cam_smmu_cdm (ops cam_smmu_cb_component_ops [camera])
+[    3.260158] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam_smmu:msm_cam_smmu_secure (ops cam_smmu_cb_component_ops [camera])
+[    3.264373] cam_req_mgr soc:qcom,cam-req-mgr: bound ac04000.qcom,cam-cpas (ops cam_cpas_dev_component_ops [camera])
+[    3.264810] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam-cdm-intf (ops cam_cdm_intf_component_ops [camera])
+[    3.267566] cam_req_mgr soc:qcom,cam-req-mgr: bound ac7f000.qcom,rt-cdm0 (ops cam_hw_cdm_component_ops [camera])
+[    3.270390] cam_req_mgr soc:qcom,cam-req-mgr: bound ac80000.qcom,rt-cdm1 (ops cam_hw_cdm_component_ops [camera])
+[    3.273228] cam_req_mgr soc:qcom,cam-req-mgr: bound ac81000.qcom,rt-cdm2 (ops cam_hw_cdm_component_ops [camera])
+[    3.276158] cam_req_mgr soc:qcom,cam-req-mgr: bound ac82000.qcom,rt-cdm3 (ops cam_hw_cdm_component_ops [camera])
+[    3.278927] cam_req_mgr soc:qcom,cam-req-mgr: bound ac83000.qcom,rt-cdm4 (ops cam_hw_cdm_component_ops [camera])
+[    3.280318] cam_req_mgr soc:qcom,cam-req-mgr: bound ad27000.qcom,csid0 (ops cam_ife_csid_component_ops [camera])
+[    3.280696] cam_req_mgr soc:qcom,cam-req-mgr: bound ad2a000.qcom,csid1 (ops cam_ife_csid_component_ops [camera])
+[    3.281052] cam_req_mgr soc:qcom,cam-req-mgr: bound ad2d000.qcom,csid2 (ops cam_ife_csid_component_ops [camera])
+[    3.281424] cam_req_mgr soc:qcom,cam-req-mgr: bound ad6d000.qcom,csid-lite0 (ops cam_ife_csid_component_ops [camera])
+[    3.281767] cam_req_mgr soc:qcom,cam-req-mgr: bound ad72000.qcom,csid-lite1 (ops cam_ife_csid_component_ops [camera])
+[    3.284337] cam_req_mgr soc:qcom,cam-req-mgr: bound ac86000.qcom,ife0 (ops cam_vfe_component_ops [camera])
+[    3.286848] cam_req_mgr soc:qcom,cam-req-mgr: bound ac96000.qcom,ife1 (ops cam_vfe_component_ops [camera])
+[    3.289446] cam_req_mgr soc:qcom,cam-req-mgr: bound aca6000.qcom,ife2 (ops cam_vfe_component_ops [camera])
+[    3.289915] cam_req_mgr soc:qcom,cam-req-mgr: bound ad6d000.qcom,ife-lite0 (ops cam_vfe_component_ops [camera])
+[    3.290294] cam_req_mgr soc:qcom,cam-req-mgr: bound ad72000.qcom,ife-lite1 (ops cam_vfe_component_ops [camera])
+[    3.290696] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam-isp (ops cam_isp_dev_component_ops [camera])
+[    3.290902] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam-res-mgr (ops cam_res_mgr_component_ops [camera])
+[    3.291758] cam_req_mgr soc:qcom,cam-req-mgr: bound ac7b000.qcom,cci0 (ops cam_cci_component_ops [camera])
+[    3.292595] cam_req_mgr soc:qcom,cam-req-mgr: bound ac7c000.qcom,cci1 (ops cam_cci_component_ops [camera])
+[    3.294023] cam_req_mgr soc:qcom,cam-req-mgr: bound ada9000.qcom,csiphy0 (ops cam_csiphy_component_ops [camera])
+[    3.294458] cam_req_mgr soc:qcom,cam-req-mgr: bound adab000.qcom,csiphy1 (ops cam_csiphy_component_ops [camera])
+[    3.294893] cam_req_mgr soc:qcom,cam-req-mgr: bound adad000.qcom,csiphy2 (ops cam_csiphy_component_ops [camera])
+[    3.295318] cam_req_mgr soc:qcom,cam-req-mgr: bound adaf000.qcom,csiphy3 (ops cam_csiphy_component_ops [camera])
+[    3.295744] cam_req_mgr soc:qcom,cam-req-mgr: bound adb1000.qcom,csiphy4 (ops cam_csiphy_component_ops [camera])
+[    3.296417] cam_req_mgr soc:qcom,cam-req-mgr: bound ac7c000.qcom,cci1:qcom,actuator0 (ops cam_actuator_platform_component_ops [camera])
+[    3.296948] cam_req_mgr soc:qcom,cam-req-mgr: bound ac7b000.qcom,cci0:qcom,cam-sensor1 (ops cam_sensor_component_ops [camera])
+[    3.297445] cam_req_mgr soc:qcom,cam-req-mgr: bound ac7c000.qcom,cci1:qcom,cam-sensor0 (ops cam_sensor_component_ops [camera])
+[    3.297845] cam_req_mgr soc:qcom,cam-req-mgr: bound ac7b000.qcom,cci0:qcom,eeprom1 (ops cam_eeprom_component_ops [camera])
+[    3.298229] cam_req_mgr soc:qcom,cam-req-mgr: bound ac7c000.qcom,cci1:qcom,eeprom0 (ops cam_eeprom_component_ops [camera])
+[    3.298600] cam_req_mgr soc:qcom,cam-req-mgr: bound ad8b000.qcom,tpg13 (ops cam_tpg_component_ops [camera])
+[    3.299075] cam_req_mgr soc:qcom,cam-req-mgr: bound ad8c000.qcom,tpg14 (ops cam_tpg_component_ops [camera])
+[    3.299440] cam_req_mgr soc:qcom,cam-req-mgr: bound ad8d000.qcom,tpg15 (ops cam_tpg_component_ops [camera])
+[    3.299821] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,camera-flash0 (ops cam_flash_component_ops [camera])
+[    3.300305] cam_req_mgr soc:qcom,cam-req-mgr: bound ac06000.qcom,icp0 (ops cam_icp_v2_component_ops [camera])
+[    3.300679] cam_req_mgr soc:qcom,cam-req-mgr: bound ac16000.qcom,icp1 (ops cam_icp_v2_component_ops [camera])
+[    3.301035] cam_req_mgr soc:qcom,cam-req-mgr: bound ac42000.qcom,ipe0 (ops cam_ipe_component_ops [camera])
+[    3.301393] cam_req_mgr soc:qcom,cam-req-mgr: bound ac2a000.qcom,ofe (ops cam_ofe_component_ops [camera])
+[    3.302276] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam-icp0 (ops cam_icp_component_ops [camera])
+[    3.302873] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam-icp1 (ops cam_icp_component_ops [camera])
+[    3.303277] cam_req_mgr soc:qcom,cam-req-mgr: bound ac25000.qcom,jpegenc0 (ops cam_jpeg_enc_component_ops [camera])
+[    3.303630] cam_req_mgr soc:qcom,cam-req-mgr: bound ac26000.qcom,jpegdma0 (ops cam_jpeg_dma_component_ops [camera])
+[    3.304229] cam_req_mgr soc:qcom,cam-req-mgr: bound soc:qcom,cam-jpeg (ops cam_jpeg_dev_component_ops [camera])
+[    3.304438] CAM_INFO: CAM-CRM: cam_req_mgr_component_master_bind: 1158: All components bound successfully, Spectra camera driver initialized, Time taken(usec): 46324 
+[    3.304482] [drm:dsi_display_init [msm_drm]] [msm-dsi-info]: component add success: qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid
+[    3.326210] [mi_disp:mi_frame_monitor_init [msm_drm]] [I]frame monitor init success, crtc_num=4
+[    4.537990] UprobeStatsBpfLoad: map /sys/fs/bpf/uprobestats/map_DisruptiveApp_ComponentEnabledSetting_output_buf id 67
+[    4.538288] UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_DisruptiveApp_uprobe_set_component_enabled_setting id 64
+[    6.161485] qcom-spf_core gprsvc:spf_core:2:3: spf_core_callback: sucess response received
+[    6.168389] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[    6.168397] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[    6.168400] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[    6.168404] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[    6.168407] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[    6.168410] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[    6.168413] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[    6.175359] qcom-spf_core gprsvc:spf_core:2:3: spf_core_callback: sucess response received
+[    6.188106] [debug][sipa_driver] sipa_component_probe: running 
+[    6.188157] [debug][sipa_driver] sipa_component_probe: running 
+[    6.188194] [debug][sipa_driver] sipa_component_probe: running 
+[    6.188230] [debug][sipa_driver] sipa_component_probe: running 
+[    6.315423] servicemanager: Caller(pid=1891,uid=1046,sid=u:r:mediacodec:s0) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[    6.332620] servicemanager: Caller(pid=1843,uid=1046,sid=u:r:mediacodec:s0) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[    6.431841] servicemanager: Caller(pid=1950,uid=1046,sid=u:r:mediacodec:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[    6.681326] servicemanager: Caller(pid=1947,uid=1046,sid=u:r:mediacodec:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    6.711331] init: processing action (persist.sys.stability.SmartCacheEnable=true) from (/system/etc/init/hw/init.rc:1701)
+[    6.912928] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[    6.913372] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[    6.913417] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: eUSB2 repeater status:OK
+[    6.919403] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[    6.919581] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[    6.919617] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: eUSB2 repeater status:OK
+[    7.211431] [20:24:36:353-E][ 1230][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 0
+[    7.211437] [20:24:36:354-E][ 1230][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 0
+[    7.211573] [20:24:36:354-E][ 1007][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 100
+[    7.211577] [20:24:36:354-E][ 1007][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 100
+[    7.211770] [20:24:36:354-E][ 1007][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[    7.216687] [20:24:36:359-E][ 2017][mca_quick_charge]strategy_quickchg_smartchg_delta_fv_callback:6244 effective_result: 0, info->smartchg_data.delta_fv 0
+[    7.216697] [20:24:36:359-E][ 2017][mca_buckchg_jeita]mca_jeita_smartchg_delta_fv_callback:1336 effective_result: 0
+[    7.216702] [20:24:36:359-E][ 2017][mca_smart_charge]smart_charge_fv_control:1134 smartchg_delta_fv 0
+[    7.425714] servicemanager: Caller(pid=2642,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[    7.426667] servicemanager: Caller(pid=2642,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[    7.427398] servicemanager: Caller(pid=2642,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    8.123228] servicemanager: Caller(pid=2829,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    8.124734] servicemanager: Caller(pid=2829,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[    8.125913] servicemanager: Caller(pid=2829,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[    8.141094] servicemanager: Caller(pid=2829,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[    8.149052] servicemanager: Caller(pid=2829,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[    8.678785] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[    8.737760] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[    9.707633] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.707742] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.714151] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.714263] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.715327] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.715458] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.718205] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[    9.718314] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[    9.720756] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[    9.722001] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[    9.723179] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[    9.776805] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.781388] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.792685] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.794041] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.836356] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[    9.837646] servicemanager: Caller(pid=1775,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   11.210907] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   11.213946] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   11.214917] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   11.216858] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[   11.218639] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[   11.220817] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[   11.223766] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   11.321091] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   11.322850] servicemanager: Caller(pid=3904,uid=10241,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   12.941630] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   12.947076] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x531 ,exponential brightness 231 
+[   12.956472] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x534 ,exponential brightness 233 
+[   12.964312] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x534 ,exponential brightness 233 
+[   12.972832] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x536 ,exponential brightness 234 
+[   12.981489] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x537 ,exponential brightness 235 
+[   12.988654] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x538 ,exponential brightness 236 
+[   12.997079] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x538 ,exponential brightness 236 
+[   12.999410] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   13.000993] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[   13.003120] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[   13.004938] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x53a ,exponential brightness 237 
+[   13.005149] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[   13.008444] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   13.013498] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x53c ,exponential brightness 239 
+[   13.022918] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x53c ,exponential brightness 239 
+[   13.030145] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x53e ,exponential brightness 240 
+[   13.047078] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x541 ,exponential brightness 242 
+[   13.056365] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x541 ,exponential brightness 242 
+[   13.064961] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x542 ,exponential brightness 243 
+[   13.071628] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x545 ,exponential brightness 245 
+[   13.079996] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x545 ,exponential brightness 245 
+[   13.090158] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x546 ,exponential brightness 246 
+[   13.100639] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x547 ,exponential brightness 247 
+[   13.108997] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x549 ,exponential brightness 248 
+[   13.114081] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x549 ,exponential brightness 248 
+[   13.121005] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x54a ,exponential brightness 249 
+[   13.127414] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x54d ,exponential brightness 251 
+[   13.157882] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x54d ,exponential brightness 251 
+[   13.180779] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x550 ,exponential brightness 254 
+[   13.192968] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x552 ,exponential brightness 255 
+[   13.207722] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x554 ,exponential brightness 257 
+[   13.228598] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x557 ,exponential brightness 259 
+[   13.241963] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x558 ,exponential brightness 260 
+[   13.258809] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x55b ,exponential brightness 262 
+[   13.274690] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x55d ,exponential brightness 264 
+[   13.296447] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x560 ,exponential brightness 266 
+[   13.308384] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x561 ,exponential brightness 267 
+[   13.326094] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x563 ,exponential brightness 269 
+[   13.362325] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x566 ,exponential brightness 271 
+[   13.375214] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x569 ,exponential brightness 274 
+[   13.393040] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x56c ,exponential brightness 276 
+[   13.416467] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x56d ,exponential brightness 277 
+[   13.432217] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x56e ,exponential brightness 278 
+[   13.452421] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x56e ,exponential brightness 278 
+[   13.464039] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x56f ,exponential brightness 279 
+[   13.489030] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x572 ,exponential brightness 281 
+[   13.521680] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x572 ,exponential brightness 281 
+[   13.544687] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x573 ,exponential brightness 282 
+[   13.556077] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x574 ,exponential brightness 283 
+[   13.557120] init: Command 'swapon_all /vendor/etc/fstab.default' action=ro.vendor.qti.per_boot_created=1 (/system_ext/etc/init/perfservice.rc:14) took 0ms and failed: Could not read fstab '/vendor/etc/fstab.default'
+[   13.565056] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x575 ,exponential brightness 284 
+[   13.583480] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x575 ,exponential brightness 284 
+[   13.592316] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x576 ,exponential brightness 285 
+[   13.607579] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x577 ,exponential brightness 286 
+[   13.631450] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x579 ,exponential brightness 287 
+[   13.640943] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x579 ,exponential brightness 287 
+[   13.658824] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x57a ,exponential brightness 288 
+[   13.682173] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x57b ,exponential brightness 289 
+[   13.690341] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x57c ,exponential brightness 290 
+[   13.707236] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x57c ,exponential brightness 290 
+[   13.742111] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x57e ,exponential brightness 292 
+[   13.747279] servicemanager: Caller(pid=5313,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   13.752707] servicemanager: Caller(pid=5313,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[   13.754161] servicemanager: Caller(pid=5313,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[   13.755137] servicemanager: Caller(pid=5313,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[   13.756423] servicemanager: Caller(pid=5313,uid=1013,sid=u:r:mediacodeclist_generator:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   13.763389] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x57f ,exponential brightness 293 
+[   13.773523] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x57f ,exponential brightness 293 
+[   13.939105] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x587 ,exponential brightness 300 
+[   13.946407] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x588 ,exponential brightness 301 
+[   13.963203] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x589 ,exponential brightness 302 
+[   13.979960] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x589 ,exponential brightness 302 
+[   13.998717] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x58a ,exponential brightness 303 
+[   14.015515] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x58c ,exponential brightness 304 
+[   14.030769] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x58d ,exponential brightness 305 
+[   14.055134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x58d ,exponential brightness 305 
+[   14.072235] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x58e ,exponential brightness 306 
+[   14.087810] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   14.095718] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   14.097194] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x590 ,exponential brightness 308 
+[   14.100590] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   14.104879] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[   14.106985] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[   14.108493] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[   14.111286] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   14.116681] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x590 ,exponential brightness 308 
+[   14.141109] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x591 ,exponential brightness 309 
+[   14.154699] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x592 ,exponential brightness 310 
+[   14.172769] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x593 ,exponential brightness 311 
+[   14.196128] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x593 ,exponential brightness 311 
+[   14.351420] servicemanager: Caller(pid=5369,uid=10283,sid=u:r:mediaprovider_app:s0:c27,c257,c512,c768) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   14.358305] servicemanager: Caller(pid=5369,uid=10283,sid=u:r:mediaprovider_app:s0:c27,c257,c512,c768) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   14.359461] servicemanager: Caller(pid=5369,uid=10283,sid=u:r:mediaprovider_app:s0:c27,c257,c512,c768) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   15.647927] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   15.650549] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[   15.652711] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[   15.653493] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[   15.653826] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   15.692231] SELinux: avc:  denied  { find } for pid=6264 uid=10261 name=HyperOSCustFeatureResolve scontext=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768 tcontext=u:object_r:hyperos_cust_feature_resolve_service:s0 tclass=service_manager permissive=0
+[   15.692617] SELinux: avc:  denied  { find } for pid=6264 uid=10261 name=HyperOSCustFeatureResolve scontext=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768 tcontext=u:object_r:hyperos_cust_feature_resolve_service:s0 tclass=service_manager permissive=0
+[   15.696587] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[   15.699124] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/vendor0_software in device VINTF manifest.
+[   15.700590] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Found vendor.qti.hardware.perf2.IPerf/default in device VINTF manifest.
+[   15.702291] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default9 in device VINTF manifest.
+[   15.702918] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default2 in device VINTF manifest.
+[   15.703431] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   15.706309] SELinux: avc:  denied  { find } for pid=6264 uid=10261 name=HyperOSCustFeatureResolve scontext=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768 tcontext=u:object_r:hyperos_cust_feature_resolve_service:s0 tclass=service_manager permissive=0
+[   15.718541] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Found vendor.qti.hardware.alarm.IAlarm/default in device VINTF manifest.
+[   15.719113] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Since 'vendor.qti.hardware.alarm.IAlarm/default' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[   15.719197] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Trying to trace 'vendor.qti.hardware.alarm.IAlarm/default'.
+[   15.720516] init: Service name: vendor.qti.hardware.alarm-service
+[   15.720540] init: Service interfaces: aidl/vendor.qti.hardware.alarm.IAlarm/default
+[   15.720558] init: Control message: Processed ctl.interface_trace for 'aidl/vendor.qti.hardware.alarm.IAlarm/default' from pid: 1034 (/system/bin/servicemanager)
+[   15.721242] init: starting service 'vendor.qti.hardware.alarm-service'...
+[   15.728939] init: ... started service 'vendor.qti.hardware.alarm-service' has pid 6346
+[   15.728991] init: Control message: Processed ctl.interface_start for 'aidl/vendor.qti.hardware.alarm.IAlarm/default' from pid: 1034 (/system/bin/servicemanager)
+[   15.755999] servicemanager: Caller(pid=6346,uid=1000,sid=u:r:vendor_hal_alarm_qti_default:s0) Found vendor.qti.hardware.alarm.IAlarm/default in device VINTF manifest.
+[   15.757565] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Found vendor.qti.hardware.alarm.IAlarm/default in device VINTF manifest.
+[   15.759885] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Found vendor.qti.hardware.alarm.IAlarm/default in device VINTF manifest.
+[   15.762583] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Found vendor.qti.hardware.alarm.IAlarm/default in device VINTF manifest.
+[   15.763880] [20:24:44:906-E][ 6380][mca_smart_charge]smartcharging_handle_controlmessage:602 input correct
+[   15.764020] [20:24:44:906-E][ 1000][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[   15.764108] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Found vendor.qti.hardware.alarm.IAlarm/default in device VINTF manifest.
+[   15.764874] servicemanager: Caller(pid=6264,uid=10261,sid=u:r:vendor_qti_poweroffalarm_app:s0:c5,c257,c512,c768) Found vendor.qti.hardware.alarm.IAlarm/default in device VINTF manifest.
+[   15.785137] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   15.787055] servicemanager: Caller(pid=2506,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[   15.796983] [20:24:44:939-E][ 6399][mca_smart_charge]smartcharging_handle_controlmessage:602 input correct
+[   15.797041] [20:24:44:939-E][ 1002][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[   15.818339] [20:24:44:960-E][ 6412][mca_smart_charge]smartcharging_handle_controlmessage:602 input correct
+[   15.820538] [20:24:44:963-E][  939][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[   16.970034] [kworke][0x1b0675af][20:24:46.112600] wcn7750: [83:E:REGULATORY] reg_set_keep_6ghz_sta_cli_connection: pdev reg component is NULL
+[   19.959792] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x584 ,exponential brightness 297 
+[   19.977542] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x56d ,exponential brightness 277 
+[   20.000654] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x556 ,exponential brightness 258 
+[   20.020899] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x53e ,exponential brightness 240 
+[   20.040891] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x527 ,exponential brightness 224 
+[   20.058256] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x510 ,exponential brightness 209 
+[   20.078260] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x4f8 ,exponential brightness 194 
+[   20.099492] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x4e3 ,exponential brightness 182 
+[   20.118338] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x4cb ,exponential brightness 169 
+[   20.139786] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x4b5 ,exponential brightness 158 
+[   20.159963] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x49d ,exponential brightness 147 
+[   20.177706] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x486 ,exponential brightness 137 
+[   20.198381] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x470 ,exponential brightness 128 
+[   20.221119] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x458 ,exponential brightness 119 
+[   20.240257] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x441 ,exponential brightness 111 
+[   20.265102] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x42c ,exponential brightness 104 
+[   20.278325] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x412 ,exponential brightness 96 
+[   20.297633] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x3fd ,exponential brightness 90 
+[   20.318831] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x3e2 ,exponential brightness 83 
+[   20.341117] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x3ce ,exponential brightness 78 
+[   20.361040] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x3b8 ,exponential brightness 73 
+[   20.379733] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x3a1 ,exponential brightness 68 
+[   20.401107] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x388 ,exponential brightness 63 
+[   20.420163] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x373 ,exponential brightness 59 
+[   20.439309] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x35c ,exponential brightness 55 
+[   20.458156] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x343 ,exponential brightness 51 
+[   20.479796] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x329 ,exponential brightness 47 
+[   20.497650] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x314 ,exponential brightness 44 
+[   20.518998] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x2fd ,exponential brightness 41 
+[   20.540113] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x2e4 ,exponential brightness 38 
+[   20.557511] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x2d3 ,exponential brightness 36 
+[   20.580119] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x2c0 ,exponential brightness 34 
+[   20.600745] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x2ad ,exponential brightness 32 
+[   20.618168] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x28d ,exponential brightness 29 
+[   20.637949] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x276 ,exponential brightness 27 
+[   20.657211] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x26a ,exponential brightness 26 
+[   20.678173] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x243 ,exponential brightness 23 
+[   20.705334] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x235 ,exponential brightness 22 
+[   20.719289] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x216 ,exponential brightness 20 
+[   20.739007] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x206 ,exponential brightness 19 
+[   20.757785] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x1f5 ,exponential brightness 18 
+[   20.779764] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x1e3 ,exponential brightness 17 
+[   20.799326] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x1d0 ,exponential brightness 16 
+[   20.819484] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x1a6 ,exponential brightness 14 
+[   20.837653] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x1a6 ,exponential brightness 14 
+[   20.857317] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x18f ,exponential brightness 13 
+[   20.877547] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x15b ,exponential brightness 11 
+[   20.899707] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x15b ,exponential brightness 11 
+[   20.920433] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x13e ,exponential brightness 10 
+[   20.959422] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x11e ,exponential brightness 9 
+[   20.982375] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0xfa ,exponential brightness 8 
+[   20.993818] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0xfa ,exponential brightness 8 
+[   21.028962] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0xdc ,exponential brightness 7 
+[   21.061059] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0xbe ,exponential brightness 6 
+[   21.095152] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0xb2 ,exponential brightness 5 
+[   21.109946] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0xb2 ,exponential brightness 5 
+[   34.830357] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   34.868633] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   59.022710] type=1400 audit(1797625528.158:2397): avc:  denied  { read } for  comm="cat" name="rtc" dev="proc" ino=4026532733 scontext=u:r:shell:s0 tcontext=u:object_r:proc:s0 tclass=file permissive=0
+[   59.022844] type=1400 audit(1797625528.158:2398): avc:  denied  { read } for  comm="sh" name="rtc" dev="sysfs" ino=51931 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_rtc:s0 tclass=dir permissive=0
+[   59.024187] type=1400 audit(1797625528.158:2399): avc:  denied  { read } for  comm="sh" name="rtc" dev="sysfs" ino=51931 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_rtc:s0 tclass=dir permissive=0
+[   59.039556] type=1400 audit(1797625528.174:2400): avc:  denied  { search } for  comm="find" name="rtc" dev="sysfs" ino=51931 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_rtc:s0 tclass=dir permissive=0
+[   59.043229] type=1400 audit(1797625528.178:2401): avc:  denied  { read } for  comm="sh" name="rtc" dev="sysfs" ino=51931 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_rtc:s0 tclass=dir permissive=0
+[   59.057705] type=1400 audit(1797625528.194:2402): avc:  denied  { search } for  comm="cat" name="rtc" dev="sysfs" ino=51931 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_rtc:s0 tclass=dir permissive=0
+[   59.058138] type=1400 audit(1797625528.194:2403): avc:  denied  { read } for  comm="sh" name="rtc" dev="sysfs" ino=51931 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_rtc:s0 tclass=dir permissive=0
+[   59.060077] type=1400 audit(1797625528.194:2404): avc:  denied  { read } for  comm="sh" name="rtc" dev="sysfs" ino=51931 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_rtc:s0 tclass=dir permissive=0
+[   59.074050] type=1400 audit(1797625528.210:2405): avc:  denied  { search } for  comm="cat" name="rtc" dev="sysfs" ino=51931 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_rtc:s0 tclass=dir permissive=0
+[   67.597847] process_monitor-sig_record: signal_record_hook_handle:281 from lmkd 1033:1033:1069 to i.poweroffalarm 6264:1033:10261 
