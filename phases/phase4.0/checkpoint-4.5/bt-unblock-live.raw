@@ -1,0 +1,34 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# rfkill unblock bluetooth
+root@yupei:/# sleep 7
+root@yupei:/# rfkill list bluetooth 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:41 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# <etooth.service yupei-bluetooth.service 2>&1 || true
+active
+active
+root@yupei:/# < 'Controller|Powered|Alias|Class' | head -8 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Class: 0x000c0000 (786432)
+        Powered: yes
+root@yupei:/# <-u yupei-bluetooth.service --no-pager -n 10 || true
+Apr 13 19:38:21 yupei bluetooth-up[12317]: already loaded: rfkill
+Apr 13 19:38:21 yupei bluetooth-up[12317]: loaded: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12317]: loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12317]: loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12317]: loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+Apr 13 19:41:49 yupei bluetooth-up[12308]: yupei-bluetooth: hci0 up (A4:C3:BE:1A:05:E5, attached at 3000000)
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

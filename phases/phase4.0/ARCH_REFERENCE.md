@@ -53,3 +53,9 @@ Additional minimal Debian adaptations added in checkpoint 4.5 (connectivity):
   runs the existing `kmsatomic-archpad 2 2` two-plane modeset (without
   backlight) before `yupei-gnome-shell.service`, settling the panel before
   GNOME enables the ESD IRQ. No headless presenter, X11 or Xwayland is used.
+- **Boot-time Bluetooth adapter**: Arch starts BlueZ early and its GNOME
+  session/UI sees the adapter; Debian's `bluetooth.service` has
+  `ConditionPathIsDirectory=/sys/class/bluetooth` and is skipped before the
+  UART attach. `bluetooth-up` therefore unblocks `bt_power` at start and starts
+  `bluetooth.service` once `hci0` exists (the service still detaches when the
+  user blocks Bluetooth again).

@@ -4,13 +4,13 @@
 
 On the Xiaomi Pad 8 (`yupei_global`, HyperOS OS4.0.2.0, active slot `_b`),
 booted only with `fastboot boot` and the unchanged Phase 3 kernel/KMI, the
-final rootfs v18 boots to `systemd is-system-running = running` with **0 failed
+final rootfs v20 boots to `systemd is-system-running = running` with **0 failed
 units** and both WCN7750 radios working.
 
-Rootfs v18 (final; supersedes v15 with the panel-prime fix):
+Rootfs v20 (final; v18 panel-prime fix + Bluetooth adapter visible at boot):
 
-- SHA-256: `2755b2a0e960f886bd8624da023003eda8f11262e3eb839424fcaf23a1113e70`
-- Size: `636710122` bytes (see `rootfs-v18.stat`)
+- SHA-256: `da588fc9c8c92d2cf52152f8ad6afb5a51fce43395b1bbe4252cae10770431f4`
+- Size: `636710996` bytes (see `rootfs-v20.stat`)
 - Served during validation as `/tmp/opencode/phase4/http/rootfs.tar.gz`
 - KMI untouched: `Module.symvers` SHA-256
   `5fb33787e8a144b47344b532f18b3d9e5e885bc4b868630135afdb67bf82808c`
@@ -35,10 +35,12 @@ Rootfs v18 (final; supersedes v15 with the panel-prime fix):
   Phase 3 kernel source with Yupei Arch's two Bluetooth patches, then signed
   with the Phase 3 kernel key
   (`sig_key 42:1F:44:1B:54:17:45:59:9B:8D:24:FC:83:39:38:F7:52:6A:27:3B`).
-- On a clean boot, `bt_power` (`rfkill0`) starts soft-blocked by design. After
-  `rfkill unblock bluetooth` (GNOME Quick Settings toggle), the service
-  attaches the UART, loads ORNE 1.0 firmware/NVM, and starts
-  `bluetooth.service` automatically.
+- On a clean boot, `bluetooth-up` now unblocks `bt_power` itself and attaches
+  the UART, loads ORNE 1.0 firmware/NVM, and starts `bluetooth.service`
+  automatically once `hci0` exists, so GNOME/BlueZ see the adapter instead of
+  showing "No Bluetooth Found - plug in a dongle". GNOME Quick Settings can
+  still block/unblock it afterwards; rootfs also seeds the systemd-rfkill
+  state files to `0`.
 - `btmgmt info`: `hci0` present, MAC `A4:C3:BE:1A:05:E5` (from
   `/mnt/vendor/persist/bluetooth/.bt_nv.bin`), `Powered: yes`;
   `bluetoothctl show` shows alias `yupei`; a 5-second scan discovered real
@@ -99,7 +101,13 @@ Rootfs v18 (final; supersedes v15 with the panel-prime fix):
    D-Bus activation) in the rootfs; NetworkManager + `wpa_supplicant` and the
    stock Android Wi‑Fi configs are enabled.
 
-8. **Black screen / false ESD on first GNOME unblank**: on the clean v18
+8. **Panel adapter visibility / GNOME "No Bluetooth Found"**: Debian's
+   `bluetooth.service` is skipped at boot while `/sys/class/bluetooth` is
+   missing, and `btpower` registers `bt_power` soft-blocked, so `hci0` did
+   not exist and GNOME reported no Bluetooth adapter. `bluetooth-up` now
+   unblocks Bluetooth at service start, detects setup completion from the
+   kernel log, and starts `bluetooth.service` after `hci0` appears.
+9. **Black screen / false ESD on first GNOME unblank**: on the clean v18
    boot the panel ESD error lines (TLMM GPIO 47 and 116, active-high level
    IRQ) were fetched high on the first DSI unblank, so `msm_drm` logged
    `esd irq trigging` and `PANEL_DEAD`, leaving the backlight off while KMS

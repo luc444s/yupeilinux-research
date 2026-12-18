@@ -1,0 +1,54 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < do echo "$u: $(systemctl is-active $u 2>&1)"; done
+yupei-firmware.service: active
+yupei-vendor-modules.service: active
+yupei-display-prime.service: inactive
+yupei-wifi.service: active
+NetworkManager.service: active
+yupei-bluetooth.service: active
+bluetooth.service: inactive
+yupei-gnome-shell.service: active
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+ls: cannot access '/sys/class/bluetooth/hci0': No such file or directory
+root@yupei:/# < 'Controller|Powered|Alias|Class' | head -8 || true
+Terminated
+root@yupei:/# timeout 5 btmgmt info 2>&1 | head -8 || true
+Index list with 0 items
+root@yupei:/# <ht/panel0-backlight/actual_brightness 2>/dev/null)"
+b=307 actual=0
+root@yupei:/# <cklight|esd irq is enable|early_trigger' | tail -30
+[   38.628289] [   T8140] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:38:10.035334] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->120) - 0.13(ms)
+[   38.636925] [   T8140] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   38.678584] [   T8140] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   38.678611] [   T8134] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   38.679032] [   T8140] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+[   38.679195] [   T8135] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   38.696779] [   T8134] [drm:_sde_connector_report_panel_dead:3747] [sde error]esd check failed report PANEL_DEAD conn_id: 68 enc_id: 67
+[   40.689659] [   T8140] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:1, early_trigger:1
+[   40.756118] [   T8140] [19:38:12.163] <5> [nanodev] keyboard_drm_notifier_callback 217: early_trigger keyboard suspend
+[   40.756121] [   T8140] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:38:12.163166] [I]conn68 early_trigger:1 (power mode 2->1, fps 120->0) - 66.463(ms)
+[   40.762390] [   T8140] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   51.387401] [   T8140] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:38:22.794446] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->120) - 0.5(ms)
+[   51.566312] [   T8140] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   51.625431] [   T8140] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   51.625918] [   T8140] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

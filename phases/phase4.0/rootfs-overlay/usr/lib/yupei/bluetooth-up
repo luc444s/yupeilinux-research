@@ -28,6 +28,9 @@ for _i in $(seq 20); do
     sleep 0.5
 done
 [ -n "$BTP" ] || { echo "yupei-bluetooth: bt_power rfkill not found"; exit 1; }
+# btpower registers the chip soft-blocked; unblock once at service start so
+# hci0 exists and GNOME/BlueZ see the adapter (GNOME can still block it later).
+rfkill unblock bluetooth 2>/dev/null || echo 0 > "$BTP/soft" 2>/dev/null || true
 blocked() { local v; read -r v < "$BTP/soft" 2>/dev/null || return 0; [ "$v" = 1 ]; }
 
 attach() {

@@ -1,0 +1,37 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+ls: cannot access '/sys/class/bluetooth/hci0': No such file or directory
+root@yupei:/# <etooth.service yupei-bluetooth.service 2>&1 || true
+inactive
+active
+root@yupei:/# timeout 5 bluetoothctl show 2>&1 | head -12 || true
+Terminated
+root@yupei:/# ls -la /var/lib/systemd/rfkill 2>&1 || true
+total 8
+drwxr-xr-x  2 root root  80 Apr 13 19:39 .
+drwxr-xr-x 13 root root 280 Apr 13 19:39 ..
+-rw-r--r--  1 root root   2 Apr 13 19:39 platform-17110040.qcom,wcn7750:wlan
+-rw-r--r--  1 root root   2 Apr 13 19:39 platform-soc:bt_tuna:bluetooth
+root@yupei:/# < ] && echo "$f=$(cat $f)"; done 2>/dev/null || true
+/var/lib/systemd/rfkill/platform-17110040.qcom,wcn7750:wlan=0
+/var/lib/systemd/rfkill/platform-soc:bt_tuna:bluetooth=1
+root@yupei:/# <-u yupei-bluetooth.service --no-pager -n 20 || true
+Apr 13 19:38:21 yupei bluetooth-up[12317]: already loaded: rfkill
+Apr 13 19:38:21 yupei bluetooth-up[12317]: loaded: bluetooth (/opt/yupei/mods/kernel/bluetooth.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12317]: loaded: btbcm (/opt/yupei/mods/kernel/btbcm.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12317]: loaded: btqca (/opt/yupei/mods/kernel/btqca.ko)
+Apr 13 19:38:21 yupei bluetooth-up[12317]: loaded: hci_uart (/opt/yupei/mods/kernel/hci_uart.ko)
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

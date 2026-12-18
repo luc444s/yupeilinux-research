@@ -1,0 +1,56 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < do echo "$u: $(systemctl is-active $u 2>&1)"; done
+yupei-firmware.service: active
+yupei-vendor-modules.service: active
+yupei-display-prime.service: inactive
+yupei-wifi.service: active
+NetworkManager.service: active
+yupei-bluetooth.service: active
+bluetooth.service: active
+yupei-gnome-shell.service: active
+root@yupei:/# rfkill list bluetooth 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# ls -l /sys/class/bluetooth/hci0 2>&1 || true
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/class/bluetooth/hci0 -> ../../devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0/hci0
+root@yupei:/# < 'Controller|Powered|Alias|Class' | head -8 || true
+Controller A4:C3:BE:1A:05:E5 (public)
+        Alias: yupei
+        Class: 0x000c0000 (786432)
+        Powered: yes
+root@yupei:/# timeout 5 btmgmt info 2>&1 | head -8 || true
+Index list with 1 item
+hci0:   Primary controller
+        addr A4:C3:BE:1A:05:E5 version 14 manufacturer 29 class 0x0c0000
+        supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral 
+        current settings: powered ssp br/edr le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name yupei
+        short name 
+hci0:   Configuration options
+root@yupei:/# <ght|esd irq is enable|QCA setup on UART' | tail -25
+[   38.961272] [   T8244] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   38.986355] [   T8244] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   38.986381] [   T8238] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   38.986849] [   T8239] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   39.004410] [   T8238] [drm:_sde_connector_report_panel_dead:3747] [sde error]esd check failed report PANEL_DEAD conn_id: 68 enc_id: 67
+[   41.070110] [   T8244] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   51.800862] [   T8244] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   51.841728] [   T8244] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   54.316060] [     T93] Bluetooth: hci0: QCA setup on UART is completed
+root@yupei:/# exit
+exit
+Connection closed by foreign host.
