@@ -17,6 +17,9 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+[ -x /tmp/bootstrap_telemetry.sh ] && /tmp/bootstrap_telemetry.sh
+test -r /sys/class/xm_power/fg_master/vbatt
+test -r /sys/class/xm_power/fg_master/ibatt
 /usr/local/sbin/yupei-modload.sh qcom_stats
 /usr/local/sbin/yupei-modload.sh qcom_lpm
 echo 0 > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
@@ -27,15 +30,11 @@ display_off
 bt_off
 wifi_off
 log "READY_UNPLUG"
-i=0
-while [ "$i" -lt 300 ]; do
-    st=$(cat /sys/class/udc/a600000.dwc3/state 2>/dev/null || true)
-    car=$(cat /sys/class/net/usb0/carrier 2>/dev/null || true)
-    [ "$st" != configured ] && [ "$car" != 1 ] && break
-    sleep 1; i=$((i + 1))
-done
-[ "$i" -lt 300 ] || { log "physical unplug not detected"; exit 4; }
-sleep 15
+log "fixed 60 s physical-unplug window; UDC/carrier are known stale"
+sleep 60
+log "post-window udc=$(cat /sys/class/udc/a600000.dwc3/state 2>/dev/null || true) carrier=$(cat /sys/class/net/usb0/carrier 2>/dev/null || true)"
+usb_off
+sleep 5
 
 run_five() {
     base=$1; r=1

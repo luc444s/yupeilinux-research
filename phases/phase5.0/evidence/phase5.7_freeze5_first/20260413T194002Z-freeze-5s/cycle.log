@@ -1,0 +1,8 @@
+START mode=freeze duration=5
+loaded: qcom_stats (/opt/yupei/mods/vendor_dlkm/qcom_stats.ko)
+[19:40:05] display_off bl_power=4 drm=	active=0
+[19:40:08] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[19:40:08] wifi_off oper=down link=0
+READY_UNPLUG
+armed=21762298 irq_before=5 rtc_before=21762293
+/tmp/phase57_cycle.sh: 62: echo: echo: I/O error

@@ -1,0 +1,13 @@
+Intentos freeze con v22 (2026-12-18):
+1. Puerto USB reconectado antes de entrar a suspend: PM: suspend entry (s2idle);
+   Freezing user space processes completed; dwc3 a600000.dwc3:
+   device_prepare(): dwc3_core_prepare+0x0/0xd4 [dwc3_msm] returns -16;
+   PM: suspend exit; suspend for 0 ms.
+2. USB fisicamente desconectado, pero deteccion UDC/carrier incorrecta:
+   timeout sin intento de suspend.
+3. Fisicamente fuera, UDC retiene configured/carrier=1: EIO; dwc3 -EBUSY.
+4. UDC desvinculado de forma reversible tras desconexion fisica: EIO;
+   dwc3 -EBUSY persistente.
+Contadores finales observados: failed_prepare=4, last_failed_dev=a600000.dwc3,
+last_failed_step=prepare, last_failed_errno=-16, success=0.
+No hubo tiempo suspendido ni se ejecutaron s2idle/deep.

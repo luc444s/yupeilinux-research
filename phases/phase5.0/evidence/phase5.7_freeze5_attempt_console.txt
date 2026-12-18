@@ -1,0 +1,54 @@
+root@yupei:/# [19:42:14] display_on bl_power=0 drm=       active=1
+[19:43:03] wifi_on oper=down link=0 ps=Power save: on
+[19:43:10] bt_on hci=1 mouse_connected=0 ttyhs=active/on
+running
+0
+        active=1
+[    1.490630] [   T1697] clk_debug_suspend_atomic_enable val=1
+[    2.012511] [    T111] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: block_suspend
+[   35.072398] [   T7241] msm_geni_serial 898000.qcom,qup_uart: Wakeup byte 0xfd
+[   37.863219] [   T8795] [19:38:09.152] <5> [nanodev] Nanosic_wakeup_irq 66: Nanosic_wakeup_irq prio improve to 99
+[   37.863233] [   T8795] [19:38:09.152] <5> [nanodev] Nanosic_wakeup_irq 74: Nanosic_wakeup_irq CPU affinity 3 
+[   38.067916] [   T8740] input: xiaomi keyboard WakeUp as /devices/virtual/input/input8
+[   38.067942] [   T8740] [19:38:09.356] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi keyboard WakeUp
+[   40.798620] [   T8149] [MI_TP_I][xiaomi_touch_suspend_tddi:717]: touch id 0 enter
+[   40.798621] [   T8149] [MI_TP_I][xiaomi_touch_suspend_tddi:724]: [ktime:utc] [40.795640 : 2026-04-13 19:38:12.087445]
+[   40.798626] [   T8149] [19:38:12.087] [NVT-ts] nvt_ts_suspend 5739: start, gesture_command:0x00
+[   40.867811] [   T8149] [19:38:12.156] [NVT-ts] nvt_ts_suspend 5790: end
+[   40.867819] [   T8149] [MI_TP_I][xiaomi_touch_suspend_tddi:729]: suspend to thp
+[   40.867830] [   T8149] [19:38:12.156] <5> [nanodev] keyboard_drm_notifier_callback 217: early_trigger keyboard suspend
+[   40.869009] [     T84] [19:38:12.157] <5> [nanodev] keyboard_early_suspend_work 629: send screen off:66
+[   59.005715] [   T2280] [kworke][0x4d81ea1e][19:38:30.294539] wcn7750: [2280:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   66.007240] [   T2280] [kworke][0x55852473][19:38:37.296063] wcn7750: [2280:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   76.007513] [   T2280] [kworke][0x60f6e8f7][19:38:47.296337] wcn7750: [2280:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   90.009761] [   T2284] [kworke][0x70fd218d][19:39:01.298584] wcn7750: [2284:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  110.007574] [   T2284] [kworke][0x87dfdd89][19:39:21.296397] wcn7750: [2284:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  139.007697] [   T2284] [kworke][0xa90ffebe][19:39:50.296520] wcn7750: [2284:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  151.503402] [   T8149] [MI_TP_I][xiaomi_touch_suspend_tddi:717]: touch id 0 enter
+[  151.503403] [   T8149] [MI_TP_I][xiaomi_touch_suspend_tddi:724]: [ktime:utc] [151.500421 : 2026-04-13 19:40:02.792226]
+[  151.503408] [   T8149] [19:40:02.792] [NVT-ts] nvt_ts_suspend 5739: start, gesture_command:0x00
+[  151.571852] [   T8149] [19:40:02.860] [NVT-ts] nvt_ts_suspend 5790: end
+[  151.571859] [   T8149] [MI_TP_I][xiaomi_touch_suspend_tddi:729]: suspend to thp
+[  151.571872] [   T8149] [19:40:02.860] <5> [nanodev] keyboard_drm_notifier_callback 217: early_trigger keyboard suspend
+[  151.572320] [   T1032] [19:40:02.861] <5> [nanodev] Nanosic_PM_try_wakeup 101: waiting for wakeup...
+[  151.576327] [   T1032] [19:40:02.865] <5> [nanodev] Nanosic_PM_try_wakeup 126: waiting for 803 i2c controller...
+[  151.582327] [   T1032] [19:40:02.871] <5> [nanodev] keyboard_early_suspend_work 629: send screen off:66
+[  156.883477] [   T2280] [kworke][0xbd8509e3][19:40:08.172295] wcn7750: [2280:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  269.215338] [  T12919] PM: suspend entry (s2idle)
+[  269.215386] [  T12919] [xiaomi_power] pi_pm_notify:  [xiaomi_power]system suspend prepare
+[  269.217047] [  T12919] Freezing user space processes
+[  269.218881] [  T12919] Freezing user space processes completed (elapsed 0.001 seconds)
+[  269.218884] [  T12919] Freezing remaining freezable tasks
+[  269.219948] [  T12919] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  269.219949] [  T12919] printk: Suspending console(s) (use no_console_suspend to debug)
+[  269.223680] [  T12919] dwc3 a600000.dwc3: PM: device_prepare(): dwc3_core_prepare+0x0/0xd4 [dwc3_msm] returns -16
+[  269.223694] [  T12919] dwc3 a600000.dwc3: PM: not prepared for power transition: code -16
+[  269.223695] [  T12919] PM: Some devices failed to suspend, or early wake event detected
+[  269.226587] [  T12919] [xiaomi_power] pi_pm_notify:  [xiaomi_power]suspend exit at boottime 269223 ms, AP total resume time 11 ms, suspend for 0 ms
+[  269.226603] [  T12919] PM: suspend exit
+[  281.372912] [   T1032] [19:42:12.661] <5> [nanodev] Nanosic_PM_try_wakeup 101: waiting for wakeup...
+[  281.376919] [   T1032] [19:42:12.665] <5> [nanodev] Nanosic_PM_try_wakeup 126: waiting for 803 i2c controller...
+[  293.004512] [   T2284] [kworke][0x1594c3fcb][19:42:24.293334] wcn7750: [2284:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  300.003464] [   T2284] [kworke][0x1614eb92c][19:42:31.292286] wcn7750: [2284:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  310.007495] [   T2284] [kworke][0x16cc19782][19:42:41.296317] wcn7750: [2284:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  324.013562] [   T2284] [kworke][0x17cc8ee95][19:42:55.302385] wcn7750: [2284:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
