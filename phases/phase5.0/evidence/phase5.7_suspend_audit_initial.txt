@@ -1,0 +1,422 @@
+root@yupei:/# timestamp=2026-04-13T19:53:02Z
+### cat /sys/power/state
+freeze mem disk
+rc=0
+### cat /sys/power/mem_sleep
+s2idle [deep]
+rc=0
+### cat /sys/power/wakeup_count
+rc=124
+### find /sys/power/suspend_stats -maxdepth 1 -type f -print -exec cat {} \;
+/sys/power/suspend_stats/failed_resume
+0
+/sys/power/suspend_stats/last_failed_errno
+0
+/sys/power/suspend_stats/failed_suspend_noirq
+0
+/sys/power/suspend_stats/failed_freeze
+0
+/sys/power/suspend_stats/failed_resume_early
+0
+/sys/power/suspend_stats/success
+0
+/sys/power/suspend_stats/failed_suspend_late
+0
+/sys/power/suspend_stats/last_failed_step
+
+/sys/power/suspend_stats/failed_resume_noirq
+0
+/sys/power/suspend_stats/failed_prepare
+0
+/sys/power/suspend_stats/failed_suspend
+0
+/sys/power/suspend_stats/fail
+0
+/sys/power/suspend_stats/last_failed_dev
+
+rc=0
+### cat /sys/kernel/debug/suspend_stats
+success: 0
+fail: 0
+failed_freeze: 0
+failed_prepare: 0
+failed_suspend: 0
+failed_suspend_late: 0
+failed_suspend_noirq: 0
+failed_resume: 0
+failed_resume_early: 0
+failed_resume_noirq: 0
+failures:
+  last_failed_dev:      
+                        
+  last_failed_errno:    0
+                        0
+  last_failed_step:     
+                        
+rc=0
+### head -80 /sys/kernel/debug/wakeup_sources
+name            active_count    event_count     wakeup_count    expire_count    active_since    total_time      max_time        last_change     prevent_suspend_time
+peer_set_key    0               0               0               0               0               0               0               0               0
+bss_color_change_wakelock       0               0               0               0               0               0               0               0               0
+peer_set_key    0               0               0               0               0               0               0               0               0
+bss_color_change_wakelock       0               0               0               0               0               0               0               0               0
+scan_wake_lock  0               0               0               0               0               0               0               0               0
+mgmt_txrx tx_cmp        0               0               0               0               0               0               0               0               0
+wlan_pno_wl     0               0               0               0               0               0               0               0               0
+wlan_fw_rsp_wakelock    0               0               0               0               0               0               0               0               0
+vdev_delete     6               6               0               0               0               201             119             876031          0
+vdev_stop       0               0               0               0               0               0               0               0               0
+vdev_start      0               0               0               0               0               0               0               0               0
+wlan_go_d3_wow_wake_lock        0               0               0               0               0               0               0               0               0
+wlan_sap_d3_wow_wake_lock       0               0               0               0               0               0               0               0               0
+wlan_probe_req_wps_wl   0               0               0               0               0               0               0               0               0
+wlan_roam_preauth_wl    0               0               0               0               0               0               0               0               0
+wlan_roam_ho_wl 0               0               0               0               0               0               0               0               0
+wlan_auto_shutdown_wl   0               0               0               0               0               0               0               0               0
+wlan_ap_assoc_lost_wl   0               0               0               0               0               0               0               0               0
+wlan_disassoc_rec_wl    0               0               0               0               0               0               0               0               0
+wlan_deauth_rec_wl      0               0               0               0               0               0               0               0               0
+wlan_assoc_req_wl       0               0               0               0               0               0               0               0               0
+wlan_auth_req_wl        0               0               0               0               0               0               0               0               0
+wlan_wow_wl     0               0               0               0               0               0               0               0               0
+qcom_rx_wakelock        0               0               0               0               0               0               0               0               0
+wlan_tdls       0               0               0               0               0               0               0               0               0
+monitor_mode_wakelock   0               0               0               0               0               0               0               0               0
+qcom_sap_wakelock       0               0               0               0               0               0               0               0               0
+sap_dfs_wakelock        0               0               0               0               0               0               0               0               0
+pmo_wow_wl      0               0               0               0               0               0               0               0               0
+miracast_opt    0               0               0               0               0               0               0               0               0
+wlan            5               5               0               0               0               25              12              876031          0
+qrtr_ws         54              54              0               0               0               0               0               49042           0
+17110040.qcom,wcn7750   10              11              0               0               0               1339            1199            49612           0
+smp2p-sleepstate        0               0               0               0               0               0               0               0               0
+97000000.remoteproc-wpss        0               0               0               0               0               0               0               0               0
+32300000.remoteproc-cdsp        0               0               0               0               0               0               0               0               0
+3000000.remoteproc-adsp 0               0               0               0               0               0               0               0               0
+soc:gpio_key    0               0               0               0               0               0               0               0               0
+5-004c          2               280             0               0               0               124616          71390           699356          0
+spi4.0          1               1               0               0               0               66              66              40668           0
+soc:mca_strategy_wireless_revchg_class  0               0               0               0               0               0               0               0               0
+soc:qcom,dsi-display-primary    0               0               0               0               0               0               0               0               0
+disp_wakelock   4               4               0               0               0               66              16              55470           0
+898000.qcom,qup_uart    1               1               0               0               884185          884185          884185          49732           0
+a600000.ssusb   1               1               0               0               931339          931339          931339          2578            0
+88e0000.qcom,msm-eud    0               0               0               0               0               0               0               0               0
+soc:qcom,pmic_glink_log 0               0               0               0               0               0               0               0               0
+soc:qcom,pmic_glink     0               0               0               0               0               0               0               0               0
+alarmtimer.0.auto       0               0               0               0               0               0               0               0               0
+c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100       0               0               0               0               0               0               0               0               0
+reclaim_wakeup_source   0               0               0               0               0               0               0               0               0
+hypervisor:qcom,resource-manager-rpc@82d55624af1bc229   0               0               0               0               0               0               0               0               0
+deleted         0               0               0               0               0               0               0               0               0
+rc=0
+### find /sys/kernel/debug/qcom_stats -maxdepth 1 -type f -print -exec head -30 {} \;
+find: ‘/sys/kernel/debug/qcom_stats’: No such file or directory
+rc=1
+### find /dev/cpu_dma_latency /dev/network_latency /dev/network_throughput -maxdepth 0 -ls
+       28      0 crw-rw----   1 root     root      10, 262 Apr 13 19:38 /dev/cpu_dma_latency
+find: ‘/dev/network_latency’: No such file or directory
+find: ‘/dev/network_throughput’: No such file or directory
+rc=1
+### find /sys/devices/system/cpu -name pm_qos_resume_latency_us -exec sh -c 'printf "%s=" "$1"; cat "$1"' sh {} \;
+/sys/devices/system/cpu/cpu7/power/pm_qos_resume_latency_us=0
+/sys/devices/system/cpu/cpu5/power/pm_qos_resume_latency_us=0
+/sys/devices/system/cpu/cpu3/power/pm_qos_resume_latency_us=0
+/sys/devices/system/cpu/cpu1/power/pm_qos_resume_latency_us=0
+/sys/devices/system/cpu/cpu6/power/pm_qos_resume_latency_us=0
+/sys/devices/system/cpu/cpu4/power/pm_qos_resume_latency_us=0
+/sys/devices/system/cpu/cpu2/power/pm_qos_resume_latency_us=0
+/sys/devices/system/cpu/cpu0/power/pm_qos_resume_latency_us=0
+rc=0
+### cat /proc/interrupts
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+ 11:      15719        503      44826       5452      18228        690        711     288919     GICv3  27 Level     arch_timer
+ 13:          0          0          0          0          0          0          0          0     GICv3  38 Level     arch_mem_timer
+ 15:          0          0          0          0          0          0          0          0     GICv3 960 Edge      gunyah_rm_tx
+ 16:          6          0          0          0          0          0          0          0     GICv3 961 Edge      gunyah_rm_rx
+ 17:          0          0          0          0          0          0          0          0     GICv3  23 Level     arm-pmu
+ 18:          7          0          0          0          0          0          0          0     GICv3  94 Level     qcom_cpucp
+ 19:          0          0          0          0          0          0          0          0     GICv3 962 Edge      qcom-scm
+ 20:          0          0          0          0          0          0          0          0     GICv3 672 Edge      pcie_crm_sw_drv_0
+ 21:       2581          0          0          0          0          0          0          0     GICv3  37 Level     apps_rsc-drv-2
+ 24:          0          0          0          0          0          0          0          0     GICv3 400 Level     cam_rsc-drv-0
+ 25:          0          0          0          0          0          0          0          0     GICv3 401 Level     cam_rsc-drv-1
+ 26:          0          0          0          0          0          0          0          0     GICv3 402 Level     cam_rsc-drv-2
+ 27:          0          0          0          0          0          0          0          0     GICv3 153 Edge      cam_crm_sw_drv_0
+ 28:          0          0          0          0          0          0          0          0     GICv3 161 Level     disp_rsc-drv-0
+ 29:         19          0          0          0          0          0          0          0     GICv3 734 Edge      disp_crm_sw_drv_0
+ 30:          0          0          0          0          0          0          0          0     GICv3 739 Edge      disp_crm_sw_drv_1
+ 31:          6          0          0          0          0          0          0          0     GICv3 745 Edge      disp_crm_sw_drv_2
+ 32:          0          0          0          0          0          0          0          0     GICv3 100 Edge      disp_crm_sw_drv_3
+ 33:          0          0          0          0          0          0          0          0     GICv3 128 Edge      disp_crm_sw_drv_4
+ 34:          0          0          0          0          0          0          0          0     GICv3 274 Edge      disp_crm_sw_drv_5
+ 36:          0          0          0          0          0          0          0          0  pmic_arb 102825990 Edge      pm8xxx_rtc_alarm
+ 37:          0          0          0          0          0          0          0          0     GICv3 538 Level     c228000.tsens0
+ 38:          0          0          0          0          0          0          0          0     GICv3 118 Level     c228000.tsens0
+ 39:          0          0          0          0          0          0          0          0     GICv3 539 Level     c229000.tsens1
+ 40:          0          0          0          0          0          0          0          0     GICv3 186 Level     c229000.tsens1
+ 41:          0          0          0          0          0          0          0          0     GICv3 540 Level     c22a000.tsens2
+ 42:          0          0          0          0          0          0          0          0     GICv3 233 Level     c22a000.tsens2
+ 43:          0          0          0          0          0          0          0          0     GICv3 541 Level     c22b000.tsens3
+ 44:          0          0          0          0          0          0          0          0     GICv3 235 Level     c22b000.tsens3
+ 45:          0          0          0          0          0          0          0          0  pmic_arb 342884383 Edge      bcl-lvl0
+ 46:          0          0          0          0          0          0          0          0  pmic_arb 342949919 Edge      bcl-lvl1
+ 47:          0          0          0          0          0          0          0          0  pmic_arb 343015455 Edge      bcl-lvl2
+ 48:          0          0          0          0          0          0          0          0     GICv3  62 Level     dcvsh-irq-0
+ 49:          0          0          0          0          0          0          0          0     GICv3 770 Level     dcvsh-irq-2
+ 50:          0          0          0          0          0         29          0          0     GICv3  63 Level     dcvsh-irq-5
+ 51:          0          0          0          0          0          0          0          5     GICv3  51 Level     dcvsh-irq-7
+ 52:        110          0          0          0          0          0          0          0     GICv3 261 Level     ipcc_0
+ 53:          0          0          0          0          0          0          0          0     GICv3 104 Level     ipcc_1
+ 54:          5          0          0          0          0          0          0          0      ipcc   0 Edge      aoss-qmp
+ 55:          1          0          0          0          0          0          0          0      ipcc 1507328 Edge      qcom,qmp-tme
+ 56:          0          0          0          0          0          0          0          0     GICv3  32 Edge      apps_wdog_bark
+ 57:          0          0          0          0          0          0          0          0  pmic_arb 1953497169 Edge      bcl-lvl0
+ 58:          0          0          0          0          0          0          0          0  pmic_arb 1953562705 Edge      bcl-lvl1
+ 59:          0          0          0          0          0          0          0          0  pmic_arb 1953628241 Edge      bcl-lvl2
+ 60:          0          0          0          0          0          0          0          0     GICv3 705 Level     arm-smmu global fault
+ 61:          0          0          0          0          0          0          0          0     GICv3 709 Level     arm-smmu-context-fault
+ 62:          0          0          0          0          0          0          0          0     GICv3 710 Level     arm-smmu-context-fault
+ 63:          0          0          0          0          0          0          0          0     GICv3 711 Level     arm-smmu-context-fault
+ 64:          0          0          0          0          0          0          0          0     GICv3 712 Level     arm-smmu-context-fault
+ 86:          0          0          0          0          0          0          0          0     GICv3  97 Level     arm-smmu global fault
+ 87:          0          0          0          0          0          0          0          0     GICv3 129 Level     arm-smmu-context-fault
+ 88:          0          0          0          0          0          0          0          0     GICv3 130 Level     arm-smmu-context-fault
+ 89:          0          0          0          0          0          0          0          0     GICv3 131 Level     arm-smmu-context-fault
+ 90:          0          0          0          0          0          0          0          0     GICv3 132 Level     arm-smmu-context-fault
+ 91:          0          0          0          0          0          0          0          0     GICv3 133 Level     arm-smmu-context-fault
+ 92:          0          0          0          0          0          0          0          0     GICv3 134 Level     arm-smmu-context-fault
+ 93:          0          0          0          0          0          0          0          0     GICv3 135 Level     arm-smmu-context-fault
+ 94:          0          0          0          0          0          0          0          0     GICv3 136 Level     arm-smmu-context-fault
+ 95:          0          0          0          0          0          0          0          0     GICv3 137 Level     arm-smmu-context-fault
+171:         93          0          0          0          0          0          0          1     GICv3 297 Level     ufshcd
+172:          0          0          0          0          0          0          0          0     GICv3 611 Level     qcom_geni_serial_uart0
+173:          0          0          0          0          0          0         70          0  ITS-pMSI   0 Edge      qcom-mcq-esi
+174:          0          0          0          0          0         15          0          0  ITS-pMSI   1 Edge      qcom-mcq-esi
+175:          0          0          0          0          0          0          0        281  ITS-pMSI   2 Edge      qcom-mcq-esi
+176:          0          0          0          0          0          0          0        160  ITS-pMSI   3 Edge      qcom-mcq-esi
+177:          0          0          0          0          0        240          0          0  ITS-pMSI   4 Edge      qcom-mcq-esi
+178:          0          0          0          0          0          0        207          0  ITS-pMSI   5 Edge      qcom-mcq-esi
+179:          0          0          0          0          0        239          0          0  ITS-pMSI   6 Edge      qcom-mcq-esi
+180:          0          0          0          0          0          0          0        735  ITS-pMSI   7 Edge      qcom-mcq-esi
+181:          0          0          0          0          0          0          0          0      ipcc 524288 Edge      ipclite-signal-msg
+182:          0          0          0          0          0          0          0          0      ipcc 4026531841 Edge      ipclite-signal-mem-init
+183:          0          0          0          0          0          0          0          0      ipcc 524290 Edge      ipclite-signal-version
+184:          0          0          0          0          0          0          0          0      ipcc 524291 Edge      ipclite-signal-test
+185:          0          0          0          0          0          0          0          0      ipcc 524292 Edge      ipclite-signal-ssr
+186:          0          0          0          0          0          0          0          0      ipcc 524293 Edge      ipclite-signal-debug
+187:          0          0          0          0          0          0          0          0      ipcc 393216 Edge      ipclite-signal-msg
+188:          0          0          0          0          0          0          0          0      ipcc 393217 Edge      ipclite-signal-mem-init
+189:          0          0          0          0          0          0          0          0      ipcc 393218 Edge      ipclite-signal-version
+190:          0          0          0          0          0          0          0          0      ipcc 393219 Edge      ipclite-signal-test
+191:          0          0          0          0          0          0          0          0      ipcc 393220 Edge      ipclite-signal-ssr
+192:          0          0          0          0          0          0          0          0      ipcc 393221 Edge      ipclite-signal-debug
+193:          0          0          0          0          0          0          0          0      ipcc 655360 Edge      ipclite-signal-msg
+194:          0          0          0          0          0          0          0          0      ipcc 655361 Edge      ipclite-signal-mem-init
+195:          0          0          0          0          0          0          0          0      ipcc 655362 Edge      ipclite-signal-version
+196:          0          0          0          0          0          0          0          0      ipcc 655363 Edge      ipclite-signal-test
+197:          0          0          0          0          0          0          0          0      ipcc 655364 Edge      ipclite-signal-ssr
+198:          0          0          0          0          0          0          0          0      ipcc 655365 Edge      ipclite-signal-debug
+199:          0          0          0          0          0          0          0          0      ipcc 720896 Edge      ipclite-signal-msg
+200:          0          0          0          0          0          0          0          0      ipcc 720897 Edge      ipclite-signal-mem-init
+201:          0          0          0          0          0          0          0          0      ipcc 720898 Edge      ipclite-signal-version
+202:          0          0          0          0          0          0          0          0      ipcc 720899 Edge      ipclite-signal-test
+203:          0          0          0          0          0          0          0          0      ipcc 720900 Edge      ipclite-signal-ssr
+204:          0          0          0          0          0          0          0          0      ipcc 720901 Edge      ipclite-signal-debug
+205:          0          0          0          0          0          0          0          0       PDC  11 Level     eud_irq
+206:          0          0          0          0          0          0          0          0     GICv3 162 Level     pwr_event_irq
+207:          0          0          0          0          0          0          0          0       PDC  14 Edge      dp_hs_phy_irq
+208:          0          0          0          0          0          0          0          0       PDC  15 Edge      dm_hs_phy_irq
+209:          0          0          0          0          0          0          0          0       PDC  17 Level     ss_phy_irq
+210:      89199          0          0          0          0          0          0          0     GICv3 165 Level     dwc3
+211:     105501          0          0          0          0          0          0          0     GICv3 311 Level     gpi_dmaa00000_gpii0
+221:         25          0          0          0          0          0          0          0     GICv3 387 Level     i2c_geni
+222:         31          0          0          0          0          0          0          0     GICv3 388 Level     i2c_geni
+223:       1206          0          0          0          0          0          0          0     GICv3 390 Level     i2c_geni
+224:         27          0          0          0          0          0          0          0     GICv3 395 Level     i2c_geni
+225:          0          0          0          0          0          0          0          0     GICv3 405 Level     i2c_geni
+226:          0          0          0          0          0          0          0          0     GICv3 615 Level     i2c_geni
+227:          0          0          0          0          0          0          0          0     GICv3 617 Level     i2c_geni
+228:          0          0          0          0          0          0          0          0     GICv3 494 Level     i2c_geni
+229:          0          0          0          0          0          0          0          0     GICv3 196 Level     bam_dma
+230:          0          0          0          0          0          0          0          0   msmgpio  43 Edge      hs_uart_wakeup
+231:       2551          0          0          0          0          0          0          0     GICv3 493 Level     msm_serial_geni0
+232:          0          0          0          0          0          0          0          0     GICv3 389 Level     spi_geni
+233:          0          0          0          0          0          0          0          0     GICv3 616 Level     spi_geni
+234:          1          0          0          0          0          0          0          0   msmgpio  47 Level     esd_err_irq
+235:          1          0          0          0          0          0          0          0   msmgpio 116 Level     esd_err_irq_second
+236:          0          0          0          0          0          0          0          0       sde  12 Edge      dp_display_isr
+237:      40874          0          0          0          0          0          0          0     GICv3 115 Level     msm_drm
+238:         25          0          0          0          0          0          0          0       sde   4 Edge      dsi_ctrl
+239:          0          0          0          0          0          0          0          0       sde   5 Edge      dsi_ctrl
+240:     105385          0          0          0          0          0          0          0   msmgpio  78 Edge      xiaomi_tp
+241:          0          0          0          0          0          0          0          0     GICv3 112 Level     cx_host_irq
+242:          0          0          0          0          0          0          0          0     GICv3 337 Level     gmu
+243:     123564          0          0          0          0          0          0          0     GICv3 336 Level     hfi
+245:        733          0          0          0          0          0          0          0   msmgpio 169 Edge      8030_io_wakeup
+246:        276          0          0          0          0          0          0          0   msmgpio 170 Edge      8030_io_irq
+247:          0          0          0          0          0          0          0          0  spmi-gpio   5 Edge      volume_up
+248:          0          0          0          0          0          0          0          0      ipcc 196610 Edge      smp2p_2
+249:          0          0          0          0          0          0          0          0      ipcc 393218 Edge      smp2p_5
+250:          0          0          0          0          0          0          0          0      ipcc 131074 Edge      smp2p_1
+251:          0          0          0          0          0          0          0          0       PDC   6 Edge      q6v5 wdog
+252:          8          0          0          0          0          0          0          0      ipcc 1572866 Edge      smp2p_13
+253:          0          0          0          0          0          0          0          0      ipcc 3014658 Edge      smp2p_19
+254:          0          0          0          0          0          0          0          0     smp2p   0 Edge      q6v5 fatal
+255:          0          0          0          0          0          0          0          0     smp2p   1 Edge      q6v5 ready
+256:          0          0          0          0          0          0          0          0     smp2p   2 Edge      q6v5 handover
+257:          0          0          0          0          0          0          0          0     smp2p   3 Edge      q6v5 stop
+258:          0          0          0          0          0          0          0          0     smp2p   7 Edge      q6v5 shutdown-ack
+259:          0          0          0          0          0          0          0          0     GICv3 610 Edge      q6v5 wdog
+260:          0          0          0          0          0          0          0          0     smp2p   0 Edge      q6v5 fatal
+261:          0          0          0          0          0          0          0          0     smp2p   1 Edge      q6v5 ready
+262:          0          0          0          0          0          0          0          0     smp2p   2 Edge      q6v5 handover
+263:          0          0          0          0          0          0          0          0     smp2p   3 Edge      q6v5 stop
+264:          0          0          0          0          0          0          0          0     smp2p   7 Edge      q6v5 shutdown-ack
+265:          0          0          0          0          0          0          0          0     GICv3 232 Edge      q6v5 wdog
+266:          0          0          0          0          0          0          0          0     smp2p   0 Edge      q6v5 fatal
+267:          0          0          0          0          0          0          0          1     smp2p   1 Edge      q6v5 ready
+268:          0          0          0          0          0          0          0          1     smp2p   2 Edge      q6v5 handover
+269:          0          0          0          0          0          0          0          0     smp2p   3 Edge      q6v5 stop
+270:          0          0          0          0          0          0          0          0     smp2p   7 Edge      q6v5 shutdown-ack
+271:          0          0          0          0          0          0          0          0     smp2p   0 Edge      smp2p_sleepstate
+272:          0          0          0          0          0          0          0          0     GICv3 800 Edge      WLAN_CE_0
+273:          1          0          0          0          0          0          0          0     GICv3 801 Edge      WLAN_CE_1
+274:       6473          0          0          0          0          0          0          0     GICv3 802 Edge      WLAN_CE_2
+275:        519          0          0          0          0          0          0          0     GICv3 803 Edge      WLAN_CE_3
+276:          5          0          0          0          0          0          0          0     GICv3 804 Edge      WLAN_CE_4
+277:          0          0          0          0          0          0          0          0     GICv3 805 Edge      WLAN_CE_5
+278:          0          0          0          0          0          0          0          0     GICv3 806 Edge      WLAN_CE_6
+279:      14483          0          0          0          0          0          0          0     GICv3 807 Edge      WLAN_CE_7
+280:          0          0          0          0          0          0          0          0     GICv3 808 Edge      WLAN_CE_8
+282:          0          0          0          0          0          0          0          0     GICv3 810 Edge      wlan_EXT_GRP
+283:          0          0          0          0          0          0          0          0     GICv3 811 Edge      wlan_EXT_GRP
+284:          0          0          0          0          0          0          0          0     GICv3 812 Edge      wlan_EXT_GRP
+285:          0          0          0          0          0          0          0          0     GICv3 813 Edge      wlan_EXT_GRP
+286:          0          0          0          0          0          0          0          0     GICv3 814 Edge      wlan_EXT_GRP
+287:          0          0          0          0          0          0          0          0     GICv3 815 Edge      wlan_EXT_GRP
+288:          0          0          0          0          0          0          0          0     GICv3 816 Edge      wlan_EXT_GRP
+289:          0          0          0          0          0          0          0          0     GICv3 817 Edge      wlan_EXT_GRP
+290:          0          0          0          0          0          0          0          0     GICv3 818 Edge      wlan_EXT_GRP
+291:          0          0          0          0          0          0          0          0     GICv3 819 Edge      wlan_EXT_GRP
+292:          0          0          0          0          0          0          0          0     GICv3 820 Edge      wlan_EXT_GRP
+293:          0          0          0          0          0          0          0          0     GICv3 821 Edge      wlan_EXT_GRP
+294:          0          0          0          0          0          0          0          0     GICv3 822 Edge      wlan_EXT_GRP
+295:          0          0          0          0          0          0          0          0     GICv3 823 Edge      wlan_EXT_GRP
+296:          0          0          0          0          0          0          0          0     GICv3 824 Edge      wlan_EXT_GRP
+299:          0          0          0          0          0          0          0          0     GICv3 827 Edge      wlan_EXT_GRP
+300:        128          0          0          0          0          0          0          0      ipcc 1572864 Edge      glink-native-13
+301:          0          0          0          0          0          0          0          2     smp2p   0 Edge      wlanfw-soc-wake-ack
+302:          0          0          0          0          0          0          0          0     smp2p   0 Edge      wlanfw-err
+303:          0          0          0          0          0          0          0          0     smp2p   1 Edge      wlanfw-early-crash-ind
+IPI0:      1176       1866     269689      36554     100475       2179       2298     529739       Rescheduling interrupts
+IPI1:     14763       3043       3020       2576       2628       2167       2312       2801       Function call interrupts
+IPI2:         0          0          0          0          0          0          0          0       CPU stop interrupts
+IPI3:         0          0          0          0          0          0          0          0       CPU stop (for crash dump) interrupts
+IPI4:         0          0          0          0          0          0          0          0       Timer broadcast interrupts
+IPI5:     58134        286      18639       7669      16612       1141       1096     117187       IRQ work interrupts
+IPI6:         0          0          0          0          0          0          0          0       CPU wake-up interrupts
+Err:          0
+rc=0
+### cat /proc/cmdline
+console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 yupeilinux.marker=phase3.0.native yupei.root=ram root=/dev/nbd0 rw msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff firmware_class.path=/lib/firmware log_buf_len=4M panic=20 systemd.log_target=kmsg systemd.log_level=info debug_ext.initrd_size=39167 bootinfo.pureason=0x40011 bootinfo.pdreason=0x2 hwid.hwid_value=1638400 hwid.project=10 hwid.build_adc=51328 hwid.project_adc=13170 msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff log_buf_len=2M loglevel=6 console=ttynull block2mtd.block2mtd=/dev/block/by-name/oops,2097152,0 mtdoops.mtddev=0 mtdoops.record_size=2097152 mtdoops.dump_oops=1 printk.always_kmsg_dump=1 mtdoops.boot_mode=0 mtdoops.boot_index=236 mca_log.charge_boot_mode=0 bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001 
+rc=0
+### zcat /proc/config.gz | grep -E "^CONFIG_(SUSPEND|SUSPEND_FREEZER|HIBERNATION|PM_SLEEP|PM_SLEEP_SMP|PM_ADVANCED_DEBUG|PM_DEBUG|PSCI|ARM_PSCI_FW|QCOM_LPM|QCOM_RPMH|PSTORE|PSTORE_RAM|RTC_CLASS|RTC_HCTOSYS)="
+CONFIG_SUSPEND=y
+CONFIG_SUSPEND_FREEZER=y
+CONFIG_HIBERNATION=y
+CONFIG_PM_SLEEP=y
+CONFIG_PM_SLEEP_SMP=y
+CONFIG_PM_DEBUG=y
+CONFIG_PM_ADVANCED_DEBUG=y
+CONFIG_ARM_PSCI_FW=y
+CONFIG_RTC_CLASS=y
+CONFIG_RTC_HCTOSYS=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_RAM=y
+rc=0
+### find /sys/class/rtc -maxdepth 2 -type f -name wakealarm -o -name name | xargs -r -n1 sh -c 'echo ===$0; cat "$0"'
+rc=0
+### find /sys/fs/pstore -maxdepth 1 -type f -ls
+rc=0
+### dmesg | grep -Ei "ramoops|pstore|psci|suspend|wakeup" | tail -100
+[    0.000000] [      T0] OF: reserved mem: 0x00000000a3500000..0x00000000a38fffff (4096 KiB) map non-reusable ramoops_region
+[    0.000000] [      T0] psci: probing for conduit method from DT.
+[    0.000000] [      T0] psci: PSCIv1.1 detected in firmware.
+[    0.000000] [      T0] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] [      T0] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] [      T0] psci: SMC Calling Convention v1.3
+[    0.000000] [      T0] psci: OSI mode supported.
+[    0.047986] [      T1] printk: console [ramoops-1] enabled
+[    0.048132] [      T1] pstore: Registered ramoops as persistent store backend
+[    0.048134] [      T1] ramoops: using 0x400000@0xa3500000, ecc: 0
+[    0.118570] [      T1] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.210604] [      T1] yupei-init: mounts before modules: rootfs / rootfs rw 0 0;tmpfs /dev tmpfs rw,nosuid,relatime,mode=755 0 0;tmpfs /run tmpfs rw,relatime,mode=755 0 0;proc /proc proc rw,relatime 0 0;sysfs /sys sysfs rw,relatime 0 0;devpts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0;configfs /sys/kernel/config configfs rw,relatime 0 0;pstore /sys/fs/pstore pstore rw,relatime 0 0;none /sys/fs/cgroup cgroup2 rw,relatime 0 0;
+[    1.446903] [   T1699] clk_debug_suspend_atomic_enable val=1
+[    1.951873] [     T10] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: block_suspend
+[   12.767670] [   T1795] psci-cpuidle-domain soc:psci: sync_state() pending due to soc:cluster-device
+[   33.614512] [      T1] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[   33.622684] [      T1] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[   33.622767] [      T1] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   33.631136] [      T1] systemd[1]: Starting systemd-pstore.service - Platform Persistent Storage Archival...
+[   33.641532] [      T1] systemd[1]: Finished systemd-pstore.service - Platform Persistent Storage Archival.
+[   34.867544] [   T7214] msm_geni_serial 898000.qcom,qup_uart: Wakeup byte 0xfd
+[   37.671738] [   T8769] [19:38:09.135] <5> [nanodev] Nanosic_wakeup_irq 66: Nanosic_wakeup_irq prio improve to 99
+[   37.671751] [   T8769] [19:38:09.135] <5> [nanodev] Nanosic_wakeup_irq 74: Nanosic_wakeup_irq CPU affinity 3 
+[   37.875921] [   T8714] input: xiaomi keyboard WakeUp as /devices/virtual/input/input8
+[   37.875943] [   T8714] [19:38:09.339] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi keyboard WakeUp
+[   40.605454] [   T8123] [MI_TP_I][xiaomi_touch_suspend_tddi:717]: touch id 0 enter
+[   40.605455] [   T8123] [MI_TP_I][xiaomi_touch_suspend_tddi:724]: [ktime:utc] [40.602473 : 2026-04-13 19:38:12.069412]
+[   40.605459] [   T8123] [19:38:12.069] [NVT-ts] nvt_ts_suspend 5739: start, gesture_command:0x00
+[   40.671815] [   T8123] [19:38:12.135] [NVT-ts] nvt_ts_suspend 5790: end
+[   40.671823] [   T8123] [MI_TP_I][xiaomi_touch_suspend_tddi:729]: suspend to thp
+[   40.671832] [   T8123] [19:38:12.135] <5> [nanodev] keyboard_drm_notifier_callback 217: early_trigger keyboard suspend
+[   40.673015] [     T83] [19:38:12.136] <5> [nanodev] keyboard_early_suspend_work 629: send screen off:66
+[   58.009125] [   T1798] [kworke][0x4c0b90df][19:38:29.473082] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   65.003524] [   T1798] [kworke][0x540cb4c9][19:38:36.467481] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   75.008068] [   T1592] [kworke][0x5f7fb98a][19:38:46.472024] wcn7750: [1592:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   89.008558] [     T94] [kworke][0x6f856e49][19:39:00.472514] wcn7750: [94:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  109.020206] [   T1798] [kworke][0x866c37e4][19:39:20.484162] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  138.029100] [   T1798] [kworke][0xa79eeaf7][19:39:49.493057] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  181.039525] [   T1798] [kworke][0xd8d7a0d7][19:40:32.503482] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  245.063631] [   T1798] [kworke][0x1221cb0ca][19:41:36.527588] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  340.087474] [   T1798] [kworke][0x18edbb4f7][19:43:11.551430] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  461.056543] [   T1798] [kworke][0x2194bdd1a][19:45:12.520498] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  473.004455] [   T1798] [kworke][0x226f83a88][19:45:24.468411] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  480.003457] [   T1798] [kworke][0x22efab7a5][19:45:31.467412] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  490.007661] [   T1798] [kworke][0x23a6da2fc][19:45:41.471617] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  504.011587] [   T1798] [kworke][0x24a745968][19:45:55.475542] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  524.015589] [   T1798] [kworke][0x26158e58b][19:46:15.479544] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  553.029177] [   T1798] [kworke][0x2828cf8a4][19:46:44.493132] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  596.015628] [   T1798] [kworke][0x2b3bea87c][19:47:27.479583] wcn7750: [1798:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  660.004635] [  T12935] [kworke][0x2fcf96ff9][19:48:31.468590] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  755.003643] [  T12935] [kworke][0x369b12d84][19:50:06.467597] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  876.003420] [  T12935] [kworke][0x3f42a54d5][19:52:07.467375] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  888.004437] [  T12935] [kworke][0x401e64110][19:52:19.468391] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  895.007394] [  T12935] [kworke][0x409e9e6db][19:52:26.471348] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  905.007768] [  T12935] [kworke][0x4155bb0f8][19:52:36.471696] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  919.006930] [  T13132] [kworke][0x4256102d0][19:52:50.470868] wcn7750: [13132:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+rc=0
+### systemctl is-system-running; systemctl --failed --no-legend
+running
+rc=0
+### lsmod | grep -E "qcom_lpm|qcom_stats|sleepmon|rpmh"
+icc_rpmh               24576  3 qnoc_kera,qnoc_tuna,qnoc_sun
+icc_debug              16384  1 icc_rpmh
+icc_bcm_voter          28672  1 icc_rpmh
+rpmh_regulator         32768  75
+clk_rpmh               57344  12
+qcom_rpmh              69632  4 dcvs_fp,rpmh_regulator,clk_rpmh,icc_bcm_voter
+cmd_db                 20480  6 dcvs_fp,msm_kgsl,rpmh_regulator,clk_rpmh,icc_rpmh,qcom_rpmh
+socinfo                53248  5 msm_kgsl,sched_walt,icnss2,icc_rpmh,hwid
+clk_qcom              249856  27 gpucc_sun,ufs_qcom,gpucc_kera,dispcc_sun,clk_dummy,dwc3_msm,gcc_tuna,camcc_kera,mist,gpucc_tuna,camcc_sun,msm_mmrm,msm_kgsl,cambistmclkcc_tuna,gcc_sun,camcc_tuna,cambistmclkcc_sun,videocc_sun,tcsrcc_sun,clk_rpmh,evacc_sun,mi_power,msm_drm,sdhci_msm,tcsrcc_tuna,dispcc_tuna,gcc_kera
+debug_regulator        28672  4 stub_regulator,rpmh_regulator,mi_power,gdsc_regulator
+proxy_consumer         20480  2 rpmh_regulator,gdsc_regulator
+crm_v2                 53248  4 clk_qcom,msm_drm,qcom_rpmh,icc_bcm_voter
+qcom_ipc_logging       36864  26 qcom_aoss,ufs_qcom,smp2p,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm
+rc=0
+### for r in /sys/class/remoteproc/remoteproc*; do echo $r $(cat $r/name) $(cat $r/state); done
+/sys/class/remoteproc/remoteproc0 3000000.remoteproc-adsp offline
+/sys/class/remoteproc/remoteproc1 32300000.remoteproc-cdsp offline
+/sys/class/remoteproc/remoteproc2 97000000.remoteproc-wpss running
+rc=0

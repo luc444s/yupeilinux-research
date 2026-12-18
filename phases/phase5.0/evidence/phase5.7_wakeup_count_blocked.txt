@@ -1,0 +1,89 @@
+root@yupei:/# PROCS
+LOCKS
+1: FLOCK  ADVISORY  WRITE 12453 00:2b:60 0 EOF
+2: FLOCK  ADVISORY  WRITE 12453 00:2b:59 0 EOF
+3: FLOCK  ADVISORY  WRITE 12507 00:14:6405 0 EOF
+STACKS
+SYSRQ_W
+1
+DMESG
+[  876.027507] [  T11253] [schedu][0x3f4316358][19:52:07.491461] wcn7750: [11253:E:DP] dp_tx_flow_pool_unmap_handler: flow pool id: 1 is inactive, ignore unmap
+[  876.034155] [  T12325] [Networ][0x3f43355e0][19:52:07.498109] wcn7750: [12325:I:HDD] vdev 1 destroyed successfully
+[  876.034419] [  T12325] [Networ][0x3f43369b5][19:52:07.498373] wcn7750: [12325:E:DP] dp_get_vdev_priv_obj: vdev is null
+[  876.034753] [  T12325] [Networ][0x3f43382c3][19:52:07.498707] wcn7750: [12325:E:MLO_MGR] mlo_mgr_ml_peer_exist_on_diff_ml_ctx: MLD ID 0 exists with mac 56:92:0e:**:**:d5
+[  876.038143] [  T12325] [Networ][0x3f4348102][19:52:07.502097] wcn7750: [12325:E:HDD] wlan_hdd_update_dbs_scan_and_fw_mode_config: DBS is not supported by HW
+[  876.038195] [  T12325] [Networ][0x3f43484e7][19:52:07.502149] wcn7750: [12325:E:HDD] hdd_sysfs_bmiss_create: could not create bmiss sysfs file
+[  876.039486] [   T6998] [wpa_su][0x3f434e5ba][19:52:07.503440] wcn7750: [6998:E:HDD] hdd_config_power: power attr and opm attr is null
+[  876.039490] [   T6998] [wpa_su][0x3f434e617][19:52:07.503445] wcn7750: [6998:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[  876.039493] [   T6998] [wpa_su][0x3f434e648][19:52:07.503447] wcn7750: [6998:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+[  876.039495] [   T6998] [wpa_su][0x3f434e66f][19:52:07.503449] wcn7750: [6998:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[  876.039497] [   T6998] [wpa_su][0x3f434e694][19:52:07.503451] wcn7750: [6998:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+[  876.108847] [  T11253] [schedu][0x3f44937cf][19:52:07.572801] wcn7750: [11253:I:OSIF] scan start scan id 40984
+[  879.222449] [  T11253] [schedu][0x3f7d967fe][19:52:10.686403] wcn7750: [11253:I:OSIF] vdev 0, scan id 40984 type COMPLETED(1) reason COMPLETED(1) scan found 29 bss
+[  879.454046] [  T11253] [schedu][0x3f81d41b6][19:52:10.918000] wcn7750: [11253:I:OSIF] scan start scan id 40985
+[  881.887009] [   T1608] PowerDet:start 
+[  881.887021] [   T1608] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 832151 ms , active_count: 1
+[  881.887024] [   T1608] PowerDet:active wake lock: a600000.ssusb, active_since: 879305 ms , active_count: 1
+[  883.071325] [  T11253] [schedu][0x3fc4101ab][19:52:14.535279] wcn7750: [11253:I:OSIF] vdev 0, scan id 40985 type COMPLETED(1) reason COMPLETED(1) scan found 24 bss
+[  883.298040] [  T11253] [schedu][0x3fc836d48][19:52:14.761994] wcn7750: [11253:I:OSIF] scan start scan id 40986
+[  886.487791] [  T11253] [schedu][0x40029ec9a][19:52:17.951745] wcn7750: [11253:I:OSIF] vdev 0, scan id 40986 type COMPLETED(1) reason COMPLETED(1) scan found 17 bss
+[  888.004437] [  T12935] [kworke][0x401e64110][19:52:19.468391] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  888.024493] [  T11253] [schedu][0x401ec2143][19:52:19.488447] wcn7750: [11253:I:OSIF] scan start scan id 40987
+[  891.198456] [  T11253] [schedu][0x4058e0086][19:52:22.662411] wcn7750: [11253:I:OSIF] vdev 0, scan id 40987 type COMPLETED(1) reason COMPLETED(1) scan found 21 bss
+[  891.871005] [   T1608] PowerDet:start 
+[  891.871019] [   T1608] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 842135 ms , active_count: 1
+[  891.871022] [   T1608] PowerDet:active wake lock: a600000.ssusb, active_since: 889289 ms , active_count: 1
+[  891.871147] [   T1608] PowerDet:dump_top5_task:2026-04-13 19:52:23.335101(android time)
+[  891.871149] [   T1608] PowerDet:Cpu usage:4% user + 0% kernel, comm:gnome-shell, pid:12507, pcomm:gnome-shell, ppid:12507
+[  891.871151] [   T1608] PowerDet:Cpu usage:0% user + 4% kernel, comm:irq/240-xiaomi_, pid:8451, pcomm:irq/240-xiaomi_, ppid:8451
+[  891.871153] [   T1608] PowerDet:Cpu usage:0% user + 2% kernel, comm:crtc_commit:181, pid:8123, pcomm:crtc_commit:181, ppid:8123
+[  891.871154] [   T1608] PowerDet:Cpu usage:2% user + 0% kernel, comm:gnome-control-c, pid:12990, pcomm:gnome-control-c, ppid:12990
+[  891.871155] [   T1608] PowerDet:Cpu usage:0% user + 2% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  895.007394] [  T12935] [kworke][0x409e9e6db][19:52:26.471348] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  895.027041] [  T11253] [schedu][0x409efa861][19:52:26.490995] wcn7750: [11253:I:OSIF] scan start scan id 40988
+[  895.967003] [  T12935] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  898.161483] [  T11253] [schedu][0x40d85f385][19:52:29.625437] wcn7750: [11253:I:OSIF] vdev 0, scan id 40988 type COMPLETED(1) reason COMPLETED(1) scan found 27 bss
+[  901.855004] [   T1608] PowerDet:start 
+[  901.855020] [   T1608] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 852119 ms , active_count: 1
+[  901.855023] [   T1608] PowerDet:active wake lock: a600000.ssusb, active_since: 899273 ms , active_count: 1
+[  905.007768] [  T12935] [kworke][0x4155bb0f8][19:52:36.471696] wcn7750: [12935:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  905.027361] [  T11253] [schedu][0x41561705e][19:52:36.491315] wcn7750: [11253:I:OSIF] scan start scan id 40989
+[  908.675424] [  T11253] [schedu][0x4198e3524][19:52:40.139379] wcn7750: [11253:I:OSIF] vdev 0, scan id 40989 type COMPLETED(1) reason COMPLETED(1) scan found 22 bss
+[  911.843001] [   T1608] PowerDet:start 
+[  911.843012] [   T1608] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 862107 ms , active_count: 1
+[  911.843014] [   T1608] PowerDet:active wake lock: a600000.ssusb, active_since: 909261 ms , active_count: 1
+[  912.487921] [      T1] systemd[1]: Starting systemd-tmpfiles-clean.service - Cleanup of Temporary Directories...
+[  912.497900] [  T13188] systemd-tmpfiles[13188]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+[  912.502322] [      T1] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+[  912.502469] [      T1] systemd[1]: Finished systemd-tmpfiles-clean.service - Cleanup of Temporary Directories.
+[  919.006930] [  T13132] [kworke][0x4256102d0][19:52:50.470868] wcn7750: [13132:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  919.026242] [  T11253] [schedu][0x42566ac73][19:52:50.490196] wcn7750: [11253:I:OSIF] scan start scan id 40990
+[  921.823001] [   T1608] PowerDet:start 
+[  921.823014] [   T1608] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 872087 ms , active_count: 1
+[  921.823017] [   T1608] PowerDet:active wake lock: a600000.ssusb, active_since: 919241 ms , active_count: 1
+[  921.823201] [   T1608] PowerDet:dump_top5_task:2026-04-13 19:52:53.287155(android time)
+[  921.823204] [   T1608] PowerDet:Cpu usage:4% user + 0% kernel, comm:gnome-shell, pid:12507, pcomm:gnome-shell, ppid:12507
+[  921.823206] [   T1608] PowerDet:Cpu usage:0% user + 4% kernel, comm:irq/240-xiaomi_, pid:8451, pcomm:irq/240-xiaomi_, ppid:8451
+[  921.823207] [   T1608] PowerDet:Cpu usage:0% user + 2% kernel, comm:crtc_commit:181, pid:8123, pcomm:crtc_commit:181, ppid:8123
+[  921.823208] [   T1608] PowerDet:Cpu usage:0% user + 2% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  921.823209] [   T1608] PowerDet:Cpu usage:2% user + 0% kernel, comm:gnome-control-c, pid:12990, pcomm:gnome-control-c, ppid:12990
+[  922.225424] [  T11253] [schedu][0x4290fef10][19:52:53.689378] wcn7750: [11253:I:OSIF] vdev 0, scan id 40990 type COMPLETED(1) reason COMPLETED(1) scan found 13 bss
+[  926.687014] [  T13132] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  931.807007] [   T1608] PowerDet:start 
+[  931.807018] [   T1608] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 882071 ms , active_count: 1
+[  931.807021] [   T1608] PowerDet:active wake lock: a600000.ssusb, active_since: 929225 ms , active_count: 1
+[  939.011547] [  T13132] [kworke][0x43c45be56][19:53:10.475501] wcn7750: [13132:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  939.030890] [  T11253] [schedu][0x43c4b68fb][19:53:10.494843] wcn7750: [11253:I:OSIF] scan start scan id 40991
+[  941.791003] [   T1608] PowerDet:start 
+[  941.791015] [   T1608] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 892055 ms , active_count: 1
+[  941.791018] [   T1608] PowerDet:active wake lock: a600000.ssusb, active_since: 939209 ms , active_count: 1
+[  942.193869] [  T11253] [schedu][0x43fea1071][19:53:13.657823] wcn7750: [11253:I:OSIF] vdev 0, scan id 40991 type COMPLETED(1) reason COMPLETED(1) scan found 33 bss
+[  952.031012] [   T1608] PowerDet:start 
+[  952.031025] [   T1608] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 902295 ms , active_count: 1
+[  952.031028] [   T1608] PowerDet:active wake lock: a600000.ssusb, active_since: 949449 ms , active_count: 1
+[  952.031166] [   T1608] PowerDet:dump_top5_task:2026-04-13 19:53:23.495121(android time)
+[  952.031169] [   T1608] PowerDet:Cpu usage:3% user + 1% kernel, comm:gnome-shell, pid:12507, pcomm:gnome-shell, ppid:12507
+[  952.031171] [   T1608] PowerDet:Cpu usage:0% user + 4% kernel, comm:irq/240-xiaomi_, pid:8451, pcomm:irq/240-xiaomi_, ppid:8451
+[  952.031172] [   T1608] PowerDet:Cpu usage:0% user + 2% kernel, comm:crtc_commit:181, pid:8123, pcomm:crtc_commit:181, ppid:8123
+[  952.031173] [   T1608] PowerDet:Cpu usage:1% user + 0% kernel, comm:gnome-control-c, pid:12990, pcomm:gnome-control-c, ppid:12990
+[  952.031174] [   T1608] PowerDet:Cpu usage:0% user + 2% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
