@@ -5,6 +5,7 @@ set -eu
 
 MODE=${MODE:-freeze}       # freeze, s2idle, deep
 DURATION=${DURATION:-5}
+WAIT_UNPLUG=${WAIT_UNPLUG:-300}
 OUTROOT=${OUTROOT:-/var/tmp/phase57}
 ARM=${ARM:-0}
 [ "$ARM" = 1 ] || { echo "ARM=1 required" >&2; exit 2; }
@@ -16,6 +17,7 @@ RTC=/sys/class/rtc/rtc0
 [ -w "$RTC/wakealarm" ] || { echo "RTC wakealarm unavailable" >&2; exit 3; }
 RUN="$OUTROOT/$(date -u +%Y%m%dT%H%M%SZ)-${MODE}-${DURATION}s"
 mkdir -p "$RUN"
+ln -sfn "$RUN" "$OUTROOT/latest" 2>/dev/null || true
 exec >>"$RUN/cycle.log" 2>&1
 
 cleanup() {
@@ -29,6 +31,11 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 irq_count() { awk '/pm8xxx_rtc_alarm/{s=0; for(i=2;i<=9;i++)s+=$i; print s; exit}' /proc/interrupts; }
+usb_pm_state() {
+    d=/sys/bus/platform/devices/a600000.dwc3/power
+    s=/sys/bus/platform/devices/a600000.ssusb/power
+    echo "udc=$(cat /sys/kernel/config/usb_gadget/g1/UDC 2>/dev/null) state=$(cat /sys/class/udc/a600000.dwc3/state 2>/dev/null) carrier=$(cat /sys/class/net/usb0/carrier 2>/dev/null) dwc3_pm=$(cat "$d/runtime_status" 2>/dev/null)/$(cat "$d/control" 2>/dev/null)/$(cat "$d/runtime_usage" 2>/dev/null) ssusb_pm=$(cat "$s/runtime_status" 2>/dev/null)/$(cat "$s/control" 2>/dev/null)/$(cat "$s/runtime_usage" 2>/dev/null)"
+}
 snapshot() {
     tag=$1
     date -u +%FT%TZ >"$RUN/time-$tag.txt"
@@ -51,11 +58,42 @@ display_off
 bt_off
 wifi_off
 
-echo "READY_UNPLUG fixed_countdown=45 (UDC/carrier are not reliable physical-presence indicators on this kernel)"
-sleep 45
-echo "USB_STATE_AFTER_COUNTDOWN udc=$(cat /sys/class/udc/a600000.dwc3/state 2>/dev/null || true) carrier=$(cat /sys/class/net/usb0/carrier 2>/dev/null || true)"
-usb_off
-echo "USB_GADGET_UNBOUND udc=[$(cat /sys/kernel/config/usb_gadget/g1/UDC 2>/dev/null || true)]"
+echo "READY_UNPLUG wait_timeout=${WAIT_UNPLUG}s (waiting for real UDC/carrier disconnect; no blind UDC unbind)"
+echo "USB_BEFORE_UNPLUG $(usb_pm_state)"
+i=0
+unplugged=0
+while [ "$i" -lt "$WAIT_UNPLUG" ]; do
+    st=$(cat /sys/class/udc/a600000.dwc3/state 2>/dev/null || true)
+    car=$(cat /sys/class/net/usb0/carrier 2>/dev/null || true)
+    if [ "$st" != "configured" ] && [ "$car" != "1" ]; then
+        unplugged=1
+        echo "UNPLUG_DETECTED after=${i}s $(usb_pm_state)"
+        break
+    fi
+    sleep 1
+    i=$((i + 1))
+done
+if [ "$unplugged" != 1 ]; then
+    echo "UNPLUG_TIMEOUT no suspend attempted $(usb_pm_state)"
+    exit 4
+fi
+
+# Let the DWC3 DRD state machine release its runtime-PM reference naturally.
+# Never write power/control or force runtime PM.
+j=0
+while [ "$j" -lt 20 ]; do
+    pm_dwc3=$(cat /sys/bus/platform/devices/a600000.dwc3/power/runtime_status 2>/dev/null || true)
+    pm_ssusb=$(cat /sys/bus/platform/devices/a600000.ssusb/power/runtime_status 2>/dev/null || true)
+    [ "$pm_dwc3" = "suspended" ] && [ "$pm_ssusb" = "suspended" ] && break
+    sleep 1
+    j=$((j + 1))
+done
+echo "USB_AFTER_UNPLUG $(usb_pm_state)"
+if [ "$pm_dwc3" != "suspended" ] || [ "$pm_ssusb" != "suspended" ]; then
+    echo "USB_RUNTIME_PM_NOT_SUSPENDED aborting before freeze"
+    exit 5
+fi
+snapshot pre_suspend
 
 timeout 5 cat /sys/power/wakeup_count >"$RUN/wakeup_count-before.txt" 2>"$RUN/wakeup_count-before.err" || echo $? >"$RUN/wakeup_count-before.rc"
 snapshot before

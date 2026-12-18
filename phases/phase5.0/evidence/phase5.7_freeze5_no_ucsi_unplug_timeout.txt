@@ -1,0 +1,9 @@
+START mode=freeze duration=5
+loaded: qcom_stats (/opt/yupei/mods/vendor_dlkm/qcom_stats.ko)
+[19:38:51] display_off bl_power=4 drm=	active=0
+[19:38:53] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[19:38:53] wifi_off oper=down link=0
+READY_UNPLUG wait_timeout=300s (waiting for real UDC/carrier disconnect; no blind UDC unbind)
+USB_BEFORE_UNPLUG udc=a600000.dwc3 state=configured carrier=1 dwc3_pm=active/auto/11 ssusb_pm=active/auto/1
+[19:41:04] usb_on udc=[a600000.dwc3] state=configured pm=active
+[19:41:06] display_on bl_power=0 drm=	active=1

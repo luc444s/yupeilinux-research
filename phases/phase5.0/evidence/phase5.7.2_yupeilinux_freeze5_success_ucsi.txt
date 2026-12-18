@@ -1,0 +1,28 @@
+Prueba freeze 5 s con ADSP/UCSI activos (v22, 2026-12-18):
+- Antes, en arranque limpio con ADSP offline: sin /sys/class/typec ni power_supply;
+  desenchufe fisico no llega a DWC3 (role=device forzado -> vbus_active=true),
+  UDC sigue configured/carrier=1 y el script aborta con UNPLUG_TIMEOUT sin suspend.
+  Evidencia: evidence/phase5.7_freeze5_no_ucsi_unplug_timeout.txt.
+- bootstrap_telemetry.sh: remoteproc0=3000000.remoteproc-adsp running;
+  fg_master vbatt=3866 ibatt=790000 rsoc=53 temp=330;
+  aparecen typec/port0, port0-partner y ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+  online=1, usb_type=[C] PD PD_PPS, data_role=host [device], power_role=source [sink].
+- Script phase57_autonomous_cycle.sh ARM=1 MODE=freeze DURATION=5 WAIT_UNPLUG=600:
+  display/wifi/bt off; READY_UNPLUG;
+  UNPLUG_DETECTED after=18s:
+    udc=a600000.dwc3 state=not attached carrier=0
+    dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+  USB_AFTER_UNPLUG con el mismo estado suspendido.
+- Alarma RTC relativa +5 s: armed=21765024 rtc_before=21765019 -> rtc_after=21765025
+  elapsed=6 s, irq_before=0 irq_after=1, suspend_rc=0.
+- dmesg: PM: suspend entry (s2idle); PM: pm_system_irq_wakeup: 36 triggered
+  pm8xxx_rtc_alarm; Resume caused by IRQ 36, pm8xxx_rtc_alarm; suspend for 5787 ms;
+  AP total resume time 24 ms; PM: suspend exit.
+- suspend_stats: success=1 fail=0 failed_prepare=0 failed_suspend=0 failed_resume=0,
+  last_failed_dev vacio, last_failed_step vacio, last_failed_errno=0.
+- Post: systemd=running, 0 failed; USB UDC configured/carrier=1; typec port0
+  data_role=[device]; ADSP running; battery 3863/841000/52/330.
+- wakeup_count limitado a 5 s expiro (rc=124) con wakeups activas; no impidio el freeze.
+- Caveat: freeze aparece como s2idle en dmesg; s2idle via mem y deep no probados.
+  ADSP/UCSI se iniciaron en runtime con bootstrap_telemetry.sh; no estan integrados
+  en el rootfs v22 inmutable. Evidencia raw: phase5.7_freeze5_success_ucsi/.

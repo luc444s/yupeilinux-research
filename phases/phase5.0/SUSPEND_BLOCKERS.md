@@ -1,19 +1,21 @@
 # Phase 5.7 — Bloqueadores de suspensión
 
-## Bloqueadores confirmados
+## Resueltos / condiciones observadas
 
-1. **DWC3 bloquea `freeze`:** `a600000.dwc3` devuelve `-16` (`-EBUSY`) desde `dwc3_core_prepare` en `device_prepare`, incluso con cable físicamente fuera y gadget UDC desvinculado. El intento no entra en suspend (`0 ms`), por lo que la alarma RTC no puede dispararse durante suspend.
-2. **`wakeup_count` no retorna con el estado conectado actual:** una lectura limitada a 3 s expira. La causa observable son wakeup sources permanentemente activas, en especial `a600000.ssusb` y `898000.qcom,qup_uart`; el comportamiento es coherente con la espera de estabilización del framework wakeup, no con una prueba suspend fallida.
-3. **USB y Bluetooth UART activos:** PowerDet reporta ambas fuentes activas durante cientos de segundos. El UART no puede pasarse a runtime autosuspend sin romper HCI (hallazgo 5.5).
-4. **Ausencia de telemetría RPMh en el arranque limpio:** `qcom_stats` no está cargado. Debe cargarse de forma reversible antes de pruebas, sin confundir APSS RPMh con system suspend.
+1. **DWC3 bloqueaba `freeze` (resuelto con UCSI/ADSP activos):** en el primer intento `a600000.dwc3` devolvía `-16` (`-EBUSY`) desde `dwc3_core_prepare` en `device_prepare`, incluso con cable fuera y gadget UDC desvinculado. La causa observada es que en arranque limpio v22 ADSP está offline y UCSI no registra Type-C; el init fuerza `role=device` y deja `vbus_active=true`, por lo que el desenchufe físico no llega al DRD. Al ejecutar `scripts/bootstrap_telemetry.sh` (ADSP `running`, UCSI/Type-C presentes), el desenchufe se propagó (`state=not attached`, `carrier=0`, `dwc3`/`ssusb` `runtime_status=suspended`) y `freeze` 5 s completó con `suspend_rc=0`, `suspend_stats.success=1` y despertar por IRQ 36 `pm8xxx_rtc_alarm` tras 5787 ms. Evidencia: `evidence/phase5.7_freeze5_success_ucsi/` y `phase5.7_freeze5_blocker.txt`.
+2. **`wakeup_count` no retorna con el estado conectado actual:** una lectura limitada a 5 s expira (`rc=124`). La causa observable son wakeup sources permanentemente activas, en especial `a600000.ssusb` y `898000.qcom,qup_uart`; no impidió el `freeze` exitoso con el cable desenchufado.
+3. **USB y Bluetooth UART activos:** PowerDet reporta ambas fuentes activas durante cientos de segundos. El UART no puede pasarse a runtime autosuspend sin romper HCI (hallazgo 5.5). En la prueba de suspend se apagaron Wi‑Fi/BT y se desenchufó el USB físicamente.
+4. **Telemetría RPMh en el arranque limpio:** `qcom_stats` no está cargado por defecto; el script de ciclo lo carga de forma reversible antes de la prueba, sin confundir APSS RPMh con system suspend.
 
 ## Riesgos pendientes de validar
 
+- `s2idle` vía `mem` y `deep` (PSCI 1.1 OSI) no han sido probados. En `deep` debe validarse que la alarma RTC despierte y que display/GPU/touch/USB/radios/ADSP vuelvan correctamente; existe riesgo de cuelgue que requeriría recuperación física.
+- El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable; sin él, el desenchufe físico no se detecta y el script aborta de forma segura.
 - Callbacks suspend/resume de DRM/MSM, KGSL, touch, WLAN/WPSS, Orne Bluetooth y UCSI/DWC3.
 - Votos interconnect/DCVS y dependencias `fw_devlink.strict=1`.
-- ADSP y CDSP están offline; WPSS está running. No deben cambiarse solo para forzar suspend.
+- CDSP sigue offline y WPSS running; no deben cambiarse solo para forzar suspend.
 - `disk` está anunciado por configuración genérica, pero no se considera usable ni se probará.
 
 ## Decisión
 
-Se detiene esta rama hasta revisar el comportamiento de `dwc3_core_prepare`/UCSI o obtener excepción de preparación sin forzar controladores. No se avanza a s2idle/deep. La rama 5.8 awake-idle es independiente.
+`freeze` de 5 s deja de estar bloqueado y queda validado con evidencia raw. Continuar con `s2idle` vía `mem` y luego `deep` mediante pruebas guardadas: ADSP/UCSI activos, desenchufe físico confirmado, `a600000.dwc3` y `a600000.ssusb` en runtime suspended, alarma RTC armada y sin forzar `power/control` ni desvincular el UDC a ciegas. Si un intento falla, registrar `last_failed_dev/step/errno` y detenerse; no se declara `deep` ni la fase completa sin evidencia.

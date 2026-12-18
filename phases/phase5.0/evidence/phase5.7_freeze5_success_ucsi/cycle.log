@@ -1,0 +1,17 @@
+START mode=freeze duration=5
+already loaded: qcom_stats
+[19:41:28] display_off bl_power=4 drm=	active=0
+[19:41:28] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[19:41:28] wifi_off oper=down link=0
+READY_UNPLUG wait_timeout=600s (waiting for real UDC/carrier disconnect; no blind UDC unbind)
+USB_BEFORE_UNPLUG udc=a600000.dwc3 state=configured carrier=1 dwc3_pm=active/auto/11 ssusb_pm=active/auto/1
+UNPLUG_DETECTED after=18s udc=a600000.dwc3 state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+USB_AFTER_UNPLUG udc=a600000.dwc3 state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+armed=21765024 irq_before=0 rtc_before=21765019
+RETURNED suspend_rc=0 rtc_after=21765025 elapsed=6 irq_after=1 irq_delta=1
+[19:41:59] display_on bl_power=0 drm=	active=1
+[19:42:47] wifi_on oper=down link=0 ps=Power save: on
+[19:42:54] bt_on hci=1 mouse_connected=0 ttyhs=active/on
+COMPLETE reconnect USB; evidence=/var/tmp/phase57/20260413T194125Z-freeze-5s
+[19:42:57] usb_on udc=[a600000.dwc3] state=configured pm=active
+[19:42:59] display_on bl_power=0 drm=	active=1
