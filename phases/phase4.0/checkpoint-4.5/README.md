@@ -10,7 +10,7 @@ units** and both WCN7750 radios working.
 Rootfs v18 (final; supersedes v15 with the panel-prime fix):
 
 - SHA-256: `2755b2a0e960f886bd8624da023003eda8f11262e3eb839424fcaf23a1113e70`
-- Size: `636709548` bytes (see `rootfs-v18.stat`)
+- Size: `636710122` bytes (see `rootfs-v18.stat`)
 - Served during validation as `/tmp/opencode/phase4/http/rootfs.tar.gz`
 - KMI untouched: `Module.symvers` SHA-256
   `5fb33787e8a144b47344b532f18b3d9e5e885bc4b868630135afdb67bf82808c`
