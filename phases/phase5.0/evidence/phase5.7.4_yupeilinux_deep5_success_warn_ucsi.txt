@@ -1,0 +1,29 @@
+Prueba deep 5 s con ADSP/UCSI activos (v22, 2026-12-18):
+- ADSP running, typec/port0 y ucsi-source-psy online=1 antes de la prueba.
+- Script phase57_autonomous_cycle.sh ARM=1 MODE=deep DURATION=5 WAIT_UNPLUG=600:
+  display/wifi/bt off; READY_UNPLUG;
+  UNPLUG_DETECTED after=10s:
+    udc=a600000.dwc3 state=not attached carrier=0
+    dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+  USB_AFTER_UNPLUG con el mismo estado suspendido.
+- Alarma RTC relativa +5 s: armed=21765306 rtc_before=21765301 -> rtc_after=21765307
+  elapsed=6 s, irq_before=2 irq_after=3 irq_delta=1, suspend_rc=0.
+- dmesg: PM: suspend entry (deep); psci: CPU1..CPU7 killed; PM:
+  pm_system_irq_wakeup: 36 triggered pm8xxx_rtc_alarm; Resume caused by IRQ 36,
+  pm8xxx_rtc_alarm; Restarting tasks ... done.; suspend for 5245 ms;
+  AP total resume time 35 ms; PM: suspend exit.
+- suspend_stats: success=3 fail=0 failed_prepare=0 failed_suspend=0 failed_resume=0,
+  last_failed_dev vacio, last_failed_step vacio, last_failed_errno=0.
+- WARNING durante deep (dos veces, entrada y salida): CPU 0 PID 16744 en
+  kernel/time/timekeeping.c:821 ktime_get_real_ts64+0x124/0x134;
+  lr power_debug_suspend_trace_probe+0x84/0x1cc [mi_power];
+  traza __traceiter_suspend_resume -> trace_suspend_resume ->
+  suspend_devices_and_enter. No hubo panic ni cuelgue; el sistema retorno.
+  Las trazas de adci_thread en estado D y el warning de spmi en boot ya estaban
+  presentes en dmesg antes de esta prueba.
+- Post: systemd=running, 0 failed; USB UDC configured/carrier=1; typec port0
+  data_role=[device]; ADSP running; battery 3856/949000/52/330.
+- Caveat: deep validado solo 5 s y con WARNING de mi_power/timekeeping pendiente
+  de analisis; no se declara deep limpio ni listo para produccion. ADSP/UCSI se
+  iniciaron en runtime con bootstrap_telemetry.sh; no estan integrados en el
+  rootfs v22 inmutable. Evidencia raw: phase5.7_deep5_success_ucsi/.

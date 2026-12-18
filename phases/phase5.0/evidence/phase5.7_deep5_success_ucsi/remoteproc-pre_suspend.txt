@@ -1,0 +1,3 @@
+/sys/class/remoteproc/remoteproc0 3000000.remoteproc-adsp running
+/sys/class/remoteproc/remoteproc1 32300000.remoteproc-cdsp offline
+/sys/class/remoteproc/remoteproc2 97000000.remoteproc-wpss running

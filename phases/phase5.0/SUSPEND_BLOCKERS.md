@@ -9,7 +9,7 @@
 
 ## Riesgos pendientes de validar
 
-- `s2idle` vía `mem` quedó validado (5 s, RTC, `success=2`). `deep` (PSCI 1.1 OSI) no ha sido probado; debe validarse que la alarma RTC despierte y que display/GPU/touch/USB/radios/ADSP vuelvan correctamente. Existe riesgo de cuelgue que requeriría recuperación física, por lo que se requiere confirmación del usuario antes de intentarlo.
+- `s2idle` vía `mem` quedó validado (5 s, RTC, `success=2`). `deep` de 5 s también completó y despertó por RTC (`success=3`, CPU1–7 apagados, `suspend for 5245 ms`), pero emitió dos `WARNING` en `kernel/time/timekeeping.c:821 ktime_get_real_ts64` desde `power_debug_suspend_trace_probe [mi_power]` durante la entrada y salida. No hubo panic/cuelgue; esos WARNING deben investigarse antes de declarar `deep` limpio o repetir pruebas más largas.
 - El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable; sin él, el desenchufe físico no se detecta y el script aborta de forma segura.
 - Callbacks suspend/resume de DRM/MSM, KGSL, touch, WLAN/WPSS, Orne Bluetooth y UCSI/DWC3.
 - Votos interconnect/DCVS y dependencias `fw_devlink.strict=1`.
@@ -18,4 +18,4 @@
 
 ## Decisión
 
-`freeze` y `s2idle` vía `mem` de 5 s quedan validados con evidencia raw. Solo queda `deep` como prueba de riesgo: antes de intentarlo se pide confirmación explícita al usuario. Si se autoriza, usar el mismo resguardo (ADSP/UCSI activos, desenchufe físico confirmado, `a600000.dwc3` y `a600000.ssusb` en runtime suspended, alarma RTC armada, sin forzar `power/control` ni desvincular el UDC a ciegas). Si un intento falla, registrar `last_failed_dev/step/errno` y detenerse; no se declara `deep` ni la fase completa sin evidencia.
+`freeze`, `s2idle` vía `mem` y `deep` de 5 s quedan validados con evidencia raw; `deep` tiene la salvedad de los dos WARNING de `mi_power`/timekeeping. No se repiten pruebas `deep` más largas automáticamente; primero debe revisarse el warning. El siguiente trabajo independiente es Fase 5.8 (`qcom_lpm` awake-idle) con Wi-Fi asociado y telemetría estable. Mantener el resguardo de ADSP/UCSI, desenchufe físico confirmado, `dwc3`/`ssusb` en runtime suspended, alarma RTC armada y sin forzar `power/control` ni desvincular el UDC a ciegas.

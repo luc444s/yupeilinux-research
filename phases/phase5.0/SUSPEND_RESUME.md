@@ -2,9 +2,9 @@
 
 ## Estado
 
-**`freeze` y `s2idle` vía `mem` de 5 s validados con RTC y UCSI/ADSP activos; `deep` pendiente. System suspend parcialmente validado; no se declara `deep`.**
+**`freeze`, `s2idle` vía `mem` y `deep` de 5 s completaron con RTC y UCSI/ADSP activos (`suspend_stats.success=3`). `deep` deja dos WARNING de `mi_power`/timekeeping pendientes de análisis; no se declara `deep` limpio ni listo para producción.**
 
-Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/` y `evidence/phase5.7_s2idle5_success_ucsi/`, resúmenes en `evidence/phase5.7.2_yupeilinux_freeze5_success_ucsi.txt` y `evidence/phase5.7.3_yupeilinux_s2idle5_success_ucsi.txt`. Captura inicial: `evidence/phase5.7_suspend_audit_initial.txt`.
+Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/`, `evidence/phase5.7_s2idle5_success_ucsi/` y `evidence/phase5.7_deep5_success_ucsi/`; resúmenes en `evidence/phase5.7.2_yupeilinux_freeze5_success_ucsi.txt`, `evidence/phase5.7.3_yupeilinux_s2idle5_success_ucsi.txt` y `evidence/phase5.7.4_yupeilinux_deep5_success_warn_ucsi.txt`. Captura inicial: `evidence/phase5.7_suspend_audit_initial.txt`.
 
 ## Capacidades anunciadas
 
@@ -31,6 +31,8 @@ Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/` y `evidence/phase
 - `suspend_stats`: `success=1`, `fail=0`, `failed_prepare=0`, `last_failed_dev` vacío. Post-resume: `systemd=running`, 0 unidades fallidas, USB enumerado (`UDC=a600000.dwc3`, `state=configured`, `carrier=1`), `typec port0 data_role=[device]`, ADSP `running`, battery legible.
 - `wakeup_count` limitado a 5 s sigue expirando (`rc=124`) con wakeups activas, pero no impidió los ciclos `freeze`/`s2idle` exitosos. No se escribió `power/control` ni se forzó runtime PM ni se desvinculó el UDC a ciegas.
 - **`s2idle` vía `mem` (5 s):** con el mismo resguardo (ADSP/UCSI, desenchufe físico detectado a los 46 s, `dwc3`/`ssusb` en `suspended`), el script seleccionó `s2idle` en `mem_sleep` y escribió `mem` en `/sys/power/state`. Retornó `suspend_rc=0`; alarma `+5 s` (`armed=21765187`, `rtc_before=21765182`, `rtc_after=21765188`, `elapsed=6 s`), despertar por IRQ 36 `pm8xxx_rtc_alarm`, `suspend for 5456 ms`, AP total resume 32 ms. `suspend_stats`: `success=2`, `fail=0`, `failed_prepare=0`, `last_failed_dev` vacío. Post-resume: `systemd=running`, 0 unidades fallidas, USB enumerado, `typec` `data_role=[device]`, ADSP `running`, battery legible. `mem_sleep` quedó en `[s2idle] deep` (cambio runtime de la prueba).
+- **`deep` (5 s):** con autorización explícita del usuario por riesgo de cuelgue, ADSP/UCSI activos, desenchufe físico detectado a los 10 s y `dwc3`/`ssusb` en `suspended`, se seleccionó `deep` en `mem_sleep` y `mem` en `/sys/power/state`. Retornó `suspend_rc=0`; `PM: suspend entry (deep)`, CPU1–CPU7 apagados con `psci: CPUx killed`, alarma `+5 s` (`armed=21765306`, `rtc_before=21765301`, `rtc_after=21765307`, `elapsed=6 s`), despertar por IRQ 36 `pm8xxx_rtc_alarm`, `suspend for 5245 ms`, AP total resume 35 ms, `Restarting tasks ... done.`, `PM: suspend exit`. `suspend_stats`: `success=3`, `fail=0`, `failed_prepare=0`, `last_failed_dev` vacío. Post-resume: `systemd=running`, 0 unidades fallidas, USB enumerado, `typec` `data_role=[device]`, ADSP `running`, battery 3856/949000/52/330.
+- **Salvedad `deep`:** durante la entrada y salida de `deep` aparecen dos `WARNING: CPU: 0 PID: 16744 at kernel/time/timekeeping.c:821 ktime_get_real_ts64+0x124/0x134` con `lr : power_debug_suspend_trace_probe+0x84/0x1cc [mi_power]`, llamados desde `trace_suspend_resume`/`suspend_devices_and_enter`. No hubo panic ni cuelgue, pero el warning debe investigarse antes de considerar `deep` limpio. `mem_sleep` queda en `s2idle [deep]`.
 
 ## Matriz provisional
 
@@ -38,9 +40,9 @@ Evidencia principal: `evidence/phase5.7_freeze5_success_ucsi/` y `evidence/phase
 |---|---:|---:|---|
 | freeze | Sí | Sí (5 s) | **OK** con ADSP/UCSI activos, desenchufe físico y wake RTC; dmesg lo registra como `s2idle` |
 | s2idle (`mem`) | Sí | Sí (5 s) | **OK** con ADSP/UCSI activos, desenchufe físico y wake RTC; `success=2` |
-| deep (`mem`) | Sí, seleccionada | No | No asumir funcionalidad; requiere prueba progresiva y validar wake RTC en `deep` |
+| deep (`mem`) | Sí, seleccionada | Sí (5 s) | **Completa con salvedad**: despierta por RTC, `success=3`, pero emite dos WARNING de `ktime_get_real_ts64` desde `mi_power` |
 | disk/hibernation | Sí | No | Fuera del alcance inicial y no segura en rootfs RAM/NBD |
 
 ## Próximo criterio de avance
 
-Antes de probar `deep`, confirmar con el usuario por el riesgo de cuelgue que requeriría recuperación física; después ejecutar una prueba guardada de 5 s con ADSP/UCSI activos, desenchufe físico confirmado, ambos dispositivos DWC3/SSUSB en runtime suspended, alarma RTC armada y evidencia raw archivada. Si un intento falla, registrar `last_failed_dev/step/errno` y detenerse. El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable.
+Phase 5.7 queda validada en pruebas guardadas de 5 s para `freeze`, `s2idle` y `deep`, con `deep` pendiente de analizar los WARNING de `mi_power`/timekeeping antes de declararlo limpio. No se repetirán automáticamente pruebas de mayor duración ni `deep` adicionales sin revisar esos WARNING. El bootstrap ADSP/UCSI es runtime y no está integrado en el rootfs v22 inmutable; las siguientes mediciones de Fase 5.8 (`qcom_lpm`) son independientes.
