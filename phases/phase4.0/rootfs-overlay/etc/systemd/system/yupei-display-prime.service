@@ -1,0 +1,13 @@
+[Unit]
+Description=Prime the WCN panel with a two-plane modeset before GNOME
+After=yupei-vendor-modules.service yupei-display-quirks.service
+Requires=yupei-vendor-modules.service
+Before=yupei-gnome-shell.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kmsatomic-archpad 2 2
+TimeoutStartSec=15
+
+[Install]
+WantedBy=graphical.target

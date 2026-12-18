@@ -1,0 +1,378 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __UNITS__
+__UNITS__
+root@yupei:/# <pei-display-quirks.service --no-pager -l | head -80
+● yupei-gnome-shell.service - Yupei GNOME Shell desktop on native Wayland
+     Loaded: loaded (/etc/systemd/system/yupei-gnome-shell.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:21 UTC; 30s ago
+ Invocation: 247d81f1066b48bcbd3d2ad55b6d395c
+   Main PID: 12412 (dbus-run-sessio)
+     Memory: 1.5M (peak: 2M)
+        CPU: 5ms
+     CGroup: /system.slice/yupei-gnome-shell.service
+             ‣ 12412 dbus-run-session -- gnome-shell --wayland --mode=user
+
+● yupei-display-quirks.service - Hide SDE writeback connectors from the compositor
+     Loaded: loaded (/etc/systemd/system/yupei-display-quirks.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-04-13 19:38:10 UTC; 42s ago
+ Invocation: 60766c7be8db4ea78c4709901939d9f7
+    Process: 10101 ExecStart=/usr/lib/yupei/display-quirks (code=exited, status=0/SUCCESS)
+   Main PID: 10101 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.7M
+        CPU: 4ms
+root@yupei:/# systemctl --failed --no-pager
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# echo __PROC__
+__PROC__
+root@yupei:/# <E 'gnome-shell|mutter|Xwayland|Xorg' | grep -v grep
+yupei      12412       1  0 19:38 ?        00:00:00 dbus-run-session -- gnome-shell --wayland --mode=user
+yupei      12444   12412  4 19:38 ?        00:00:01 gnome-shell --wayland --mode=user
+yupei      12553       1  0 19:38 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+root@yupei:/# echo __GNOME_LOG__
+__GNOME_LOG__
+root@yupei:/# tail -120 /tmp/yupei-gnome.log 2>/dev/null || true
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+libmutter-Message: 19:38:22.061: Running GNOME Shell (using mutter 48.4) as a Wayland display server
+libmutter-Message: 19:38:22.065: Enabling experimental feature 'scale-monitor-framebuffer'
+libmutter-Message: 19:38:22.065: Enabling experimental feature 'xwayland-native-scaling'
+
+(gnome-shell:12444): libmutter-WARNING **: 19:38:22.076: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:12444): libmutter-WARNING **: 19:38:22.077: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+libmutter-Message: 19:38:22.077: Thread 'KMS thread' will be using high priority scheduling
+libmutter-Message: 19:38:22.164: Added device '/dev/dri/card0' (msm_drm) using atomic mode setting.
+libmutter-Message: 19:38:22.169: Created gbm renderer for '/dev/dri/card0'
+libmutter-Message: 19:38:22.169: GPU /dev/dri/card0 selected primary from builtin panel presence
+libinput error: event7  - Xiaomi Touch: kernel bug: missing right button, assuming it is a clickpad.
+libinput error: event2  - NVTCapacitivePenM80p: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event3  - NVTCapacitivePenP81c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+libinput error: event4  - NVTCapacitivePenQ83c: libinput bug: missing tablet capabilities: btn-stylus resolution. Ignoring this device.
+
+(gnome-shell:12444): dbind-WARNING **: 19:38:22.266: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+libmutter-Message: 19:38:22.268: Using Wayland display name 'wayland-0'
+
+(gnome-shell:12444): libmutter-WARNING **: 19:38:22.269: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW cursor
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gnome.Shell.CalendarServer' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Sources5' requested by ':1.4' (uid=1000 pid=12535 comm="/usr/libexec/gnome-shell-calendar-server" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activated service 'org.gnome.evolution.dataserver.Sources5' failed: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+
+(gnome-shell-calendar-server:12535): ShellCalendarServer-WARNING **: 19:38:22.510: Failed to start evolution-source-registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Failed to execute program org.gnome.evolution.dataserver.Sources5: No such file or directory
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activated service 'org.gnome.Shell.CalendarServer' failed: Process org.gnome.Shell.CalendarServer exited with status 1
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+GNOME Shell-Message: 19:38:22.554: Error loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1
+GNOME Shell-Message: 19:38:22.558: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.10' (uid=1000 pid=12593 comm="/usr/libexec/gvfs-goa-volume-monitor" label="kernel")
+goa-daemon-Message: 19:38:22.640: goa-daemon version 3.54.5 starting
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.11' (uid=1000 pid=12598 comm="/usr/libexec/goa-daemon" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.0' (uid=1000 pid=12444 comm="gnome-shell --wayland --mode=user" label="kernel")
+dbus-daemon[12443]: [session uid=1000 pid=12443 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+** Message: 19:38:22.728: Failed to start camera monitor
+GNOME Shell-Message: 19:38:22.767: Failed to get PolKit permission: Polkit.Error: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: Action org.freedesktop.bolt.enroll is not registered
+GNOME Shell-Message: 19:38:22.773: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+MESA: warning: zink: PERF WARNING! > 100 copy boxes detected for 0x55ba5a71c0
+
+(gnome-shell:12444): libmutter-WARNING **: 19:38:22.893: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+GNOME Shell-Message: 19:38:23.136: GNOME Shell started at Mon Apr 13 2026 19:38:22 GMT+0000 (Coordinated Universal Time)
+GNOME Shell-Message: 19:38:23.138: Registering session with GDM
+GNOME Shell-Message: 19:38:23.145: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+
+(gnome-shell:12444): libmutter-WARNING **: 19:38:25.293: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:12444): libmutter-WARNING **: 19:38:25.294: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:12444): libmutter-WARNING **: 19:38:25.311: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+
+(gnome-shell:12444): libmutter-WARNING **: 19:38:25.317: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+GNOME Shell-Message: 19:38:47.483: Error connecting to the screencast service
+root@yupei:/# echo __JOURNAL_GNOME__
+__JOURNAL_GNOME__
+root@yupei:/# <yupei-gnome-shell.service --no-pager -n 100 || true
+-- No entries --
+root@yupei:/# echo __KMS__
+__KMS__
+root@yupei:/# timeout 5 cat /sys/kernel/debug/dri/0/state 2>&1 | head -120
+plane[96]: plane-0
+        crtc=crtc-0
+        fb=77
+                allocated by = gnome-shell
+                refcount=3
+                format=XR24 little-endian (0x34325258)
+                modifier=0x0
+                size=3200x2136
+                layers:
+                        size[0]=3200x2136
+                        pitch[0]=12800
+                        offset[0]=0
+                        obj[0]:
+                                name=0
+                                refcount=2
+                                start=00000000
+                                size=27340800
+                                imported=yes
+        crtc-pos=1600x2136+0+0
+        src-pos=1600.000000x2136.000000+0.000000+0.000000
+        rotation=1
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[128]: plane-1
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[132]: plane-2
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[136]: plane-3
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[140]: plane-4
+        crtc=crtc-0
+        fb=77
+                allocated by = gnome-shell
+                refcount=3
+                format=XR24 little-endian (0x34325258)
+                modifier=0x0
+                size=3200x2136
+                layers:
+                        size[0]=3200x2136
+                        pitch[0]=12800
+                        offset[0]=0
+                        obj[0]:
+                                name=0
+                                refcount=2
+                                start=00000000
+                                size=27340800
+                                imported=yes
+        crtc-pos=1600x2136+1600+0
+        src-pos=1600.000000x2136.000000+1600.000000+0.000000
+        rotation=1
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[144]: plane-5
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[148]: plane-6
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[152]: plane-7
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[157]: plane-8
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+plane[161]: plane-9
+        crtc=(null)
+        fb=0
+        crtc-pos=0x0+0+0
+        src-pos=0.000000x0.000000+0.000000+0.000000
+        rotation=0
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+root@yupei:/# echo __BACKLIGHT__
+__BACKLIGHT__
+root@yupei:/# ls -l /sys/class/backlight/ 2>&1
+total 0
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 panel0-backlight -> ../../devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight
+root@yupei:/# < -f "$f" ] && echo "$f=$(cat $f 2>/dev/null)"; done
+/sys/class/backlight/panel0-backlight/brightness=307
+/sys/class/backlight/panel0-backlight/actual_brightness=0
+/sys/class/backlight/panel0-backlight/power/control=auto
+/sys/class/backlight/panel0-backlight/bl_power=0
+root@yupei:/# echo __PANEL__
+__PANEL__
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null || true
+On
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null || true
+enabled
+root@yupei:/# cat /sys/class/drm/card0-DSI-1/status 2>/dev/null || true
+connected
+root@yupei:/# echo __DMESG_TAIL__
+__DMESG_TAIL__
+root@yupei:/# dmesg | tail -120
+[   50.005767] [  T12310] [Networ][0x427ff038][19:38:21.417644] wcn7750: [12310:I:HDD] vdev 1 destroyed successfully
+[   50.006029] [  T12310] [Networ][0x428002fa][19:38:21.417894] wcn7750: [12310:E:DP] dp_get_vdev_priv_obj: vdev is null
+[   50.006809] [  T12310] [Networ][0x42803e69][19:38:21.418687] wcn7750: [12310:E:MLO_MGR] mlo_mgr_ml_peer_exist_on_diff_ml_ctx: MLD ID 0 exists with mac b2:f7:58:**:**:81
+[   50.007132] [  T12310] [Networ][0x4280569c][19:38:21.419009] wcn7750: [12310:E:HDD] wlan_hdd_update_dbs_scan_and_fw_mode_config: DBS is not supported by HW
+[   50.007164] [  T12310] [Networ][0x4280590f][19:38:21.419042] wcn7750: [12310:E:HDD] hdd_sysfs_bmiss_create: could not create bmiss sysfs file
+[   50.008250] [      T1] systemd[1]: Started NetworkManager.service - Network Manager.
+[   50.008479] [      T1] systemd[1]: Reached target network.target - Network.
+[   50.009835] [      T1] systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[   50.017880] [      T1] systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[   50.020317] [   T6975] [wpa_su][0x42843381][19:38:21.432194] wcn7750: [6975:E:HDD] hdd_config_power: power attr and opm attr is null
+[   50.020324] [   T6975] [wpa_su][0x4284340b][19:38:21.432202] wcn7750: [6975:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[   50.020327] [   T6975] [wpa_su][0x42843440][19:38:21.432205] wcn7750: [6975:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+[   50.020329] [   T6975] [wpa_su][0x42843472][19:38:21.432207] wcn7750: [6975:E:HDD] hdd_config_data_stall_param: Set data stall params from use space start
+[   50.020335] [   T6975] [wpa_su][0x4284349f][19:38:21.432209] wcn7750: [6975:E:HDD] hdd_config_data_stall_param: Set data stall params fail
+[   50.020617] [      T1] systemd[1]: Reached target multi-user.target - Multi-User System.
+[   50.023024] [      T1] systemd[1]: Started yupei-gnome-shell.service - Yupei GNOME Shell desktop on native Wayland.
+[   50.023149] [      T1] systemd[1]: Reached target graphical.target - Graphical Interface.
+[   50.023548] [      T1] systemd[1]: Startup finished in 33.584s (kernel) + 16.436s (userspace) = 50.020s.
+[   50.031869] [      T1] systemd[1]: Created slice user-1000.slice - User Slice of UID 1000.
+[   50.032725] [      T1] systemd[1]: Starting user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+[   50.042995] [      T1] systemd[1]: Finished user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[   50.047027] [      T1] systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+[   50.115221] [  T11237] [schedu][0x42a00140][19:38:21.527098] wcn7750: [11237:I:OSIF] scan start scan id 40961
+[   50.595292] [      T1] systemd[1]: Started user@1000.service - User Manager for UID 1000.
+[   50.596317] [      T1] systemd[1]: Started session-1.scope - Session 1 of User yupei.
+[   50.617818] [   T4512] systemd-journald[4512]: Failed to set ACL on /var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/user-1000.journal, ignoring: Operation not supported
+[   50.753533] [  T11263] (udev-worker)[11263]: card0: Failed to apply ACL: Operation not supported
+[   50.753543] [  T11263] (udev-worker)[11263]: card0: Failed to apply ACL: Operation not supported
+[   50.881897] [      T1] systemd[1]: Starting colord.service - Manage, Install and Generate Color Profiles...
+[   50.913068] [      T1] systemd[1]: Started colord.service - Manage, Install and Generate Color Profiles.
+[   51.433983] [   T8412] tag mismatch entry->tag:1 tag:2
+[   51.433992] [   T8412] tag mismatch entry->tag:1 tag:2
+[   51.433994] [   T8412] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:38:22.845871] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->120) - 0.10(ms)
+[   51.434804] [   T8412] [drm:dsi_display_set_mode [msm_drm]] [msm-dsi-info]: mdp_transfer_time=0, clk_rate=1197500000, hactive=3200, vactive=2136, fps=120,ddic_mode=normal, sf_fps=120, ddic_min_fps=120
+[   51.437120] [   T8412] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   51.462935] [   T8404] [mi_disp:mi_disp_set_dimming_delayed_work_handler [msm_drm]] [I][primary] panel set backlight dimming on
+[   51.463038] [   T8412] [drm:dsi_panel_set_backlight [msm_drm]] [msm-dsi-info]: disable insert black , esd on and cabc dimming after none zero backlight
+[   51.463250] [   T8404] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:38:22.875128] [I][primary] feature: dimming, value: 1
+[   51.479379] [   T8404] [mi_disp:mi_disp_set_dimming_delayed_work_handler [msm_drm]] [I][primary] panel set backlight dimming on
+[   51.479496] [   T8412] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   51.479516] [   T8406] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   51.479716] [   T8412] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq second is enable
+[   51.479935] [   T8412] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+[   51.479937] [   T8412] [MI_TP_I][xiaomi_drm_panel_notifier_callback:801]: TDDI_FB_BLANK_UNBLAN
+[   51.479940] [   T8412] [MI_TP_I][xiaomi_drm_panel_notifier_callback:839]: notification complete
+[   51.479944] [   T8412] [19:38:22.891] <5> [nanodev] keyboard_drm_notifier_callback 209: keyboard resume
+[   51.479915] [   T8404] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:38:22.891793] [I][primary] feature: dimming, value: 1
+[   51.480098] [  T12370] [MI_TP_I][xiaomi_touch_resume_work:629]: touch id 0 enter
+[   51.480100] [  T12370] [MI_TP_E][xiaomi_touch_resume_work:633]: touch id 0 is resume, stop resume
+[   51.480128] [   T2321] [19:38:22.892] <5> [nanodev] rawdata_show 329: write screen state cmd -> [[[32004E3180382501015E000000000000000000000000000000000000000000000000000000000000]]]
+[   51.480087] [   T8407] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   51.481348] [   T2321] [19:38:22.893] <5> [nanodev] keyboard_resume_work 610: send screen on:66
+[   51.483664] [   T9063] [19:38:22.895] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880F00225002200000000000000]]]
+[   51.491112] [   T9063] [19:38:22.902] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280101350000000000000000]]]
+[   51.495928] [   T8406] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is disable
+[   51.496301] [   T8406] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq second is disable
+[   51.496629] [   T8406] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display, power_mode (On)
+[   51.496954] [   T8406] [mi_disp:mi_disp_mievent_int [msm_drm]] [I]event_type[911001002],event_name[pri_panel_irq_esd],esd_count[0][1] = 1
+[   51.497274] [   T8407] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display ESD recovery already pending
+[   51.498275] [   T9063] [19:38:22.910] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880240101310000000000000000]]]
+[   51.500422] [   T9063] [19:38:22.912] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880250101320000000000000000]]]
+[   51.503774] [   T8406] [drm:_sde_connector_report_panel_dead:3747] [sde error]esd check failed report PANEL_DEAD conn_id: 68 enc_id: 67
+[   51.935127] [    T177] PowerDet:start 
+[   51.935138] [    T177] PowerDet:active wake lock: 5-004c, active_since: 13770 ms , active_count: 1
+[   51.935143] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 49337 ms , active_count: 1
+[   51.935315] [    T177] PowerDet:dump_top5_task:2026-04-13 19:38:23.347192(android time)
+[   51.935317] [    T177] PowerDet:Cpu usage:0% user + 3% kernel, comm:irq/210-dwc3, pid:4050, pcomm:irq/210-dwc3, ppid:4050
+[   51.935319] [    T177] PowerDet:Cpu usage:0% user + 2% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[   51.935321] [    T177] PowerDet:Cpu usage:1% user + 0% kernel, comm:gnome-shell, pid:12444, pcomm:gnome-shell, ppid:12444
+[   51.935322] [    T177] PowerDet:Cpu usage:0% user + 1% kernel, comm:systemd, pid:1, pcomm:systemd, ppid:1
+[   51.935323] [    T177] PowerDet:Cpu usage:1% user + 0% kernel, comm:systemd, pid:12416, pcomm:systemd, ppid:12416
+[   53.704663] [  T11237] [schedu][0x46bb9970][19:38:25.116540] wcn7750: [11237:I:OSIF] vdev 0, scan id 40961 type COMPLETED(1) reason COMPLETED(1) scan found 38 bss
+[   53.930821] [  T11237] [schedu][0x46fddb3e][19:38:25.342698] wcn7750: [11237:I:OSIF] scan start scan id 40962
+[   57.097737] [  T11237] [schedu][0x4a9daa05][19:38:28.509615] wcn7750: [11237:I:OSIF] vdev 0, scan id 40962 type COMPLETED(1) reason COMPLETED(1) scan found 34 bss
+[   59.005922] [   T1793] [kworke][0x4cccb3e3][19:38:30.417800] wcn7750: [1793:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   59.021095] [  T11237] [schedu][0x4cd125d2][19:38:30.432972] wcn7750: [11237:I:OSIF] scan start scan id 40963
+[   59.861767] [      T1] systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[   61.919640] [    T177] PowerDet:start 
+[   61.919652] [    T177] PowerDet:active wake lock: 5-004c, active_since: 23754 ms , active_count: 1
+[   61.919656] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 59321 ms , active_count: 1
+[   62.136066] [  T11237] [schedu][0x5061bcb4][19:38:33.547944] wcn7750: [11237:I:OSIF] vdev 0, scan id 40963 type COMPLETED(1) reason COMPLETED(1) scan found 36 bss
+[   64.479640] [    T177] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[   66.007915] [   T1793] [kworke][0x54d0115b][19:38:37.419792] wcn7750: [1793:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   66.029138] [  T11237] [schedu][0x54d6490f][19:38:37.441015] wcn7750: [11237:I:OSIF] scan start scan id 40964
+[   66.045735] [   T9063] [19:38:37.457] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280100340000000000000000]]]
+[   69.181436] [  T11237] [schedu][0x5871cf77][19:38:40.593314] wcn7750: [11237:I:OSIF] vdev 0, scan id 40964 type COMPLETED(1) reason COMPLETED(1) scan found 32 bss
+[   70.467137] [   T9063] [19:38:41.879] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280101350000000000000000]]]
+[   70.502730] [   T9063] [19:38:41.914] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067C00780104F15F000000]]]
+[   70.603974] [   T9063] [19:38:42.015] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064066400900128F183000000]]]
+[   70.705610] [   T9063] [19:38:42.117] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640678008C01F0F05A000000]]]
+[   71.038897] [     T36] [19:38:42.450] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[   71.387321] [   T9063] [19:38:42.799] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406560090018EF1DB000000]]]
+[   71.488901] [   T9063] [19:38:42.900] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640681006B0125F178000000]]]
+[   71.588841] [   T9063] [19:38:43.000] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640678007501DCF02F000000]]]
+[   71.699833] [   T9063] [19:38:43.111] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640678008C01B6F020000000]]]
+[   71.903666] [    T177] PowerDet:start 
+[   71.903678] [    T177] PowerDet:active wake lock: 5-004c, active_since: 33738 ms , active_count: 1
+[   71.903683] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 69305 ms , active_count: 1
+[   73.094372] [   T9063] [19:38:44.506] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640680009201A9F021000000]]]
+[   73.294288] [   T9063] [19:38:44.706] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640684008F0128F1A2000000]]]
+[   73.395370] [   T9063] [19:38:44.807] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406780093013BF1AD000000]]]
+[   73.495994] [   T9063] [19:38:44.907] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640686009501C7F048000000]]]
+[   73.690714] [   T9063] [19:38:45.102] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067B008A0133F19F000000]]]
+[   73.792349] [   T9063] [19:38:45.204] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064065D008601A8F0F1000000]]]
+[   74.214572] [   T9063] [19:38:45.626] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406660091017CF0D9000000]]]
+[   74.316463] [   T9063] [19:38:45.728] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640669008E017CF0D9000000]]]
+[   74.416602] [   T9063] [19:38:45.828] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640668008F010EF16C000000]]]
+[   74.611875] [   T9063] [19:38:46.023] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406660093016FF1CF000000]]]
+[   74.714023] [   T9063] [19:38:46.125] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640667008901EDF043000000]]]
+[   74.972900] [   T9063] [19:38:46.384] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064066D00860142F19C000000]]]
+[   75.073045] [   T9063] [19:38:46.484] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068F008B0105F186000000]]]
+[   75.174684] [   T9063] [19:38:46.586] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640697007F0150F1CD000000]]]
+[   75.762291] [   T9063] [19:38:47.174] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067F008301EEF056000000]]]
+[   76.010826] [   T1793] [kworke][0x60429bae][19:38:47.422703] wcn7750: [1793:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   76.031751] [  T11237] [schedu][0x6048bd0c][19:38:47.443628] wcn7750: [11237:I:OSIF] scan start scan id 40965
+[   76.142351] [   T9063] [19:38:47.554] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640683009301B7F033000000]]]
+[   76.832351] [   T9063] [19:38:48.244] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640673009901A5F017000000]]]
+[   79.608268] [  T11237] [schedu][0x64608bd2][19:38:51.020145] wcn7750: [11237:I:OSIF] vdev 0, scan id 40965 type COMPLETED(1) reason COMPLETED(1) scan found 35 bss
+[   79.851031] [      T1] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[   80.940938] [   T9063] [19:38:52.352] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067100900128F190000000]]]
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

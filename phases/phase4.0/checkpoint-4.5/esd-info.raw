@@ -1,0 +1,53 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __DT_ESD__
+__DT_ESD__
+root@yupei:/# find /proc/device-tree -iname '*esd*' 2>/dev/null | head -40
+root@yupei:/# <q|gpio|te|panel|reset|vdd|vsp|vsn' | head -80; done
+== /proc/device-tree/soc/qcom,dsi-display-primary
+qcom,demura-panel-id
+qcom,dsi-default-panel
+qcom,panel-te-source
+qcom,platform-te-gpio
+vdd-supply
+vddil8b-supply
+vddio-supply
+vsn-supply
+vsp-supply
+== /proc/device-tree/soc/qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid
+root@yupei:/# echo __PROC_IRQ__
+__PROC_IRQ__
+root@yupei:/# grep -iE 'esd|dsi|mdss|panel|touch' /proc/interrupts | head -30
+287:          1          0          0          0          0          0          0          0   msmgpio  47 Level     esd_err_irq
+288:          1          0          0          0          0          0          0          0   msmgpio 116 Level     esd_err_irq_second
+291:          8          0          0          0          0          0          0          0       sde   4 Edge      dsi_ctrl
+292:          0          0          0          0          0          0          0          0       sde   5 Edge      dsi_ctrl
+root@yupei:/# echo __MI_DEBUGFS__
+__MI_DEBUGFS__
+root@yupei:/# ls -la /sys/kernel/debug/mi_display/ 2>/dev/null
+total 0
+drwxr-xr-x  2 root root 0 Apr 13 19:38 .
+drwx------ 79 root root 0 Jan  1  1970 ..
+-rw-r--r--  1 root root 0 Apr 13 19:38 backlight_log
+-rw-r--r--  1 root root 0 Apr 13 19:38 debug_log
+-r--r--r--  1 root root 0 Apr 13 19:38 disp_log
+--w--w--w-  1 root root 0 Apr 13 19:38 esd_sw_prim
+--w--w--w-  1 root root 0 Apr 13 19:38 mafr_debug_prim
+--w--w--w-  1 root root 0 Apr 13 19:38 param_debug_prim
+--w--w--w-  1 root root 0 Apr 13 19:38 register_log
+root@yupei:/# echo __ESD_CHECK_MODE__
+__ESD_CHECK_MODE__
+root@yupei:/# <c_vid/esd_check_mode 2>/dev/null | tr -d '\0'; echo
+ESD feature not enabled
+root@yupei:/# echo __SYSFS_ESD__
+__SYSFS_ESD__
+root@yupei:/# find /sys -maxdepth 5 -iname '*esd*' 2>/dev/null | head -40
+/sys/kernel/debug/qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid/esd_check_mode
+/sys/kernel/debug/qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid/esd_trigger
+/sys/kernel/debug/mi_display/esd_sw_prim
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

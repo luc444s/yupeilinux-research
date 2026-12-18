@@ -4,13 +4,13 @@
 
 On the Xiaomi Pad 8 (`yupei_global`, HyperOS OS4.0.2.0, active slot `_b`),
 booted only with `fastboot boot` and the unchanged Phase 3 kernel/KMI, the
-final rootfs v15 boots to `systemd is-system-running = running` with **0 failed
+final rootfs v18 boots to `systemd is-system-running = running` with **0 failed
 units** and both WCN7750 radios working.
 
-Rootfs v15:
+Rootfs v18 (final; supersedes v15 with the panel-prime fix):
 
-- SHA-256: `9fcdcbb15ef25af8baf657555acac0e740a5671685d306d97c84e09f24de2c50`
-- Size: `636709625` bytes
+- SHA-256: `2755b2a0e960f886bd8624da023003eda8f11262e3eb839424fcaf23a1113e70`
+- Size: `636709548` bytes (see `rootfs-v18.stat`)
 - Served during validation as `/tmp/opencode/phase4/http/rootfs.tar.gz`
 - KMI untouched: `Module.symvers` SHA-256
   `5fb33787e8a144b47344b532f18b3d9e5e885bc4b868630135afdb67bf82808c`
@@ -98,6 +98,18 @@ Rootfs v15:
 7. **Passwords from GNOME**: installed `gnome-keyring` (and its Secret Service
    D-Bus activation) in the rootfs; NetworkManager + `wpa_supplicant` and the
    stock Android Wi‑Fi configs are enabled.
+
+8. **Black screen / false ESD on first GNOME unblank**: on the clean v18
+   boot the panel ESD error lines (TLMM GPIO 47 and 116, active-high level
+   IRQ) were fetched high on the first DSI unblank, so `msm_drm` logged
+   `esd irq trigging` and `PANEL_DEAD`, leaving the backlight off while KMS
+   stayed active. The hardware was fine (Android displayed normally). A
+   oneshot `yupei-display-prime.service` now runs `kmsatomic-archpad 2 2`
+   (two-plane atomic modeset, no backlight) before `yupei-gnome-shell.service`;
+   its short modeset/off cycle settles the panel, and GNOME's later unblank
+   enables the ESD IRQ with the lines low (no `PANEL_DEAD`; user confirmed
+   GNOME is visible). This mirrors the Arch boot-splash/presenter early panel
+   initialization without using a headless presenter or X11.
 
 ## Known limitations / notes
 

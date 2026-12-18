@@ -1,0 +1,186 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <touch|firmware|panel|vsp|vsn|regulator' | tail -160
+[   36.078615] [   T8880] [19:38:07.480] [xiaomi-keyboard] xiaomi_touchpad_sysfs_init 178: xiaomi_touchpad_sysfs_init success!
+[   36.078616] [   T8880] [19:38:07.480] [xiaomi-keyboard] xiaomi_touchpad_init 250: xiaomi_touchpad_init success!
+[   36.078629] [   T8880] [19:38:07.480] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitiveTouchScreen
+[   36.078633] [   T8880] [19:38:07.480] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenM80p
+[   36.078636] [   T8880] [19:38:07.480] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenP81c
+[   36.078640] [   T8880] [19:38:07.480] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenQ83c
+[   36.094601] [   T8903] [19:38:07.496] <5> [nanodev] nanosic_803_probe 272: probe adapter nr 5, addr 0x4c
+[   36.094608] [   T8903] [19:38:07.496] <5> [nanodev] keyboard_check_panel 161: panel count=3
+[   36.094733] [   T8903] [19:38:07.496] <5> [nanodev] keyboard_check_panel 175: check panel ok
+[   36.094736] [   T8903] [19:38:07.496] <5> [nanodev] Nanosic_regulator_init 98: get vdd-name vdd
+[   36.094795] [   T8903] [19:38:07.496] <5> [nanodev] Nanosic_regulator_init 120: get dvdd-name dvdd
+[   36.094818] [   T8903] [19:38:07.496] <5> [nanodev] Nanosic_regulator_init 139: set vdd 3300000-3300000
+[   36.094823] [   T8903] [19:38:07.496] <5> [nanodev] Nanosic_regulator_init 147: set dvdd 1800000-1800000
+[   36.095173] [   T8903] [19:38:07.496] <5> [nanodev] Nanosic_regulator_init 174: regulator init success!
+[   36.095176] [   T8903] [19:38:07.496] <5> [nanodev] Nanosic_switch_regulator 197: enable vdd start!
+[   36.095712] [   T8903] [19:38:07.497] <5> [nanodev] Nanosic_switch_regulator 204: enable vdd success!
+[   36.095715] [   T8903] [19:38:07.497] <5> [nanodev] Nanosic_switch_regulator 208: enable dvdd start!
+[   36.096236] [   T8903] [19:38:07.497] <5> [nanodev] Nanosic_switch_regulator 215: enable dvdd success!
+[   36.096238] [   T8903] [19:38:07.497] <5> [nanodev] Nanosic_switch_regulator 217: regulator enable success!
+[   36.096244] [   T8903] [19:38:07.497] <5> [nanodev] nanosic_803_probe 312: irq_pin=682,irq_flags=0
+[   36.096247] [   T8903] [19:38:07.497] <5> [nanodev] nanosic_803_probe 314: reset_pin=701
+[   36.096250] [   T8903] [19:38:07.497] <5> [nanodev] nanosic_803_probe 316: status_pin=681
+[   36.096253] [   T8903] [19:38:07.497] <5> [nanodev] nanosic_803_probe 318: sleep_pin=638
+[   36.096292] [   T8903] [19:38:07.497] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[   36.096294] [   T8903] [19:38:07.497] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[   36.096302] [   T8903] [19:38:07.497] <5> [nanodev] Nanosic_chardev_register 601: chardev create ok!
+[   36.096841] [   T8903] [19:38:07.498] <5> [nanodev] Nanosic_GPIO_register 138: Nanosic_GPIO_register :gpio_reset_pin:701,gpio_status_pin:681,gpio_irq_pin:682
+[   36.663637] [   T8903] [19:38:08.065] <5> [nanodev] Nanosic_GPIO_register 219: register gpio succeed
+[   36.663689] [   T8903] [19:38:08.065] <5> [nanodev] firmware_request_complete 455: Firmware data 0000000025534f6e size 83436
+[   36.663695] [   T8903] [19:38:08.065] <5> [nanodev] rawdata_show 329: Firmware data head -> [[[4E414E4F2049433080ECC3FF1FA00100208C0000004400FF1F941206320602584D5F5038315F5632]]]
+[   36.663697] [   T8903] [19:38:08.065] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 000000001a8f52c4 -> 50732
+[   36.672275] [   T8903] [19:38:08.073] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID c8
+[   36.680225] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x0
+[   36.680233] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 210: write Header Command Default Length 512
+[   36.680235] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 228: Chip ID: 40 81
+[   36.680238] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 235: RAM CODE SOURCE: 45 23 0 0
+[   36.680240] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 242: RAM CODE DEST: 40 0 0 0
+[   36.680242] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 250: RAM CODE SIZE: EC C5 0 0
+[   36.680244] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 258: APP ENTRY ADDRESS: 44 0 FF 1F
+[   36.680246] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 263: PID: 94 12
+[   36.680248] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 268: VID: 6 32
+[   36.680250] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 274: VERSION: 6.2
+[   36.680251] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 281: IMAGE SIZE: 0 0 0 0
+[   36.680253] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 284: RamCodeSize 50668
+[   36.680260] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 286: RamCodeSum 427631177
+[   36.680262] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 293: RAM CODE SUM: 49 22 7D 19
+[   36.680263] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 300: IMAGE SUM: 0 0 0 0
+[   36.680265] [   T8903] [19:38:08.081] <5> [nanodev] Nanosic_firmware_write_header 310: HEADER SUM: 3B
+[   36.696217] [   T8903] [19:38:08.097] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x1
+[   36.696219] [   T8903] [19:38:08.097] <5> [nanodev] Nanosic_firmware_upgrade 415: ImageSize 50668
+[   36.696221] [   T8903] [19:38:08.097] <5> [nanodev] Nanosic_firmware_write_bin 337: AppImageSize 50668 , offset 0
+[   37.907163] [   T8903] [19:38:09.308] <5> [nanodev] Nanosic_firmware_write_start 182: write Start Command
+[   37.924214] [   T8903] [19:38:09.325] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x3
+[   37.927798] [   T8951] [19:38:09.329] <5> [nanodev] Nanosic_wakeup_irq 66: Nanosic_wakeup_irq prio improve to 99
+[   37.927811] [   T8951] [19:38:09.329] <5> [nanodev] Nanosic_wakeup_irq 74: Nanosic_wakeup_irq CPU affinity 3 
+[   37.931150] [   T8903] [19:38:09.332] <5> [nanodev] Nanosic_firmware_upgrade 431: upgrade fw end
+[   38.132020] [   T8903] [19:38:09.533] <5> [nanodev] Nanosic_i2c_register 825: irq-gpio:682 irq-no:299 irq_flags:0 
+[   38.132553] [   T8903] [19:38:09.534] <5> [nanodev] Nanosic_cache_init 227: cache init ok
+[   38.132564] [   T8903] [19:38:09.534] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[   38.133716] [   T8903] [19:38:09.535] <5> [nanodev] nanosic_803_probe 407: probe nanosic driver
+[   38.133880] [   T8903] BOOTTIME:     38133.879855:initcall: init_module [nanosic_driver]  2039.887037ms
+[   38.142218] [   T8956] [19:38:09.543] <5> [nanodev] Nanosic_i2c_irq 647: Nanosic_i2c_irq prio improve to 99
+[   38.142231] [   T8956] [19:38:09.543] <5> [nanodev] Nanosic_i2c_irq 655: Nanosic_i2c_irq CPU affinity 3 
+[   38.143044] [   T8956] [19:38:09.544] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[   38.156643] [   T8956] [19:38:09.558] <5> [nanodev] Nanosic_i2c_specified_packets_detect 80: version803x=XM_P81_V206-0828
+[   38.290854] [   T9314] [19:38:09.692] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[   38.290862] [   T9314] [19:38:09.692] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[   38.367932] [   T8956] [19:38:09.769] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[0]
+[   38.367942] [   T8956] [19:38:09.769] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[   38.454039] [   T8956] [19:38:09.855] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[   38.454048] [   T8956] [19:38:09.855] <5> [nanodev] Nanosic_i2c_specified_packets_detect 106: Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0]
+[   38.717133] [  T10354] [19:38:10.118] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[   38.717144] [  T10354] [19:38:10.118] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[   38.965600] [  T11031] [MI_TP_I][xiaomi_touch_dev_ioctl:276]: select touch id 0
+[   38.965603] [  T11031] [MI_TP_I][xiaomi_touch_dev_ioctl:282]: start frame data buf index is 0
+[   38.965604] [  T11031] [MI_TP_I][xiaomi_touch_dev_ioctl:284]: start raw data buf index is 0
+[   38.965605] [  T11031] [MI_TP_I][xiaomi_touch_dev_ioctl:264]: select mmap area 1
+[   38.965608] [  T11031] [MI_TP_I][xiaomi_touch_dev_mmap:184]: select mmap area 1
+[   38.965609] [  T11031] [MI_TP_I][xiaomi_touch_dev_mmap:186]: mmap frame data mmap
+[   38.965610] [  T11031] [MI_TP_I][xiaomi_touch_dev_mmap:209]: remap_pfn_range 8945856, size:81920, success
+[   39.111867] [  T11111] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   39.112565] [    T830] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[   39.112572] [    T830] cfg80211: failed to load regulatory.db
+[   39.135331] [   T2332] [19:38:10.536] [NVT-ts] update_firmware_request 333: filename is novatek_nt36532_yupei_fw_csot.bin
+[   39.135435] [   T2332] [19:38:10.536] [NVT-ts] nvt_get_fw_need_write_size 54: fw_need_write_size = 245760(0x3c000), NVT end flag
+[   39.135440] [   T2332] [19:38:10.536] [NVT-ts] nvt_bin_header_parser 165: cascade_2nd_header_info = 1
+[   39.135444] [   T2332] [19:38:10.536] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[   39.141404] [   T2332] [19:38:10.542] [NVT-ts] nvt_bootloader_reset 1610: end
+[   39.145148] [   T2332] [19:38:10.546] [NVT-ts] nvt_tx_auto_copy_mode 1439: tx auto copy mode 2 enable
+[   39.251483] [   T2332] [19:38:10.652] [NVT-ts] nvt_update_firmware 922: Update firmware success! <116028 us>
+[   39.252323] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1820: nvt-ts: frame_len = 5192  Xiaomi Host Touch Polling Info 
+[   39.252326] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 61  
+[   39.252327] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252329] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 48  
+[   39.252331] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 14  
+[   39.252333] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 07  
+[   39.252335] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252336] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252338] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 00  
+[   39.252340] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252342] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252343] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252345] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252347] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 2F  
+[   39.252349] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 32  
+[   39.252351] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 3C  
+[   39.252352] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 28  
+[   39.252354] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252356] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252358] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252359] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252361] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 58  
+[   39.252363] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 08  
+[   39.252365] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 80  
+[   39.252366] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 0C  
+[   39.252368] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252370] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252371] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252373] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252375] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252377] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252379] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252381] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1823: 00  
+[   39.252382] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 03  
+[   39.252384] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: C0  
+[   39.252386] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 12  
+[   39.252388] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252390] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252392] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252393] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1825: 00  
+[   39.252395] [   T2332] [19:38:10.653] [NVT-ts] nvt_get_xm_htc_poll_info 1827: 
+[   39.253547] [   T2332] [19:38:10.655] [NVT-ts] nvt_get_fw_info 1780: fw_ver=0x07, fw_type=0x01, PID=0x59DE
+[   39.253564] [   T2332] [19:38:10.655] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:-1
+[   39.253567] [   T2332] [19:38:10.655] [NVT-ts] nvt_xm_htc_set_stylus_enable 1450: ++, set stylus_enable: 0
+[   39.253569] [   T2332] [19:38:10.655] [NVT-ts] nvt_set_extend_custom_cmd 1016: ++, cmd: 0xBF, sub_cmd: 0x04, value: 0
+[   39.265690] [   T2332] [19:38:10.667] [NVT-ts] nvt_xm_htc_set_stylus_enable 1459: --
+[   39.265695] [   T2332] [19:38:10.667] [NVT-ts] update_pen_status 3839: --
+[   49.082465] [     T11] [kworke][0x4170d38c][19:38:20.483940] wcn7750: [11:I:WMA] wma_rx_service_ready_event: Firmware build version : 10077fff
+[   49.221780] [     T11] [kworke][0x4199a42c][19:38:20.623255] wcn7750: [11:E:REGULATORY] reg_set_keep_6ghz_sta_cli_connection: pdev reg component is NULL
+[   49.221858] [     T11] [kworke][0x4199a9fe][19:38:20.623333] wcn7750: [11:E:REGULATORY] reg_send_scheduler_msg_nb: error taking pdev ref cnt
+[   49.221935] [     T11] [kworke][0x4199afce][19:38:20.623410] wcn7750: [11:I:REGULATORY] reg_set_band: same band 7
+[   49.440870] [  T11524] [19:38:20.842] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[   49.440879] [  T11524] [19:38:20.842] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[   51.376698] [   T8298] [mi_disp:mi_disp_set_dimming_delayed_work_handler [msm_drm]] [I][primary] panel set backlight dimming on
+[   51.376803] [   T8305] [drm:dsi_panel_set_backlight [msm_drm]] [msm-dsi-info]: disable insert black , esd on and cabc dimming after none zero backlight
+[   51.377014] [   T8298] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:38:22.778489] [I][primary] feature: dimming, value: 1
+[   51.394174] [   T8298] [mi_disp:mi_disp_set_dimming_delayed_work_handler [msm_drm]] [I][primary] panel set backlight dimming on
+[   51.394291] [   T8305] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   51.394510] [   T8305] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq second is enable
+[   51.394727] [   T8305] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+[   51.394729] [   T8305] [MI_TP_I][xiaomi_drm_panel_notifier_callback:801]: TDDI_FB_BLANK_UNBLAN
+[   51.394741] [   T8305] [MI_TP_I][xiaomi_drm_panel_notifier_callback:839]: notification complete
+[   51.394708] [   T8298] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:38:22.796183] [I][primary] feature: dimming, value: 1
+[   51.394874] [   T2456] [MI_TP_I][xiaomi_touch_resume_work:629]: touch id 0 enter
+[   51.394875] [   T2456] [MI_TP_E][xiaomi_touch_resume_work:633]: touch id 0 is resume, stop resume
+[   51.410077] [   T8299] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is disable
+[   51.410426] [   T8299] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq second is disable
+[   51.411073] [   T8299] [mi_disp:mi_disp_mievent_int [msm_drm]] [I]event_type[911001002],event_name[pri_panel_irq_esd],esd_count[0][1] = 1
+[   51.411766] [   T8299] [drm:_sde_connector_report_panel_dead:3747] [sde error]esd check failed report PANEL_DEAD conn_id: 68 enc_id: 67
+[   87.008018] [      C2] [19:38:58.409] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+root@yupei:/# echo __TOUCH_UNITS__
+__TOUCH_UNITS__
+root@yupei:/# systemctl is-active yupei-touchd.service 2>&1 || true
+active
+root@yupei:/# ls -l /dev/xiaomi-touch /dev/input/event* 2>&1 | head -20
+crw-rw---- 1 root input 13,  64 Apr 13 19:38 /dev/input/event0
+crw-rw---- 1 root input 13,  65 Apr 13 19:38 /dev/input/event1
+crw-rw---- 1 root input 13,  74 Apr 13 19:38 /dev/input/event10
+crw-rw---- 1 root input 13,  66 Apr 13 19:38 /dev/input/event2
+crw-rw---- 1 root input 13,  67 Apr 13 19:38 /dev/input/event3
+crw-rw---- 1 root input 13,  68 Apr 13 19:38 /dev/input/event4
+crw-rw---- 1 root input 13,  69 Apr 13 19:38 /dev/input/event5
+crw-rw---- 1 root input 13,  70 Apr 13 19:38 /dev/input/event6
+crw-rw---- 1 root input 13,  71 Apr 13 19:38 /dev/input/event7
+crw-rw---- 1 root input 13,  72 Apr 13 19:38 /dev/input/event8
+crw-rw---- 1 root input 13,  73 Apr 13 19:38 /dev/input/event9
+crw-rw---- 1 root input 10, 271 Apr 13 19:38 /dev/xiaomi-touch
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

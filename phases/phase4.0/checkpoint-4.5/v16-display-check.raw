@@ -1,0 +1,43 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < do echo "$u: $(systemctl is-active $u 2>&1)"; done
+yupei-firmware.service: active
+yupei-vendor-modules.service: active
+yupei-wifi.service: active
+NetworkManager.service: active
+yupei-bluetooth.service: active
+yupei-gnome-shell.service: active
+root@yupei:/# <ht/panel0-backlight/actual_brightness 2>/dev/null)"
+b=307 actual=0
+root@yupei:/# < failed|ktz8866 backlight|early_trigger' | tail -20
+[   51.386223] [   T8160] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:38:22.779367] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->120) - 0.10(ms)
+[   51.393240] [   T8160] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   51.451980] [   T8154] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   51.452401] [   T8160] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+[   51.453634] [   T8154] [drm:_sde_connector_report_panel_dead:3747] [sde error]esd check failed report PANEL_DEAD conn_id: 68 enc_id: 67
+[   51.453656] [   T8155] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+root@yupei:/# < FW Initialization done|WLAN FW is ready' | tail -5
+[   38.881177] [   T2344] icnss2: WLAN FW Initialization done: 0x10200483
+[   48.123177] [   T2344] icnss2: WLAN FW is ready: 0x10000487
+root@yupei:/# ip -br link | grep -E 'wlan|usb0' || true
+usb0             UP             4e:44:51:d9:fc:77 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wlan0            DOWN           ea:13:08:9f:f9:33 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+root@yupei:/# rfkill list 2>&1 || true
+0: bt_power: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

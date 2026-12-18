@@ -1,0 +1,115 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo 1 > /sys/kernel/debug/mi_display/esd_sw_prim
+root@yupei:/# sleep 5
+root@yupei:/# <at /sys/class/backlight/panel0-backlight/bl_power)"
+b=500 actual=0 bl_power=0
+root@yupei:/# <rep -E 'plane\[(96|140)\]|crtc=crtc|fb=' | head -20
+plane[96]: plane-0
+        crtc=crtc-0
+        fb=69
+        fb=0
+        fb=0
+        fb=0
+plane[140]: plane-4
+        crtc=crtc-0
+        fb=69
+        fb=0
+        fb=0
+        fb=0
+        fb=0
+        fb=0
+        fb=0
+        fb=0
+        fb=0
+        fb=0
+        crtc=crtc-0
+root@yupei:/# echo __DMESG__
+__DMESG__
+root@yupei:/# dmesg | tail -80
+[   73.294288] [   T9063] [19:38:44.706] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640684008F0128F1A2000000]]]
+[   73.395370] [   T9063] [19:38:44.807] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406780093013BF1AD000000]]]
+[   73.495994] [   T9063] [19:38:44.907] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640686009501C7F048000000]]]
+[   73.690714] [   T9063] [19:38:45.102] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067B008A0133F19F000000]]]
+[   73.792349] [   T9063] [19:38:45.204] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064065D008601A8F0F1000000]]]
+[   74.214572] [   T9063] [19:38:45.626] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406660091017CF0D9000000]]]
+[   74.316463] [   T9063] [19:38:45.728] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640669008E017CF0D9000000]]]
+[   74.416602] [   T9063] [19:38:45.828] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640668008F010EF16C000000]]]
+[   74.611875] [   T9063] [19:38:46.023] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406660093016FF1CF000000]]]
+[   74.714023] [   T9063] [19:38:46.125] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640667008901EDF043000000]]]
+[   74.972900] [   T9063] [19:38:46.384] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064066D00860142F19C000000]]]
+[   75.073045] [   T9063] [19:38:46.484] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068F008B0105F186000000]]]
+[   75.174684] [   T9063] [19:38:46.586] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640697007F0150F1CD000000]]]
+[   75.762291] [   T9063] [19:38:47.174] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067F008301EEF056000000]]]
+[   76.010826] [   T1793] [kworke][0x60429bae][19:38:47.422703] wcn7750: [1793:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   76.031751] [  T11237] [schedu][0x6048bd0c][19:38:47.443628] wcn7750: [11237:I:OSIF] scan start scan id 40965
+[   76.142351] [   T9063] [19:38:47.554] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640683009301B7F033000000]]]
+[   76.832351] [   T9063] [19:38:48.244] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640673009901A5F017000000]]]
+[   79.608268] [  T11237] [schedu][0x64608bd2][19:38:51.020145] wcn7750: [11237:I:OSIF] vdev 0, scan id 40965 type COMPLETED(1) reason COMPLETED(1) scan found 35 bss
+[   79.851031] [      T1] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[   80.940938] [   T9063] [19:38:52.352] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067100900128F190000000]]]
+[   81.040638] [   T9063] [19:38:52.452] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406880084013DF1B0000000]]]
+[   81.887649] [    T177] PowerDet:start 
+[   81.887662] [    T177] PowerDet:active wake lock: 5-004c, active_since: 43722 ms , active_count: 1
+[   81.887668] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 79289 ms , active_count: 1
+[   81.887781] [    T177] PowerDet:dump_top5_task:2026-04-13 19:38:53.299658(android time)
+[   81.887783] [    T177] PowerDet:Cpu usage:0% user + 2% kernel, comm:kworker/u17:0, pid:93, pcomm:kworker/u17:0, ppid:93
+[   81.887785] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:12444, pcomm:gnome-shell, ppid:12444
+[   81.887787] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[   81.887788] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[   81.887789] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u16:2, pid:83, pcomm:kworker/u16:2, ppid:83
+[   85.107094] [   T9063] [19:38:56.518] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280100340000000000000000]]]
+[   90.014430] [   T1793] [kworke][0x704939f3][19:39:01.426307] wcn7750: [1793:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   90.034931] [  T11237] [schedu][0x704f3b86][19:39:01.446808] wcn7750: [11237:I:OSIF] scan start scan id 40966
+[   91.871648] [    T177] PowerDet:start 
+[   91.871661] [    T177] PowerDet:active wake lock: 5-004c, active_since: 53706 ms , active_count: 1
+[   91.871665] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 89273 ms , active_count: 1
+[   93.146607] [  T11237] [schedu][0x73dedb3d][19:39:04.558484] wcn7750: [11237:I:OSIF] vdev 0, scan id 40966 type COMPLETED(1) reason COMPLETED(1) scan found 37 bss
+[   95.199649] [    T177] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  101.855634] [    T177] PowerDet:start 
+[  101.855644] [    T177] PowerDet:active wake lock: 5-004c, active_since: 63690 ms , active_count: 1
+[  101.855649] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 99257 ms , active_count: 1
+[  105.439627] [      C2] [19:39:16.851] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+[  110.008261] [   T1793] [kworke][0x872acb4e][19:39:21.420138] wcn7750: [1793:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  110.028918] [  T11237] [schedu][0x8730d896][19:39:21.440796] wcn7750: [11237:I:OSIF] scan start scan id 40967
+[  111.839133] [    T177] PowerDet:start 
+[  111.839145] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 109241 ms , active_count: 1
+[  111.839261] [    T177] PowerDet:dump_top5_task:2026-04-13 19:39:23.251139(android time)
+[  111.839264] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:0, pid:93, pcomm:kworker/u17:0, ppid:93
+[  111.839265] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[  111.839267] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[  111.839268] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:12444, pcomm:gnome-shell, ppid:12444
+[  111.839269] [    T177] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u16:2, pid:83, pcomm:kworker/u16:2, ppid:83
+[  112.789213] [  T12724] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x5d0 ,exponential brightness 374 
+[  113.110804] [  T11237] [schedu][0x8ab7bdfd][19:39:24.522681] wcn7750: [11237:I:OSIF] vdev 0, scan id 40967 type COMPLETED(1) reason COMPLETED(1) scan found 34 bss
+[  121.823130] [    T177] PowerDet:start 
+[  121.823145] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 119225 ms , active_count: 1
+[  124.308611] [   T9063] [19:39:35.720] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[  124.309647] [   T9063] [19:39:35.721] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[  124.359959] [   T9063] [19:39:35.771] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064066800840114F167000000]]]
+[  124.368356] [   T9063] [19:39:35.780] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[  124.368364] [   T9063] [19:39:35.780] <5> [nanodev] rawdata_show 329: _vendor_one_32byte_ -> [[[23313880A405010000FFFFB40000000000000000000000000000000000000000]]]
+[  124.396096] [   T9063] [19:39:35.807] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[  124.396102] [   T9063] [19:39:35.807] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[  124.396108] [   T9063] [19:39:35.807] <5> [nanodev] rawdata_show 329: _vendor_one_32byte_ -> [[[23313880A20D0100FF330000B93952F04F200091000000000000000000000000]]]
+[  124.410432] [   T9063] [19:39:35.822] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280101350000000000000000]]]
+[  124.461241] [   T9063] [19:39:35.873] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064066400740124F163000000]]]
+[  124.561209] [   T9063] [19:39:35.973] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640684008C0100F177000000]]]
+[  125.247644] [     T36] [19:39:36.659] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  125.919651] [    T177] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[  127.248457] [   T9063] [19:39:38.660] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068E00500108F14D000000]]]
+[  127.349710] [   T9063] [19:39:38.761] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067000BB010DF19F000000]]]
+[  127.450386] [   T9063] [19:39:38.862] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406C4007101BEF059000000]]]
+[  128.577450] [  T12750] [mi_disp:mi_disp_debugfs_esd_sw_write [msm_drm]] [I][esd-test]intput: 1
+
+[  128.577592] [  T12750] [mi_disp:mi_disp_debugfs_esd_sw_write [msm_drm]] [I][esd-test]panel esd irq trigging 
+[  128.577693] [  T12750] [mi_disp:mi_sde_connector_debugfs_esd_sw_trigger [msm_drm]] [I][esd-test]ESD recovery already pending
+[  131.807632] [    T177] PowerDet:start 
+[  131.807640] [    T177] PowerDet:active wake lock: 5-004c, active_since: 7499 ms , active_count: 2
+[  131.807644] [    T177] PowerDet:active wake lock: a600000.ssusb, active_since: 129209 ms , active_count: 1
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

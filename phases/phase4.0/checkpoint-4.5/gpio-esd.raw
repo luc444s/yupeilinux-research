@@ -1,0 +1,61 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __GPIO_DBG__
+__GPIO_DBG__
+root@yupei:/# < 'esd|47|116|touch|panel|wcn|bt' | head -80 || true
+ gpio47  : in  high func0 2mA pull down
+ gpio116 : in  high func0 2mA pull down
+ gpio147 : egpio
+root@yupei:/# echo __PINMUX_47_116__
+__PINMUX_47_116__
+root@yupei:/# </debug/pinctrl/*/pinmux-pins 2>/dev/null | head -20
+/sys/kernel/debug/pinctrl/f000000.pinctrl/pinmux-pins:pin 47 (GPIO_47): (MUX UNCLAIMED) f000000.pinctrl:559
+/sys/kernel/debug/pinctrl/f000000.pinctrl/pinmux-pins:pin 116 (GPIO_116): (MUX UNCLAIMED) f000000.pinctrl:628
+root@yupei:/# echo __DT_FIND__
+__DT_FIND__
+root@yupei:/# <rq-gpio*' -o -name 'mi,esd*' 2>/dev/null | head -20
+root@yupei:/# <'*p82*' -o -name '*dsi_p82*' 2>/dev/null | head -20
+root@yupei:/# echo __IRQ_COUNTS__
+__IRQ_COUNTS__
+root@yupei:/# grep -E 'esd_err|esd irq' /proc/interrupts
+287:          1          0          0          0          0          0          0          0   msmgpio  47 Level     esd_err_irq
+288:          1          0          0          0          0          0          0          0   msmgpio 116 Level     esd_err_irq_second
+root@yupei:/# echo __DRIVER_MODULES__
+__DRIVER_MODULES__
+root@yupei:/# <oard|nanosic|pinctrl_spmi|icnss|btpower' | head -30
+nanosic_driver        159744  0
+xiaomi_keyboard_driver    40960  1 nanosic_driver
+nt36532_touch         536576  0
+mca_wireless_revchg    53248  1 nt36532_touch
+xiaomi_touch          172032  2 nt36532_touch
+msm_drm              3293184  7 nt36532_touch
+msm_ext_display        20480  1 msm_drm
+fsa4480_i2c            20480  1 msm_drm
+gh_mem_notifier        16384  1 msm_drm
+msm_mmrm               57344  1 msm_drm
+panel_event_notifier    16384  3 nanosic_driver,xiaomi_touch,msm_drm
+drm_display_helper    176128  1 msm_drm
+hdcp_qseecom_dlkm      49152  1 msm_drm
+gh_irq_lend            20480  1 msm_drm
+altmode_glink          24576  1 msm_drm
+sync_fence             24576  1 msm_drm
+smmu_proxy_dlkm        24576  1 msm_drm
+qcom_va_minidump       24576  3 qca_cld3_wcn7750,msm_kgsl,msm_drm
+synx_driver           139264  2 msm_kgsl,msm_drm
+msm_hw_fence          180224  2 msm_drm,synx_driver
+icnss2                229376  1 qca_cld3_wcn7750
+cnss_prealloc          20480  2 qca_cld3_wcn7750,icnss2
+wlan_firmware_service    98304  1 icnss2
+btpower                69632  0
+cnss_utils             28672  2 btpower,qca_cld3_wcn7750
+qcom_ramdump           20480  2 qcom_q6v5_pas,icnss2
+rfkill                 36864  4 btpower,bluetooth,cfg80211
+pinctrl_spmi_mpp       28672  0
+pinctrl_spmi_gpio      36864  5
+dwc3_msm              110592  1 msm_drm
+root@yupei:/# exit
+exit
+Connection closed by foreign host.

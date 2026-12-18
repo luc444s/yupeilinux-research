@@ -47,3 +47,9 @@ Additional minimal Debian adaptations added in checkpoint 4.5 (connectivity):
   `gnome-bluetooth-sendto` and `gnome-keyring` (Secret Service for GNOME's
   Wi‑Fi password prompt); stock Android `/vendor/etc/wifi` configs are copied
   read-only into the rootfs.
+- **Panel priming before GNOME**: Arch initializes the dual-DSI panel early
+  with `yupei-bootlog`/`kmsatomic`; on Debian the clean GNOME unblank could
+  trip a false panel ESD IRQ (`PANEL_DEAD`). `yupei-display-prime.service`
+  runs the existing `kmsatomic-archpad 2 2` two-plane modeset (without
+  backlight) before `yupei-gnome-shell.service`, settling the panel before
+  GNOME enables the ESD IRQ. No headless presenter, X11 or Xwayland is used.

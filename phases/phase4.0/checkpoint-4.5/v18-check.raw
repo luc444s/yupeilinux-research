@@ -1,0 +1,37 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# systemctl is-system-running || true
+running
+root@yupei:/# systemctl --failed --no-pager || true
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+root@yupei:/# < do echo "$u: $(systemctl is-active $u 2>&1)"; done
+yupei-display-prime.service: inactive
+yupei-gnome-shell.service: active
+yupei-wifi.service: active
+yupei-bluetooth.service: active
+root@yupei:/# <ht/panel0-backlight/actual_brightness 2>/dev/null)"
+b=307 actual=0
+root@yupei:/# <cklight|early_trigger|esd irq is enable' | tail -30
+[   38.721208] [   T8106] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:38:10.002494] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->120) - 0.10(ms)
+[   38.726940] [   T8106] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   38.768594] [   T8106] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   38.768618] [   T8100] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   38.769041] [   T8106] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+[   38.769196] [   T8101] [mi_disp:mi_esd_err_irq_handle [msm_drm]] [I]primary display esd irq trigging 
+[   38.787433] [   T8100] [drm:_sde_connector_report_panel_dead:3747] [sde error]esd check failed report PANEL_DEAD conn_id: 68 enc_id: 67
+[   40.779688] [   T8106] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:1, early_trigger:1
+[   40.847789] [   T8106] [19:38:12.129] <5> [nanodev] keyboard_drm_notifier_callback 217: early_trigger keyboard suspend
+[   40.847793] [   T8106] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:38:12.129079] [I]conn68 early_trigger:1 (power mode 2->1, fps 120->0) - 68.104(ms)
+[   40.854052] [   T8106] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   51.488099] [   T8106] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-04-13 19:38:22.769385] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->120) - 0.5(ms)
+[   51.670649] [   T8106] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   51.729764] [   T8106] [mi_disp:mi_dsi_panel_esd_irq_ctrl_locked [msm_drm]] [I][primary] esd irq is enable
+[   51.730205] [   T8106] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+root@yupei:/# exit
+exit
+Connection closed by foreign host.
