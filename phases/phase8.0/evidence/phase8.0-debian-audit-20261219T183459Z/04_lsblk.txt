@@ -1,0 +1,269 @@
+__YUPEI_BEGIN__04_lsblk
+NAME MAJ:MIN         SIZE TYPE FSTYPE FSVER LABEL UUID                                 PARTLABEL        PARTUUID                             MOUNTPOINTS
+sda    8:0   262831865856 disk                                                                                                               
+├─sda1
+│      8:1           8192 part                                                         switch           e90e521c-2108-b11d-d732-d1da3ca9395b 
+├─sda2
+│      8:2          32768 part                                                         ssd              00e78b6d-7b33-d7ea-9074-d8da58dcd555 
+├─sda3
+│      8:3          32768 part                                                         dbg              554ade30-46c7-1634-5e3c-3668eb1ee091 
+├─sda4
+│      8:4          32768 part                                                         bk01             e1023ca5-c885-4fa9-2a71-befe125f5b54 
+├─sda5
+│      8:5         131072 part                                                         secinfo          378fe01d-86cd-a722-3a6b-aea21f5753cc 
+├─sda6
+│      8:6         262144 part                                                         bk03             a325353f-6173-d12d-25f0-de061ac3cefe 
+├─sda7
+│      8:7         524288 part                                                         bk04             7b093c19-273b-6adb-603f-d9aef22939d8 
+├─sda8
+│      8:8         524288 part                                                         keystore         00e48871-eb21-9369-3da3-5451d0017816 
+├─sda9
+│      8:9         524288 part                                                         frp              f1b55f00-f67a-c01a-cddb-e8c822891cd4 
+├─sda10
+│      8:10       1048576 part                                                         countrycode_a    9cd02c24-7509-67f2-c50f-2d83ed57e7bb 
+├─sda11
+│      8:11       1048576 part                                                         countrycode_b    68e0a79d-aaee-9203-3a24-3dfe84737f7c 
+├─sda12
+│      8:12       4194304 part                                                         misc             8c242d13-bd5c-7179-40a0-f6ae497082e7 
+├─sda13
+│      8:13       8388608 part                                                         bk05             f1c91a84-5fa1-696d-e07e-b0f5fd833a0d 
+├─sda14
+│      8:14       8388608 part vfat   FAT12 LOGFS D273-55EA                            logfs            57da60a8-4fd4-ef1f-9455-d40330dbf10d 
+├─sda15
+│      8:15       8388608 part                                                         ffu              dbdb1187-71bf-37ea-bf5a-44aa011be8b1 
+├─sda16
+│    259:0       33554432 part                                                         mbnconfig        4b4a0176-c29f-4dd0-7864-f83ee2572c02 
+├─sda17
+│    259:1       67108864 part f2fs   1.16        83e31fb9-f4bf-4f4a-9980-2234669760b9 metadata         bef72d9d-dea1-f3f8-7f1e-c0afa1ab2c62 
+├─sda18
+│    259:2           8192 part                                                         devinfo          d0ac12a2-781b-46db-81ee-4d645ebc80e5 
+├─sda19
+│    259:3         131072 part                                                         vbmeta_system_a  965d2929-5d1d-5b0d-f668-05b332a9d93b 
+├─sda20
+│    259:4         131072 part                                                         vbmeta_system_b  3749275f-e1ee-724e-53f9-52b2c691449e 
+├─sda21
+│    259:5        4972544 part                                                         bk07             3bb9154a-ab84-3586-9bdb-c69a6c084268 
+├─sda22
+│    259:6        1048576 part                                                         charger          969079f1-c662-f2fc-48ed-c7437979503e 
+├─sda23
+│    259:7      171966464 part                                                         blackbox         e198a709-04f6-e6bc-ef2c-90b5abae6283 
+├─sda24
+│    259:8       16777216 part                                                         oops             232076da-6f90-74c4-9648-5c062469ca6c 
+├─sda25
+│    259:9      314572800 part                                                         rawdump          71e4c3b8-52f8-8a90-e553-7cd3b0dce841 
+├─sda26
+│    259:10      20971520 part                                                         opconfig         15d1d7c9-cbc2-ca1f-cd5b-18be4d2e1e93 
+├─sda27
+│    259:11       4194304 part                                                         mem              571b269e-ea57-499e-e1c2-41dfe0f481b3 
+├─sda28
+│    259:12      33554432 part                                                         mtdblk           cbba15bc-d830-7dbe-7b51-cd49d9a6c17f 
+├─sda29
+│    259:13     134217728 part ext4   1.0         0cebb4f4-5ca3-4227-b38f-54ccceb3f1b2 rescue           8ca87ea1-649c-c5f8-6e83-84559b05788e 
+├─sda30
+│    259:14      20971520 part ext4   1.0         57f8f4bc-abf4-655f-bf67-946fc0f9f25b vm-bootsys_a     cd085a67-bd25-70c5-efed-2782ce803289 
+├─sda31
+│    259:15      20971520 part ext4   1.0         57f8f4bc-abf4-655f-bf67-946fc0f9f25b vm-bootsys_b     c12ca18e-9fd9-c185-6bdd-821272b78dd9 
+├─sda32
+│    259:16     109051904 part ext4   1.0         57f8f4bc-abf4-655f-bf67-946fc0f9f25b vm-persist       1a010350-d43d-f659-e60c-5be3e0faa5b0 
+├─sda33
+│    259:17   13958643712 part                                                         super            86b7b0eb-4e4c-72d1-d08a-2456aa506236 
+└─sda34
+     259:18  247885443072 part                                                         userdata         e4198da1-e1b9-cf3e-ac82-67bcb8700ad0 
+sdb    8:16      12582912 disk                                                                                                               
+├─sdb1
+│      8:17       8388608 part                                                         xbl_a            6e5a01d3-069e-6381-8faa-0d7dd7138ee2 
+├─sdb2
+│      8:18        524288 part                                                         xbl_config_a     fd7dad61-17fc-7f12-6658-7ad32f319520 
+├─sdb3
+│      8:19         32768 part                                                         multiimgqti_a    6c75858b-a908-a183-e212-d9a772c72956 
+├─sdb4
+│      8:20         32768 part                                                         multiimgoem_a    e32b9b79-a414-fa4d-8b65-b3c4a390cc5d 
+└─sdb5
+       8:21        262144 part                                                         apdp             88df3d22-7947-dbfe-1dae-55d88fa323ff 
+sdc    8:32      12582912 disk                                                                                                               
+├─sdc1
+│      8:33       8388608 part                                                         xbl_b            d9c107dc-b1e7-c5b9-2bf2-c93c3b1c340f 
+├─sdc2
+│      8:34        524288 part                                                         xbl_config_b     7eaf0338-7d4b-821a-77b2-1e83351bd114 
+├─sdc3
+│      8:35         32768 part                                                         multiimgqti_b    c6519ce3-88bf-d7db-f3a9-bb475e387a31 
+├─sdc4
+│      8:36         32768 part                                                         multiimgoem_b    86a116c0-91d7-fc6b-e2f0-3b67944224a3 
+└─sdc5
+       8:37        262144 part                                                         apdpb            5ccf5be5-885a-539f-54ce-adcc22e56189 
+sdd    8:48       8388608 disk                                                                                                               
+├─sdd1
+│      8:49        106496 part                                                         ALIGN_TO_128K_1  c05d1dad-b719-4c63-f8e8-0444cdbd2b45 
+├─sdd2
+│      8:50        131072 part                                                         cdt              06467799-c405-9c03-c782-7286abe0dc3e 
+└─sdd3
+       8:51       2097152 part                                                         ddr              ef1e3d5b-0b11-f169-70fc-392fefae480b 
+sde    8:64    1551892480 disk                                                                                                               
+├─sde1
+│      8:65       5242880 part                                                         uefi_a           b876806f-b104-5846-582b-1529899d049c 
+├─sde2
+│      8:66        524288 part                                                         idmanager_a      83276c4c-c41a-8890-badb-a6b8e90db4dd 
+├─sde3
+│      8:67        524288 part                                                         aop_a            5ff96f88-c865-3b7a-890b-2a29f0421f30 
+├─sde4
+│      8:68        524288 part                                                         aop_config_a     2511614d-1aae-072b-bd4d-040520cef472 
+├─sde5
+│      8:69       5242880 part                                                         tz_a             95293876-a60a-f63d-72db-0150a164a158 
+├─sde6
+│      8:70       8388608 part                                                         hyp_a            727b7279-d7dd-23d5-5d4c-60f7e7d4ce82 
+├─sde7
+│      8:71     211812352 part vfat   FAT16       00BC-614E                            modem_a          48aee021-c77b-c214-e81f-38d7f8344a2c 
+├─sde8
+│      8:72       8388608 part vfat   FAT16       00BC-614E                            bluetooth_a      f2535edb-b21b-58ec-1ad3-74fa2014ff42 
+├─sde9
+│      8:73       8388608 part                                                         abl_a            fe2c501a-98dc-63eb-3e69-9f4344efa1cf 
+├─sde10
+│      8:74      67108864 part ext4   1.0   dsp   af32c008-2a39-7e5b-a5dc-201456d93103 dsp_a            f6c14328-fd5d-14f5-9773-1e0090fc8e7e 
+├─sde11
+│      8:75        524288 part                                                         keymaster_a      22140579-8dfa-fe00-448d-e1182a00d03d 
+├─sde12
+│      8:76        131072 part                                                         spuservice_a     89f8d13d-b1be-4af7-efb4-79c6c9b5ff6d 
+├─sde13
+│      8:77     100663296 part                                                         boot_a           6c721954-4a32-cde3-ee41-04e6bcc437e4 
+├─sde14
+│      8:78        262144 part                                                         devcfg_a         9435bd15-8ae0-5127-d50a-c4462a373b3f 
+├─sde15
+│      8:79        131072 part                                                         qupfw_a          ac63a0f3-bdbc-36e3-b850-34be66d7186f 
+├─sde16
+│    259:19        131072 part                                                         vbmeta_a         01eb075f-0e17-1ea2-3319-7a81f5ac6f19 
+├─sde17
+│    259:20      25165824 part                                                         dtbo_a           dd2bf37e-1c3a-aa01-fa9e-c94af691ffac 
+├─sde18
+│    259:21       2097152 part                                                         uefisecapp_a     3f0d517c-2975-2a36-e436-c27d869c9792 
+├─sde19
+│    259:22      50331648 part                                                         imagefv_a        dbfb3ca4-f920-2148-6436-375bc70b69e5 
+├─sde20
+│    259:23        262144 part                                                         shrm_a           7a0d9320-5803-0072-4aaa-adcb32c8002a 
+├─sde21
+│    259:24       1048576 part                                                         cpucp_a          af086dd7-3e88-6224-e3dc-c2c2936e816d 
+├─sde22
+│    259:25        131072 part                                                         featenabler_a    100fe0cb-e6c6-21f6-d6a2-ebc1d181380d 
+├─sde23
+│    259:26     100663296 part                                                         vendor_boot_a    e17ca917-aba7-7fc8-c030-b8fe4ed9c5f7 
+├─sde24
+│    259:27      31457280 part vfat   FAT12       76AE-07B2                            qmcs             b1065c3a-28c4-4534-6865-4ca3bbbcca28 
+├─sde25
+│    259:28        262144 part                                                         qweslicstore_a   afd66473-3b94-3ee9-bbfa-1a7ecd9a5058 
+├─sde26
+│    259:29     104857600 part                                                         recovery_a       fa2ac8b0-a4ae-c176-ef8a-4e69c6c02aee 
+├─sde27
+│    259:30       2097152 part                                                         xbl_ramdump_a    da120242-a488-f24b-3b79-7abb4950be43 
+├─sde28
+│    259:31       8388608 part                                                         init_boot_a      efe45bef-ae48-b983-8b2e-9cdc285891c3 
+├─sde29
+│    259:32         65536 part                                                         cpucp_dtb_a      a1fa9609-893f-9d5f-1e26-5558d2714d58 
+├─sde30
+│    259:33       1048576 part                                                         pvmfw_a          0aba4f8c-a61a-9dc4-a49a-1f0338c2a8ef 
+├─sde31
+│    259:34        524288 part                                                         soccp_debug_a    7b3e251a-8652-65ab-fc94-18a731ec4d8e 
+├─sde32
+│    259:35         24576 part                                                         soccp_dcd_a      605aae84-0c4b-053f-da80-a11d68108214 
+├─sde33
+│    259:36       5242880 part                                                         uefi_b           b765b063-5ef9-f641-b609-72bfd0868aac 
+├─sde34
+│    259:37        524288 part                                                         idmanager_b      37013f4c-55ee-49cf-5569-185d8b048cd5 
+├─sde35
+│    259:38        524288 part                                                         aop_b            57573ae0-2725-9840-868a-b4b3fda200d9 
+├─sde36
+│    259:39        524288 part                                                         aop_config_b     6072618b-6b02-3957-d712-b073f528dc38 
+├─sde37
+│    259:40       5242880 part                                                         tz_b             ad3823f3-407b-a40d-3f60-7ebb6c640f41 
+├─sde38
+│    259:41       8388608 part                                                         hyp_b            2a9c50df-dbea-0fd5-017b-b4e2011ea369 
+├─sde39
+│    259:42     211812352 part vfat   FAT16       00BC-614E                            modem_b          5315e7ba-2736-ba8a-d80f-f64499bfa85b /vendor/firmware_mnt
+├─sde40
+│    259:43       8388608 part vfat   FAT16       00BC-614E                            bluetooth_b      f64fa9ff-4eef-eaf4-80f9-4710de6c9ab2 /vendor/bt_firmware
+├─sde41
+│    259:44       8388608 part                                                         abl_b            6bcfcee4-48f2-f721-c146-776cc602a8fb 
+├─sde42
+│    259:45      67108864 part ext4   1.0   dsp   af32c008-2a39-7e5b-a5dc-201456d93103 dsp_b            c4132260-3958-0358-7d87-7f9c6660de93 /vendor/dsp
+├─sde43
+│    259:46        524288 part                                                         keymaster_b      9246655f-304b-012e-76e7-e29808f7690a 
+├─sde44
+│    259:47        131072 part                                                         spuservice_b     db35d8a4-eb6b-c239-d2eb-13ba2531f733 
+├─sde45
+│    259:48     100663296 part                                                         boot_b           11f20397-6cf7-a68f-8e58-00bd5c5ddd51 
+├─sde46
+│    259:49        262144 part                                                         devcfg_b         59046ba9-7a63-b7c0-9588-5e5b7a34c6c9 
+├─sde47
+│    259:50        131072 part                                                         qupfw_b          44217f0b-13f1-45b2-a06b-86204f2531c0 
+├─sde48
+│    259:51        131072 part                                                         vbmeta_b         3f266177-2727-cf1f-69f8-1038632b278a 
+├─sde49
+│    259:52      25165824 part                                                         dtbo_b           08825aff-7787-9676-0dd0-bb8e2a7377a4 
+├─sde50
+│    259:53       2097152 part                                                         uefisecapp_b     14f140ab-23e3-943b-32ff-fadc208f7218 
+├─sde51
+│    259:54      50331648 part                                                         imagefv_b        b6ea86bc-7972-95c2-fcc7-cb5c12697b86 
+├─sde52
+│    259:55        262144 part                                                         shrm_b           c916d7a4-8050-2081-0d5d-2d469d598e18 
+├─sde53
+│    259:56       1048576 part                                                         cpucp_b          12902ce0-e263-82a1-3e54-ec6ae303d4ee 
+├─sde54
+│    259:57        131072 part                                                         featenabler_b    8088530f-3bda-8d0e-0c7a-3c24a0f7e9d0 
+├─sde55
+│    259:58     100663296 part                                                         vendor_boot_b    ba068bd8-287d-29ba-2c0f-03aee50cd5f4 
+├─sde56
+│    259:59        262144 part                                                         qweslicstore_b   aacd296c-2c11-abfa-91cc-e68e8cd20e65 
+├─sde57
+│    259:60     104857600 part                                                         recovery_b       690272b0-1511-6b44-9d8f-693fb0b974da 
+├─sde58
+│    259:61       2097152 part                                                         xbl_ramdump_b    ea2dce83-b008-47d8-ace6-284107ed18be 
+├─sde59
+│    259:62       8388608 part                                                         init_boot_b      e1a146b6-7a18-98fd-72fd-9feaa146b0b7 
+├─sde60
+│    259:63         65536 part                                                         cpucp_dtb_b      416e5fbe-dfb0-93b7-6967-b9e1fc9609a2 
+├─sde61
+│    259:64       1048576 part                                                         pvmfw_b          27a9b327-d9b9-129f-9e67-1a2b359108ba 
+├─sde62
+│    259:65        524288 part                                                         soccp_debug_b    c75c04b2-8c17-0953-7f90-d722960c0a96 
+├─sde63
+│    259:66         24576 part                                                         soccp_dcd_b      0f7910c8-d34a-a714-3bae-dab3dd3c31c4 
+├─sde64
+│    259:67       1048576 part                                                         toolsfv          5aab7861-d5af-8881-7414-42b73b71c771 
+├─sde65
+│    259:68      16777216 part                                                         gsort            8569a907-e768-ff1b-65ba-6a58fdbc7a56 
+├─sde66
+│    259:69        131072 part                                                         storsec          05a79f4a-ca12-1863-96c7-d9eebd55b061 
+├─sde67
+│    259:70        524288 part                                                         uefivarstore     6a557a99-d30a-385e-f89a-c53092070d7b 
+├─sde68
+│    259:71         32768 part                                                         secdata          bed0be60-d9db-7590-735a-455a6b4fe872 
+├─sde69
+│    259:72      20971520 part                                                         mdcompress       f29a5c59-998c-6781-5b57-2e980efb0f47 
+├─sde70
+│    259:73        131072 part                                                         connsec          b1903e89-5fa5-d085-957a-213b47a48d48 
+├─sde71
+│    259:74        131072 part                                                         tzsc             78bd9d0c-377a-5cf3-139c-01df28ac7302 
+├─sde72
+│    259:75      33554432 part vfat   FAT12       94C3-07B2                            spunvm           dca2addc-920e-0f93-932e-2bc782d7d634 
+├─sde73
+│    259:76         65536 part                                                         xbl_sc_test_mode 45297ba2-3309-1cef-4797-3d4fe9954046 
+├─sde74
+│    259:77        131072 part                                                         xbl_sc_logs      5664b26b-f143-c21a-6909-4df61784384b 
+└─sde75
+     259:78          8192 part                                                         dpm              8b9c2cda-b420-c720-f99b-ed43c9b1afbe 
+sdf    8:80      67108864 disk                                                                                                               
+├─sdf1
+│      8:81        106496 part                                                         ALIGN_TO_128K_2  3393eba8-293c-1595-6321-ce5ef0cc04f9 
+├─sdf2
+│      8:82        917504 part                                                         bk51             3965ea1e-141d-bc18-fc02-117e8bfb3f27 
+├─sdf3
+│      8:83       8388608 part                                                         modemst1         57dbbe39-07ec-34b6-50d9-d029e144af51 
+├─sdf4
+│      8:84       8388608 part                                                         modemst2         d8952923-04c9-7602-5707-97c0fc0d368d 
+├─sdf5
+│      8:85       8388608 part                                                         fsg              a0604a43-15cf-8a5a-bad9-5376128a701b 
+├─sdf6
+│      8:86       1048576 part                                                         fsc              24b65209-2b77-3c3c-948d-9e724f70071a 
+└─sdf7
+       8:87      33554432 part ext4   1.0         30329e45-bb1b-45ab-bb9c-2e44d6f090b6 persist          4b11fef8-31c0-cc3f-b885-dd4f5bf89478 /mnt/vendor/persist
+zram0
+     253:0              0 disk                                                                                                               
+__YUPEI_END__04_lsblk

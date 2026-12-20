@@ -1,0 +1,5 @@
+phase=8.0
+captured_utc=20261219T183409Z
+transport=telnet-recovery-link
+target=172.16.42.1:23
+mode=read-only

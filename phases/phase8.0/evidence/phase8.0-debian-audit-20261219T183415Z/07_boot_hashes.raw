@@ -1,0 +1,14 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <me/$p; done; echo __YUPEI_END__07_boot_hashes; exit
+__YUPEI_BEGIN__07_boot_hashes
+77c78a571b191846814a38923ca1d34892123257f73b5c25cd69069a422effa8  /dev/block/by-name/boot_a
+ccea0a19ddcd0e245f376a197dfa2191f9722ab5a14aec3d26dd8d3e4590f2aa  /dev/block/by-name/boot_b
+7813ba09cf636912c9d00f648346c5f9d4b6edea6f328b28eb5cfe44535f5198  /dev/block/by-name/init_boot_a
+1a866dbbf009e5401c1d6ed1b4d4fb80dba0e2e675e4ddf9cc94537be598d9cd  /dev/block/by-name/init_boot_b
+c82513e64a31a215a49ef714d0556f5f7804c00dadd8f9ce677b0682508ebf7e  /dev/block/by-name/vendor_boot_a
+5cfc1d847391f2457f8f33227e0b5429e635fb66284f926dbc8eae77c260b0d7  /dev/block/by-name/vendor_boot_b
+Connection closed by foreign host.

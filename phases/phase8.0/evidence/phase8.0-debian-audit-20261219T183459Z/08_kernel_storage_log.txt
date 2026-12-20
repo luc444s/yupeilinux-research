@@ -1,0 +1,76 @@
+__YUPEI_BEGIN__08_kernel_storage_log
+[    0.000000] [      T0] OF: reserved mem: 0x0000000084a00000..0x00000000880fffff (56320 KiB) nomap non-reusable dsm_partition_1_region@84a00000
+[    0.075531] [      T1] /soc/ufsphy_mem@1d80000: Fixed dependency cycle(s) with /soc/ufshc@1d84000
+[    0.075542] [      T1] /soc/ufshc@1d84000: Fixed dependency cycle(s) with /soc/ufsphy_mem@1d80000
+[    0.088759] [      T1] /soc/ufsphy_mem@1d80000: Fixed dependency cycle(s) with /soc/ufshc@1d84000
+[    0.088801] [      T1] /soc/ufsphy_mem@1d80000: Fixed dependency cycle(s) with /soc/ufshc@1d84000
+[    0.088849] [      T1] /soc/ufshc@1d84000: Fixed dependency cycle(s) with /soc/ufsphy_mem@1d80000
+[    0.141783] [      T1] device-mapper: uevent: version 1.0.3
+[    0.141799] [      T1] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    0.928264] [      T1] yupei-init: loaded phy-qcom-ufs
+[    0.939603] [      T1] yupei-init: loaded phy-qcom-ufs-qmp-v4-niobe
+[    0.948797] [      T1] yupei-init: loaded phy-qcom-ufs-qmp-v4-sun
+[    0.957957] [      T1] yupei-init: loaded phy-qcom-ufs-qrbtc-sdm845
+[    1.529019] [    T111] Modules linked in: spmi_pmic_arb sg qcom_spmi_pmic mi_sw_sync hwid perf_helper mi_power zram qti_regmap_debugfs arm_smmu iommu_logger qcom_iommu_util stub_regulator rpmh_regulator pmic_pon_log qcom_cpu_vendor_hooks mem_buf mem_buf_msgq cpucp_fast qcom_ice gic_intr_routing qcom_logbuf_boot_log qcom_logbuf_vendor_hooks memory_dump_v2 llcc_qcom qcom_wdt_core dcc_v2 mdt_loader qcom_aoss videocc_sun tcsrcc_sun cambistmclkcc_sun dispcc_sun gpucc_sun evacc_sun camcc_sun camcc_kera tcsrcc_tuna camcc_tuna cambistmclkcc_tuna gpucc_kera gpucc_tuna gcc_tuna gcc_kera gcc_sun dispcc_tuna clk_rpmh clk_dummy pinctrl_sun pinctrl_kera pinctrl_tuna pinctrl_msm phy_qcom_ufs_qrbtc_sdm845 phy_qcom_ufs_qmp_v4_sun phy_qcom_ufs_qmp_v4_niobe phy_qcom_ufs qcom_pdc cpq dynamic_readahead zsmalloc sched_penalty mi_game sched_walt mist qcom_dcvs dcvs_fp qcom_rpmh cmd_db qcom_pmu_lib qcom_llcc_pmu socinfo clk_qcom gdsc_regulator debug_regulator proxy_consumer crm_v2 qcom_ipc_logging minidump qcom_dma_heaps msm_dma_iommu_mapping
+[    1.769463] [      T1] yupei-init: loaded ufshcd-crypto-qti
+[    1.774824] [      T1] yupei-init: loaded ufs_qcom
+[    1.903448] [     T83] ufshcd-qcom 1d84000.ufshc: Adding to iommu group 2
+[    1.905148] [     T83] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: unable to find vdd-hba-max-microamp
+[    1.905157] [     T83] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[    1.906456] [     T83] ufshcd-qcom 1d84000.ufshc: ufs_qcom_parse_reg_info: Unable to find qcom,vccq2-parent-supply regulator, assuming enabled
+[    1.906951] [     T83] ufshcd-qcom 1d84000.ufshc: Found QC Inline Crypto Engine (ICE) v4.0.3
+[    1.972135] [     T11] ufshcd-qcom 1d84000.ufshc: Resource mcq not provided
+[    1.972147] [     T11] ufshcd-qcom 1d84000.ufshc: Resource mcq_sqis not provided
+[    1.972148] [     T11] ufshcd-qcom 1d84000.ufshc: Resource mcq_cqd not provided
+[    1.972149] [     T11] ufshcd-qcom 1d84000.ufshc: Resource mcq_cqis not provided
+[    1.972889] [     T11] ufshcd-qcom 1d84000.ufshc: ESI configured
+[    1.972930] [     T11] ufshcd-qcom 1d84000.ufshc: MCQ configured, nr_queues=16, io_queues=8, read_queue=0, poll_queues=8, queue_depth=64
+[    1.972932] [     T11] scsi host0: ufshcd
+[    1.999532] [     T11] ufs_device_wlun 0:0:0:49488: Attached scsi generic sg0 type 30
+[    2.001345] [     T11] [UFSEUA]policy match[4]
+[    2.001371] [     T11] [UFSEUA]raw device capacity:0x1ecbc000
+[    2.001374] [     T11] [UFSEUA]Firmware Support EUA Feture
+[    2.001394] [     T11] [UFSEUA]current project size_bit is 1
+[    2.001396] [     T11] [UFSEUA]current project eua_enable flags is 0
+[    2.001397] [     T11] [UFSEUA]current project eua_hide flags is 2
+[    2.001397] [     T11] [UFSEUA]System Disable EUA Feture
+[    2.001411] [     T11] ufscld_init:514 info: start ufscld_init
+[    2.001413] [     T11] ufscld_init:520 info: CLD init ops succeed
+[    2.001414] [     T11] ufscld_create_sysfs:274 info: ufscld creates sysfs ufscld 000000003f87e4c5 dev->kobj 00000000704b9cf1
+[    2.001417] [     T11] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: frag_level
+[    2.001419] [     T11] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: cld_operation_status
+[    2.001420] [     T11] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: trigger
+[    2.001421] [     T11] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: trigger_interval
+[    2.001423] [     T11] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: debug
+[    2.001426] [     T11] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: block_suspend
+[    2.001428] [     T11] ufscld_create_sysfs:281 info: ufscld sysfs attr creates: auto_hibern8_enable
+[    2.001429] [     T11] ufscld_init:547 info: UFS cld create sysfs finished
+[    2.024663] [   T2397] [IO_MONITOR] [busybox         ]    f2fs_monitor_init:764  f2fs_monitor_init ok
+[    2.024666] [   T2397] [IO_MONITOR] [busybox         ]     ufs_monitor_init:260  ufs_monitor_init ok
+[   34.240240] [      T1] systemd[1]: Starting yupei-firmware.service - Mount Yupei firmware and persist partitions read-only...
+[   34.573252] [   T4964] EXT4-fs (sde42): mounted filesystem af32c008-2a39-7e5b-a5dc-201456d93103 ro with ordered data mode. Quota mode: none.
+[   34.810160] [   T5308] EXT4-fs (sdf7): mounted filesystem 30329e45-bb1b-45ab-bb9c-2e44d6f090b6 ro with ordered data mode. Quota mode: none.
+[   34.827082] [      T1] systemd[1]: Finished yupei-firmware.service - Mount Yupei firmware and persist partitions read-only.
+[   39.395229] [   T2349] [19:38:10.294] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[   39.446611] [  T10924] creat charger/charger_partition success
+[   39.446623] [  T10924] [19:38:10:345-E][10924][charger_partition]charger_partition_probe:1030 probe ok
+[   39.446946] [   T2293] [19:38:10:345-E][ 2293][charger_partition]charger_partition_work:945 get hw_country_ver: 1
+[   39.446954] [   T2293] [19:38:10:345-E][ 2293][charger_partition]get_charger_partition_info:518 partion: sda part_number:22
+[   39.446957] [   T2293] [19:38:10:345-E][ 2293][charger_partition]get_charger_partition_info:535 partion: sda start 34048(block) size 256(block)
+[   39.446958] [   T2293] [19:38:10:345-E][ 2293][charger_partition]charger_partition_work:975 get partition info ok
+[   39.448515] [   T2293] [19:38:10:347-E][ 2293][charger_partition]check_charger_partition_header:556 magic:0x20240725, version:2
+[   39.448541] [   T2293] [19:38:10:347-E][ 2293][charger_partition]check_charger_partition_header:571 initiablized ok
+[   39.448705] [   T2293] [19:38:10:347-E][ 2293][charger_partition]charger_partition_get_info_2:600 ret: 0, info_2->eu_mode: 0
+[   39.448785] [   T2293] [19:38:10:347-E][ 2293][charger_partition]charger_partition_work:991 charger partition not ready, retry: 1/20
+[   44.511105] [     T72] [19:38:15:410-E][   72][charger_partition]charger_partition_work:945 get hw_country_ver: 1
+[   44.511114] [     T72] [19:38:15:410-E][   72][charger_partition]get_charger_partition_info:518 partion: sda part_number:22
+[   44.511117] [     T72] [19:38:15:410-E][   72][charger_partition]get_charger_partition_info:535 partion: sda start 34048(block) size 256(block)
+[   44.511119] [     T72] [19:38:15:410-E][   72][charger_partition]charger_partition_work:975 get partition info ok
+[   44.513480] [     T72] [19:38:15:412-E][   72][charger_partition]check_charger_partition_header:556 magic:0x20240725, version:2
+[   44.513502] [     T72] [19:38:15:412-E][   72][charger_partition]check_charger_partition_header:571 initiablized ok
+[   44.513655] [     T72] [19:38:15:412-E][   72][charger_partition]charger_partition_get_info_1:667 ret: 0, mishow: 0x0, zero_speed_mode: 2, power_off_mode: 2, double85: 0, remove_temp_limit: 0, memory_test: 0, soc_limit: 0
+[   44.514098] [     T72] [19:38:15:413-E][   72][charger_partition]charger_partition_get_info_1:667 ret: 0, mishow: 0x0, zero_speed_mode: 2, power_off_mode: 2, double85: 0, remove_temp_limit: 0, memory_test: 0, soc_limit: 0
+[   44.514296] [     T72] [19:38:15:413-E][   72][charger_partition]charger_partition_get_info_1:667 ret: 0, mishow: 0x0, zero_speed_mode: 2, power_off_mode: 2, double85: 0, remove_temp_limit: 0, memory_test: 0, soc_limit: 0
+[   44.514519] [     T72] [19:38:15:413-E][   72][charger_partition]charger_partition_get_info_2:600 ret: 0, info_2->eu_mode: 0
+[   57.445906] [   T2471] [19:38:28.344] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+__YUPEI_END__08_kernel_storage_log
