@@ -1,0 +1,30 @@
+{
+  "sector_size": 4096,
+  "userdata": {
+    "number": 34,
+    "start": 3649024,
+    "end": 14134783,
+    "bytes": 42949672960,
+    "uuid": "e4198da1-e1b9-cf3e-ac82-67bcb8700ad0"
+  },
+  "yupeilinux": {
+    "number": 35,
+    "start": 14135296,
+    "end": 64167930,
+    "bytes": 204933672960,
+    "uuid": "6bc33c29-f46b-4907-a02c-b2f598331a4a"
+  },
+  "entries_crc32": "c50f76c7",
+  "primary_write": {
+    "lba": 1,
+    "sectors": 3
+  },
+  "secondary_array_write": {
+    "lba": 64167931,
+    "sectors": 2
+  },
+  "secondary_header_write": {
+    "lba": 64167935,
+    "sectors": 1
+  }
+}
