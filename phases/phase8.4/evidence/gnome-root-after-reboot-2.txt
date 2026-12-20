@@ -1,0 +1,22 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ght/brightness; echo ===; ls -ld /root/.cache; exit
+running
+active
+  19839 root     dbus-run-sessio dbus-run-session -- sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  19846 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  19847 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  19871 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  19873 root     gnome-shell     gnome-shell --wayland --mode=user
+2 1000 yupei -     19731 manager       - no -
+3    0 root  -     19738 manager-early - no -
+4    0 root  seat0 19839 user          - no -
+On
+enabled
+307
+===
+drwx------ 5 root root 4096 Apr 13  2026 /root/.cache
+exit

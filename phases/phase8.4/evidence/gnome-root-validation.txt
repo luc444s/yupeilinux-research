@@ -1,0 +1,6 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <rvice; ls -l /run/user/1000/pulse/native 2>&1; exit

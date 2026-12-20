@@ -1,0 +1,21 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <o ===PROFILE===; head -n 1 /etc/yupei-profile; exit
+starting
+activating
+1    0 root  seat0 19732 user          - no -
+2 1000 yupei -     19731 manager       - no -
+3    0 root  -     19738 manager-early - no -
+===AUDIO===
+active
+srw-rw-rw- 1 yupei yupei 0 Apr 13 19:38 /run/user/1000/pulse/native
+===DISPLAY===
+Off
+disabled
+307
+===PROFILE===
+profile=phase7.2-charger-fast-v1
+exit
