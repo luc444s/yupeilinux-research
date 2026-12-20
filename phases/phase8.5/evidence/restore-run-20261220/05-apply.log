@@ -1,0 +1,88 @@
+MODE=apply SERIAL=33449f2c
+ROM=/mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0
+BACKUP=/mnt/no-tocar/yupei-phase8/backups/phase8.5/rootfs-live-20261220T042403Z.tar.gz
+[ok] sha256 metadata.img e3203ec421d68dd10d05f7c3d04f0b0ca2db5ca9a2daef036d399502e7e3c694
+[ok] sha256 misc.img 9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47
+[ok] sha256 rootfs-live-20261220T042403Z.tar.gz 67b9758dab275832b73bf70850a89433708fc0c704c6bbe8e7bbe85d36497b8e
+[ok] selected partitions: metadata, userdata, misc ONLY
+[ok] forbidden: GPT, super, boot/init_boot/vendor_boot, dtbo, vbmeta, set_active, oem lock
+
+Planned writes (no writes occur in dry-run):
+  1. fastboot -s 33449f2c erase metadata
+  2. fastboot -s 33449f2c flash metadata /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/metadata.img
+  3. fastboot -s 33449f2c --fs-options=casefold,projid format:f2fs:0xA00000000 userdata
+  4. fastboot -s 33449f2c flash misc /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/misc.img
+  5. verify getvars, then fastboot -s 33449f2c reboot (manual/after approval step)
+[ok] partition-size:userdata=42949672960 (from getvar all: 0xA00000000)
+[ok] partition-size:metadata=67108864 (from getvar all: 0x4000000)
+[ok] partition-size:yupeilinux=204933672960 (from getvar all: 0x2FB6FFB000)
+[apply] erasing metadata
+Erasing 'metadata'                                 OKAY [  0.006s]
+Finished. Total time: 0.016s
+[apply] flashing stock metadata
+Warning: skip copying metadata image avb footer due to sparse image.
+Sending 'metadata' (2184 KB)                       OKAY [  0.047s]
+Writing 'metadata'                                 OKAY [  0.329s]
+Finished. Total time: 0.403s
+[apply] formatting 40 GiB F2FS userdata (casefold + project quota features)
+Warning: userdata size is 800000000, but 0xA00000000 was requested for formatting.
+
+    F2FS-tools: mkfs.f2fs Ver: 1.16.0 (2023-04-11)
+
+Info: Debug level = 1
+Info: Trim is disabled
+Info: Set conf for android
+Info: Enable utf8 with casefolding
+Info: Enable Project quota
+Info: not exist /proc/version!
+Info: Segments per section = 1
+Info: Sections per zone = 1
+Info: sector size = 512
+Info: total sectors = 83886080 (40960 MB)
+Info: block size = 4096
+Info: zone aligned segment0 blkaddr: 512
+Info: add quota type = 0 => 4
+Info: add quota type = 1 => 5
+Info: add quota type = 2 => 6
+Info: format version with
+  "7.0.0-28-generic"
+Info: set default linear_lookup option: disable
+[f2fs_init_sit_area: 752] 	Filling sit area at offset 0x00600000
+[f2fs_init_nat_area: 786] 	Filling nat area at offset 0x00a00000
+[f2fs_add_default_dentry_root:1402] 	Writing default dentry root, at offset 0x11400
+[f2fs_write_root_inode:1448] 	Writing root inode (hot node), offset 0x10e00
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011401 (1/2)
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011402 (2/2)
+[f2fs_write_qf_inode:1591] 	Writing quota inode (hot node), offset 0x10e01
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011403 (1/2)
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011404 (2/2)
+[f2fs_write_qf_inode:1591] 	Writing quota inode (hot node), offset 0x10e02
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011405 (1/2)
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011406 (2/2)
+[f2fs_write_qf_inode:1591] 	Writing quota inode (hot node), offset 0x10e03
+[f2fs_update_nat_default:1629] 	Writing nat root, at offset 0x00000a00
+Info: Overprovision ratio = 0.720%
+Info: Overprovision segments = 151 (GC reserved = 145)
+[f2fs_write_check_point_pack: 978] 	Writing main segments, cp at offset 0x00000200
+[f2fs_write_check_point_pack:1065] 	Writing Segment summary for HOT/WARM/COLD_DATA, at offset 0x00000201
+[f2fs_write_check_point_pack:1079] 	Writing Segment summary for HOT_NODE, at offset 0x00000202
+[f2fs_write_check_point_pack:1091] 	Writing Segment summary for WARM_NODE, at offset 0x00000203
+[f2fs_write_check_point_pack:1105] 	Writing Segment summary for COLD_NODE, at offset 0x00000204
+[f2fs_write_check_point_pack:1113] 	Writing cp page2, at offset 0x00000205
+[f2fs_write_check_point_pack:1155] 	Writing cp page 1 of checkpoint pack 2, at offset 0x00000400
+[f2fs_write_check_point_pack:1174] 	Writing cp page 2 of checkpoint pack 2, at offset 0x00000405
+[f2fs_write_super_block:1207] 	Writing super block, at offset 0x00000000
+Info: format successful
+Warning: skip copying userdata image avb footer due to sparse image.
+Sending 'userdata' (89 KB)                         OKAY [  0.003s]
+Writing 'userdata'                                 OKAY [  0.051s]
+Finished. Total time: 0.222s
+[apply] restoring zeroed stock misc (clears BCB)
+Sending 'misc' (8 KB)                              OKAY [  0.001s]
+Writing 'misc'                                     OKAY [  0.047s]
+Finished. Total time: 3.318s
+[verify] re-reading partition sizes and slot
+[ok] partition-size:userdata=42949672960 (from getvar all: 0xA00000000)
+[ok] partition-size:metadata=67108864 (from getvar all: 0x4000000)
+[ok] partition-size:yupeilinux=204933672960 (from getvar all: 0x2FB6FFB000)
+APPLY_COMPLETE: metadata/userdata/misc only. Run fastboot -s 33449f2c reboot and validate HyperOS.

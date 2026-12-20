@@ -1,0 +1,24 @@
+== properties ==
+yupei
+25097RP43G
+OS4.0.2.0.XPZMIXM
+Xiaomi/yupei_global/yupei:17/CP2A.260605.016/OS4.0.2.0.XPZMIXM:user/release-keys
+_b
+orange
+1
+1
+encrypted
+file
+
+
+
+== mounts ==
+/dev/block/sda17 on /metadata type f2fs (rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,nogc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,barrier,extent_cache,mode=adaptive,active_logs=6,alloc_mode=reuse,checkpoint_merge,fsync_mode=posix,memory=normal,errors=continue,lookup_mode=perf)
+/dev/block/dm-62 on /data type f2fs (rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=32768,reserve_node=0,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue,lookup_mode=perf)
+fstype=f2fs blocks=10485248 free=8889206 bsize=4096
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-62  40G 6.0G   34G  16% /data/user/0
+ls: /metadata: Permission denied
+drwxrwx--x 60 system system u:object_r:system_data_root_file:s0  4096 2026-11-18 11:26 /data
+== su/blockdev ==
+/system/bin/sh: su: inaccessible or not found

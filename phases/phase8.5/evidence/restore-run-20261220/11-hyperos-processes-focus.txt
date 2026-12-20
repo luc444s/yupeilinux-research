@@ -1,0 +1,9 @@
+root          1000     1   10999912   4296 0                   0 S vold
+root          1658     1   15615300 103360 0                   0 S zygote64
+system        1748  1658   27252552 380448 0                   0 S system_server
+system        2110     1   13124968  61832 0                   0 S surfaceflinger
+webview_zygote 4668 1658   17648544  56332 0                   0 S webview_zygote
+u0_a241       4826  1658   20190512 255232 0                   0 S com.android.systemui
+      mCurrentFocusedWindow = com.android.settings
+  mCurrentFocus=Window{7a39cca u0 com.android.settings/com.android.settings.SubSettings}
+  mFocusedApp=ActivityRecord{228793364 u0 com.android.settings/.SubSettings t16}

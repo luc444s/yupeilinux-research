@@ -1,0 +1,16 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <s /sys/class/drm/card0/card0-DSI-1/dpms; echo; exit
+running
+active
+UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+307
+0
+On
+
+exit

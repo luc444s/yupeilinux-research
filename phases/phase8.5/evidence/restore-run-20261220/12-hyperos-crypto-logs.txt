@@ -1,0 +1,120 @@
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 106: 
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 107: ****************Metadata Done***************************
+11-18 11:47:49.610  1822  2940 D AGM: metadata: 
+11-18 11:47:49.610  1822  2940 I AGM: session: session_obj_set_sess_aif_metadata: 1897: Setting metadata for sess_id 126, aif id 28
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 80: *************************Metadata*************************
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 81: GKV size:0
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 89: 
+11-18 11:47:49.610  1822  2940 D AGM: metadata: CKV count:0
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 96: 
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 98: Property ID:134217744 (0x00000010)
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 99: property count:1
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 102: Property Values: 
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 104: 0x3 
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 106: 
+11-18 11:47:49.610  1822  2940 D AGM: metadata: metadata_print: 107: ****************Metadata Done***************************
+11-18 11:47:49.610  1822  2940 D AGM: metadata: 
+11-18 11:47:49.610  1822  2940 I AGM: session: session_obj_set_sess_aif_metadata: 1902: Exit
+11-18 11:47:49.614  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.622  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.631  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.631  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.639  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.647  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.656  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.664  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.664  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.672  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.681  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.689  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.697  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.697  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.706  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.714  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.722  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.731  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.731  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.740  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.748  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.748  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.756  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.764  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.764  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.772  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.781  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.789  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.797  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.797  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.806  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.814  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.822  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.831  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.831  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.839  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.847  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.856  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.864  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.864  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.872  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.881  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.897  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.931  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:49.964  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.406  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.414  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.424  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.431  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.439  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.448  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.456  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.464  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.473  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.481  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.490  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.498  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.506  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.766  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.773  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.781  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.790  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.798  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.806  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.815  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.820  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.834  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.851  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.868  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.884  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.901  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.918  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.935  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.951  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.968  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:51.984  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.002  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.018  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.034  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.051  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.068  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.085  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.101  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.118  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.135  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.151  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.168  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.201  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.218  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.218  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.284  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:47:52.367  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:48:00.028  2110  2110 W qdgralloc: Can't find expected metadata size, invalid metadata type: 10055
+11-18 11:48:01.305 15590 15590 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:ps -A | grep -E "system_server|zygote|surfaceflinger|com.android.systemui|vold"; dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -n 8'
+11-18 11:48:01.317 15590 15590 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:getprop ro.product.device; getprop ro.product.model; getprop ro.build.version.incremental; getprop ro.build.fingerprint; getprop ro.boot.slot_suffix; getprop ro.boot.verifiedbootstate; getprop sys.boot_completed; getprop dev.bootcomplete; getprop ro.crypto.state; getprop ro.crypto.type; getprop ro.crypto.uses_fs_ioc_add_encryption_key; getprop ro.crypto.set_dun; getprop vold.decrypt'
+11-18 11:48:01.473 15590 15590 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:mount | grep -E " /data | /metadata "; stat -f -c "fstype=%T blocks=%b free=%f bsize=%s" /data; df -h /data; ls -ldZ /data /metadata 2>&1'
+11-18 11:48:01.499 15729 15729 I auditd  : type=1400 audit(0.0:6469): avc:  denied  { getattr } for  comm="mount" path="/metadata" dev="sda17" ino=3 scontext=u:r:shell:s0 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0
+11-18 11:48:01.499 15729 15729 W mount   : type=1400 audit(0.0:6469): avc:  denied  { getattr } for  path="/metadata" dev="sda17" ino=3 scontext=u:r:shell:s0 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0
+11-18 11:48:01.583 15590 15590 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:su -c "id; blockdev --getsize64 /dev/block/by-name/userdata 2>&1; cat /sys/class/block/sda34/size; cat /sys/class/block/sda35/size; blkid /dev/block/by-name/userdata /dev/block/by-name/metadata /dev/block/by-name/yupeilinux 2>&1" 2>&1'
+11-18 11:48:05.888  6704  6994 W Finsky  : [58] SLM: no metadata property com.android.vending.derived.apk.id found for shared library com.google.android.trichromelibrary_787118633:
+11-18 11:48:05.888  6704  6994 W Finsky  : [58] SLM: no metadata property com.android.vending.sdk.version.patch found for shared library com.google.android.trichromelibrary_787118633:
+11-18 11:48:06.433  6704  7048 I Finsky  : [67] ItemStore: Not cached: com.google.android.overlay.modules.modulemetadata.forframework
+11-18 11:48:06.851  6704  7048 E Finsky  : [67] ItemStore: getItems RPC failed for item com.google.android.overlay.modules.modulemetadata.forframework

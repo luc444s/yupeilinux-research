@@ -41,6 +41,11 @@ getvar(){
   "${FB[@]}" getvar "$key" 2>&1 | tr -d '\r' |
     awk -v k="$key" 'index($0,k":")==1 {sub("^[^:]*:[[:space:]]*",""); print; exit}'
 }
+getvar_all_value(){
+  local key=$1
+  "${FB[@]}" getvar all 2>&1 | tr -d '\r' |
+    sed -n "s/^(bootloader)[[:space:]]*${key}:[[:space:]]*//p" | head -n 1
+}
 num(){ python3 -c 'import sys; print(int(sys.argv[1],0))' "$1"; }
 
 [[ $MODE == dry-run || $APPROVAL == I_APPROVE_WIPE_USERDATA_40G ]] ||
@@ -63,7 +68,7 @@ echo
 echo "Planned writes (no writes occur in dry-run):"
 echo "  1. fastboot -s $SERIAL erase metadata"
 echo "  2. fastboot -s $SERIAL flash metadata $ROM/images/metadata.img"
-echo "  3. fastboot -s $SERIAL --fs-options=casefold,projid format:f2fs userdata"
+echo "  3. fastboot -s $SERIAL --fs-options=casefold,projid format:f2fs:0xA00000000 userdata"
 echo "  4. fastboot -s $SERIAL flash misc $ROM/images/misc.img"
 echo "  5. verify getvars, then fastboot -s $SERIAL reboot (manual/after approval step)"
 
@@ -85,11 +90,13 @@ userspace=$(getvar is-userspace)
 
 check_size(){
   local part=$1 expected=$2 raw bytes
-  raw=$(getvar "partition-size:$part")
-  [[ -n "$raw" ]] || die "cannot read partition-size:$part"
+  # Use getvar all: this bootloader prints the individual partition-size query
+  # for userdata as 800000000 while getvar all correctly reports 0xA00000000.
+  raw=$(getvar_all_value "partition-size:$part")
+  [[ -n "$raw" ]] || die "cannot read partition-size:$part from getvar all"
   bytes=$(num "$raw") || die "unparseable size for $part: $raw"
   [[ "$bytes" == "$expected" ]] || die "partition-size:$part=$bytes expected $expected"
-  echo "[ok] partition-size:$part=$bytes"
+  echo "[ok] partition-size:$part=$bytes (from getvar all: $raw)"
 }
 check_size userdata "$EXPECTED_USERDATA_BYTES"
 check_size metadata "$EXPECTED_METADATA_BYTES"
@@ -100,7 +107,7 @@ echo "[apply] erasing metadata"
 echo "[apply] flashing stock metadata"
 "${FB[@]}" flash metadata "$ROM/images/metadata.img"
 echo "[apply] formatting 40 GiB F2FS userdata (casefold + project quota features)"
-"${FB[@]}" --fs-options=casefold,projid format:f2fs userdata
+"${FB[@]}" --fs-options=casefold,projid format:f2fs:0xA00000000 userdata
 echo "[apply] restoring zeroed stock misc (clears BCB)"
 "${FB[@]}" flash misc "$ROM/images/misc.img"
 

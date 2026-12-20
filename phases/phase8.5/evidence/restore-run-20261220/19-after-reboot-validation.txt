@@ -1,0 +1,7 @@
+1
+encrypted
+file
+0863d1830fbb1bfa2b79e6a4a3e4e9deb9fa419fa3e99f376db73315e4b37cc3  /sdcard/Download/phase85-persist.txt
+package:com.topjohnwu.magisk
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-62  40G 6.1G   34G  16% /data/user/0

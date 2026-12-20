@@ -14,7 +14,7 @@ Recrear únicamente los datos mínimos de Android manteniendo intactos Debian
 |---:|---|---|---|---|
 | 1 | `fastboot -s 33449f2c erase metadata` | `metadata` (64 MiB) | Borrado completo | Limpiar estado F2FS/OTA/Virtual A/B y claves previas antes de reponer imagen stock |
 | 2 | `fastboot -s 33449f2c flash metadata /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/metadata.img` | `metadata` | Imagen sparse stock 64 MiB | Dejar metadata coherente con FBE y A/B |
-| 3 | `fastboot -s 33449f2c --fs-options=casefold,projid format:f2fs userdata` | `userdata` (exactamente 40 GiB) | Imagen F2FS sparse nueva generada en host | Recrear F2FS dentro de los límites de la GPT actual; FBE se inicializa en el primer arranque Android |
+| 3 | `fastboot -s 33449f2c --fs-options=casefold,projid format:f2fs:0xA00000000 userdata` | `userdata` (exactamente 40 GiB) | Imagen F2FS sparse nueva generada en host | Recrear F2FS dentro de los límites de la GPT actual; el tamaño explícito evita la lectura errónea de `partition-size:userdata` individual; FBE se inicializa en el primer arranque Android |
 | 4 | `fastboot -s 33449f2c flash misc /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/misc.img` | `misc` (4 MiB) | Imagen stock de 8 KiB, toda cero | Limpiar el BCB/estado de reinicio manipulado durante pruebas |
 | 5 | `fastboot -s 33449f2c reboot` | — | Reinicio | Iniciar HyperOS y validar |
 
@@ -51,14 +51,13 @@ fastboot -s 33449f2c getvar unlocked
 fastboot -s 33449f2c getvar is-userspace
 # esperado: no (bootloader)
 
-fastboot -s 33449f2c getvar partition-size:userdata
-# esperado: 0xa00000000 (42.949.672.960 bytes = 40 GiB)
-
-fastboot -s 33449f2c getvar partition-size:metadata
-# esperado: 0x4000000 (67.108.864 bytes = 64 MiB)
-
-fastboot -s 33449f2c getvar partition-size:yupeilinux
-# esperado: 0x2fb6ffb000 (204.933.672.960 bytes = ~190,86 GiB)
+fastboot -s 33449f2c getvar all | grep -E 'partition-(size|type):(userdata|metadata|yupeilinux)'
+# esperado:
+# partition-size:userdata: 0xA00000000 (42.949.672.960 bytes = 40 GiB)
+# partition-size:metadata: 0x4000000 (67.108.864 bytes = 64 MiB)
+# partition-size:yupeilinux: 0x2FB6FFB000 (204.933.672.960 bytes = ~190,86 GiB)
+# NOTA: en este bootloader la consulta individual `getvar partition-size:userdata`
+# devolvió 800000000; `getvar all` devolvió el valor correcto 0xA00000000.
 ```
 
 Si cualquiera no coincide, **abortar sin escribir**.
@@ -74,9 +73,13 @@ improvisar escrituras; pedir intervención física.
 - El `userdata.img` oficial declara `11.796.480` bloques de 4096 =
   `48.318.382.080` bytes = **45 GiB**. No cabe en la partición actual de
   `83.886.080` sectores de 512 = `42.949.672.960` bytes = **40 GiB**.
-- `fastboot format:f2fs` de Platform Tools 37.0.1 usa el `make_f2fs` 1.16.0
-  incluido junto al binario, con tamaño leído de
-  `partition-size:userdata`, y `--fs-options=casefold,projid` produce:
+- `fastboot format:f2fs:0xA00000000` de Platform Tools 37.0.1 usa el `make_f2fs` 1.16.0
+  incluido junto al binario, con tamaño explícito de 40 GiB y
+  `--fs-options=casefold,projid`; el tamaño explícito es obligatorio porque en
+  este bootloader `fastboot getvar partition-size:userdata` individual devolvió
+  `800000000`, mientras `fastboot getvar all` devolvió correctamente
+  `0xA00000000`. El preflight usa `getvar all` y aborta si no coincide. La
+  generación produce:
   `make_f2fs -S 42949672960 -g android -O project_quota,extra_attr -O casefold -C utf8`.
 - Ese comando se probó en el host: imagen sparse de exactamente `10.485.760`
   bloques de 4096 = 40 GiB, features F2FS `1499` (`encrypt, verity,
@@ -144,7 +147,7 @@ adb -s 33449f2c shell su -c 'blockdev --getsize64 /dev/block/by-name/userdata'
 |---|---|---|
 | Borrado de `userdata` Android | Pérdida definitiva de datos Android actuales | Aprobación explícita; no existe backup lógico Android; backup Debian ya verificado fuera de UFS |
 | Fallo/interrupción en `erase metadata` o `flash metadata` | Android puede no montar metadata/OTA | Repetir `erase metadata` + `flash metadata`; se conserva backup `backups/critical-partitions-20261219T185943Z/metadata.img` |
-| Fallo en `format:f2fs userdata` | F2FS incompleto | Reejecutar solo `format:f2fs` con mismos parámetros; no toca Debian; comprobar tamaño con `getvar` |
+| Fallo en `format:f2fs:0xA00000000 userdata` | F2FS incompleto | Reejecutar solo `format:f2fs:0xA00000000` con mismos parámetros; no toca Debian; comprobar tamaño con `getvar all` |
 | Fallo `flash misc` | BCB residual | Repetir `flash misc misc.img` (todo ceros); backup `misc.img` disponible |
 | USB se desconecta durante escritura | Operación a medias | No reiniciar Android; reconectar y repetir solo el paso afectado. Debian en `sda35` no se modifica |
 | Android no completa boot por `init_boot`/`vbmeta` existentes | HyperOS no arranca tras datos OK | Diagnosticar con `fastboot getvar`, `adb logcat`, recuperación stock; cualquier flash adicional de `init_boot_b`/`vbmeta_b`/`boot_b` requiere nueva aprobación explícita |

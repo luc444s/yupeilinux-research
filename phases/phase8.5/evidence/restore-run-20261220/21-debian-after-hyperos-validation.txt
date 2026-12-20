@@ -1,0 +1,59 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# echo __BEGIN__
+__BEGIN__
+root@yupei:/# uname -a
+Linux yupei 6.6.118-4k #20 SMP PREEMPT Thu Dec 17 15:06:36 -05 2026 aarch64 GNU/Linux
+root@yupei:/# cat /proc/1/comm
+systemd
+root@yupei:/# systemctl is-system-running
+starting
+root@yupei:/# findmnt -no SOURCE,FSTYPE,OPTIONS /
+/dev/sda35 ext4 rw,noatime,errors=remount-ro
+root@yupei:/# </sda bs=4096 skip=1 count=3 status=none | sha256sum
+GPT_PRIMARY
+98503799f04637a8ea00f2a3412c2893192f7d9f534335fd9be10e67f3ef9c43  -
+root@yupei:/# <=4096 skip=64167931 count=2 status=none | sha256sum
+GPT_SEC_ARRAY
+2141fd1ed7fc23dbd2dc48b8ea319230d185fb636ef0a2ed98cbb271e16aa1a7  -
+root@yupei:/# <=4096 skip=64167935 count=1 status=none | sha256sum
+GPT_SEC_HEADER
+8a9d60f6b1300bca728f6441f3a8b93aa5a870973811bf2631b62d93b5cfc86c  -
+root@yupei:/# <RTNAME|PARTUUID)=" /sys/class/block/$p/uevent; done
+PARTS
+==sda33==
+1929216
+27262976
+PARTNAME=super
+PARTUUID=86b7b0eb-4e4c-72d1-d08a-2456aa506236
+==sda34==
+29192192
+83886080
+PARTNAME=userdata
+PARTUUID=e4198da1-e1b9-cf3e-ac82-67bcb8700ad0
+==sda35==
+113082368
+400261080
+PARTNAME=yupeilinux
+PARTUUID=6bc33c29-f46b-4907-a02c-b2f598331a4a
+root@yupei:/# echo MARKER; sha256sum /root/yupei-persist-marker.txt
+MARKER
+6044406d3fae1f0c4a576422b15527c0fa1a19594466fc6665239d80205f5429  /root/yupei-persist-marker.txt
+root@yupei:/# <og; tail -n 1 /var/log/yupei-boot.log | cut -c1-180
+BOOTLOG
+3 /var/log/yupei-boot.log
+1970-09-11T05:36:06Z boot marker=YUPEILINUX_PHASE8_4_PERSISTENT_ROOTFS_BOOT_MARKER kernel=6.6.118-4k root=/dev/sda35 cmdline=console=ttynull stack_depot_disable=on cgroup_disable=p
+root@yupei:/# echo PROFILE; head -n 2 /etc/yupei-profile
+PROFILE
+profile=phase7.2-charger-fast-v1
+parent_profile=phase7.1-battery-exposure-v1
+root@yupei:/# echo GNOME; systemctl is-active yupei-gnome-shell.service
+GNOME
+inactive
+root@yupei:/# echo __END__
+__END__
+root@yupei:/# exit
+exit

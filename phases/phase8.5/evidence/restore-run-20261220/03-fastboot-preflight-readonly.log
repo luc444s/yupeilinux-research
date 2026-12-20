@@ -1,0 +1,24 @@
+== product ==
+product: yupei
+Finished. Total time: 0.007s
+== current-slot ==
+current-slot: b
+Finished. Total time: 0.004s
+== unlocked ==
+unlocked: yes
+Finished. Total time: 0.004s
+== is-userspace ==
+is-userspace: no
+Finished. Total time: 0.004s
+== partition-size:userdata ==
+partition-size:userdata: 800000000
+Finished. Total time: 0.005s
+== partition-size:metadata ==
+partition-size:metadata:  0x4000000
+Finished. Total time: 0.005s
+== partition-size:yupeilinux ==
+partition-size:yupeilinux:  0x2FB6FFB000
+Finished. Total time: 0.005s
+== partition-type:userdata ==
+partition-type:userdata: f2fs
+Finished. Total time: 0.005s
