@@ -1,0 +1,74 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <at $u; done; echo __YUPEI_END__05_filesystems; exit
+__YUPEI_BEGIN__05_filesystems
+nodev   sysfs
+nodev   tmpfs
+nodev   bdev
+nodev   proc
+nodev   cgroup
+nodev   cgroup2
+nodev   cpuset
+nodev   binfmt_misc
+nodev   configfs
+nodev   debugfs
+nodev   tracefs
+nodev   securityfs
+nodev   sockfs
+nodev   bpf
+nodev   pipefs
+nodev   ramfs
+nodev   devpts
+        ext3
+        ext2
+        ext4
+        vfat
+        msdos
+        exfat
+        fuseblk
+nodev   fuse
+nodev   fusectl
+nodev   virtiofs
+nodev   overlay
+nodev   incremental-fs
+        f2fs
+        erofs
+nodev   mqueue
+nodev   selinuxfs
+nodev   binder
+nodev   pstore
+===mounts===
+tmpfs /dev tmpfs rw,nosuid,relatime,size=3847844k,nr_inodes=961961,mode=755 0 0
+tmpfs /run tmpfs rw,relatime,size=3847844k,nr_inodes=961961,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+configfs /sys/kernel/config configfs rw,relatime 0 0
+pstore /sys/fs/pstore pstore rw,relatime 0 0
+none /sys/fs/cgroup cgroup2 rw,relatime 0 0
+/dev/sda35 / ext4 rw,noatime,errors=remount-ro 0 0
+securityfs /sys/kernel/security securityfs rw,nosuid,nodev,noexec,relatime 0 0
+selinuxfs /sys/fs/selinux selinuxfs rw,nosuid,noexec,relatime 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev,size=3851228k,nr_inodes=962807 0 0
+bpf /sys/fs/bpf bpf rw,nosuid,nodev,noexec,relatime,mode=700 0 0
+tmpfs /run/lock tmpfs rw,nosuid,nodev,noexec,relatime,size=5120k,nr_inodes=962807 0 0
+debugfs /sys/kernel/debug debugfs rw,nosuid,nodev,noexec,relatime 0 0
+mqueue /dev/mqueue mqueue rw,nosuid,nodev,noexec,relatime 0 0
+tmpfs /tmp tmpfs rw,nosuid,nodev,size=3851232k,nr_inodes=1048576 0 0
+tracefs /sys/kernel/tracing tracefs rw,nosuid,nodev,noexec,relatime 0 0
+tmpfs /run/credentials/systemd-journald.service tmpfs ro,nosuid,nodev,noexec,relatime,nosymfollow,size=1024k,nr_inodes=1024,mode=700,noswap 0 0
+fusectl /sys/fs/fuse/connections fusectl rw,nosuid,nodev,noexec,relatime 0 0
+/dev/sde39 /vendor/firmware_mnt vfat ro,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro 0 0
+/dev/sde40 /vendor/bt_firmware vfat ro,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro 0 0
+/dev/sde42 /vendor/dsp ext4 ro,nosuid,nodev,noexec,relatime 0 0
+/dev/sdf7 /mnt/vendor/persist ext4 ro,nosuid,nodev,noexec,relatime 0 0
+tmpfs /run/user/1000 tmpfs rw,nosuid,nodev,relatime,size=770244k,nr_inodes=192561,mode=700,uid=1000,gid=1000 0 0
+===dm===
+---/sys/class/block/dm-*/uevent
+cat: '/sys/class/block/dm-*/uevent': No such file or directory
+__YUPEI_END__05_filesystems
+exit
+Connection closed by foreign host.

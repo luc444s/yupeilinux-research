@@ -1,0 +1,17 @@
+MODE=dry-run SERIAL=33449f2c
+ROM=/mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0
+BACKUP=/mnt/no-tocar/yupei-phase8/backups/phase8.5/rootfs-live-20261220T042403Z.tar.gz
+[ok] sha256 metadata.img e3203ec421d68dd10d05f7c3d04f0b0ca2db5ca9a2daef036d399502e7e3c694
+[ok] sha256 misc.img 9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47
+[ok] sha256 rootfs-live-20261220T042403Z.tar.gz 67b9758dab275832b73bf70850a89433708fc0c704c6bbe8e7bbe85d36497b8e
+[ok] selected partitions: metadata, userdata, misc ONLY
+[ok] forbidden: GPT, super, boot/init_boot/vendor_boot, dtbo, vbmeta, set_active, oem lock
+
+Planned writes (no writes occur in dry-run):
+  1. fastboot -s 33449f2c erase metadata
+  2. fastboot -s 33449f2c flash metadata /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/metadata.img
+  3. fastboot -s 33449f2c --fs-options=casefold,projid format:f2fs userdata
+  4. fastboot -s 33449f2c flash misc /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/misc.img
+  5. verify getvars, then fastboot -s 33449f2c reboot (manual/after approval step)
+
+DRY_RUN_ONLY: no device commands sent, no writes performed.

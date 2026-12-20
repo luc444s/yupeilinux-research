@@ -1,0 +1,4 @@
+__YUPEI_BEGIN__09_available_tools
+/usr/bin/lsblk
+/usr/sbin/blkid
+__YUPEI_END__09_available_tools

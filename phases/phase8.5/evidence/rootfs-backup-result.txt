@@ -1,0 +1,6 @@
+path=/mnt/no-tocar/yupei-phase8/backups/phase8.5/rootfs-live-20261220T042403Z.tar.gz
+size=697111269
+sha256=67b9758dab275832b73bf70850a89433708fc0c704c6bbe8e7bbe85d36497b8e
+tar_list_rc=0
+tar_entries=44964
+receiver_response=OK 67b9758dab275832b73bf70850a89433708fc0c704c6bbe8e7bbe85d36497b8e

@@ -1,0 +1,26 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <$p; fi; done; echo __YUPEI_END__06_boot_nodes; exit
+__YUPEI_BEGIN__06_boot_nodes
+boot_a /dev/sde13
+boot_b /dev/sde45
+init_boot_a /dev/sde28
+init_boot_b /dev/sde59
+vendor_boot_a /dev/sde23
+vendor_boot_b /dev/sde55
+dtbo_a /dev/sde17
+dtbo_b /dev/sde49
+vbmeta_a /dev/sde16
+vbmeta_b /dev/sde48
+recovery_a /dev/sde26
+recovery_b /dev/sde57
+super /dev/sda33
+metadata /dev/sda17
+misc /dev/sda12
+userdata /dev/sda34
+__YUPEI_END__06_boot_nodes
+exit
+Connection closed by foreign host.

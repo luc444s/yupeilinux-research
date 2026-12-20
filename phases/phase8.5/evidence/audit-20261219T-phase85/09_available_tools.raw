@@ -1,0 +1,12 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <|| true; echo __YUPEI_END__09_available_tools; exit
+__YUPEI_BEGIN__09_available_tools
+/usr/bin/lsblk
+/usr/sbin/blkid
+__YUPEI_END__09_available_tools
+exit
+Connection closed by foreign host.

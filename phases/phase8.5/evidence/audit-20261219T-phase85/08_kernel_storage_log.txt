@@ -1,0 +1,6 @@
+__YUPEI_BEGIN__08_kernel_storage_log
+[22697.455350] [ T166566] [01:56:18.101] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[22861.125099] [ T161172] [01:59:01.770] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[24046.175263] [ T169123] [02:18:46.821] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[24148.433344] [ T169123] [02:20:29.079] [NVT-ts] nvt_bin_header_parser 188: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+__YUPEI_END__08_kernel_storage_log

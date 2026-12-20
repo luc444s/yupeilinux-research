@@ -1,0 +1,7 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <rootfs.sh 172.16.42.2 8000; echo BACKUP_RC=$?; exit
+yupei-save-rootfs: packing / (excluding proc sys dev run tmp) ...
