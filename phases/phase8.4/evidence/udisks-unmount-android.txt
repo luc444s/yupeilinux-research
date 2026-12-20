@@ -1,0 +1,150 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <===FSTYPES===; lsblk -rn -o KNAME,FSTYPE,SIZE; exit
+unmounted /media/root/57f8f4bc-abf4-655f-bf67-946fc0f9f25b
+unmounted /media/root/LOGFS
+unmounted /media/root/metadata
+unmounted /media/root/dsp
+===MOUNTS===
+===FSTYPES===
+sda  244.8G
+sda1  8K
+sda2  32K
+sda3  32K
+sda4  32K
+sda5  128K
+sda6  256K
+sda7  512K
+sda8  512K
+sda9  512K
+sda10  1M
+sda11  1M
+sda12  4M
+sda13  8M
+sda14 vfat 8M
+sda15  8M
+sda16  32M
+sda17 f2fs 64M
+sda18  8K
+sda19  128K
+sda20  128K
+sda21  4.7M
+sda22  1M
+sda23  164M
+sda24  16M
+sda25  300M
+sda26  20M
+sda27  4M
+sda28  32M
+sda29 ext4 128M
+sda30 ext4 20M
+sda31 ext4 20M
+sda32 ext4 104M
+sda33  13G
+sda34  40G
+sda35 ext4 190.9G
+sdb  12M
+sdb1  8M
+sdb2  512K
+sdb3  32K
+sdb4  32K
+sdb5  256K
+sdc  12M
+sdc1  8M
+sdc2  512K
+sdc3  32K
+sdc4  32K
+sdc5  256K
+sdd  8M
+sdd1  104K
+sdd2  128K
+sdd3  2M
+sde  1.4G
+sde1  5M
+sde2  512K
+sde3  512K
+sde4  512K
+sde5  5M
+sde6  8M
+sde7 vfat 202M
+sde8 vfat 8M
+sde9  8M
+sde10 ext4 64M
+sde11  512K
+sde12  128K
+sde13  96M
+sde14  256K
+sde15  128K
+sde16  128K
+sde17  24M
+sde18  2M
+sde19  48M
+sde20  256K
+sde21  1M
+sde22  128K
+sde23  96M
+sde24 vfat 30M
+sde25  256K
+sde26  100M
+sde27  2M
+sde28  8M
+sde29  64K
+sde30  1M
+sde31  512K
+sde32  24K
+sde33  5M
+sde34  512K
+sde35  512K
+sde36  512K
+sde37  5M
+sde38  8M
+sde39 vfat 202M
+sde40 vfat 8M
+sde41  8M
+sde42 ext4 64M
+sde43  512K
+sde44  128K
+sde45  96M
+sde46  256K
+sde47  128K
+sde48  128K
+sde49  24M
+sde50  2M
+sde51  48M
+sde52  256K
+sde53  1M
+sde54  128K
+sde55  96M
+sde56  256K
+sde57  100M
+sde58  2M
+sde59  8M
+sde60  64K
+sde61  1M
+sde62  512K
+sde63  24K
+sde64  1M
+sde65  16M
+sde66  128K
+sde67  512K
+sde68  32K
+sde69  20M
+sde70  128K
+sde71  128K
+sde72 vfat 32M
+sde73  64K
+sde74  128K
+sde75  8K
+sdf  64M
+sdf1  104K
+sdf2  896K
+sdf3  8M
+sdf4  8M
+sdf5  8M
+sdf6  1M
+sdf7 ext4 32M
+zram0  0B
+exit
