@@ -1,0 +1,361 @@
+#!/yupei/bin/busybox sh
+# yupeilinux Phase 8.4 embedded initramfs entrypoint (/deb-init).
+# Native Debian boot with PARTUUID discovery, persistent ext4 rootfs,
+# mount-error recovery shell, boot log and USB NCM recovery.
+BB=/yupei/bin/busybox
+export PATH=/yupei/bin
+LOG=/run/initramfs.log
+PHASE_MARKER="YUPEILINUX_PHASE8_4_PERSISTENT_ROOTFS_BOOT_MARKER"
+DEFAULT_ROOT_PARTUUID="6bc33c29-f46b-4907-a02c-b2f598331a4a"
+
+$BB mkdir -p /proc /sys /dev /run /tmp /newroot
+
+# /dev: prefer devtmpfs, else a tmpfs mount point populated with static nodes
+# (so it remains a mount point that can be moved into the new root).
+if ! $BB mount -t devtmpfs devtmpfs /dev 2>/dev/null; then
+    $BB mount -t tmpfs -o mode=755,nosuid tmpfs /dev 2>/dev/null
+    [ -c /dev/console ] || $BB mknod /dev/console c 5 1 2>/dev/null
+    [ -c /dev/null ]    || $BB mknod /dev/null c 1 3 2>/dev/null
+    [ -c /dev/zero ]    || $BB mknod /dev/zero c 1 5 2>/dev/null
+    [ -c /dev/tty ]     || $BB mknod /dev/tty c 5 0 2>/dev/null
+    [ -c /dev/urandom ] || $BB mknod /dev/urandom c 1 9 2>/dev/null
+    [ -c /dev/kmsg ]    || $BB mknod /dev/kmsg c 1 11 2>/dev/null
+    [ -c /dev/ptmx ]    || $BB mknod /dev/ptmx c 5 2 2>/dev/null
+    [ -c /dev/random ]  || $BB mknod /dev/random c 1 8 2>/dev/null
+fi
+$BB mkdir -p /dev/pts /dev/shm /dev/mqueue /dev/block/by-name /sys/kernel/config /sys/fs/pstore /sys/fs/cgroup
+$BB chmod 600 /dev/console /dev/kmsg 2>/dev/null
+$BB chmod 666 /dev/null /dev/zero /dev/tty /dev/urandom /dev/ptmx 2>/dev/null
+
+# /run as tmpfs so it can be moved cleanly into the new root.
+$BB mount -t tmpfs -o mode=755 tmpfs /run 2>/dev/null
+
+echo "$PHASE_MARKER pid=$$ kernel=$($BB uname -r)" > /dev/kmsg 2>/dev/null
+echo "$PHASE_MARKER" > /run/yupeilinux-phase8.4.marker 2>/dev/null
+
+$BB mount -t proc proc /proc 2>/dev/null
+$BB mount -t sysfs sysfs /sys 2>/dev/null
+$BB mount -t devpts devpts /dev/pts 2>/dev/null
+$BB mount -t configfs configfs /sys/kernel/config 2>/dev/null
+$BB mount -t pstore pstore /sys/fs/pstore 2>/dev/null
+$BB mount -t cgroup2 none /sys/fs/cgroup 2>/dev/null || echo "yupei-init: cgroup2 mount failed" > /dev/kmsg
+
+log() {
+    echo "yupei-init: $*" > /dev/kmsg 2>/dev/null
+    echo "$*" >> "$LOG"
+}
+
+send_log() {
+    [ -e /sys/class/net/usb0 ] || return 0
+    $BB wget -q -O /dev/null --post-file="$LOG" --header="X-Yupei-Stage: $1" http://172.16.42.2:8000/log 2>/dev/null || true
+}
+
+log "deb-init v4 started, kernel=$($BB uname -r), uptime=$($BB cut -d' ' -f1 /proc/uptime)s, exe=$($BB readlink /proc/1/exe 2>/dev/null)"
+log "cmdline: $($BB cat /proc/cmdline 2>/dev/null)"
+log "mounts before modules: $($BB cat /proc/mounts 2>/dev/null | $BB tr '\n' ';')"
+
+echo /sbin/mdev > /proc/sys/kernel/hotplug 2>/dev/null
+$BB mdev -s 2>/dev/null
+
+make_part_links() {
+    $BB mkdir -p /dev/block/by-name
+    for u in /sys/class/block/*/uevent; do
+        [ -f "$u" ] || continue
+        part=$($BB sed -n 's/^PARTNAME=//p' "$u" 2>/dev/null)
+        [ -n "$part" ] || continue
+        dev=$($BB basename "$($BB dirname "$u")")
+        [ -e "/dev/$dev" ] || continue
+        $BB ln -sf "/dev/$dev" "/dev/block/by-name/$part"
+    done
+}
+make_part_links
+
+mod_args() {
+    for t in $($BB cat /proc/cmdline); do
+        case "$t" in "$1".*=*) printf '%s ' "${t#"$1".}" ;; esac
+    done
+}
+
+blocked() {
+    [ -f /lib/modules/modules.blocklist ] && $BB grep -qE "^blocklist +$1(\.ko)?$" /lib/modules/modules.blocklist
+}
+
+ATTEMPTED=" "
+already_tried() {
+    case "$ATTEMPTED" in *" $1 "*) return 0 ;; *) return 1 ;; esac
+}
+mark_tried() { ATTEMPTED="$ATTEMPTED$1 "; }
+
+load_one() {
+    local path file name name2 deps rev d args out rc
+    path=$1
+    [ -f "$path" ] || return 0
+    already_tried "$path" && return 0
+    mark_tried "$path"
+    file=$($BB basename "$path" .ko)
+    name=$(echo "$file" | $BB tr _ -)
+    name2=$(echo "$file" | $BB tr - _)
+    if [ -d "/sys/module/$file" ] || [ -d "/sys/module/$name" ] || [ -d "/sys/module/$name2" ]; then return 0; fi
+    if blocked "$file" || blocked "$name" || blocked "$name2"; then
+        log "skip blocklisted $file"; return 0
+    fi
+    for d in $($BB sed -n "s/^softdep $name pre: //p; s/^softdep $file pre: //p; s/^softdep $name2 pre: //p" /lib/modules/modules.softdep 2>/dev/null); do
+        [ -f "/lib/modules/$d.ko" ] && load_one "/lib/modules/$d.ko"
+    done
+    deps=$($BB sed -n "s#^$path: *##p" /lib/modules/modules.dep 2>/dev/null)
+    rev=
+    for d in $deps; do rev="$d $rev"; done
+    for d in $rev; do load_one "$d"; done
+    args=$(mod_args "$name")
+    out=$($BB insmod "$path" $args 2>&1)
+    rc=$?
+    if [ $rc -eq 0 ]; then log "loaded $file"; else log "insmod $file failed: $(echo "$out" | $BB tr '\n' ' ' | $BB cut -c1-240)"; fi
+}
+
+load_list() {
+    [ -f "$1" ] || { log "missing module list $1"; return; }
+    while read -r m; do
+        [ -n "$m" ] || continue
+        case "$m" in \#*) continue ;; esac
+        load_one "/lib/modules/$m"
+    done < "$1"
+}
+
+load_early_modules() {
+    for m in pm8941-pwrkey block2mtd mtd mtd_blkdevs mtdblock mtdoops; do
+        load_one "/lib/modules/$m.ko"
+    done
+    if [ -f /lib/modules/modules.load ]; then
+        log "loading first-stage modules from /lib/modules/modules.load"
+        load_list /lib/modules/modules.load
+    else
+        log "no /lib/modules/modules.load (vendor_boot ramdisk not present?)"
+    fi
+    $BB mdev -s 2>/dev/null
+    make_part_links
+    if [ -f /yupei/etc/yupei-usb.list ]; then
+        log "loading USB gadget module closure"
+        load_list /yupei/etc/yupei-usb.list
+    fi
+    $BB mdev -s 2>/dev/null
+    make_part_links
+}
+
+force_peripheral() {
+    for m in /sys/devices/platform/soc/*.ssusb/mode; do
+        [ -w "$m" ] && echo peripheral > "$m" 2>/dev/null
+    done
+    for r in /sys/class/usb_role/*ssusb-role-switch/role; do
+        [ -w "$r" ] && echo device > "$r" 2>/dev/null
+    done
+    return 0
+}
+
+usb_shell() {
+    g=/sys/kernel/config/usb_gadget/g1
+    i=0
+    while [ $i -lt 150 ]; do
+        force_peripheral
+        [ -n "$($BB ls /sys/class/udc 2>/dev/null)" ] && break
+        i=$((i + 1))
+        $BB sleep 0.2
+    done
+    udc=$($BB ls /sys/class/udc 2>/dev/null | $BB head -n 1)
+    if [ -z "$udc" ]; then log "no USB device controller"; return 1; fi
+    $BB mkdir -p "$g/strings/0x409" "$g/configs/c.1/strings/0x409" "$g/functions/ncm.usb0"
+    echo 0x18D1 > "$g/idVendor"
+    echo 0xD003 > "$g/idProduct"
+    echo "yupeilinux" > "$g/strings/0x409/manufacturer"
+    echo "yupeilinux phase3.0 native debian" > "$g/strings/0x409/product"
+    echo "yupei-phase30" > "$g/strings/0x409/serialnumber"
+    echo "NCM" > "$g/configs/c.1/strings/0x409/configuration"
+    [ -e "$g/configs/c.1/ncm.usb0" ] || $BB ln -s "$g/functions/ncm.usb0" "$g/configs/c.1/"
+    echo "$udc" > "$g/UDC"
+    i=0
+    while [ ! -e /sys/class/net/usb0 ] && [ $i -lt 100 ]; do
+        i=$((i + 1))
+        $BB sleep 0.1
+    done
+    $BB ip link set usb0 up 2>/dev/null || $BB ifconfig usb0 up 2>/dev/null
+    $BB ip addr add 172.16.42.1/24 dev usb0 2>/dev/null || { $BB ifconfig usb0 172.16.42.1 netmask 255.255.255.0 up 2>/dev/null || log "usb0 addr failed"; }
+    printf 'start 172.16.42.2\nend 172.16.42.2\ninterface usb0\noption subnet 255.255.255.0\n' > /run/udhcpd.conf
+    : > /run/udhcpd.leases
+    $BB udhcpd -S /run/udhcpd.conf
+    SHELL=/yupei/bin/sh
+    [ -x /bin/bash ] && SHELL=/bin/bash
+    $BB telnetd -b 172.16.42.1 -p 23 -l "$SHELL" || log "telnetd failed"
+    log "USB NCM shell ready: telnet 172.16.42.1 (udc=$udc shell=$SHELL)"
+    return 0
+}
+
+kill_by_cmdline() {
+    local pat=$1 p pid cmd
+    for p in /proc/[0-9]*; do
+        [ -r "$p/cmdline" ] || continue
+        pid=${p#/proc/}
+        [ "$pid" = "$$" ] && continue
+        cmd=$($BB tr '\0' ' ' < "$p/cmdline" 2>/dev/null)
+        case "$cmd" in *"$pat"*) kill "$pid" 2>/dev/null ;; esac
+    done
+}
+
+root_mode() {
+    for t in $($BB cat /proc/cmdline); do
+        case "$t" in yupei.root=*) echo "${t#yupei.root=}"; return ;; esac
+    done
+    echo persist
+}
+
+root_partuuid() {
+    for t in $($BB cat /proc/cmdline); do
+        case "$t" in yupei.rootuuid=*) echo "${t#yupei.rootuuid=}"; return ;; esac
+        case "$t" in root=PARTUUID=*) echo "${t#root=PARTUUID=}"; return ;; esac
+    done
+    echo "$DEFAULT_ROOT_PARTUUID"
+}
+
+find_root_by_partuuid() {
+    local uuid=$1 u part dev
+    uuid=$($BB echo "$uuid" | $BB tr 'A-F' 'a-f')
+    for u in /sys/class/block/*/uevent; do
+        [ -f "$u" ] || continue
+        part=$($BB sed -n 's/^PARTUUID=//p' "$u" 2>/dev/null | $BB tr 'A-F' 'a-f')
+        if [ "$part" = "$uuid" ]; then
+            dev=$($BB basename "$($BB dirname "$u")")
+            [ -e "/dev/$dev" ] && { echo "/dev/$dev"; return 0; }
+        fi
+    done
+    for dev in /dev/block/by-name/yupeilinux /dev/sda35; do
+        [ -e "$dev" ] && { log "PARTUUID lookup fallback to $dev"; echo "$dev"; return 0; }
+    done
+    return 1
+}
+
+mount_persistent_root() {
+    local uuid dev i out rc
+    uuid=$(root_partuuid)
+    log "persistent root requested: PARTUUID=$uuid"
+    dev=$(find_root_by_partuuid "$uuid") || { log "root partition not found (PARTUUID=$uuid)"; return 1; }
+    log "persistent root device resolved: $dev"
+    i=0
+    while [ $i -lt 5 ]; do
+        out=$($BB mount -t ext4 -o rw,noatime,errors=remount-ro "$dev" /newroot 2>&1)
+        rc=$?
+        if [ $rc -eq 0 ]; then
+            log "persistent ext4 mounted at /newroot from $dev"
+            $BB mkdir -p /newroot/var/log /newroot/var/lib/yupei
+            printf '%s boot marker=%s kernel=%s root=%s cmdline=%s\n' \
+                "$($BB date -u '+%Y-%m-%dT%H:%M:%SZ')" "$PHASE_MARKER" \
+                "$($BB uname -r)" "$dev" "$($BB cat /proc/cmdline)" \
+                >> /newroot/var/log/yupei-boot.log 2>/dev/null
+            $BB sync
+            return 0
+        fi
+        log "mount attempt $i failed for $dev: $(echo "$out" | $BB tr '\n' ' ' | $BB cut -c1-240)"
+        i=$((i + 1)); $BB sleep 1
+    done
+    # Leave an explicit diagnostic in persistent pstore when possible.
+    $BB dmesg | $BB tail -n 80 > /sys/fs/pstore/yupei-mount-failure.txt 2>/dev/null
+    return 1
+}
+
+wait_ping() {
+    local i
+    i=0
+    while [ $i -lt 60 ]; do
+        $BB ping -c 1 -W 1 172.16.42.2 >/dev/null 2>&1 && return 0
+        i=$((i + 1)); $BB sleep 0.25
+    done
+    return 1
+}
+
+mount_ram_root() {
+    $BB mount -t tmpfs -o size=3G,mode=755 tmpfs /newroot || return 1
+    log "downloading Debian rootfs tarball over USB NCM"
+    $BB wget -q -O /tmp/rootfs.tar.gz http://172.16.42.2:8000/rootfs.tar.gz || { log "wget rootfs failed"; return 1; }
+    $BB tar -xzf /tmp/rootfs.tar.gz -C /newroot || { log "tar extract failed"; return 1; }
+    $BB rm -f /tmp/rootfs.tar.gz
+    log "ram rootfs ready at /newroot"
+    send_log after-rootfs-extract
+    return 0
+}
+
+mount_nbd_root() {
+    local i sz out rc
+    if [ -f /yupei/nbd.ko ]; then
+        out=$($BB insmod /yupei/nbd.ko 2>&1); rc=$?
+        if [ $rc -eq 0 ]; then log "loaded /yupei/nbd.ko"; else log "insmod nbd.ko failed: $(echo "$out" | $BB tr '\n' ' ' | $BB cut -c1-200)"; fi
+    fi
+    [ -c /dev/nbd0 ] || $BB mknod /dev/nbd0 b 43 0 2>/dev/null
+    wait_ping || { log "host 172.16.42.2 unreachable for NBD"; return 1; }
+    log "starting NBD client to 172.16.42.2:10809 export=yupei"
+    /yupei/bin/nbd-client 172.16.42.2 10809 yupei /dev/nbd0 > /run/nbd-client.log 2>&1 &
+    i=0
+    while [ $i -lt 150 ]; do
+        sz=$($BB cat /sys/block/nbd0/size 2>/dev/null)
+        [ -n "$sz" ] && [ "$sz" != "0" ] && break
+        i=$((i + 1)); $BB sleep 0.1
+    done
+    if [ -z "$sz" ] || [ "$sz" = "0" ]; then
+        log "NBD device not ready: $(cat /run/nbd-client.log 2>/dev/null | tr '\n' ' ' | cut -c1-240)"
+        return 1
+    fi
+    log "NBD device ready size_sectors=$sz"
+    $BB mount -t ext4 -o rw,noatime /dev/nbd0 /newroot || { log "mount ext4 /dev/nbd0 failed"; return 1; }
+    log "NBD ext4 rootfs mounted at /newroot"
+    return 0
+}
+
+do_switch_root() {
+    log "preparing switch_root (root mode=$(root_mode))"
+    $BB mkdir -p /newroot/proc /newroot/sys /newroot/dev /newroot/run /newroot/tmp /newroot/var/log
+    $BB cp /run/initramfs.log /newroot/var/log/yupei-initramfs.log 2>/dev/null
+    $BB cp /run/nbd-client.log /newroot/var/log/yupei-nbd-client.log 2>/dev/null
+    kill_by_cmdline telnetd
+    kill_by_cmdline udhcpd
+    # Auto-recovery watchdog: survives switch_root; reboot to stock if systemd
+    # does not bring up the recovery telnet within 150 s (killed by recovery script).
+    /yupei/bin/yupei-watchdog 150 >/dev/null 2>&1 &
+    log "started yupei-watchdog pid=$! timeout=150s"
+    $BB mount --move /proc /newroot/proc 2>/dev/null || log "move /proc failed"
+    $BB mount --move /sys /newroot/sys 2>/dev/null || log "move /sys failed"
+    $BB mount --move /run /newroot/run 2>/dev/null || log "move /run failed"
+    $BB mount --move /dev /newroot/dev 2>/dev/null || log "move /dev failed"
+    echo "$PHASE_MARKER switch_root exec /sbin/init" > /dev/kmsg 2>/dev/null
+    send_log before-switch-root
+    exec $BB switch_root /newroot /sbin/init
+    log "switch_root RETURNED rc=$?"
+    send_log switch-root-returned
+}
+
+log "deb-init Phase 8.4 running from initramfs (PID 1)"
+load_early_modules
+send_log after-modules
+if ! usb_shell; then
+    log "USB gadget setup failed; retrying in loop"
+    while true; do $BB sleep 2; usb_shell && break; done
+fi
+send_log after-usb-shell
+
+MODE=$(root_mode)
+log "root mode requested: $MODE"
+ROOT_OK=0
+case "$MODE" in
+    shell) log "shell mode requested; staying in initramfs" ;;
+    persist) mount_persistent_root && ROOT_OK=1 ;;
+    ram)   mount_ram_root && ROOT_OK=1 ;;
+    nbd)   mount_nbd_root && ROOT_OK=1 ;;
+    *)     log "unknown root mode $MODE"; ;;
+esac
+
+if [ $ROOT_OK -eq 1 ] && [ -x /newroot/sbin/init -o -L /newroot/sbin/init ]; then
+    do_switch_root
+    log "switch_root returned/failed"
+fi
+
+log "not switching root (ROOT_OK=$ROOT_OK); recovery shell remains available on USB NCM 172.16.42.1:23"
+send_log not-switching
+while true; do
+    $BB wait 2>/dev/null
+    $BB sleep 5
+done

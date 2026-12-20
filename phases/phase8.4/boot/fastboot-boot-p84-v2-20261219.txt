@@ -1,0 +1,8 @@
+< waiting for 33449f2c>
+Sending 'boot.img' (37032 KB)                      OKAY [  0.783s]
+Booting                                            OKAY [  0.237s]
+Finished. Total time: 1.084s
+< waiting for 33449f2c>
+Sending 'boot.img' (37032 KB)                      OKAY [  0.776s]
+Booting                                            OKAY [  0.242s]
+Finished. Total time: 1.057s
