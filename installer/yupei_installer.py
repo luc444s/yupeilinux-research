@@ -368,9 +368,6 @@ def backup_critical(dev: Device, outdir: Path):
         f"serial={dev.serial}\nmode=critical partition backup before YupeiLinux install\n")
     for part in CRITICAL_PARTITIONS:
         out = outdir / f"{part}.img"
-        if out.exists() and out.stat().st_size > 0:
-            log(f"backup already present: {part}.img ({out.stat().st_size} bytes)")
-            continue
         cmd = (f"d=$(readlink -f /dev/block/by-name/{part}); "
                f"cat /sys/class/block/${{d##*/}}/size")
         try:
@@ -379,11 +376,16 @@ def backup_critical(dev: Device, outdir: Path):
         except Exception:
             die(f"cannot read size of partition {part}")
         expected = sectors * 512
+        if out.exists() and out.stat().st_size == expected:
+            log(f"backup already present and size-verified: {part}.img ({expected} bytes)")
+            continue
+        if out.exists():
+            out.unlink()
         log(f"backup {part}: {expected} bytes")
         with out.open("wb") as f:
             p = subprocess.Popen(
-                ["adb", "-s", dev.serial, "exec-out", "su -c",
-                 shlex_quote(f"dd if=/dev/block/by-name/{part} bs=4096 2>/dev/null")],
+                ["adb", "-s", dev.serial, "exec-out",
+                 "su -c " + shlex_quote(f"dd if=/dev/block/by-name/{part} bs=4096 2>/dev/null")],
                 stdout=f, stderr=subprocess.DEVNULL)
             rc = p.wait()
         if rc != 0:
