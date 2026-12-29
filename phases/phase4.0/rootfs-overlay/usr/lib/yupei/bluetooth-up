@@ -41,12 +41,17 @@ attach() {
         # final NVM segment, dropping the response and leaving it unresponsive.
         echo on > "$UART/power/control"
         echo 1 > "$BTP/soft"; sleep 2; echo 0 > "$BTP/soft"; sleep 1
-        mark=$(dmesg | wc -l)
         btattach -B /dev/ttyHS0 -P qca -S "$speed" &
         pid=$!
         for i in $(seq 20); do
             sleep 1
-            if dmesg | tail -n +$((mark + 1)) | grep -q 'QCA setup on UART is completed'; then
+            # Do not use a dmesg line offset here: the noisy WLAN driver can
+            # rotate the kernel ring buffer while QCA firmware is loading,
+            # making a successful setup invisible and causing us to kill a
+            # healthy controller. The HCI device is usable only after the
+            # asynchronous QCA setup callback has completed.
+            if [ -e /sys/class/bluetooth/hci0 ] &&
+               hciconfig hci0 2>/dev/null | grep -q 'BD Address:'; then
                 echo on > "$UART/power/control"
                 # bluetooth.service is skipped at boot (its ConditionPathIsDirectory
                 # /sys/class/bluetooth is false before the UART attach). Start it now.

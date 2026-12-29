@@ -6,3 +6,6 @@ research/yupeilinux/
 *.cpio.gz
 *.lz4
 *.tar.gz
+__pycache__/
+*.pyc
+target/
