@@ -92,6 +92,100 @@ sudo apt-get install -y adb fastboot python3 tar e2fsprogs iproute2 sudo gzip ca
 
 (`e2fsprogs` proporciona `mkfs.ext4` y `e2fsck`; `iproute2` proporciona `ip`.)
 
+O instala automáticamente las dependencias del host (detecta Debian/Ubuntu,
+Arch, Gentoo, Slackware o macOS/Homebrew):
+
+```bash
+./host-deps.sh          # o ./host-deps.sh --print para ver los comandos
+```
+
+#### Otras plataformas
+
+**Arch Linux**
+
+```bash
+sudo pacman -S --needed android-tools python tar e2fsprogs iproute2 sudo gzip ca-certificates
+```
+
+**Gentoo**
+
+```bash
+sudo emerge --noreplace dev-util/android-tools dev-lang/python app-arch/tar \
+  sys-fs/e2fsprogs sys-apps/iproute2 app-admin/sudo app-arch/gzip app-misc/ca-certificates
+```
+
+**Slackware** (paquetes base; `adb`/`fastboot` no vienen en el set base)
+
+```bash
+sudo slackpkg install python3 tar e2fsprogs iproute2 sudo gzip ca-certificates
+# adb/fastboot: SlackBuild de android-tools (slackbuilds.org) o platform-tools oficiales:
+# https://dl.google.com/android/repository/platform-tools-latest-linux.zip
+```
+
+**macOS (Homebrew)**
+
+```bash
+brew install python e2fsprogs gnu-tar
+brew install --cask android-platform-tools
+```
+
+En macOS solo están soportados `--download-only` y la planificación offline con `--gpt-dir`; el `--apply` completo necesita Linux (interfaz USB NCM con `ip`, `mkfs.ext4`/`e2fsck` y el entorno de fastboot), por ejemplo una VM Linux con paso USB.
+
+#### Compilación de dependencias desde código
+
+El instalador en sí es Python 3 (solo stdlib) + shell POSIX: no necesita compilación. Si no tienes paquetes precompilados, estas son las dependencias habituales desde código:
+
+**e2fsprogs (`mkfs.ext4`, `e2fsck`)**
+
+```bash
+curl -fLO https://mirrors.edge.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.gz
+tar xf e2fsprogs-1.47.4.tar.gz
+cd e2fsprogs-1.47.4
+./configure --prefix=/usr/local
+make -j"$(nproc)"
+sudo make install
+```
+
+Dependencias de build: `autoconf automake libtool pkg-config` (Debian: `build-essential autoconf automake libtool pkg-config`; Arch: `base-devel`; Gentoo: `sys-devel/autoconf sys-devel/automake sys-devel/libtool dev-util/pkgconf`; Slackware: `gcc make autoconf automake libtool pkg-config`). En macOS instala antes `brew install autoconf automake libtool pkg-config gettext` y usa `--disable-uuidd --disable-nls`.
+
+**iproute2 (`ip`, solo Linux)**
+
+```bash
+git clone https://git.kernel.org/pub/scm/network/iproute2/iproute2.git
+cd iproute2
+./configure
+make -j"$(nproc)"
+sudo make install
+```
+
+Dependencias de build: `bison flex` y `libmnl`/`libcap` (`libmnl-dev libcap-dev` en Debian/Ubuntu; `libmnl libcap` en Arch; `net-libs/libmnl sys-libs/libcap sys-devel/bison sys-devel/flex` en Gentoo). No compila en macOS.
+
+**Python 3**
+
+```bash
+curl -fLO https://www.python.org/ftp/python/3.12.3/Python-3.12.3.tar.xz
+tar xf Python-3.12.3.tar.xz
+cd Python-3.12.3
+./configure --prefix=/usr/local --enable-optimizations
+make -j"$(nproc)"
+sudo make altinstall
+```
+
+(En la mayoría de distros basta el `python3` del sistema; en Arch el paquete es `python`, en Gentoo `dev-lang/python`.)
+
+**adb y fastboot**
+
+La vía práctica y reproducible es el ZIP oficial de Android Platform Tools (Linux/macOS), que ya incluye `adb` y `fastboot`:
+
+```bash
+# Linux x86_64 (usar -darwin.zip en macOS)
+curl -fLO https://dl.google.com/android/repository/platform-tools-latest-linux.zip
+unzip platform-tools-latest-linux.zip -d "$HOME/.local/share"
+export PATH="$HOME/.local/share/platform-tools:$PATH"
+```
+
+Compilarlos desde código requiere el árbol AOSP (`repo init -u https://android.googlesource.com/platform/manifest`, `repo sync`, `source build/envsetup.sh`, `m platform-tools`/`m adb fastboot`), que ocupa cientos de GB y no es necesario para usar el instalador; en Slackware el SlackBuild `android-tools` automatiza esa compilación. El instalador solo necesita que `adb` y `fastboot` estén en `PATH`.
+
 ```bash
 git clone https://github.com/luc444s/yupeilinux-research.git
 cd yupeilinux-research
