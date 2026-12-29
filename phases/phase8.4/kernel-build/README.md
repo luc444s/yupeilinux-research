@@ -1,7 +1,9 @@
 # Phase 8.4 kernel build artifacts
 
 Archived from `/home/lucas/yupei-kbuild-out-p84` (full build tree is ~1.9 GB
-and stays outside git).
+and stays outside git). Full kernel source and the complete `out-p84` archive
+are published at https://github.com/luc444s/yupei-kernel-gki
+(release `gki-6.6.118-p84`).
 
 | File | SHA-256 |
 |---|---|

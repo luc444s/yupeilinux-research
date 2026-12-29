@@ -31,6 +31,15 @@
 | Sistema | Debian 13 ARM64 + GNOME 48 Wayland |
 | Convivencia | HyperOS `OS4.0.2.0.XPZMIXM` en slot B; Debian en slot A / partición `yupeilinux` |
 
+## Kernel GKI y `out-p84`
+
+El código fuente completo del kernel GKI `6.6.118-4k` y el árbol de compilación `out-p84` se publican en un repositorio separado:
+
+- Repo: https://github.com/luc444s/yupei-kernel-gki
+- Release con el `out-p84` completo (`yupei-kbuild-out-p84.tar.zst`, 782 MB): https://github.com/luc444s/yupei-kernel-gki/releases/tag/gki-6.6.118-p84
+
+En este repo quedan los artefactos principales de Fase 8.4 (`Image-p84`, `Image-original-85d9f93b`, `config-p84`, `System.map`, `Module.symvers`, log) en `phases/phase8.4/kernel-build/` y la release del instalador.
+
 ## Mapa de fases
 
 Cada carpeta de `phases/` contiene su documentación, scripts y evidencia cruda. El historial de git tiene un commit por fase explicando qué se consiguió y qué quedó bloqueado.
