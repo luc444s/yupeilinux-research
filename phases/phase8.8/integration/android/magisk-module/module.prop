@@ -1,0 +1,6 @@
+id=yupei-boot
+name=YupeiLinux Boot Selector
+version=v0.1.0
+versionCode=1
+author=YupeiLinux
+description=CLI nativa yupei-boot (GPT A/B Qualcomm + UFS boot LUN). Sin demonios, sin polling, sin red. No incluye su ni permisos root globales.

@@ -1,0 +1,20 @@
+===SEC===
+-rwxr-xr-x 1 root root u:object_r:system_file:s0  384440 1970-09-11 02:25 /debug_ramdisk/magisk
+lrwxrwxrwx 1 root root u:object_r:tmpfs:s0             8 1970-09-11 02:25 /debug_ramdisk/su -> ./magisk
+===RUN===
+31.1:MAGISK:R
+31100
+===PS===
+root          1558     1   10944800   4132 0                   0 S magiskd
+system        1587     1   10985264   2816 0                   0 S time_daemon
+system        1760     1   10843748   3456 0                   0 S hlosminkdaemon
+radio         2511     1   10910928   5376 0                   0 S ims-dataservice-daemon
+radio         2513     1   11090144   7552 0                   0 S ims_rtp_daemon
+radio         2520     1   11164988   9216 0                   0 S imsdaemon
+system        2669     1   10892632   4096 0                   0 S cnss-daemon
+Enforcing
+===MOUNT===
+/dev/block/dm-11 on / type erofs (ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround)
+magisk on /debug_ramdisk type tmpfs (rw,seclabel,relatime,size=3847592k,nr_inodes=961898,mode=755)
+magisk on /debug_ramdisk/.magisk/worker type tmpfs (rw,seclabel,relatime,size=3850976k,nr_inodes=962744,mode=755)
+devpts on /debug_ramdisk/.magisk/pts type devpts (rw,seclabel,nosuid,noexec,relatime,mode=600,ptmxmode=000)

@@ -1,0 +1,13 @@
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package org.yupeilinux.boot signatures do not match newer version; ignoring!]
+Performing Streamed Install
+adb: failed to install phases/phase8.8/integration/android/yupei-linux-tile.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package org.yupeilinux.boot signatures do not match newer version; ignoring!]
+
+Success
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 372 ms

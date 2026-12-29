@@ -1,0 +1,5 @@
+-rwxrwxr-x 1 lucas lucas    884 dic 20 01:02 /home/lucas/yupeilinux_research/phases/phase8.8/integration/android/termux/yupei-boot
+-rw-rw-r-- 1 lucas lucas 194724 dic 20 01:03 /home/lucas/yupeilinux_research/phases/phase8.8/integration/android/yupei-boot-magisk-v0.1.0.zip
+17ac51b86cee57f4d195878af7846e9e482aff85e0b2f2576017015878aed198  /home/lucas/yupeilinux_research/phases/phase8.8/integration/android/../../../phase8.7/yupei-boot/target/aarch64-linux-android/release/yupei-boot
+17ac51b86cee57f4d195878af7846e9e482aff85e0b2f2576017015878aed198  /home/lucas/yupeilinux_research/phases/phase8.8/integration/android/build/module/system/bin/yupei-boot
+cb6653316cfdb81660835a17c17c308855b311d71062bc6bd426fde568822fec  /home/lucas/yupeilinux_research/phases/phase8.8/integration/android/yupei-boot-magisk-v0.1.0.zip

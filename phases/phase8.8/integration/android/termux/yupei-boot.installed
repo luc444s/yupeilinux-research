@@ -1,0 +1,24 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Envoltorio Termux: eleva solo este comando mediante Magisk su.
+# Uso: yupei-boot linux | android | status | doctor | ... (con root solo para escribir)
+set -eu
+if [ -x /system/bin/yupei-boot ]; then
+  BIN=/system/bin/yupei-boot
+elif [ -x /data/adb/modules/yupei-boot/system/bin/yupei-boot ]; then
+  BIN=/data/adb/modules/yupei-boot/system/bin/yupei-boot
+else
+  echo "yupei-boot no encontrado; instala el módulo Magisk yupei-boot" >&2
+  exit 127
+fi
+SU=/debug_ramdisk/su
+if [ ! -x "$SU" ]; then SU="$(command -v su || true)"; fi
+if [ -z "$SU" ] || [ ! -x "$SU" ]; then
+  echo "su de Magisk no encontrado; activa Magisk y autoriza Termux solo para este comando" >&2
+  exit 127
+fi
+# Construye una línea citada para su -c; los argumentos son de confianza local de Termux.
+CMD=""
+for a in "$@"; do
+  CMD="$CMD '$a'"
+done
+exec "$SU" -c "$BIN$CMD"

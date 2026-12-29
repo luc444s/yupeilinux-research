@@ -1,0 +1,4 @@
+        c25d61b org.yupeilinux.boot/.YupeiTileService filter 73a93b8 permission android.permission.BIND_QUICK_SETTINGS_TILE
+    versionCode=1 minSdk=26 targetSdk=35
+    versionName=0.1.0
+package:/data/app/~~b3bzSYK7ueSilERyhGJLGg==/org.yupeilinux.boot-vQ1LKNFK8OzfjhbBmeIXMw==/base.apk
