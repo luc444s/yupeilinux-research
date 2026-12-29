@@ -557,26 +557,22 @@ class TelnetShell:
         full = f"{cmd}; echo {marker}=$?\n"
         self.sock.sendall(full.encode())
         end = time.time() + timeout
-        needle = marker.encode()
+        # The terminal echoes the command line containing the literal
+        # "marker=$?"; wait for the executed result "marker=<digits>".
+        pat = re.compile(re.escape(marker.encode()) + rb"=(-?[0-9]+)")
         while time.time() < end:
-            if needle in self.buf:
-                idx = self.buf.find(needle)
-                line_end = self.buf.find(b"\n", idx)
+            m = pat.search(self.buf)
+            if m:
+                out = self.buf[:m.start()]
+                line_end = self.buf.find(b"\n", m.end())
                 if line_end == -1:
-                    line_end = len(self.buf)
-                rc_part = self.buf[idx + len(needle):line_end].strip()
-                out = self.buf[:idx]
+                    line_end = m.end()
                 self.buf = self.buf[line_end + 1:]
-                # Consume trailing prompt if already buffered.
-                m = re.search(rb"\n?[^\n]*[#$] $", out)
                 text = out.decode(errors="replace").replace("\r", "")
-                if not quiet:
-                    pass
-                rc = 0
-                try:
-                    rc = int(rc_part)
-                except Exception:
-                    pass
+                text = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", text)
+                # Drop echoed command line if present in output.
+                text = text.replace(cmd + "; echo " + marker + "=$?\n", "")
+                rc = int(m.group(1))
                 return rc, text
             try:
                 chunk = self.sock.recv(65536)
