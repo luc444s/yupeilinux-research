@@ -1,0 +1,122 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ications screen-keyboard-enabled 2>&1 || true; exit
+# This file is part of the zram-generator project
+# https://github.com/systemd/zram-generator
+
+# At the top level, a set!variable = program
+# directive executes /bin/sh -c program,
+# parses the output as an expression, and remembers it in variable,
+# usable in later set! and zram-size/zram-resident-limit.
+set!maxhotplug = xenstore-read /local/domain/$(xenstore-read domid)/memory/hotplug-max
+
+[zram0]
+# This section describes the settings for /dev/zram0.
+#
+# The maximum amount of memory (in MiB). If the machine has more RAM
+# than this, zram device will not be created.
+#
+# "host-memory-limit = none" may be used to disable this limit. This
+# is also the default.
+host-memory-limit = 9048
+
+# The size of the zram device, as a function of MemTotal, both in MB.
+# For example, if the machine has 1 GiB, and zram-size=ram/4,
+# then the zram device will have 256 MiB.
+# Fractions in the range 0.1–0.5 are recommended.
+#
+# The default is "min(ram / 2, 4096)".
+zram-size = min(ram / 10, 2048)
+
+# The maximum memory resident for this zram device, as a function of MemTotal,
+# both in MB.
+# For example, if the machine has 1 GiB, and zram-resident-limit=ram/8,
+# then this device will not consume more than 128 MiB.
+#
+# 0 means no limit; this is the default.
+zram-resident-limit = maxhotplug * 3/4
+
+# The compression algorithm to use for the zram device,
+# or leave unspecified to keep the kernel default.
+#
+# Subsequent algorithms are used for recompression.
+# Comma-separated parameters may be specified in parentheses.
+#
+# Parameters without a compression algorithm are set as
+# global recompression parameters.
+compression-algorithm = lzo-rle zstd(level=3) (type=idle)
+
+# By default, file systems and swap areas are trimmed on-the-go
+# by setting "discard".
+# Setting this to the empty string clears the option.
+options =
+
+# Write incompressible pages to this device,
+# as there's no gain from keeping them in RAM
+writeback-device = /dev/zvol/tarta-zoot/swap-writeback
+
+# The following options are deprecated, and override zram-size.
+# These values would be equivalent to the zram-size setting above.
+#zram-fraction = 0.10
+#max-zram-size = 2048
+
+
+[zram1]
+# This section describes the settings for /dev/zram1.
+#
+# host-memory-limit is not specified, so this device will always be created.
+
+# Size the device to a tenth of RAM.
+zram-size = ram / 10
+
+# The file system to put on the device. If not specified, ext2 will be used.
+fs-type = ext2
+
+# Where to mount the file system. If a mount point is not specified,
+# the device will be initialized, but will not be used for anything.
+mount-point = /run/compressed-mount-point
+===KEYBOARDS===
+I: Bus=0006 Vendor=15d9 Product=00a3 Version=0000
+N: Name="Xiaomi Keyboard"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A3.0001/input/input4
+U: Uniq=
+H: Handlers=sysrq leds event4 cpufreq xiaomitouch xiaomi_keyboard 
+B: PROP=0
+B: EV=120013
+B: KEY=1000000000007 ff800000000007ff febeffdfffefffff fffffffffffffffe
+B: MSC=10
+B: LED=1f
+--
+U: Uniq=
+H: Handlers=event6 cpufreq xiaomitouch kgsl xiaomi_keyboard 
+B: PROP=1
+B: EV=b
+B: KEY=e520 10000 0 0 0 0
+B: ABS=ee0800001000003
+
+--
+U: Uniq=
+H: Handlers=event7 cpufreq xiaomitouch xiaomi_keyboard 
+B: PROP=0
+B: EV=1f
+B: KEY=3f00033fff 0 0 483ffff17aff32d bfd4444600000000 1 130ff38b17d000 677bfad9415fed 19ed68000004400 10000002
+B: REL=1040
+B: ABS=100000000
+--
+I: Bus=0000 Vendor=0827 Product=0094 Version=0000
+N: Name="xiaomi keyboard WakeUp"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input8
+U: Uniq=
+H: Handlers=event8 cpufreq xiaomitouch 
+B: PROP=0
+===USB===
+===BLUETOOTH===
+Device D1:16:D8:81:02:BC Logi M196
+===GSETTINGS===
+bash: sudo: command not found
+exit

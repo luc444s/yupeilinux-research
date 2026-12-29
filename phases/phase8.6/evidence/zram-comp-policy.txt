@@ -1,0 +1,19 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <==; sysctl vm.swappiness vm.page-cluster 2>&1; exit
+===COMP===
+lzo [lzo-rle] lz4 zstd 
+===CAND===
+systemd-zram-generator:
+  Installed: (none)
+  Candidate: 1.2.1-2
+  Version table:
+     1.2.1-2 500
+        500 http://deb.debian.org/debian trixie/main arm64 Packages
+===SWAPPINESS===
+vm.swappiness = 60
+vm.page-cluster = 3
+exit

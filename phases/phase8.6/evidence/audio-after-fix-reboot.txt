@@ -1,0 +1,24 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <|Streams:|Firefox|└─|├─" | head -n 30; exit
+Sun Dec 20 14:00:19 UTC 2026
+ 14:00:19 up 0 min,  0 users,  load average: 0.12, 0.03, 0.01
+===PROFILE===
+profile=phase7.2-charger-fast-v1
+parent_profile=phase7.1-battery-exposure-v1
+parent_profile_sha256=8826f0bc156fe7c0242c21362b4dd2494d39ff5e40b59c250e2b747fd16b32ad
+parent_profile_70_sha256=422950d99211e9fe03799d85c7d92f0c9968b9db1be6e0e8f3efae572d3d393e
+baseline_v22_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+===CARDS===
+--- no soundcards ---
+===CONTROLS_COUNT===
+0
+===SIPA_CONTROLS===
+===BOOT_KEY===
+===LOAD_ORDER===
+===PROCS===
+===WP_STATUS===
+exit

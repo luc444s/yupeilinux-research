@@ -1,0 +1,17 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <T_UPDATE===; apt-get update 2>&1 | tail -n 20; exit
+Sun Dec 20 07:16:08 UTC 2026
+===DATE_AFTER===
+Sun Dec 20 07:16:08 UTC 2026
+===TIMESYNC===
+Unit systemd-timesyncd.service could not be found.
+===APT_UPDATE===
+Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+Get:2 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+Fetched 9615 kB in 7s (1436 kB/s)
+Reading package lists...
+exit

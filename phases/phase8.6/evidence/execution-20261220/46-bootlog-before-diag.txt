@@ -1,0 +1,11 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <970[^ ]*" /var/log/yupei-boot.log | tail -n 3; exit
+BEFORE_COUNT=10
+1970-09-11T06:40:26Z
+1970-09-11T06:44:46Z
+1970-09-11T06:47:01Z
+exit

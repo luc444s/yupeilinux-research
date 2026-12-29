@@ -1,0 +1,293 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <|asoc|snd|pcm|codec|remoteproc" | tail -n 120; exit
+===PAL_CONF===
+# Xiaomi Pad 8: replaces the AudioReach plugin's pw-pal-plugin.conf (not installed:
+# audioreach/build-audioreach.sh). Only the outputs this tablet has; the
+# compress-offload sink never reports a format and stalls WirePlumber (no
+# stream gets linked), DP/HDMI and the voice-trigger source are untested.
+context.modules = [
+{   name = libpipewire-module-pal
+    args = {
+        node.name = "pal_sink_speaker_db"
+        node.description = "Speakers"
+        stream.props = {
+            # Four amps on one 4-slot TDM link, in slot order: 0 = bottom
+            # left, 1 = top left, 2 = bottom right, 3 = top right (landscape). Named so that
+            # PipeWire's simple upmix puts left on both left speakers and
+            # right on both right ones; each channel reaches its amp unmixed
+            # (PAL stream and device map are both FL FR LB RB).
+            audio.position = [ RL FL RR FR ]
+            channelmix.upmix = true
+            channelmix.upmix-method = simple
+        }
+        media.class = "Audio/Sink"
+        media.role = "music"
+        jack-name = "Headset Jack"
+    }
+},
+{   name = libpipewire-module-pal
+    args = {
+        node.name = "pal_sink_headset_db"
+        node.description = "Headphones"
+        stream.props = {
+            audio.position = [ FL FR ]
+        }
+        media.class = "Audio/Sink"
+        media.role = "music"
+        jack-name = "Headset Jack"
+    }
+},
+{   name = libpipewire-module-pal
+    args = {
+        node.name = "pal_source_speaker_mic"
+        node.description = "Microphone"
+        stream.props = {
+            audio.position = [ FL FR ]
+        }
+        media.class = "Audio/Source"
+        jack-name = "Headset Jack"
+    }
+},
+{   name = libpipewire-module-pal
+    args = {
+        node.name = "pal_source_headset_mic"
+        node.description = "Headset microphone"
+        stream.props = {
+            audio.position = [ FL FR ]
+        }
+        media.class = "Audio/Source"
+        jack-name = "Headset Jack"
+    }
+},
+]
+===WP_CONF===
+# Xiaomi Pad 8: Qualcomm's camera nodes (/dev/video*) are not V4L2 capture
+# devices (QUERYCAP fails); enumerating them blocked WirePlumber's event queue,
+# so no audio stream was ever linked. Cameras don't work on Linux yet anyway.
+wireplumber.profiles = {
+  main = {
+    monitor.v4l2 = disabled
+    monitor.libcamera = disabled
+  }
+}
+===USER_UNITS===
+● pipewire.service - PipeWire Multimedia Service
+● pipewire-pulse.service - PipeWire PulseAudio
+● wireplumber.service - Multimedia Service Session Manager
+===JOURNAL===
+-- No entries --
+===WP_DUMP_PORTS===
+PipeWire 'pipewire-0' [1.4.2, yupei@yupei, cookie:1531995128]
+ └─ Clients:
+        39. WirePlumber                         [1.4.2, yupei@yupei, pid:19969]
+        40. pipewire                            [1.4.2, yupei@yupei, pid:19970]
+        41. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        42. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        43. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        44. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        56. WirePlumber [export]                [1.4.2, yupei@yupei, pid:19969]
+        73. GNOME Shell Volume Control          [1.4.2, root@yupei, pid:20049]
+        74. GNOME Volume Control Media Keys     [1.4.2, root@yupei, pid:20215]
+        75. Firefox                             [1.4.2, root@yupei, pid:22701]
+        76. wpctl                               [1.4.2, root@yupei, pid:24054]
+        79. GNOME Settings                      [1.4.2, root@yupei, pid:23808]
+
+Audio
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  *   45. Speakers                            [vol: 1.00]
+ │      46. Headphones                          [vol: 1.00]
+ │  
+ ├─ Sources:
+ │      47. Microphone                          [vol: 1.00]
+ │      48. Headset microphone                  [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        86. GNOME Settings                                              
+             77. input_RL        < Speakers:monitor_RL  [active]
+             85. monitor_RL     
+             89. input_FL        < Speakers:monitor_FL  [active]
+             90. monitor_FL     
+             91. input_RR        < Speakers:monitor_RR  [active]
+             92. monitor_RR     
+             93. input_FR        < Speakers:monitor_FR  [active]
+             94. monitor_FR     
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    pal_sink_speaker_db
+===LINKS===
+pal_sink_speaker_db:monitor_RL
+  |-> GNOME Settings:input_RL
+pal_sink_speaker_db:monitor_FL
+  |-> GNOME Settings:input_FL
+pal_sink_speaker_db:monitor_RR
+  |-> GNOME Settings:input_RR
+pal_sink_speaker_db:monitor_FR
+  |-> GNOME Settings:input_FR
+GNOME Settings:input_RL
+  |<- pal_sink_speaker_db:monitor_RL
+GNOME Settings:input_FL
+  |<- pal_sink_speaker_db:monitor_FL
+GNOME Settings:input_RR
+  |<- pal_sink_speaker_db:monitor_RR
+GNOME Settings:input_FR
+  |<- pal_sink_speaker_db:monitor_FR
+===ADSP===
+remoteproc0: 3000000.remoteproc-adsp  state=running
+remoteproc1: 32300000.remoteproc-cdsp  state=offline
+remoteproc2: 97000000.remoteproc-wpss  state=running
+===PSADSP===
+  10256 root     glink_adsp      [glink_adsp]
+  13003 root     glink-PMIC_RTR_ [glink-PMIC_RTR_ADSP_APPS]
+  13005 root     glink-PMIC_LOGS [glink-PMIC_LOGS_ADSP_APPS]
+  13223 root     adsprpcd        /usr/local/sbin/adsprpcd audiopd adsp
+  13355 root     glink-adsp_apps [glink-adsp_apps]
+  19967 yupei    pipewire        /usr/bin/pipewire
+  19968 yupei    pipewire        /usr/bin/pipewire -c filter-chain.conf
+  19969 yupei    wireplumber     /usr/bin/wireplumber
+  19970 yupei    pipewire-pulse  /usr/bin/pipewire-pulse
+  20015 root     dbus-run-sessio dbus-run-session -- sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20022 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20023 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20047 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+===DMESG===
+[  135.658980] [   T1604] [07:17:08:615-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  141.787135] [     T36] PowerDet:dump_top5_task:2026-12-20 07:17:14.745920(android time)
+[  145.897176] [   T1604] [07:17:18:857-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  156.135762] [   T1604] [07:17:29:097-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  162.007319] [     T36] PowerDet:dump_top5_task:2026-12-20 07:17:34.969908(android time)
+[  166.371940] [   T1604] [07:17:39:334-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  176.612036] [   T1604] [07:17:49:575-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  186.850991] [   T1604] [07:17:59:814-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  191.958152] [     T36] PowerDet:dump_top5_task:2026-12-20 07:18:04.921952(android time)
+[  197.091067] [   T1604] [07:18:10:054-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  207.329955] [   T1604] [07:18:20:294-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  217.572834] [     T90] [07:18:30:537-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  221.908967] [     T36] PowerDet:dump_top5_task:2026-12-20 07:18:34.873917(android time)
+[  227.811901] [     T90] [07:18:40:777-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  238.048902] [     T90] [07:18:51:014-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  242.644317] [     T77] INFO: task adci_thread:8396 blocked for more than 120 seconds.
+[  242.644326] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  242.644329] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  248.289089] [     T90] [07:19:01:254-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  251.860294] [     T36] PowerDet:dump_top5_task:2026-12-20 07:19:04.825915(android time)
+[  258.529750] [     T90] [07:19:11:495-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  268.770221] [     T90] [07:19:21:736-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  279.009746] [     T90] [07:19:31:975-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  281.811907] [     T36] PowerDet:dump_top5_task:2026-12-20 07:19:34.777909(android time)
+[  289.249234] [     T90] [07:19:42:215-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  299.488348] [     T90] [07:19:52:454-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  309.731048] [     T90] [07:20:02:697-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  312.019637] [     T36] PowerDet:dump_top5_task:2026-12-20 07:20:04.985910(android time)
+[  319.968282] [     T90] [07:20:12:934-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  330.208235] [     T90] [07:20:23:174-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  340.450472] [     T90] [07:20:33:416-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  341.971881] [     T36] PowerDet:dump_top5_task:2026-12-20 07:20:34.937928(android time)
+[  350.688822] [     T90] [07:20:43:654-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  360.927158] [     T90] [07:20:53:892-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  363.476012] [     T77] INFO: task adci_thread:8396 blocked for more than 241 seconds.
+[  363.476023] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  363.476025] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  371.168656] [     T90] [07:21:04:134-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  371.924222] [     T36] PowerDet:dump_top5_task:2026-12-20 07:21:04.889898(android time)
+[  381.408271] [     T90] [07:21:14:373-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  391.647466] [     T90] [07:21:24:612-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  401.876424] [     T36] PowerDet:dump_top5_task:2026-12-20 07:21:34.841907(android time)
+[  401.890039] [     T90] [07:21:34:855-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  412.128035] [   T1604] [07:21:45:093-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  422.368667] [   T1604] [07:21:55:334-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  431.828604] [     T36] PowerDet:dump_top5_task:2026-12-20 07:22:04.794004(android time)
+[  432.614943] [   T1604] [07:22:05:580-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  442.850547] [   T1604] [07:22:15:815-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  453.088706] [   T1604] [07:22:26:054-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  461.780582] [     T36] PowerDet:dump_top5_task:2026-12-20 07:22:34.745970(android time)
+[  463.332663] [   T1604] [07:22:36:298-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  473.569318] [   T1604] [07:22:46:534-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  482.004586] [  T21656] PowerDet:dump_top5_task:2026-12-20 07:22:54.969991(android time)
+[  483.809985] [   T1604] [07:22:56:775-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  484.308355] [     T77] INFO: task adci_thread:8396 blocked for more than 362 seconds.
+[  484.308362] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  484.308364] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  494.058400] [   T1604] [07:23:07:023-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  504.287524] [   T1604] [07:23:17:252-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  511.956531] [  T21656] PowerDet:dump_top5_task:2026-12-20 07:23:24.921986(android time)
+[  514.530232] [   T1604] [07:23:27:495-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  524.771951] [   T1604] [07:23:37:737-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  535.010848] [   T1604] [07:23:47:976-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  541.908597] [  T21656] PowerDet:dump_top5_task:2026-12-20 07:23:54.874122(android time)
+[  541.908604] [  T21656] PowerDet:Cpu usage:2% user + 0% kernel, comm:TaskCon~ller #0, pid:22007, pcomm:Isolated Web Co, ppid:21943
+[  545.249072] [     T90] [07:23:58:214-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  555.489867] [     T90] [07:24:08:455-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  565.733602] [     T90] [07:24:18:699-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  571.860376] [     T36] PowerDet:dump_top5_task:2026-12-20 07:24:24.825982(android time)
+[  575.969226] [     T90] [07:24:28:934-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  586.210267] [     T90] [07:24:39:175-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  596.448410] [     T90] [07:24:49:414-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  601.812407] [     T36] PowerDet:dump_top5_task:2026-12-20 07:24:54.777998(android time)
+[  605.140192] [     T77] INFO: task adci_thread:8396 blocked for more than 483 seconds.
+[  605.140203] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  605.140205] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  606.693290] [     T90] [07:24:59:658-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  616.931341] [     T90] [07:25:09:896-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  627.169136] [     T90] [07:25:20:134-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  632.020429] [     T36] PowerDet:dump_top5_task:2026-12-20 07:25:24.985977(android time)
+[  637.409230] [     T90] [07:25:30:374-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  647.649864] [     T90] [07:25:40:615-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  657.890736] [     T90] [07:25:50:856-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  661.972407] [     T36] PowerDet:dump_top5_task:2026-12-20 07:25:54.937938(android time)
+[  668.127906] [     T90] [07:26:01:093-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  678.369636] [     T90] [07:26:11:335-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  688.609313] [     T90] [07:26:21:574-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  691.924515] [  T21656] PowerDet:dump_top5_task:2026-12-20 07:26:24.890051(android time)
+[  698.849966] [     T90] [07:26:31:815-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  709.090449] [     T90] [07:26:42:055-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  719.328358] [     T90] [07:26:52:293-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  721.876558] [  T21656] PowerDet:dump_top5_task:2026-12-20 07:26:54.842115(android time)
+[  721.876565] [  T21656] PowerDet:Cpu usage:3% user + 0% kernel, comm:TaskCon~ller #0, pid:23189, pcomm:Isolated Web Co, ppid:23168
+[  725.972237] [     T77] INFO: task adci_thread:8396 blocked for more than 604 seconds.
+[  725.972252] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  725.972255] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  729.563194] [     T90] [07:27:02:528-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  739.811845] [     T90] [07:27:12:777-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  743.205983] [  T23679] msm_ext_disp_update_audio_ops: Display not found (EXT_DISPLAY_TYPE_DP) ctld (0) stream (0)
+[  743.205993] [  T23679] msm_ext_disp_update_audio_ops: Display not found (EXT_DISPLAY_TYPE_HDMI) ctld (0) stream (0)
+[  743.205996] [  T23679] msm_ext_disp_update_audio_ops: Display not found (EXT_DISPLAY_TYPE_DP) ctld (0) stream (0)
+[  743.205998] [  T23679] msm_ext_disp_update_audio_ops: Display not found (EXT_DISPLAY_TYPE_DP) ctld (0) stream (0)
+[  750.043645] [     T90] [07:27:23:009-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  751.828453] [  T21656] PowerDet:dump_top5_task:2026-12-20 07:27:24.794043(android time)
+[  760.284339] [     T90] [07:27:33:249-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  770.524145] [     T90] [07:27:43:489-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  780.764118] [     T90] [07:27:53:729-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  781.780405] [  T21656] PowerDet:dump_top5_task:2026-12-20 07:27:54.746039(android time)
+[  791.008098] [     T90] [07:28:03:973-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  801.244184] [     T90] [07:28:14:209-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  802.004709] [  T23663] PowerDet:dump_top5_task:2026-12-20 07:28:14.970377(android time)
+[  811.483413] [     T90] [07:28:24:449-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  821.726650] [     T90] [07:28:34:692-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  831.956341] [  T23663] PowerDet:dump_top5_task:2026-12-20 07:28:44.922065(android time)
+[  831.962836] [     T90] [07:28:44:928-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  842.203834] [     T90] [07:28:55:169-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  846.804095] [     T77] INFO: task adci_thread:8396 blocked for more than 724 seconds.
+[  846.804109] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  846.804112] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  852.444102] [     T90] [07:29:05:409-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+exit

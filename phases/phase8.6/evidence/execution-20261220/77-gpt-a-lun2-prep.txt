@@ -1,0 +1,15 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <grep -E "Slot activo|LUN de arranque|Parejas"; exit
+yupei-boot: slot cambiado b→a (32 parejas GPT, UFS boot LUN 1)
+yupei-boot: selección persistente guardada; se aplicará en el próximo arranque
+DEFAULT_RC=0
+2
+LUN_SET_RC=0
+Slot activo (GPT): a (Debian/YupeiLinux)
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 2 (B; lectura vía BSG)
+exit

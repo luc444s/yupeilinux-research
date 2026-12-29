@@ -1,0 +1,45 @@
+D=/sys/devices/platform/soc/soc:mca_charge_interface
+root@yupei:/# <l22=$(cat /sys/class/regulator/regulator.26/state)"
+BEFORE status=Charging curr=-391000 volt=4252000 dpms=Off l22=disabled
+root@yupei:/# echo 1 > $D/input_suspend
+bash: echo: write error: Invalid argument
+root@yupei:/# sleep 5
+root@yupei:/# <atus=$(cat /sys/class/power_supply/battery/status)"
+SUSPENDED input_suspend= status=Charging
+root@yupei:/# i=0
+root@yupei:/# while [ $i -lt 20 ]; do
+>   c=$(cat /sys/class/power_supply/battery/current_now)
+>   v=$(cat /sys/class/power_supply/battery/voltage_now)
+>   st=$(cat /sys/class/power_supply/battery/status)
+> <l22=$(cat /sys/class/regulator/regulator.26/state)"
+>   i=$((i+1)); sleep 2
+> done
+sample=0 curr_uA=-409000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=1 curr_uA=-387000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=2 curr_uA=-380000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=3 curr_uA=-398000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=4 curr_uA=-376000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=5 curr_uA=-339000 volt_uV=4252000 status=Charging dpms=Off l22=disabled
+sample=6 curr_uA=-389000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=7 curr_uA=-385000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=8 curr_uA=-417000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=9 curr_uA=-336000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=10 curr_uA=-382000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=11 curr_uA=-363000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=12 curr_uA=-375000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=13 curr_uA=-378000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=14 curr_uA=-394000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=15 curr_uA=-387000 volt_uV=4254000 status=Charging dpms=Off l22=disabled
+sample=16 curr_uA=-372000 volt_uV=4253000 status=Charging dpms=Off l22=disabled
+sample=17 curr_uA=-388000 volt_uV=4254000 status=Charging dpms=Off l22=disabled
+sample=18 curr_uA=-385000 volt_uV=4254000 status=Charging dpms=Off l22=disabled
+sample=19 curr_uA=-376000 volt_uV=4254000 status=Charging dpms=Off l22=disabled
+root@yupei:/# echo 0 > $D/input_suspend
+bash: echo: write error: Invalid argument
+root@yupei:/# sleep 2
+root@yupei:/# <$(cat /sys/class/power_supply/battery/current_now)"
+AFTER input_suspend= status=Charging curr=-387000
+root@yupei:/# echo MEASURE_DONE
+MEASURE_DONE
+root@yupei:/# exit
+exit

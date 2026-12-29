@@ -1,0 +1,360 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# < | grep -E "vendor|firmware|adsp|dsp|persist"; exit
+===SYSTEM_UNITS===
+● yupei-audiopd.service - ADSP audio PD listener (adsprpcd audiopd adsp)
+     Loaded: loaded (/etc/systemd/system/yupei-audiopd.service; enabled; preset: enabled)
+     CGroup: /system.slice/yupei-audiopd.service
+Dec 20 07:27:11 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:27:11 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:11 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:27:11 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:16 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_head.bin (No such file or directory)
+Dec 20 07:27:16 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:17 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:27:17 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:18 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:27:18 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+● yupei-audio-modules.service - Load Yupei audio vendor modules (before ADSP start)
+     Loaded: loaded (/etc/systemd/system/yupei-audio-modules.service; enabled; preset: enabled)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: smem-mailbox
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: bt_fm_swr (/opt/yupei/mods/vendor_dlkm/bt_fm_swr.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: lpass_bt_swr_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_bt_swr_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: qmp_dlkm (/opt/yupei/mods/vendor_dlkm/qmp_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: snd-soc-hdmi-codec (/opt/yupei/mods/vendor_dlkm/snd-soc-hdmi-codec.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: cl_dsp-core (/opt/yupei/mods/vendor_dlkm/cl_dsp-core.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: cs40l26-core (/opt/yupei/mods/vendor_dlkm/cs40l26-core.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: snd-soc-cs40l26 (/opt/yupei/mods/vendor_dlkm/snd-soc-cs40l26.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: xhci-sideband (/opt/yupei/mods/vendor_dlkm/xhci-sideband.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: snd-usb-audio-qmi (/opt/yupei/mods/vendor_dlkm/snd-usb-audio-qmi.ko)
+● yupei-dsp.service - Start the ADSP remoteproc and wait for the ALSA sound card
+     Loaded: loaded (/etc/systemd/system/yupei-dsp.service; enabled; preset: enabled)
+Apr 13 19:38:12 yupei start-adsp[15207]: yupei-dsp: ADSP running
+Apr 13 19:38:14 yupei wait-audio-card[16767]: yupei-audio: sound card ready
+Apr 13 19:38:14 yupei wait-audio-card[16769]:  0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+Apr 13 19:38:14 yupei wait-audio-card[16769]:                       tuna-mtp-snd-card
+● yupei-pd-mapper.service - Qualcomm protection-domain mapper (DSP service locator)
+     Loaded: loaded (/etc/systemd/system/yupei-pd-mapper.service; enabled; preset: enabled)
+     CGroup: /system.slice/yupei-pd-mapper.service
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:11 yupei pd-mapper[13181]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+● yupei-gnome-shell.service - Yupei GNOME Shell desktop on native Wayland
+     Loaded: loaded (/etc/systemd/system/yupei-gnome-shell.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/yupei-gnome-shell.service.d
+     CGroup: /system.slice/yupei-gnome-shell.service
+             ‣ 20015 dbus-run-session -- sh -c "\n    # Minimal session manager for GNOME Shell power menu + gsd-media-keys.\n    ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &\n    sleep 1\n    # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.\n    ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &\n    /usr/libexec/gsd-rfkill &\n    gsd_pid=\$!\n    trap \"kill \$gsd_pid 2>/dev/null || true\" EXIT\n    gnome-shell --wayland --mode=user\n"
+===LOGS===
+Apr 13 19:38:11 yupei load-audio-modules[13226]: already loaded: qcom_smd
+Apr 13 19:38:11 yupei load-audio-modules[13226]: already loaded: qcom_glink_smem
+Apr 13 19:38:11 yupei load-audio-modules[13226]: already loaded: qcom_glink
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: q6_pdr_dlkm (/opt/yupei/mods/vendor_dlkm/q6_pdr_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: q6_notifier_dlkm (/opt/yupei/mods/vendor_dlkm/q6_notifier_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: snd_event_dlkm (/opt/yupei/mods/vendor_dlkm/snd_event_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: gpr_dlkm (/opt/yupei/mods/vendor_dlkm/gpr_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: spf_core_dlkm (/opt/yupei/mods/vendor_dlkm/spf_core_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: audpkt_ion_dlkm (/opt/yupei/mods/vendor_dlkm/audpkt_ion_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: audio_pkt_dlkm (/opt/yupei/mods/vendor_dlkm/audio_pkt_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: q6_dlkm (/opt/yupei/mods/vendor_dlkm/q6_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: adsp_loader_dlkm (/opt/yupei/mods/vendor_dlkm/adsp_loader_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: audio_prm_dlkm (/opt/yupei/mods/vendor_dlkm/audio_prm_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: pinctrl_lpi_dlkm (/opt/yupei/mods/vendor_dlkm/pinctrl_lpi_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: swr_dlkm (/opt/yupei/mods/vendor_dlkm/swr_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: swr_ctrl_dlkm (/opt/yupei/mods/vendor_dlkm/swr_ctrl_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: wcd_core_dlkm (/opt/yupei/mods/vendor_dlkm/wcd_core_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: already loaded: wcd_usbss_i2c
+Apr 13 19:38:11 yupei load-audio-modules[13226]: already loaded: ucsi_qti_glink
+Apr 13 19:38:11 yupei load-audio-modules[13226]: already loaded: qti_pmic_glink
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: typec_analog_acc_dlkm (/opt/yupei/mods/vendor_dlkm/typec_analog_acc_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: lpass_cdc_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: lpass_cdc_tx_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_tx_macro_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: already loaded: fsa4480-i2c
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: mbhc_dlkm (/opt/yupei/mods/vendor_dlkm/mbhc_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: sdca_registers_dlkm (/opt/yupei/mods/vendor_dlkm/sdca_registers_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[13226]: loaded: wcd9xxx_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9xxx_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: stub_dlkm (/opt/yupei/mods/vendor_dlkm/stub_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: cs_dsp (/opt/yupei/mods/vendor_dlkm/cs_dsp.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: cs35l43_dlkm (/opt/yupei/mods/vendor_dlkm/cs35l43_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: btfmcodec (/opt/yupei/mods/vendor_dlkm/btfmcodec.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: wsa884x_dlkm (/opt/yupei/mods/vendor_dlkm/wsa884x_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: wsa883x_dlkm (/opt/yupei/mods/vendor_dlkm/wsa883x_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: lpass_cdc_rx_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_rx_macro_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: wcd9378_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9378_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: wcd939x_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd939x_slave_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: wcd939x_dlkm (/opt/yupei/mods/vendor_dlkm/wcd939x_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: machine_dlkm (/opt/yupei/mods/vendor_dlkm/machine_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: aw882xx_dlkm (/opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: sia91xx_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: fs19xx_dlkm (/opt/yupei/mods/vendor_dlkm/fs19xx_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: tas25xx_dlkm (/opt/yupei/mods/vendor_dlkm/tas25xx_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: tfa98xx_dlkm (/opt/yupei/mods/vendor_dlkm/tfa98xx_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: sia91xx_tuning_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_tuning_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: swr_dmic_dlkm (/opt/yupei/mods/vendor_dlkm/swr_dmic_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_protocol_qc_class
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_protocol_pd_class
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: charger_partition
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_protocol_class
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_strategy_class
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_parse_dts
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_hwid
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_qcom_smem
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_log
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_event
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_sysfs
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: mca_platform_bc12_class (/opt/yupei/mods/vendor_dlkm/mca_platform_bc12_class.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_platform_cp_class
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_platform_buckchg_class
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: mca_adsp_glink
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: mca_qcom_subpmic_proxy (/opt/yupei/mods/vendor_dlkm/mca_qcom_subpmic_proxy.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: swr_haptics_dlkm (/opt/yupei/mods/vendor_dlkm/swr_haptics_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: msm_ext_display
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: hdmi_dlkm (/opt/yupei/mods/vendor_dlkm/hdmi_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: lpass_cdc_wsa2_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa2_macro_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: lpass_cdc_wsa_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa_macro_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: lpass_cdc_va_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_va_macro_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: wcd938x_dlkm (/opt/yupei/mods/vendor_dlkm/wcd938x_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: wcd938x_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd938x_slave_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: wcd9378_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9378_slave_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: btpower
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: cnss_utils
+Apr 13 19:38:12 yupei load-audio-modules[13226]: already loaded: smem-mailbox
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: bt_fm_swr (/opt/yupei/mods/vendor_dlkm/bt_fm_swr.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: lpass_bt_swr_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_bt_swr_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: qmp_dlkm (/opt/yupei/mods/vendor_dlkm/qmp_dlkm.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: snd-soc-hdmi-codec (/opt/yupei/mods/vendor_dlkm/snd-soc-hdmi-codec.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: cl_dsp-core (/opt/yupei/mods/vendor_dlkm/cl_dsp-core.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: cs40l26-core (/opt/yupei/mods/vendor_dlkm/cs40l26-core.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: snd-soc-cs40l26 (/opt/yupei/mods/vendor_dlkm/snd-soc-cs40l26.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: xhci-sideband (/opt/yupei/mods/vendor_dlkm/xhci-sideband.ko)
+Apr 13 19:38:12 yupei load-audio-modules[13226]: loaded: snd-usb-audio-qmi (/opt/yupei/mods/vendor_dlkm/snd-usb-audio-qmi.ko)
+Apr 13 19:38:12 yupei start-adsp[15207]: yupei-dsp: ADSP running
+Apr 13 19:38:14 yupei wait-audio-card[16767]: yupei-audio: sound card ready
+Apr 13 19:38:14 yupei wait-audio-card[16769]:  0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+Apr 13 19:38:14 yupei wait-audio-card[16769]:                       tuna-mtp-snd-card
+Dec 20 07:20:58 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:20:58 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:20:58 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:20:58 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:26:51 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:26:51 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:26:52 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:26:52 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:26:52 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:26:52 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:26:52 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:26:52 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:02 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:27:02 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:02 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:27:02 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:02 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:27:02 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:02 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:27:02 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:11 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:27:11 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:11 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:27:11 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:11 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:27:11 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:11 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:27:11 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:16 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_head.bin (No such file or directory)
+Dec 20 07:27:16 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:17 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for /odm/etc/audio/hrtf5c.bin (No such file or directory)
+Dec 20 07:27:17 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+Dec 20 07:27:18 yupei adsprpcd[13223]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for ../../../odm/etc/audio/mis_spk.bin (No such file or directory)
+Dec 20 07:27:18 yupei adsprpcd[13223]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb1adc250, sc:0x13050100
+===DMESG_FILTER===
+[    0.000000] [      T0] OF: reserved mem: initialized node adsp_heap_region, compatible id shared-dma-pool
+[    0.000000] [      T0] OF: reserved mem: 0x00000000f0000000..0x00000000f0bfffff (12288 KiB) map reusable adsp_heap_region
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082380000..0x000000008239ffff (128 KiB) nomap non-reusable adsp_mhi_region@82380000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000094e00000..0x0000000094e7ffff (512 KiB) nomap non-reusable q6_mpss_dtb_region@94e00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000099d00000..0x0000000099d7ffff (512 KiB) nomap non-reusable q6_cdsp_dtb_region@99d00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000099d80000..0x0000000099dfffff (512 KiB) nomap non-reusable q6_adsp_dtb_region@99d80000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009a300000..0x000000009f67ffff (85504 KiB) nomap non-reusable adspslpi_region@99e00000
+[    0.000000] [      T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 \
+[    0.000000] [      T0]       Trampoline variant of Tasks RCU enabled.
+[    0.000000] [      T0]       Tracing variant of Tasks RCU enabled.
+[    0.002916] [      T1] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1.
+[    0.002947] [      T1] RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1.
+[    0.080063] [      T1] /soc/tpdm@10b34000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.080754] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.080992] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/funnel@10b44000
+[    0.081230] [      T1] /soc/tpdm@10b46000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.081823] [      T1] /soc/tpdm@10b52000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.082468] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.083602] [      T1] /soc/funnel@10b44000: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.086001] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b34000
+[    0.086062] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b52000
+[    0.086125] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b46000
+[    0.086185] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.086246] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.099122] [      T1] /soc/tpdm@10b34000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.100446] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.100706] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/funnel@10b44000
+[    0.100976] [      T1] /soc/tpdm@10b46000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.101633] [      T1] /soc/tpdm@10b52000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.102375] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.104865] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/funnel@10b44000
+[    0.105205] [      T1] /soc/funnel@10b44000: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.111589] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.111848] [      T1] /soc/tpdm@10b52000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112107] [      T1] /soc/tpdm@10b46000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112366] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112624] [      T1] /soc/tpdm@10b34000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112695] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b34000
+[    0.112765] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b52000
+[    0.112835] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b46000
+[    0.112905] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.112977] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.118626] [      T1] Advanced Linux Sound Architecture Driver Initialized.
+[    0.118977] [      T1] VFS: Disk quotas dquot_6.6.0
+[    0.127502] [      T1] workingset: timestamp_bits=46 max_order=21 bucket_order=0
+[    0.146323] [      T1] usbcore: registered new interface driver snd-usb-audio
+[    0.157833] [      T1] registered taskstats version 1
+[    0.164002] [      T1]   No soundcards found.
+[    0.336187] [    T304] plat_hook: plat_task_struct size: 120/1024 bytes
+[    1.869895] [     T83] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: unable to find vdd-hba-max-microamp
+[    2.347571] [      T1] yupei-init: loaded wcd_usbss_i2c
+[    2.390650] [   T3404] msm-dwc3 a600000.ssusb: setting wcd_equ is 0, wcd_equ_host is 0
+[    2.390652] [   T3404] platform_id = 10,wcd disbale
+[    2.409794] [     T84] msm-dwc3 a600000.ssusb: setting wcd_equ is 0, wcd_equ_host is 0
+[    2.409796] [     T84] platform_id = 10,wcd disbale
+[    2.411259] [     T84] msm-dwc3 a600000.ssusb: setting wcd_equ is 0, wcd_equ_host is 0
+[    2.411262] [     T84] platform_id = 10,wcd disbale
+[    5.179507] [      T1] systemd[1]: dpkg-db-backup.timer: Not using persistent file timestamp Tue 2026-04-14 00:00:02 UTC as it is in the future.
+[    6.518747] [   T2309] fsa4480_update_reg_defaults: audioswitch type is default
+[    6.834948] [   T8964] [19:38:07.545] [NVT-ts] nvt_ts_check_chip_ver_trim 3292: check chip ver trim with chip_ver_trim_addr=0x1fb104, swrst_sif_addr=0x1fb43e, bld_spe_pups_addr=0x1fb535
+[    6.842754] [   T8964] [19:38:07.552] [NVT-ts] nvt_ts_check_chip_ver_trim 3368: set reg chip_ver_trim_addr=0x1fb104, swrst_sif_addr=0x1fb43e, bld_spe_pups_addr=0x1fb535
+[    9.142395] [   T2309] qcom_q6v5_pas 3000000.remoteproc-adsp: Low SVS vote for ICC is not set.
+[    9.144231] [   T2309] remoteproc remoteproc0: 3000000.remoteproc-adsp is available
+[    9.144804] [   T2309] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[    9.145418] [   T2309] remoteproc remoteproc1: 32300000.remoteproc-cdsp is available
+[    9.145476] [   T9377] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[    9.145484] [   T9377] remoteproc remoteproc1: powering up 32300000.remoteproc-cdsp
+[    9.145494] [   T9377] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[    9.145497] [   T9377] remoteproc remoteproc1: request_firmware failed: -2
+[    9.145735] [     T65] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[    9.145739] [     T65] remoteproc remoteproc0: Booting fw image adsp.mdt, size 8044
+[    9.146091] [   T2309] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[    9.147198] [   T2309] remoteproc remoteproc2: 97000000.remoteproc-wpss is available
+[    9.628485] [     T65] remoteproc remoteproc0: remote processor 3000000.remoteproc-adsp is now up
+[    9.766777] [   T3466] remoteproc remoteproc2: powering up 97000000.remoteproc-wpss
+[    9.767045] [   T3466] remoteproc remoteproc2: Booting fw image wcn7750/wpss.mdt, size 4844
+[    9.881276] [   T3466] remoteproc remoteproc2: remote processor 97000000.remoteproc-wpss is now up
+[   10.410143] [  T12547] [19:38:11:120-E][12547][qcom_adsp_pd]adsp_pd_protocol_probe:593 probe ok
+[   10.879658] [      T1] systemd[1]: Starting yupei-audiopd.service - ADSP audio PD listener (adsprpcd audiopd adsp)...
+[   10.909639] [   T1604] PDR: service lookup for msm/adsp/ois_pd:tms/servreg failed: -6
+[   10.909873] [     T83] fastrpc: fastrpc_pdr_cb: msm/adsp/sensor_pd (sensors_pdr_adsp) is up for PDR on adsp
+[   10.910133] [   T2309] fastrpc: fastrpc_pdr_cb: msm/adsp/audio_pd (audio_pdr_adsp) is up for PDR on adsp
+[   10.912308] [      T1] systemd[1]: Started yupei-audiopd.service - ADSP audio PD listener (adsprpcd audiopd adsp).
+[   10.913248] [      T1] systemd[1]: Starting yupei-audio-modules.service - Load Yupei audio vendor modules (before ADSP start)...
+[   10.997124] [   T2303] audio_notifier_reg_service: service PDR_ADSP is in use
+[   10.997674] [   T2309] audio_notifier_service_cb: service PDR_ADSP, opcode 0x1
+[   11.024417] [  T13377] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion: Adding to iommu group 19
+[   11.024937] [  T13377] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion: msm_audio_ion_probe: msm_audio_ion_probe
+[   11.025096] [  T13377] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion-cma: msm_audio_ion_probe: msm_audio_ion_probe
+[   11.096689] [  T13503] audio_prm_service_cb: Service opcode 0x1
+[   11.096692] [  T13503] audio_prm_probe: prm probe success, Sleep API supported :1
+[   11.284264] [    T111] lpass-cdc soc:spf_core_platform:lpass-cdc: Failed to create device link (0x180) with soc:spf_core_platform:rx_swr_clk_data_pinctrl
+[   11.284743] [    T111] lpass-cdc soc:spf_core_platform:lpass-cdc: Failed to create device link (0x180) with soc:spf_core_platform:tx_swr_clk_data_pinctrl
+[   11.369846] [  T13930] btfmcodec_init: starting up the module
+[   11.369852] [  T13930] btfmcodec_init: creating device node
+[   11.369853] [  T13930] btfmcodec_init: trying to get major number
+[   11.369856] [  T13930] btfmcodec_init: creating btfm codec class
+[   11.370269] [  T13930] btfmcodec_init: Creating a sysfs entry with name: btfmcodec_dev
+[   11.370275] [  T13930] btfmcodec_init: created a node at /dev/btfmcodec_dev with 500170752:1
+[   11.514317] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[   11.514321] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[   11.514322] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+[   11.514323] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+[   11.514600] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514603] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514606] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514608] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514609] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514611] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514613] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514635] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+[   11.514640] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+[   11.514642] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+[   11.519675] [  T14164] [Awinic]aw882xx_i2c_init: aw882xx driver version v2.0.0
+[   11.549946] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[   11.549950] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[   11.549951] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+[   11.549953] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+[   11.549973] [    T111] sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+[   11.549977] [    T111] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+[   11.549980] [    T111] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+[   11.552193] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[   11.552195] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[   11.552196] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+[   11.552198] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+[   11.552215] [    T111] sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+[   11.552217] [    T111] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+[   11.552219] [    T111] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+[   11.565381] [  T14210] [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+[   11.565383] [  T14210] sipa 15-006c: set_smartpa_codec smartpa_dails name:sipa.15-006c  dai_name:sia91xx-aif-f-6c 
+[   11.566610] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[   11.566615] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[   11.566617] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+[   11.566619] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+[   11.566642] [    T111] sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+[   11.566644] [    T111] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+[   11.566647] [    T111] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+[   11.577128] [  T14210] [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+[   11.577130] [  T14210] sipa 15-006d: set_smartpa_codec smartpa_dails name:sipa.15-006d  dai_name:sia91xx-aif-f-6d 
+[   11.578046] [    T111] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+===FILES===
+-rwxr-xr-x 1 root root 71144 Dec 19 03:13 /usr/local/sbin/adsprpcd
+
+/usr/lib/yupei:
+total 52
+-rwxr-xr-x 1 root root 3337 Dec 19 16:39 battery-guard
+-rwxr-xr-x 1 root root 3304 Dec 18 06:16 bluetooth-up
+-rwxr-xr-x 1 root root  282 Dec 17 21:19 display-quirks
+-rwxr-xr-x 1 root root 1020 Dec 19 03:13 load-audio-modules
+-rwxr-xr-x 1 root root 2615 Dec 19 03:13 mount-firmware
+-rwxr-xr-x 1 root root  400 Dec 19 03:13 power-long
+-rwxr-xr-x 1 root root  272 Dec 19 03:13 power-short
+-rwxr-xr-x 1 root root 1674 Dec 19 03:13 screen-power
+-rwxr-xr-x 1 root root 1465 Dec 19 03:13 start-adsp
+-rwxr-xr-x 1 root root  433 Dec 19 03:13 wait-audio-card
+-rwxr-xr-x 1 root root  902 Dec 18 04:38 wifi-up
+-rw-r--r-- 1 root root 4807 Dec 19 03:13 yupei-session-manager.js
+===AUDIO_LOGS===
+/var/log/yupei-initramfs.log
+/var/log/yupei-boot.log
+/tmp/yupei-gnome.log
+/run/yupei-recovery.log
+/run/user/1000/pipewire-0-manager.lock
+/run/user/1000/pipewire-0.lock
+/run/udev/data/+platform:soc:usb_audio_qmi_dev
+/run/udev/data/+platform:soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx
+/run/udev/data/+platform:soc:vote_lpass_audio_hw
+/run/udev/data/+platform:soc:qcom,audio-pkt-core-platform
+/run/udev/data/+class:msm_audio_ion_cma
+/run/udev/data/+platform:soc:spf_core_platform:qcom,msm-audio-ion
+/run/udev/data/+platform:soc:spf_core_platform:qcom,msm-audio-ion-cma
+/run/udev/data/+class:msm_audio_ion
+/run/udev/data/+platform:soc:audio_etm0
+/run/udev/data/+platform:soc:audio-qmi
+/run/udev/data/+platform:17a00000.rsc:drv@2:yupei_rpmh-regulator-ldod3
+/run/yupeilinux-phase8.4.marker
+===MOUNTS===
+/dev/sde39 on /vendor/firmware_mnt type vfat (ro,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro)
+/dev/sde40 on /vendor/bt_firmware type vfat (ro,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro)
+/dev/sde42 on /vendor/dsp type ext4 (ro,nosuid,nodev,noexec,relatime)
+/dev/sdf7 on /mnt/vendor/persist type ext4 (ro,nosuid,nodev,noexec,relatime)
+exit

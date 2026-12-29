@@ -1,0 +1,486 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <TS===; amixer -c0 contents 2>&1 | head -n 200; exit
+rc=0
+Unpacking libsamplerate0:arm64 (0.2.2-4+b2) ...
+Selecting previously unselected package alsa-utils.
+Preparing to unpack .../alsa-utils_1.2.14-1_arm64.deb ...
+Unpacking alsa-utils (1.2.14-1) ...
+Setting up libatopology2t64:arm64 (1.2.14-1+deb13u1) ...
+Setting up libsamplerate0:arm64 (0.2.2-4+b2) ...
+Setting up alsa-utils (1.2.14-1) ...
+alsa-restore.service is a disabled or a static unit, not starting it.
+alsa-state.service is a disabled or a static unit, not starting it.
+Processing triggers for libc-bin (2.41-12+deb13u5) ...
+===APLAY_L===
+**** List of PLAYBACK Hardware Devices ****
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 0: CODEC_DMA-LPAIF_RXTX-RX-0 rx_macro_rx1-0 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 1: CODEC_DMA-LPAIF_RXTX-RX-1 rx_macro_rx2-1 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 2: CODEC_DMA-LPAIF_RXTX-RX-2 rx_macro_rx3-2 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 3: CODEC_DMA-LPAIF_RXTX-RX-3 rx_macro_rx4-3 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 4: CODEC_DMA-LPAIF_RXTX-RX-5 rx_macro_rx5-4 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 7: PCM_RT_PROXY-RX-1 snd-soc-dummy-dai-7 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 8: USB_AUDIO-RX snd-soc-dummy-dai-8 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 9: PCM_RT_PROXY-RX-2 snd-soc-dummy-dai-9 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 12: PCM_DUMMY-RX-0 snd-soc-dummy-dai-12 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 14: MI2S-LPAIF-RX-PRIMARY msm-stub-rx-14 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 16: MI2S-LPAIF-RX-SECONDARY msm-stub-rx-16 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 18: MI2S-LPAIF_AUD-RX-SECONDARY msm-stub-rx-18 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 20: MI2S-LPAIF_RXTX-RX-PRIMARY msm-stub-rx-20 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 22: MI2S-LPAIF_VA-RX-PRIMARY msm-stub-rx-22 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 24: MI2S-LPAIF_WSA-RX-PRIMARY msm-stub-rx-24 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 26: MI2S-LPAIF_AUD-RX-PRIMARY msm-stub-rx-26 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 28: TDM-LPAIF-RX-PRIMARY msm-stub-rx-28 []
+  Subdevices: 0/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 29: TDM-LPAIF-RX-PRIMARY-VIRT-2 msm-stub-rx-29 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 31: TDM-LPAIF-RX-SECONDARY msm-stub-rx-31 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 33: TDM-LPAIF_AUD-RX-SECONDARY msm-stub-rx-33 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 34: TDM-LPAIF-RX-SECONDARY-VIRT-2 msm-stub-rx-34 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 36: TDM-LPAIF_RXTX-RX-PRIMARY msm-stub-rx-36 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 38: TDM-LPAIF_VA-RX-PRIMARY msm-stub-rx-38 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 39: TDM-LPAIF_VA-RX-PRIMARY-VIRT-2 msm-stub-rx-39 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 41: TDM-LPAIF_WSA-RX-PRIMARY msm-stub-rx-41 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 43: TDM-LPAIF_AUD-RX-PRIMARY msm-stub-rx-43 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 45: DISPLAY_PORT-RX-0 msm_dp_audio_codec_rx_dai-45 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 46: DISPLAY_PORT-RX-1 msm_dp_audio_codec_rx1_dai-46 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: tunamtpsndcard [tuna-mtp-snd-card], device 47: BTFM_PROXY-RX-0 btaudio_rx-47 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+===CARDS===
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+00-00: CODEC_DMA-LPAIF_RXTX-RX-0 rx_macro_rx1-0 :  : playback 1
+00-01: CODEC_DMA-LPAIF_RXTX-RX-1 rx_macro_rx2-1 :  : playback 1
+00-02: CODEC_DMA-LPAIF_RXTX-RX-2 rx_macro_rx3-2 :  : playback 1
+00-03: CODEC_DMA-LPAIF_RXTX-RX-3 rx_macro_rx4-3 :  : playback 1
+00-04: CODEC_DMA-LPAIF_RXTX-RX-5 rx_macro_rx5-4 :  : playback 1
+00-05: PCM_RT_PROXY-TX-1 snd-soc-dummy-dai-5 :  : capture 1
+00-06: PCM_RT_PROXY-TX-2 snd-soc-dummy-dai-6 :  : capture 1
+00-07: PCM_RT_PROXY-RX-1 snd-soc-dummy-dai-7 :  : playback 1
+00-08: USB_AUDIO-RX snd-soc-dummy-dai-8 :  : playback 1
+00-09: PCM_RT_PROXY-RX-2 snd-soc-dummy-dai-9 :  : playback 1
+00-10: USB_AUDIO-TX snd-soc-dummy-dai-10 :  : capture 1
+00-11: PCM_DUMMY-TX-0 snd-soc-dummy-dai-11 :  : capture 1
+00-12: PCM_DUMMY-RX-0 snd-soc-dummy-dai-12 :  : playback 1
+00-13: PCM_DUMMY-TX-1 snd-soc-dummy-dai-13 :  : capture 1
+00-14: MI2S-LPAIF-RX-PRIMARY msm-stub-rx-14 :  : playback 1
+00-15: MI2S-LPAIF-TX-PRIMARY msm-stub-tx-15 :  : capture 1
+00-16: MI2S-LPAIF-RX-SECONDARY msm-stub-rx-16 :  : playback 1
+00-17: MI2S-LPAIF-TX-SECONDARY msm-stub-tx-17 :  : capture 1
+00-18: MI2S-LPAIF_AUD-RX-SECONDARY msm-stub-rx-18 :  : playback 1
+00-19: MI2S-LPAIF_AUD-TX-SECONDARY msm-stub-tx-19 :  : capture 1
+00-20: MI2S-LPAIF_RXTX-RX-PRIMARY msm-stub-rx-20 :  : playback 1
+00-21: MI2S-LPAIF_RXTX-TX-PRIMARY msm-stub-tx-21 :  : capture 1
+00-22: MI2S-LPAIF_VA-RX-PRIMARY msm-stub-rx-22 :  : playback 1
+00-23: MI2S-LPAIF_VA-TX-PRIMARY msm-stub-tx-23 :  : capture 1
+00-24: MI2S-LPAIF_WSA-RX-PRIMARY msm-stub-rx-24 :  : playback 1
+00-25: MI2S-LPAIF_WSA-TX-PRIMARY msm-stub-tx-25 :  : capture 1
+00-26: MI2S-LPAIF_AUD-RX-PRIMARY msm-stub-rx-26 :  : playback 1
+00-27: MI2S-LPAIF_AUD-TX-PRIMARY msm-stub-tx-27 :  : capture 1
+00-28: TDM-LPAIF-RX-PRIMARY msm-stub-rx-28 :  : playback 1
+00-29: TDM-LPAIF-RX-PRIMARY-VIRT-2 msm-stub-rx-29 :  : playback 1
+00-30: TDM-LPAIF-TX-PRIMARY msm-stub-tx-30 :  : capture 1
+00-31: TDM-LPAIF-RX-SECONDARY msm-stub-rx-31 :  : playback 1
+00-32: TDM-LPAIF-TX-SECONDARY msm-stub-tx-32 :  : capture 1
+00-33: TDM-LPAIF_AUD-RX-SECONDARY msm-stub-rx-33 :  : playback 1
+00-34: TDM-LPAIF-RX-SECONDARY-VIRT-2 msm-stub-rx-34 :  : playback 1
+00-35: TDM-LPAIF_AUD-TX-SECONDARY msm-stub-tx-35 :  : capture 1
+00-36: TDM-LPAIF_RXTX-RX-PRIMARY msm-stub-rx-36 :  : playback 1
+00-37: TDM-LPAIF_RXTX-TX-PRIMARY msm-stub-tx-37 :  : capture 1
+00-38: TDM-LPAIF_VA-RX-PRIMARY msm-stub-rx-38 :  : playback 1
+00-39: TDM-LPAIF_VA-RX-PRIMARY-VIRT-2 msm-stub-rx-39 :  : playback 1
+00-40: TDM-LPAIF_VA-TX-PRIMARY msm-stub-tx-40 :  : capture 1
+00-41: TDM-LPAIF_WSA-RX-PRIMARY msm-stub-rx-41 :  : playback 1
+00-42: TDM-LPAIF_WSA-TX-PRIMARY msm-stub-tx-42 :  : capture 1
+00-43: TDM-LPAIF_AUD-RX-PRIMARY msm-stub-rx-43 :  : playback 1
+00-44: TDM-LPAIF_AUD-TX-PRIMARY msm-stub-tx-44 :  : capture 1
+00-45: DISPLAY_PORT-RX-0 msm_dp_audio_codec_rx_dai-45 :  : playback 1
+00-46: DISPLAY_PORT-RX-1 msm_dp_audio_codec_rx1_dai-46 :  : playback 1
+00-47: BTFM_PROXY-RX-0 btaudio_rx-47 :  : playback 1
+00-48: BTFM_PROXY-TX-0 btaudio_tx-48 :  : capture 1
+00-49: CODEC_DMA-LPAIF_RXTX-TX-3 tx_macro_tx1-49 :  : capture 1
+00-50: CODEC_DMA-LPAIF_VA-TX-0 va_macro_tx1-50 :  : capture 1
+00-51: CODEC_DMA-LPAIF_RXTX-TX-4 tx_macro_tx2-51 :  : capture 1
+00-52: CODEC_DMA-LPAIF_VA-TX-1 va_macro_tx2-52 :  : capture 1
+00-53: CODEC_DMA-LPAIF_VA-TX-2 va_macro_tx3-53 :  : capture 1
+===AMIXER_CONTROLS===
+numid=137,iface=MIXER,name='AUX_HPF Enable'
+numid=76,iface=MIXER,name='BCS CH_SEL'
+numid=75,iface=MIXER,name='BCS Channel'
+numid=217,iface=MIXER,name='BT SOC status'
+numid=219,iface=MIXER,name='BT codec type'
+numid=218,iface=MIXER,name='BT set feedback channel'
+numid=221,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-0 Channel Map'
+numid=225,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-1 Channel Map'
+numid=226,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-2 Channel Map'
+numid=227,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-3 Channel Map'
+numid=228,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-5 Channel Map'
+numid=229,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-TX-3 Channel Map'
+numid=231,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-TX-4 Channel Map'
+numid=230,iface=MIXER,name='CODEC_DMA-LPAIF_VA-TX-0 Channel Map'
+numid=232,iface=MIXER,name='CODEC_DMA-LPAIF_VA-TX-1 Channel Map'
+numid=233,iface=MIXER,name='CODEC_DMA-LPAIF_VA-TX-2 Channel Map'
+numid=57,iface=MIXER,name='DEC0 MODE'
+numid=73,iface=MIXER,name='DEC0_BCS Switch'
+numid=58,iface=MIXER,name='DEC1 MODE'
+numid=59,iface=MIXER,name='DEC2 MODE'
+numid=60,iface=MIXER,name='DEC3 MODE'
+numid=61,iface=MIXER,name='DEC4 MODE'
+numid=62,iface=MIXER,name='DEC5 MODE'
+numid=63,iface=MIXER,name='DEC6 MODE'
+numid=64,iface=MIXER,name='DEC7 MODE'
+numid=77,iface=MIXER,name='DEC_GAIN_BYPASS Enable'
+numid=211,iface=MIXER,name='External Display Audio Ack'
+numid=214,iface=MIXER,name='External Display Audio Device'
+numid=208,iface=MIXER,name='External Display Type'
+numid=212,iface=MIXER,name='External Display1 Audio Ack'
+numid=215,iface=MIXER,name='External Display1 Audio Device'
+numid=209,iface=MIXER,name='External Display1 Type'
+numid=213,iface=MIXER,name='External HDMI Audio Ack'
+numid=216,iface=MIXER,name='External HDMI Device'
+numid=210,iface=MIXER,name='External HDMI Type'
+numid=130,iface=MIXER,name='HPH Idle Detect'
+numid=156,iface=MIXER,name='IIR0 Band1'
+numid=157,iface=MIXER,name='IIR0 Band2'
+numid=158,iface=MIXER,name='IIR0 Band3'
+numid=159,iface=MIXER,name='IIR0 Band4'
+numid=160,iface=MIXER,name='IIR0 Band5'
+numid=146,iface=MIXER,name='IIR0 Enable Band1'
+numid=147,iface=MIXER,name='IIR0 Enable Band2'
+numid=148,iface=MIXER,name='IIR0 Enable Band3'
+numid=149,iface=MIXER,name='IIR0 Enable Band4'
+numid=150,iface=MIXER,name='IIR0 Enable Band5'
+numid=84,iface=MIXER,name='IIR0 INP0 MUX'
+numid=138,iface=MIXER,name='IIR0 INP0 Volume'
+numid=85,iface=MIXER,name='IIR0 INP1 MUX'
+numid=139,iface=MIXER,name='IIR0 INP1 Volume'
+numid=86,iface=MIXER,name='IIR0 INP2 MUX'
+numid=140,iface=MIXER,name='IIR0 INP2 Volume'
+numid=87,iface=MIXER,name='IIR0 INP3 MUX'
+numid=141,iface=MIXER,name='IIR0 INP3 Volume'
+numid=161,iface=MIXER,name='IIR1 Band1'
+numid=162,iface=MIXER,name='IIR1 Band2'
+numid=163,iface=MIXER,name='IIR1 Band3'
+numid=164,iface=MIXER,name='IIR1 Band4'
+numid=165,iface=MIXER,name='IIR1 Band5'
+numid=151,iface=MIXER,name='IIR1 Enable Band1'
+numid=152,iface=MIXER,name='IIR1 Enable Band2'
+numid=153,iface=MIXER,name='IIR1 Enable Band3'
+numid=154,iface=MIXER,name='IIR1 Enable Band4'
+numid=155,iface=MIXER,name='IIR1 Enable Band5'
+numid=88,iface=MIXER,name='IIR1 INP0 MUX'
+numid=142,iface=MIXER,name='IIR1 INP0 Volume'
+numid=89,iface=MIXER,name='IIR1 INP1 MUX'
+numid=143,iface=MIXER,name='IIR1 INP1 Volume'
+numid=90,iface=MIXER,name='IIR1 INP2 MUX'
+numid=144,iface=MIXER,name='IIR1 INP2 Volume'
+numid=91,iface=MIXER,name='IIR1 INP3 MUX'
+numid=145,iface=MIXER,name='IIR1 INP3 Volume'
+numid=198,iface=MIXER,name='LPI Enable'
+numid=223,iface=MIXER,name='LPI PCM Logging Enable'
+numid=222,iface=MIXER,name='PM_QOS Vote'
+numid=95,iface=MIXER,name='RX INT0 DEM MUX'
+numid=115,iface=MIXER,name='RX INT0 MIX2 INP'
+numid=109,iface=MIXER,name='RX INT0_1 INTERP'
+numid=100,iface=MIXER,name='RX INT0_1 MIX1 INP0'
+numid=101,iface=MIXER,name='RX INT0_1 MIX1 INP1'
+numid=102,iface=MIXER,name='RX INT0_1 MIX1 INP2'
+numid=112,iface=MIXER,name='RX INT0_2 INTERP'
+numid=97,iface=MIXER,name='RX INT0_2 MUX'
+numid=96,iface=MIXER,name='RX INT1 DEM MUX'
+numid=116,iface=MIXER,name='RX INT1 MIX2 INP'
+numid=110,iface=MIXER,name='RX INT1_1 INTERP'
+numid=103,iface=MIXER,name='RX INT1_1 MIX1 INP0'
+numid=104,iface=MIXER,name='RX INT1_1 MIX1 INP1'
+numid=105,iface=MIXER,name='RX INT1_1 MIX1 INP2'
+numid=113,iface=MIXER,name='RX INT1_2 INTERP'
+numid=98,iface=MIXER,name='RX INT1_2 MUX'
+numid=117,iface=MIXER,name='RX INT2 MIX2 INP'
+numid=111,iface=MIXER,name='RX INT2_1 INTERP'
+numid=106,iface=MIXER,name='RX INT2_1 MIX1 INP0'
+numid=107,iface=MIXER,name='RX INT2_1 MIX1 INP1'
+numid=108,iface=MIXER,name='RX INT2_1 MIX1 INP2'
+numid=118,iface=MIXER,name='RX INT2_1 VBAT RX AUX VBAT Enable'
+numid=114,iface=MIXER,name='RX INT2_2 INTERP'
+numid=99,iface=MIXER,name='RX INT2_2 MUX'
+numid=92,iface=MIXER,name='RX MIX TX0 MUX'
+numid=93,iface=MIXER,name='RX MIX TX1 MUX'
+numid=94,iface=MIXER,name='RX MIX TX2 MUX'
+numid=166,iface=MIXER,name='RX0 FIR Coeff Group0'
+numid=167,iface=MIXER,name='RX0 FIR Coeff Group1'
+numid=128,iface=MIXER,name='RX0 FIR Coeff Num'
+numid=168,iface=MIXER,name='RX1 FIR Coeff Group0'
+numid=169,iface=MIXER,name='RX1 FIR Coeff Group1'
+numid=129,iface=MIXER,name='RX1 FIR Coeff Num'
+numid=125,iface=MIXER,name='RX_COMP1 Switch'
+numid=126,iface=MIXER,name='RX_COMP2 Switch'
+numid=131,iface=MIXER,name='RX_EAR Mode'
+numid=132,iface=MIXER,name='RX_FIR Filter'
+numid=135,iface=MIXER,name='RX_GSM mode Enable'
+numid=133,iface=MIXER,name='RX_HPH HD2 Mode'
+numid=127,iface=MIXER,name='RX_HPH PCM'
+numid=134,iface=MIXER,name='RX_HPH_PWR_MODE'
+numid=78,iface=MIXER,name='RX_MACRO RX0 MUX'
+numid=79,iface=MIXER,name='RX_MACRO RX1 MUX'
+numid=80,iface=MIXER,name='RX_MACRO RX2 MUX'
+numid=81,iface=MIXER,name='RX_MACRO RX3 MUX'
+===AMIXER_CONTENTS===
+numid=137,iface=MIXER,name='AUX_HPF Enable'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=76,iface=MIXER,name='BCS CH_SEL'
+  ; type=ENUMERATED,access=rw------,values=1,items=12
+  ; Item #0 'SWR_MIC0'
+  ; Item #1 'SWR_MIC1'
+  ; Item #2 'SWR_MIC2'
+  ; Item #3 'SWR_MIC3'
+  ; Item #4 'SWR_MIC4'
+  ; Item #5 'SWR_MIC5'
+  ; Item #6 'SWR_MIC6'
+  ; Item #7 'SWR_MIC7'
+  ; Item #8 'SWR_MIC8'
+  ; Item #9 'SWR_MIC9'
+  ; Item #10 'SWR_MIC10'
+  ; Item #11 'SWR_MIC11'
+  : values=6
+numid=75,iface=MIXER,name='BCS Channel'
+  ; type=ENUMERATED,access=rw------,values=1,items=12
+  ; Item #0 'CH0'
+  ; Item #1 'CH1'
+  ; Item #2 'CH2'
+  ; Item #3 'CH3'
+  ; Item #4 'CH4'
+  ; Item #5 'CH5'
+  ; Item #6 'CH6'
+  ; Item #7 'CH7'
+  ; Item #8 'CH8'
+  ; Item #9 'CH9'
+  ; Item #10 'CH10'
+  ; Item #11 'CH11'
+  : values=0
+numid=217,iface=MIXER,name='BT SOC status'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=219,iface=MIXER,name='BT codec type'
+  ; type=ENUMERATED,access=rw------,values=1,items=16
+  ; Item #0 'CODEC_TYPE_SBC'
+  ; Item #1 'CODEC_TYPE_AAC'
+  ; Item #2 'CODEC_TYPE_LDAC'
+  ; Item #3 'CODEC_TYPE_APTX'
+  ; Item #4 'CODEC_TYPE_APTX_HD'
+  ; Item #5 'CODEC_TYPE_APTX_AD'
+  ; Item #6 'CODEC_TYPE_LC3'
+  ; Item #7 'CODEC_TYPE_APTX_AD_SPEECH'
+  ; Item #8 'CODEC_TYPE_LC3_VOICE'
+  ; Item #9 'CODEC_TYPE_APTX_AD_QLEA'
+  ; Item #10 'CODEC_TYPE_APTX_AD_R4'
+  ; Item #11 'CODEC_TYPE_RVP'
+  ; Item #12 'CODEC_TYPE_SSC'
+  ; Item #13 'CODEC_TYPE_LHDC'
+  ; Item #14 'CODEC_TYPE_MIHC'
+  ; Item #15 'CODEC_TYPE_INVALID'
+  : values=0
+numid=218,iface=MIXER,name='BT set feedback channel'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=221,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-0 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=225,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-1 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=226,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-2 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=227,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-3 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=228,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-RX-5 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x01,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=229,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-TX-3 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=231,iface=MIXER,name='CODEC_DMA-LPAIF_RXTX-TX-4 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=230,iface=MIXER,name='CODEC_DMA-LPAIF_VA-TX-0 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=232,iface=MIXER,name='CODEC_DMA-LPAIF_VA-TX-1 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=233,iface=MIXER,name='CODEC_DMA-LPAIF_VA-TX-2 Channel Map'
+  ; type=BYTES,access=rw------,values=80
+  : values=0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+numid=57,iface=MIXER,name='DEC0 MODE'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'ADC_DEFAULT'
+  ; Item #1 'ADC_LOW_PWR'
+  ; Item #2 'ADC_HIGH_PERF'
+  : values=0
+numid=73,iface=MIXER,name='DEC0_BCS Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=58,iface=MIXER,name='DEC1 MODE'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'ADC_DEFAULT'
+  ; Item #1 'ADC_LOW_PWR'
+  ; Item #2 'ADC_HIGH_PERF'
+  : values=0
+numid=59,iface=MIXER,name='DEC2 MODE'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'ADC_DEFAULT'
+  ; Item #1 'ADC_LOW_PWR'
+  ; Item #2 'ADC_HIGH_PERF'
+  : values=0
+numid=60,iface=MIXER,name='DEC3 MODE'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'ADC_DEFAULT'
+  ; Item #1 'ADC_LOW_PWR'
+  ; Item #2 'ADC_HIGH_PERF'
+  : values=0
+numid=61,iface=MIXER,name='DEC4 MODE'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'ADC_DEFAULT'
+  ; Item #1 'ADC_LOW_PWR'
+  ; Item #2 'ADC_HIGH_PERF'
+  : values=0
+numid=62,iface=MIXER,name='DEC5 MODE'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'ADC_DEFAULT'
+  ; Item #1 'ADC_LOW_PWR'
+  ; Item #2 'ADC_HIGH_PERF'
+  : values=0
+numid=63,iface=MIXER,name='DEC6 MODE'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'ADC_DEFAULT'
+  ; Item #1 'ADC_LOW_PWR'
+  ; Itemamixer: Control sysdefault:0 element read error: Operation not permitted
+
+amixer: Control sysdefault:0 element read error: Invalid argument
+
+amixer: Control sysdefault:0 element read error: Operation not permitted
+
+amixer: Control sysdefault:0 element read error: Invalid argument
+
+amixer: Control sysdefault:0 element read error: Operation not permitted
+
+amixer: Control sysdefault:0 element read error: Invalid argument
+
+amixer: Control sysdefault:0 element read error: Invalid argument
+
+ #2 'ADC_HIGH_PERF'
+  : values=0
+numid=64,iface=MIXER,name='DEC7 MODE'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'ADC_DEFAULT'
+  ; Item #1 'ADC_LOW_PWR'
+  ; Item #2 'ADC_HIGH_PERF'
+  : values=0
+numid=77,iface=MIXER,name='DEC_GAIN_BYPASS Enable'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=211,iface=MIXER,name='External Display Audio Ack'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'Disconnect'
+  ; Item #1 'Connect'
+  ; Item #2 'Ack_Enable'
+numid=214,iface=MIXER,name='External Display Audio Device'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=0,step=0
+  : values=0,0
+numid=208,iface=MIXER,name='External Display Type'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'None'
+  ; Item #1 'HDMI'
+  ; Item #2 'DP'
+numid=212,iface=MIXER,name='External Display1 Audio Ack'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'Disconnect'
+  ; Item #1 'Connect'
+  ; Item #2 'Ack_Enable'
+numid=215,iface=MIXER,name='External Display1 Audio Device'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=0,step=0
+  : values=0,0
+numid=209,iface=MIXER,name='External Display1 Type'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'None'
+  ; Item #1 'HDMI'
+  ; Item #2 'DP'
+numid=213,iface=MIXER,name='External HDMI Audio Ack'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'Disconnect'
+  ; Item #1 'Connect'
+  ; Item #2 'Ack_Enable'
+numid=216,iface=MIXER,name='External HDMI Device'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=0,step=0
+numid=210,iface=MIXER,name='External HDMI Type'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'None'
+  ; Item #1 'HDMI'
+  ; Item #2 'DP'
+numid=130,iface=MIXER,name='HPH Idle Detect'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'OFF'
+  ; Item #1 'ON'
+  : values=0
+numid=156,iface=MIXER,name='IIR0 Band1'
+exit

@@ -1,0 +1,250 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <nit_boot|boot_a|boot_b|devinfo" | tail -n 240; exit
+===LOGFS_SIZE===
+8388608
+===LOGFS_HITS===
+[00005069] avb_slot_verify.c[00005069] :[00005069] 506[00005069] : ERROR: [00005069] init_boot_b[00005069] : Hash of data does not match digest in descriptor.
+[00005108] Load Image vendor_boot_b total time: 24 ms 
+ Smc Invoke call failed ret 0x17 
+[00005159] Loaded Partition: dtbo
+[00005159] Loaded Partition: init_boot
+[00005255] no need to verify secure id. countinue boot.
+[00005750] fatal error is not set
+[00005750] Failed to add memory space :0x80C8B000 0x1000
+[00005940] Memory Dumping is allowed
+[00005948] VBRwDevice failed with: 00000050
+[00005959] GetBootTimeParam: GetXblBootTime error
+[00005959]  PartitionName - b 
+[00005959]  Bootmode - normal 
+[00005959]  MNTParam -  bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001  
+[00005985] ERROR: venco3
+[00005985] E-BUFF:Error update argument
+[00005990] E-BUFF:Error adding ebuff: -2
+        APBL ELF Seg Verify Start: 104811
+        APBL ELF Seg Verify End: 108668
+        APBL ELF Seg Verify Start: 138545
+        APBL ELF Seg Verify End: 143103
+D -         0 - boot_blacklist_disable
+D -         0 - boot_blacklist_disable
+ Smc Invoke call failed ret 0xB 
+ Smc Invoke call failed ret 0x17 
+ Smc Invoke call failed ret 0x17 
+DisplayFeatureEnablerExecute FeatureEnablerSendCommandTAs failed: eStatus=0, rsp.status=11
+[00003034] init_tgt_info - ERR - GetDALPropertyHandle fail!
+[00003034] init_all - ERR - tgt init fail!
+[00003148] warning: failed to locate QMI protocol
+[00003563] [OW-SLG2]w1_reset_read failed
+[00003563] [OW-SLG2]SLG_SearchRomId failed
+[00003563] Lockinit failed Bad Buffer Size
+[00003796] ERROR:NACK: SA:0x6A Inst:0x0002 0x03
+[00003796] ERROR:NACK: SA:0x6A Inst:0x0002 0x03
+[00003843] Lockinit failed Bad Buffer Size
+[00004465] [OW-DS28E30]battery verify ok: 1
+[00004522] [OW-DS28E30]standard_cmd_flow: 2 crc error!
+[00004578] [OW-CORE]QcomChargerPlatform_LoadAdspValue uefi_battery_verify_result:0x30, uefi_battery_ic_sn = 2
+[00004578] QcomChargerDxe:: [OW-CORE]uefi_battery_verify_result:0x30, uefi_battery_ic_sn:2, uefi_is_new_batt_sn:0
+[00004647] GetXblBootTime error
+ Smc Invoke call failed ret 0x17 
+[00004662] Locate EFI_SOFTSKU_Protocol failed, Status = (0xE)
+[00004689] Locate EFI_SOFTSKU_Protocol failed, Status = (0xE)
+[00004691] Loading Image init_boot_b Done : 1 ms, Image size : 4096 Bytes
+[00004694] Booting from slot (_b)
+[00004695] Loading Image boot_b Done : 1 ms, Image size : 4096 Bytes
+[00004697] Load Image vbmeta_b total time: 1 ms 
+[00004699] Load Image boot_b total time: 1 ms 
+[00004700] Load Image boot_b total time: 1 ms 
+[00004738] Load Image boot_b total time: 25 ms 
+[00004775] Load Image vbmeta_system_b total time: 1 ms 
+[00004795] Load Image dtbo_b total time: 14 ms 
+[00004801] Load Image init_boot_b total time: 3 ms 
+[00004803] avb_slot_verify.c[00004803] :[00004803] 506[00004803] : ERROR: [00004803] init_boot_b[00004803] : Hash of data does not match digest in descriptor.
+[00004843] Load Image vendor_boot_b total time: 25 ms 
+ Smc Invoke call failed ret 0x17 
+[00004894] Loaded Partition: dtbo
+[00004894] Loaded Partition: init_boot
+[00004989] no need to verify secure id. countinue boot.
+[00005478] fatal error is not set
+[00005478] Failed to add memory space :0x80C8B000 0x1000
+[00005669] Memory Dumping is allowed
+[00005678] VBRwDevice failed with: 00000050
+[00005689] GetBootTimeParam: GetXblBootTime error
+[00005689]  PartitionName - b 
+[00005689]  Bootmode - normal 
+[00005689]  MNTParam -  bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001  
+[00005715] ERROR: venco3
+[00005715] E-BUFF:Error update argument
+[00005720] E-BUFF:Error adding ebuff: -2
+        APBL ELF Seg Verify Start: 104600
+        APBL ELF Seg Verify End: 108423
+        APBL ELF Seg Verify Start: 138023
+        APBL ELF Seg Verify End: 142538
+D -         0 - boot_blacklist_disable
+D -         0 - boot_blacklist_disable
+ Smc Invoke call failed ret 0xB 
+ Smc Invoke call failed ret 0x17 
+ Smc Invoke call failed ret 0x17 
+DisplayFeatureEnablerExecute FeatureEnablerSendCommandTAs failed: eStatus=0, rsp.status=11
+[00003099] init_tgt_info - ERR - GetDALPropertyHandle fail!
+[00003099] init_all - ERR - tgt init fail!
+[00003213] warning: failed to locate QMI protocol
+[00003631] [OW-SLG2]w1_reset_read failed
+[00003631] [OW-SLG2]SLG_SearchRomId failed
+[00003631] Lockinit failed Bad Buffer Size
+[00003683] [OW-DS28E30]standard_cmd_flow: 2 crc error!
+[00003834] Lockinit failed Bad Buffer Size
+[00004442] [OW-DS28E30]battery verify ok: 1
+[00004498] [OW-CORE]QcomChargerPlatform_LoadAdspValue uefi_battery_verify_result:0x30, uefi_battery_ic_sn = 2
+[00004498] QcomChargerDxe:: [OW-CORE]uefi_battery_verify_result:0x30, uefi_battery_ic_sn:2
+[00004567] GetXblBootTime error
+ Smc Invoke call failed ret 0x17 
+[00004582] Locate EFI_SOFTSKU_Protocol failed, Status = (0xE)
+[00004609] Locate EFI_SOFTSKU_Protocol failed, Status = (0xE)
+[00004611] Loading Image init_boot_a Done : 1 ms, Image size : 4096 Bytes
+[00004613] Booting from slot (_a)
+[00004615] Loading Image boot_a Done : 1 ms, Image size : 4096 Bytes
+[00004616] Load Image vbmeta_a total time: 1 ms 
+[00004617] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004618] Load Image boot_a total time: 1 ms 
+[00004618] Load Image boot_a total time: 0 ms 
+[00004620] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004633] Load Image boot_a total time: 9 ms 
+[00004668] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004704] Load Image vbmeta_system_a total time: 0 ms 
+[00004706] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004707] Load Image dtbo_a total time: 1 ms 
+[00004709] Load Image init_boot_a total time: 1 ms 
+[00004725] Load Image vendor_boot_a total time: 8 ms 
+ Smc Invoke call failed ret 0x17 
+[00004766] Loaded Partition: dtbo
+[00004766] Loaded Partition: init_boot
+[00004788] fatal error is not set
+[00004788] Failed to add memory space :0x80C8B000 0x1000
+[00004977] Memory Dumping is allowed
+[00004985] VBRwDevice failed with: 00000050
+[00004996] GetBootTimeParam: GetXblBootTime error
+[00004996]  PartitionName - b 
+[00004996]  Bootmode - recovery 
+[00004996]  MNTParam -  bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=recovery bootmonitor.blackbox=1001  
+[00005022] ERROR: venco3
+[00005022] E-BUFF:Error update argument
+[00005028] E-BUFF:Error adding ebuff: -2
+        APBL ELF Seg Verify Start: 104536
+        APBL ELF Seg Verify End: 108358
+        APBL ELF Seg Verify Start: 137998
+        APBL ELF Seg Verify End: 142513
+D -         0 - boot_blacklist_disable
+D -         0 - boot_blacklist_disable
+ Smc Invoke call failed ret 0xB 
+ Smc Invoke call failed ret 0x17 
+ Smc Invoke call failed ret 0x17 
+DisplayFeatureEnablerExecute FeatureEnablerSendCommandTAs failed: eStatus=0, rsp.status=11
+[00003150] init_tgt_info - ERR - GetDALPropertyHandle fail!
+[00003150] init_all - ERR - tgt init fail!
+[00003263] warning: failed to locate QMI protocol
+[00003682] [OW-SLG2]w1_reset_read failed
+[00003682] [OW-SLG2]SLG_SearchRomId failed
+[00003682] Lockinit failed Bad Buffer Size
+[00003798] ERROR:NACK: SA:0x6A Inst:0x0002 0x03
+[00003798] ERROR:NACK: SA:0x6A Inst:0x0002 0x03
+[00003823] Lockinit failed Bad Buffer Size
+[00003932] [OW-DS28E30]standard_cmd_flow: 2 crc error!
+[00004487] [OW-DS28E30]battery verify ok: 1
+[00004542] [OW-CORE]QcomChargerPlatform_LoadAdspValue uefi_battery_verify_result:0x30, uefi_battery_ic_sn = 2
+[00004542] QcomChargerDxe:: [OW-CORE]uefi_battery_verify_result:0x30, uefi_battery_ic_sn:2
+[00004611] GetXblBootTime error
+ Smc Invoke call failed ret 0x17 
+[00004628] Locate EFI_SOFTSKU_Protocol failed, Status = (0xE)
+[00004654] Locate EFI_SOFTSKU_Protocol failed, Status = (0xE)
+[00004656] Loading Image init_boot_a Done : 1 ms, Image size : 4096 Bytes
+[00004657] Booting from slot (_a)
+[00004659] Loading Image boot_a Done : 1 ms, Image size : 4096 Bytes
+[00004660] Load Image vbmeta_a total time: 1 ms 
+[00004661] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004662] Load Image boot_a total time: 1 ms 
+[00004663] Load Image boot_a total time: 1 ms 
+[00004664] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004679] Load Image boot_a total time: 11 ms 
+[00004713] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004714] Load Image vbmeta_system_a total time: 1 ms 
+[00004715] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004717] Load Image dtbo_a total time: 1 ms 
+[00004719] Load Image init_boot_a total time: 1 ms 
+[00004734] Load Image vendor_boot_a total time: 8 ms 
+ Smc Invoke call failed ret 0x17 
+[00004776] Loaded Partition: dtbo
+[00004776] Loaded Partition: init_boot
+[00004783] Booting from slot (_a)
+ Smc Invoke call failed ret 0x17 
+ Smc Invoke call failed ret 0x17 
+[00004870] fatal error is not set
+[00004871] Failed to add memory space :0x80C8B000 0x1000
+[00005064] Memory Dumping is allowed
+[00005074] VBRwDevice failed with: 00000050
+[00005084] GetBootTimeParam: GetXblBootTime error
+[00005084]  PartitionName - b 
+[00005084]  Bootmode - normal 
+[00005085]  MNTParam -  bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001  
+[00005109] ERROR: venco3
+[00005109] E-BUFF:Error update argument
+[00005114] E-BUFF:Error adding ebuff: -2
+        APBL ELF Seg Verify Start: 104575
+        APBL ELF Seg Verify End: 108390
+        APBL ELF Seg Verify Start: 137993
+        APBL ELF Seg Verify End: 142508
+D -         0 - boot_blacklist_disable
+D -         0 - boot_blacklist_disable
+ Smc Invoke call failed ret 0xB 
+ Smc Invoke call failed ret 0x17 
+ Smc Invoke call failed ret 0x17 
+DisplayFeatureEnablerExecute FeatureEnablerSendCommandTAs failed: eStatus=0, rsp.status=11
+[00003061] init_tgt_info - ERR - GetDALPropertyHandle fail!
+[00003061] init_all - ERR - tgt init fail!
+[00003176] warning: failed to locate QMI protocol
+[00003592] [OW-SLG2]w1_reset_read failed
+[00003592] [OW-SLG2]SLG_SearchRomId failed
+[00003592] Lockinit failed Bad Buffer Size
+[00003747] Lockinit failed Bad Buffer Size
+[00004356] [OW-DS28E30]battery verify ok: 1
+[00004411] [OW-CORE]QcomChargerPlatform_LoadAdspValue uefi_battery_verify_result:0x30, uefi_battery_ic_sn = 2
+[00004411] QcomChargerDxe:: [OW-CORE]uefi_battery_verify_result:0x30, uefi_battery_ic_sn:2
+[00004480] GetXblBootTime error
+ Smc Invoke call failed ret 0x17 
+[00004495] Locate EFI_SOFTSKU_Protocol failed, Status = (0xE)
+[00004521] Locate EFI_SOFTSKU_Protocol failed, Status = (0xE)
+[00004523] Loading Image init_boot_a Done : 1 ms, Image size : 4096 Bytes
+[00004525] Booting from slot (_a)
+[00004526] Loading Image boot_a Done : 0 ms, Image size : 4096 Bytes
+[00004527] Load Image vbmeta_a total time: 0 ms 
+[00004529] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004529] Load Image boot_a total time: 0 ms 
+[00004530] Load Image boot_a total time: 1 ms 
+[00004532] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004546] Load Image boot_a total time: 11 ms 
+[00004581] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004581] Load Image vbmeta_system_a total time: 0 ms 
+[00004582] Error PRODUCT_NAME:yupei Not Supported Unlocked Clear Avb
+[00004584] Load Image dtbo_a total time: 1 ms 
+[00004586] Load Image init_boot_a total time: 1 ms 
+[00004607] Load Image vendor_boot_a total time: 13 ms 
+ Smc Invoke call failed ret 0x17 
+[00004648] Loaded Partition: dtbo
+[00004648] Loaded Partition: init_boot
+[00004655] Booting from slot (_a)
+ Smc Invoke call failed ret 0x17 
+ Smc Invoke call failed ret 0x17 
+[00004736] fatal error is not set
+[00004736] Failed to add memory space :0x80C8B000 0x1000
+[00004924] Memory Dumping is allowed
+[00004932] VBRwDevice failed with: 00000050
+[00004943] GetBootTimeParam: GetXblBootTime error
+[00004943]  PartitionName - b 
+[00004943]  Bootmode - normal 
+[00004943]  MNTParam -  bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001  
+[00004965] ERROR: venco3
+[00004965] E-BUFF:Error update argument
+[00004971] E-BUFF:Error adding ebuff: -2
+exit

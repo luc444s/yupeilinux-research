@@ -1,0 +1,26 @@
+Footer version:           1.0
+Image size:               100663296 bytes
+Original image size:      37920768 bytes
+VBMeta offset:            37920768
+VBMeta size:              768 bytes
+--
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     0 bytes
+Auxiliary Block:          512 bytes
+Algorithm:                NONE
+Rollback Index:           1790812800
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.3.0'
+Descriptors:
+    Hash descriptor:
+      Image Size:            37920768 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        boot
+      Salt:                  931636c15d2d5f65b4121b181e7e56a491bf8da518b626556e668fcd4022fef3
+      Digest:                010500f40ae77eaa6c9f2cf1054fd304d004cc4a88a62a9f6719848b735f4645
+      Flags:                 0
+    Prop: com.android.build.boot.os_version -> '15'
+    Prop: com.android.build.boot.fingerprint -> 'Xiaomi/yupei_global/yupei:15/AQ3A.250226.002/OS4.0.1.1.XPZMI:user/release-keys'
+    Prop: com.android.build.boot.security_patch -> '2026-10-01'

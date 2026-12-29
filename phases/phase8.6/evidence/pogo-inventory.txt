@@ -1,0 +1,229 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <ame "*touchpad*" \) 2>/dev/null | head -n 120; exit
+===LDMOD===
+xiaomi_wifi_gpio       20480  0
+nanosic_driver        159744  0
+xiaomi_keyboard_driver    40960  1 nanosic_driver
+nt36532_touch         536576  0
+mca_wireless_revchg    53248  6 mca_basic_wireless,mca_path_control,mca_qcom_sysfs,nt36532_touch,mca_business_charger_comp,mca_strategy_buckchg
+xiaomi_touch          172032  2 nt36532_touch
+msm_drm              3293184  9 nt36532_touch
+fsa4480_i2c            20480  4 machine_dlkm,mbhc_dlkm,mca_business_charger_comp,msm_drm
+panel_event_notifier    16384  4 nanosic_driver,xiaomi_touch,msm_drm,mi_thermal_interface
+i2c_msm_geni           69632  0
+msm_gpi                81920  3 i2c_msm_geni
+wcd_usbss_i2c          53248  5 wcd939x_dlkm,dwc3_msm,machine_dlkm,mbhc_dlkm,msm_drm
+ucsi_qti_glink         24576  3 typec_analog_acc_dlkm,fsa4480_i2c,wcd_usbss_i2c
+miev                   24576  14 ufs_qcom,cs35l43_dlkm,audpkt_ion_dlkm,machine_dlkm,xiaomi_touch,fs19xx_dlkm,mbhc_dlkm,sia91xx_dlkm,msm_kgsl,mca_charge_mievent,aw882xx_dlkm,msm_drm,tfa98xx_dlkm,wcd_usbss_i2c
+hwid                   20480  13 ufs_qcom,repeater_qti_pmic_eusb2,mca_hwid,charger_partition,dwc3_msm,machine_dlkm,qca_cld3_wcn7750,xiaomi_wifi_gpio,icnss2,msm_drm,snd_usb_audio_qmi,phy_msm_ssusb_qmp,wcd_usbss_i2c
+qti_regmap_debugfs     24576  10 wcd939x_dlkm,lpass_cdc_dlkm,qmp_dlkm,qcom_spmi_pmic,wsa883x_dlkm,wcd938x_dlkm,wcd9378_dlkm,fsa4480_i2c,wsa884x_dlkm,wcd_usbss_i2c
+qcom_ipc_logging       36864  28 qcom_aoss,ufs_qcom,smp2p,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,audio_pkt_dlkm,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm,snd_usb_audio_qmi
+===DMESG===
+[  327.162438] [   T9294] [14:17:04.768] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[  327.162448] [   T9294] [14:17:04.768] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[  327.187671] [   T9294] [14:17:04.793] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  327.187680] [   T9294] [14:17:04.793] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  327.322987] [   T9294] [14:17:04.929] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  327.323001] [   T9294] [14:17:04.929] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  327.807623] [   T9294] [14:17:05.413] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  327.807637] [   T9294] [14:17:05.413] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  327.960386] [   T9294] [14:17:05.566] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  327.960399] [   T9294] [14:17:05.566] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  328.321865] [   T9294] [14:17:05.928] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  328.321880] [   T9294] [14:17:05.928] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  328.469411] [   T9294] [14:17:06.075] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  328.469426] [   T9294] [14:17:06.075] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  330.215840] [   T9294] [14:17:07.822] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  330.215853] [   T9294] [14:17:07.822] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  330.427600] [   T9294] [14:17:08.033] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  330.427610] [   T9294] [14:17:08.033] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  330.633650] [   T9294] [14:17:08.239] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  330.633665] [   T9294] [14:17:08.239] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  330.922319] [   T9294] [14:17:08.528] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  330.922332] [   T9294] [14:17:08.528] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  332.219839] [   T9294] [14:17:09.826] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  332.219852] [   T9294] [14:17:09.826] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  334.868538] [   T9294] [14:17:12.474] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  334.868551] [   T9294] [14:17:12.474] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  334.928974] [   T9294] [14:17:12.535] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  334.928989] [   T9294] [14:17:12.535] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  335.081831] [   T9294] [14:17:12.688] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  335.081845] [   T9294] [14:17:12.688] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  371.678964] [      C2] [14:17:49.285] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+[  376.610237] [   T9294] [14:17:54.216] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[  376.611266] [   T9294] [14:17:54.217] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[  376.670110] [   T9294] [14:17:54.276] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[  376.697772] [   T9294] [14:17:54.303] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[  376.697781] [   T9294] [14:17:54.303] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[  377.182970] [   T1424] [14:17:54.789] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  383.870974] [   T1424] [14:18:01.477] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  386.942980] [   T1424] [14:18:04.549] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  422.878961] [      C2] [14:18:40.485] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+[  570.482582] [   T9294] [14:21:08.088] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[  570.483606] [   T9294] [14:21:08.089] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[  570.542430] [   T9294] [14:21:08.148] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[  570.569839] [   T9294] [14:21:08.176] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[  570.569849] [   T9294] [14:21:08.176] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[  572.222968] [   T1424] [14:21:09.829] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  578.206973] [   T1424] [14:21:15.813] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  581.214987] [   T1424] [14:21:18.821] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  590.056816] [   T9294] [14:21:27.662] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  590.056830] [   T9294] [14:21:27.662] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  590.541685] [   T9294] [14:21:28.147] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  590.541699] [   T9294] [14:21:28.147] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  590.694390] [   T9294] [14:21:28.300] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  590.694403] [   T9294] [14:21:28.300] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  590.776006] [   T9294] [14:21:28.382] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  590.776019] [   T9294] [14:21:28.382] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  590.791000] [   T9294] [14:21:28.397] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  590.791024] [   T9294] [14:21:28.397] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  591.044087] [   T9294] [14:21:28.650] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  591.044102] [   T9294] [14:21:28.650] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  591.122195] [   T9294] [14:21:28.728] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  591.122211] [   T9294] [14:21:28.728] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  591.203299] [   T9294] [14:21:28.809] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  591.203314] [   T9294] [14:21:28.809] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  591.285293] [   T9294] [14:21:28.891] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  591.285306] [   T9294] [14:21:28.891] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  591.320932] [   T9294] [14:21:28.927] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  591.320942] [   T9294] [14:21:28.927] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  592.446986] [   T1424] [14:21:30.053] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  627.678964] [      C2] [14:22:05.285] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+[  654.559577] [   T9294] [14:22:32.165] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[  654.560643] [   T9294] [14:22:32.166] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[  654.574879] [   T9294] [14:22:32.181] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[  654.574893] [   T9294] [14:22:32.181] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  654.619344] [   T9294] [14:22:32.225] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[  654.647297] [   T9294] [14:22:32.253] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[  654.647306] [   T9294] [14:22:32.253] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[  664.862970] [   T1424] [14:22:42.469] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  665.438976] [   T1424] [14:22:43.045] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  672.798984] [  T23171] [14:22:50.405] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  707.550962] [      C2] [14:23:25.157] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+[  764.027260] [   T9294] [14:24:21.633] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[  764.028304] [   T9294] [14:24:21.634] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[  764.087024] [   T9294] [14:24:21.693] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[  764.114733] [   T9294] [14:24:21.720] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[  764.114742] [   T9294] [14:24:21.720] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[  766.398976] [   T1424] [14:24:24.005] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  767.134993] [   T1424] [14:24:24.741] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  782.590977] [   T1424] [14:24:40.197] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  818.142962] [      C2] [14:25:15.749] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+[  937.751692] [   T9294] [14:27:15.357] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[  937.752715] [   T9294] [14:27:15.358] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[  937.812710] [   T9294] [14:27:15.418] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[  937.838933] [   T9294] [14:27:15.445] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[  937.838940] [   T9294] [14:27:15.445] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[  940.446990] [  T24339] [14:27:18.053] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  946.078972] [   T1424] [14:27:23.685] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  947.582981] [   T1424] [14:27:25.189] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  949.054992] [   T1424] [14:27:26.661] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[  984.030964] [      C2] [14:28:01.637] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+===INPUT===
+---/sys/class/input/input0/ name=NVTCapacitiveTouchScreen
+001c 0000 0000 0000 
+/sys/devices/virtual/input/input0/device
+---/sys/class/input/input10/ name=pmic_pwrkey
+0000 0000 0000 0000 
+/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+bind
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+module
+uevent
+unbind
+---/sys/class/input/input12/ name=pmic_pwrkey_bark
+0000 0000 0000 0000 
+/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark
+bind
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+module
+uevent
+unbind
+---/sys/class/input/input13/ name=pmic_pwrkey_resin_bark
+0000 0000 0000 0000 
+/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark
+bind
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark
+c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+module
+uevent
+unbind
+---/sys/class/input/input14/ name=yupei-thp-touch
+0006 8820 2717 0000 
+/sys/devices/virtual/input/input14/device
+---/sys/class/input/input4/ name=Xiaomi Keyboard
+0006 00a3 15d9 0000 
+/sys/devices/0006:15D9:00A3.0001
+0005:046D:B03F.0005  0006:15D9:00A3.0001  bind    new_id  unbind
+0006:15D9:00A2.0002  0006:15D9:00A4.0004  module  uevent
+---/sys/class/input/input6/ name=Xiaomi Touch
+0006 00a1 15d9 0000 
+/sys/devices/0006:15D9:00A1.0003
+0006:15D9:00A1.0003  bind  module  new_id  uevent  unbind
+---/sys/class/input/input8/ name=xiaomi keyboard WakeUp
+0000 0094 0827 0000 
+/sys/devices/virtual/input/input8/device
+---/sys/class/input/input9/ name=gpio-keys
+0019 0001 0001 0100 
+/sys/devices/platform/soc/soc:gpio_key
+bind  soc:gpio_key  uevent  unbind
+===I2C_DEVICES===
+11-003f: bq25960h-master
+11-0065: bq25960-master
+11-006a: sc8541_master
+15-0034: fs16xx
+15-0035: fs16xx
+15-0036: fs16xx
+15-0037: fs16xx
+15-006c: sia91xx-i2c
+15-006d: sia91xx-i2c
+15-006e: sia91xx-i2c
+15-006f: sia91xx-i2c
+17-0068: i2c-pmic
+17-0069: i2c-pmic
+2-0011: ktz8866
+3-0042: fsa4480-i2c
+5-004c: 803
+6-0011: ktz8866
+8-0038: sc96231-wireless-ch
+9-0057: fm19511
+i2c-11: Geni-I2C
+i2c-15: Geni-I2C
+i2c-16: sde_dp_aux
+i2c-17: glink-i2c
+i2c-2: Geni-I2C
+i2c-3: Geni-I2C
+i2c-5: Geni-I2C
+i2c-6: Geni-I2C
+i2c-8: Geni-I2C
+i2c-9: Geni-I2C
+===SYSPOGO===
+/sys/kernel/tracing/events/nanosic
+/sys/kernel/debug/tracing/events/nanosic
+/sys/class/keyboard
+/sys/class/keyboard/touchpad
+/sys/devices/virtual/keyboard
+/sys/devices/virtual/keyboard/keypad/keyboard_status_param
+/sys/devices/virtual/keyboard/touchpad
+/sys/devices/virtual/nanodev/nanodev0/_factory_auto_test_keyboard
+/sys/bus/i2c/drivers/nanosic,803
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/nanosic_keyboard_mcu
+/sys/module/nanosic_driver
+/sys/module/nanosic_driver/drivers/i2c:nanosic,803
+/sys/module/panel_event_notifier/holders/nanosic_driver
+/sys/module/xiaomi_keyboard_driver
+/sys/module/xiaomi_keyboard_driver/holders/nanosic_driver
+exit

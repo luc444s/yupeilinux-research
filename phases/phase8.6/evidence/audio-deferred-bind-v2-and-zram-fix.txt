@@ -1,0 +1,78 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# cat > /usr/local/sbin/yupei-zram-setup <<"EOF"
+> #!/bin/sh
+> <iB zstd swap without depending on dev-zram0.device.
+> set -eu
+> Z=/dev/zram0
+> if [ ! -e "$Z" ]; then
+>     dev=$(cat /sys/class/block/zram0/dev 2>/dev/null || true)
+>     if [ -n "$dev" ]; then
+>         mknod "$Z" b "${dev%:*}" "${dev#*:}" 2>/dev/null || true
+>         chmod 660 "$Z" 2>/dev/null || true
+>     fi
+> fi
+> [ -e "$Z" ] || { echo "yupei-zram: $Z missing" >&2; exit 1; }
+> if grep -q "^$Z " /proc/swaps; then
+>     echo "yupei-zram: already active"
+>     exit 0
+> fi
+> echo zstd > /sys/block/zram0/comp_algorithm 2>/dev/null || true
+> echo 8589934592 > /sys/block/zram0/disksize
+> mkswap "$Z" >/dev/null
+> swapon -p 100 "$Z"
+> echo "yupei-zram: active"
+> EOF
+root@yupei:/# chmod 755 /usr/local/sbin/yupei-zram-setup
+root@yupei:/# cat > /etc/systemd/system/yupei-zram.service <<"EOF"
+> [Unit]
+> Description=Setup zram0 8G zstd swap (YupeiLinux)
+> After=local-fs.target yupei-devnodes.service
+> Before=multi-user.target
+> [Service]
+> Type=oneshot
+> RemainAfterExit=yes
+> ExecStart=/usr/local/sbin/yupei-zram-setup
+> [Install]
+> WantedBy=multi-user.target
+> EOF
+root@yupei:/# <or.conf /root/zram-generator.conf.orig-20261220; fi
+root@yupei:/# cat > /usr/lib/yupei/load-audio-modules <<"EOF"
+> #!/bin/sh
+> # Load stock vendor audio modules. Keep machine_dlkm from binding the sound
+> # card until all SIPA smartpa codecs are registered, then probe the card.
+> set -eu
+> <d-soc-hdmi-codec snd-soc-cs40l26 snd-usb-audio-qmi"
+> <dlkm sia91xx_dlkm sia91xx_tuning_dlkm machine_dlkm"
+> SND_DEV=/sys/bus/platform/devices/soc:spf_core_platform:sound
+> /usr/local/sbin/yupei-modload.sh $pre_mods
+> echo "yupei-audio: sound device: $SND_DEV" >&2
+> ls -l "$SND_DEV/driver_override" >&2 || true
+> if [ -e "$SND_DEV/driver_override" ]; then
+>     echo "yupei-loading" > "$SND_DEV/driver_override"
+>     echo "yupei-audio: override=$(cat "$SND_DEV/driver_override")" >&2
+> fi
+> /usr/local/sbin/yupei-modload.sh $codec_mods
+> if [ -e "$SND_DEV/driver_override" ]; then
+>     echo > "$SND_DEV/driver_override"
+> <form:sound" > /sys/bus/platform/drivers_probe; then
+>         echo "yupei-audio: sound probe triggered" >&2
+>     else
+>         echo "yupei-audio: drivers_probe failed" >&2
+>     fi
+> fi
+> EOF
+root@yupei:/# chmod 755 /usr/lib/yupei/load-audio-modules
+root@yupei:/# < /usr/local/sbin/yupei-zram-setup && echo syntax_ok
+syntax_ok
+root@yupei:/# systemctl daemon-reload
+root@yupei:/# systemctl enable yupei-zram.service 2>&1
+Created symlink '/etc/systemd/system/multi-user.target.wants/yupei-zram.service' → '/etc/systemd/system/yupei-zram.service'.
+root@yupei:/# <load-audio-modules /usr/local/sbin/yupei-zram-setup
+34ac4e109044f79b4a0bd9cec34271c581d2883ab6a56b8d2c20acc4f7002f00  /usr/lib/yupei/load-audio-modules
+4b1098eca05b3bda66f0aacc51a140613eead4060e56fff8df6e78e0927c1bd1  /usr/local/sbin/yupei-zram-setup
+root@yupei:/# exit
+exit

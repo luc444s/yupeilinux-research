@@ -1,0 +1,109 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# </dev/null; echo ===DISK===; df -h / /tmp 2>&1; exit
+===DATE===
+Sun Dec 20 07:20:11 UTC 2026
+===POLICY===
+firefox:
+  Installed: (none)
+  Candidate: (none)
+  Version table:
+firefox-esr:
+  Installed: (none)
+  Candidate: 153.5.1esr-1~deb13u1
+  Version table:
+     153.5.1esr-1~deb13u1 500
+        500 http://deb.debian.org/debian trixie/main arm64 Packages
+===INSTALLED===
+===TRY===
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package firefox is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+
+E: Package 'firefox' has no installation candidate
+===FIREFOX_ESR===
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libevent-2.1-7t64 libvpx9
+Suggested packages:
+  fonts-stix | otf-stix fonts-lmodern pulseaudio
+Recommended packages:
+  libavcodec63 | libavcodec-extra63 | libavcodec62 | libavcodec-extra62
+  | libavcodec61 | libavcodec-extra61 | libavcodec60 | libavcodec-extra60
+  | libavcodec59 | libavcodec-extra59 | libavcodec58 | libavcodec-extra58
+  | libavcodec57 | libavcodec-extra57 | libavcodec56 | libavcodec-extra56
+  | libavcodec55 | libavcodec-extra55 | libavcodec54 | libavcodec-extra54
+  | libavcodec53 | libavcodec-extra53
+The following NEW packages will be installed:
+  firefox-esr libevent-2.1-7t64 libvpx9
+0 upgraded, 3 newly installed, 0 to remove and 0 not upgraded.
+Inst libevent-2.1-7t64 (2.1.13-stable-1~deb13u1 Debian:13.8/stable [arm64])
+Inst libvpx9 (1.15.0-2.1+deb13u1 Debian:13.8/stable [arm64])
+Inst firefox-esr (153.5.1esr-1~deb13u1 Debian:13.8/stable [arm64])
+Conf libevent-2.1-7t64 (2.1.13-stable-1~deb13u1 Debian:13.8/stable [arm64])
+Conf libvpx9 (1.15.0-2.1+deb13u1 Debian:13.8/stable [arm64])
+Conf firefox-esr (153.5.1esr-1~deb13u1 Debian:13.8/stable [arm64])
+===APTLOG===
+Log ended: 2026-12-18  05:30:14
+
+Log started: 2026-12-20  07:16:29
+Selecting previously unselected package systemd-timesyncd.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35791 files and directories currently installed.)
+Preparing to unpack .../systemd-timesyncd_257.13-1~deb13u1_arm64.deb ...
+Unpacking systemd-timesyncd (257.13-1~deb13u1) ...
+Selecting previously unselected package fake-hwclock.
+Preparing to unpack .../fake-hwclock_0.14_all.deb ...
+Unpacking fake-hwclock (0.14) ...
+Setting up fake-hwclock (0.14) ...
+update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults
+Created symlink '/etc/systemd/system/sysinit.target.wants/fake-hwclock-load.service' → '/usr/lib/systemd/system/fake-hwclock-load.service'.
+Created symlink '/etc/systemd/system/shutdown.target.wants/fake-hwclock-save.service' → '/usr/lib/systemd/system/fake-hwclock-save.service'.
+Created symlink '/etc/systemd/system/timers.target.wants/fake-hwclock-save.timer' → '/usr/lib/systemd/system/fake-hwclock-save.timer'.
+Setting up systemd-timesyncd (257.13-1~deb13u1) ...
+Creating group 'systemd-timesync' with GID 990.
+Creating user 'systemd-timesync' (systemd Time Synchronization) with UID 990 and GID 990.
+Created symlink '/etc/systemd/system/dbus-org.freedesktop.timesync1.service' → '/usr/lib/systemd/system/systemd-timesyncd.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service' → '/usr/lib/systemd/system/systemd-timesyncd.service'.
+systemd-time-wait-sync.service is a disabled or a static unit, not starting it.
+Processing triggers for dbus (1.16.2-2) ...
+Log ended: 2026-12-20  07:16:30
+
+Log started: 2026-12-20  07:17:20
+Selecting previously unselected package htop.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35830 files and directories currently installed.)
+Preparing to unpack .../htop_3.4.1-5_arm64.deb ...
+Unpacking htop (3.4.1-5) ...
+Setting up htop (3.4.1-5) ...
+Processing triggers for hicolor-icon-theme (0.18-2) ...
+Processing triggers for desktop-file-utils (0.28-1) ...
+Log ended: 2026-12-20  07:17:20
+
+Log started: 2026-12-20  07:18:21
+Selecting previously unselected package systemd-zram-generator.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35841 files and directories currently installed.)
+Preparing to unpack .../systemd-zram-generator_1.2.1-2_arm64.deb ...
+Unpacking systemd-zram-generator (1.2.1-2) ...
+Setting up systemd-zram-generator (1.2.1-2) ...
+Log ended: 2026-12-20  07:18:22
+
+Log started: 2026-12-20  07:19:19
+Selecting previously unselected package sudo.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35852 files and directories currently installed.)
+Preparing to unpack .../sudo_1.9.16p2-3+deb13u5_arm64.deb ...
+Unpacking sudo (1.9.16p2-3+deb13u5) ...
+Setting up sudo (1.9.16p2-3+deb13u5) ...
+Processing triggers for libc-bin (2.41-12+deb13u5) ...
+Log ended: 2026-12-20  07:19:20
+===DISK===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda35      187G  2.5G  183G   2% /
+tmpfs           3.7G   12K  3.7G   1% /tmp
+exit

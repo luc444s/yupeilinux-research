@@ -1,0 +1,9 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <t_ufs_lun.py; python3 /tmp/set_ufs_lun.py get; exit
+-rw-r--r-- 1 root root 3217 Apr 13 19:39 /tmp/set_ufs_lun.py
+2
+exit

@@ -1,0 +1,6 @@
+Permission denied
+rc=13
+ls: /data/adb/modules: Permission denied
+ls: /data/adb/modules/yupei-boot: Permission denied
+    versionCode=31100 minSdk=24 targetSdk=37
+    versionName=31.1

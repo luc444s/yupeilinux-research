@@ -1,0 +1,225 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ry|PowerDet|msm_ext_disp_update" | tail -n 80; exit
+===SINK_INSPECT===
+id 45, type PipeWire:Interface:Node
+    adapt.follower.spa-node = ""
+    audio.position = "[ RL FL RR FR ]"
+    channelmix.upmix = "true"
+    channelmix.upmix-method = "simple"
+  * client.id = "41"
+    clock.quantum-limit = "8192"
+  * factory.id = "19"
+    library.name = "audioconvert/libspa-audioconvert"
+  * media.class = "Audio/Sink"
+    media.name = "example sink"
+    node.autoconnect = "true"
+  * node.description = "Speakers"
+    node.driver-id = "36"
+    node.loop.name = "data-loop.0"
+  * node.name = "pal_sink_speaker_db"
+    node.virtual = "true"
+    node.want-driver = "true"
+    object.register = "false"
+  * object.serial = "45"
+    port.group = "stream.0"
+    stream.is-live = "true"
+===STREAM_INSPECT===
+id 76, type PipeWire:Interface:Node
+    adapt.follower.spa-node = ""
+    application.language = "C.UTF-8"
+  * application.name = "Firefox"
+    application.process.binary = "firefox-esr"
+    application.process.host = "yupei"
+    application.process.id = "22701"
+    application.process.machine-id = "3a46b54bb9024d7b9f89ed1f1fe81e52"
+    application.process.session-id = "4"
+    application.process.user = "root"
+    channelmix.upmix = "true"
+    channelmix.upmix-method = "simple"
+  * client.api = "pipewire-pulse"
+  * client.id = "75"
+    clock.quantum-limit = "8192"
+  * factory.id = "7"
+    library.name = "audioconvert/libspa-audioconvert"
+  * media.class = "Stream/Output/Audio"
+    media.name = "AudioStream"
+    node.autoconnect = "true"
+    node.driver-id = "36"
+    node.latency = "3600/48000"
+    node.loop.name = "data-loop.0"
+  * node.name = "Firefox"
+    node.rate = "1/48000"
+    node.want-driver = "true"
+    object.register = "false"
+  * object.serial = "109"
+    port.group = "stream.0"
+    pulse.attr.maxlength = "4194304"
+    pulse.attr.minreq = "9600"
+    pulse.attr.prebuf = "38408"
+    pulse.attr.tlength = "48000"
+    pulse.corked = "false"
+    pulse.server.type = "unix"
+    stream.is-live = "true"
+===VOL===
+Volume: 1.00
+===DEFAULT===
+PipeWire 'pipewire-0' [1.4.2, yupei@yupei, cookie:1531995128]
+ └─ Clients:
+        39. WirePlumber                         [1.4.2, yupei@yupei, pid:19969]
+        40. pipewire                            [1.4.2, yupei@yupei, pid:19970]
+        41. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        42. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        43. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        44. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        56. WirePlumber [export]                [1.4.2, yupei@yupei, pid:19969]
+        73. GNOME Shell Volume Control          [1.4.2, root@yupei, pid:20049]
+        74. GNOME Volume Control Media Keys     [1.4.2, root@yupei, pid:20215]
+        75. Firefox                             [1.4.2, root@yupei, pid:22701]
+        79. wpctl                               [1.4.2, root@yupei, pid:23758]
+
+Audio
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  *   45. Speakers                            [vol: 1.00]
+ │      46. Headphones                          [vol: 1.00]
+ │  
+ ├─ Sources:
+ │      47. Microphone                          [vol: 1.00]
+ │      48. Headset microphone                  [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        76. Firefox                                                     
+             80. output_RL       > Speakers:playback_RL [active]
+             81. output_RR       > Speakers:playback_RR [active]
+             83. output_FR       > Speakers:playback_FR [active]
+             84. output_FL       > Speakers:playback_FL [active]
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    pal_sink_speaker_db
+===ALSA_PCM===
+cat: /proc/asound/card0/pcm0p/sub0/status: No such file or directory
+cat: /proc/asound/card0/pcm0p/sub0/hw_params: No such file or directory
+===REMOTEPROC===
+remoteproc0: 3000000.remoteproc-adsp  state=running
+remoteproc1: 32300000.remoteproc-cdsp  state=offline
+remoteproc2: 97000000.remoteproc-wpss  state=running
+===ADSP_PROCS===
+  10256 root     glink_adsp      [glink_adsp]
+  13003 root     glink-PMIC_RTR_ [glink-PMIC_RTR_ADSP_APPS]
+  13005 root     glink-PMIC_LOGS [glink-PMIC_LOGS_ADSP_APPS]
+  13218 root     glink-fastrpcgl [glink-fastrpcglink-apps-dsp]
+  13223 root     adsprpcd        /usr/local/sbin/adsprpcd audiopd adsp
+  13355 root     glink-adsp_apps [glink-adsp_apps]
+  19967 yupei    pipewire        /usr/bin/pipewire
+  19968 yupei    pipewire        /usr/bin/pipewire -c filter-chain.conf
+  19969 yupei    wireplumber     /usr/bin/wireplumber
+  19970 yupei    pipewire-pulse  /usr/bin/pipewire-pulse
+  20015 root     dbus-run-sessio dbus-run-session -- sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20022 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20023 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20047 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+===FAILED===
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+===DMESG_AUDIO===
+[  125.423431] [   T1604] [07:16:58:378-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  135.658980] [   T1604] [07:17:08:615-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  145.897176] [   T1604] [07:17:18:857-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  156.135762] [   T1604] [07:17:29:097-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  166.371940] [   T1604] [07:17:39:334-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  176.612036] [   T1604] [07:17:49:575-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  186.850991] [   T1604] [07:17:59:814-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  197.091067] [   T1604] [07:18:10:054-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  207.329955] [   T1604] [07:18:20:294-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  217.572834] [     T90] [07:18:30:537-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  227.811901] [     T90] [07:18:40:777-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  238.048902] [     T90] [07:18:51:014-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  242.644317] [     T77] INFO: task adci_thread:8396 blocked for more than 120 seconds.
+[  242.644326] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  242.644329] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  248.289089] [     T90] [07:19:01:254-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  258.529750] [     T90] [07:19:11:495-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  268.770221] [     T90] [07:19:21:736-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  279.009746] [     T90] [07:19:31:975-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  289.249234] [     T90] [07:19:42:215-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  299.488348] [     T90] [07:19:52:454-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  309.731048] [     T90] [07:20:02:697-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  319.968282] [     T90] [07:20:12:934-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  330.208235] [     T90] [07:20:23:174-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  340.450472] [     T90] [07:20:33:416-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  350.688822] [     T90] [07:20:43:654-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  360.927158] [     T90] [07:20:53:892-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  363.476012] [     T77] INFO: task adci_thread:8396 blocked for more than 241 seconds.
+[  363.476023] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  363.476025] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  371.168656] [     T90] [07:21:04:134-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  381.408271] [     T90] [07:21:14:373-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  391.647466] [     T90] [07:21:24:612-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  401.890039] [     T90] [07:21:34:855-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  412.128035] [   T1604] [07:21:45:093-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  422.368667] [   T1604] [07:21:55:334-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  432.614943] [   T1604] [07:22:05:580-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  442.850547] [   T1604] [07:22:15:815-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  453.088706] [   T1604] [07:22:26:054-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  463.332663] [   T1604] [07:22:36:298-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  473.569318] [   T1604] [07:22:46:534-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  483.809985] [   T1604] [07:22:56:775-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  484.308355] [     T77] INFO: task adci_thread:8396 blocked for more than 362 seconds.
+[  484.308362] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  484.308364] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  494.058400] [   T1604] [07:23:07:023-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  504.287524] [   T1604] [07:23:17:252-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  514.530232] [   T1604] [07:23:27:495-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  524.771951] [   T1604] [07:23:37:737-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  535.010848] [   T1604] [07:23:47:976-E][ 1604][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  545.249072] [     T90] [07:23:58:214-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  555.489867] [     T90] [07:24:08:455-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  565.733602] [     T90] [07:24:18:699-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  575.969226] [     T90] [07:24:28:934-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  586.210267] [     T90] [07:24:39:175-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  596.448410] [     T90] [07:24:49:414-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  605.140192] [     T77] INFO: task adci_thread:8396 blocked for more than 483 seconds.
+[  605.140203] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  605.140205] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  606.693290] [     T90] [07:24:59:658-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  616.931341] [     T90] [07:25:09:896-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  627.169136] [     T90] [07:25:20:134-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  637.409230] [     T90] [07:25:30:374-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  647.649864] [     T90] [07:25:40:615-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  657.890736] [     T90] [07:25:50:856-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  668.127906] [     T90] [07:26:01:093-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  678.369636] [     T90] [07:26:11:335-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  688.609313] [     T90] [07:26:21:574-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  698.849966] [     T90] [07:26:31:815-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  709.090449] [     T90] [07:26:42:055-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  719.328358] [     T90] [07:26:52:293-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  725.972237] [     T77] INFO: task adci_thread:8396 blocked for more than 604 seconds.
+[  725.972252] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  725.972255] [     T77] task:adci_thread     state:D stack:0     pid:8396  ppid:2      flags:0x00000008
+[  729.563194] [     T90] [07:27:02:528-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  739.811845] [     T90] [07:27:12:777-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  750.043645] [     T90] [07:27:23:009-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  760.284339] [     T90] [07:27:33:249-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  770.524145] [     T90] [07:27:43:489-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  780.764118] [     T90] [07:27:53:729-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+exit

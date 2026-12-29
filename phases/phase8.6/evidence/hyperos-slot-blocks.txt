@@ -1,0 +1,13 @@
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/boot_a -> /dev/block/sde13
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/boot_b -> /dev/block/sde45
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/devinfo -> /dev/block/sda18
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/dtbo_a -> /dev/block/sde17
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/dtbo_b -> /dev/block/sde49
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/init_boot_a -> /dev/block/sde28
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/init_boot_b -> /dev/block/sde59
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/metadata -> /dev/block/sda17
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/misc -> /dev/block/sda12
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/vbmeta_a -> /dev/block/sde16
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/vbmeta_b -> /dev/block/sde48
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/vendor_boot_a -> /dev/block/sde23
+lrwxrwxrwx 1 root root 16 1970-09-11 01:53 /dev/block/by-name/vendor_boot_b -> /dev/block/sde55

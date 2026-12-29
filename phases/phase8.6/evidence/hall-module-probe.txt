@@ -1,0 +1,90 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <TER|holster|table_hall|lid_hall" | tail -n 30; exit
+===HALL_MODULE===
+ls: cannot access '/opt/yupei/mods/vendor_boot/*hall*': No such file or directory
+-rw-r--r-- 1 root root 76712 Dec 17 17:13  /opt/yupei/mods/vendor_dlkm/xiaomi_hall.ko
+/opt/yupei/mods/vendor_dlkm/modules.dep:71:/vendor/lib/modules/xiaomi_hall.ko:
+/opt/yupei/mods/vendor_dlkm/modules.load:565:xiaomi_hall.ko
+===VENDOR_UNIT===
+# /etc/systemd/system/yupei-vendor-modules.service
+[Unit]
+Description=Load Yupei display, GPU and touch modules in stock order
+After=systemd-udevd.service yupei-devnodes.service yupei-firmware.service
+Requires=yupei-devnodes.service
+Before=yupei-touchd.service graphical.target yupei-display-quirks.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Filtered from stock vendor_boot/vendor_dlkm modules.load, preserving order.
+# yupei-modload resolves the same modules.dep and modules.softdep closure.
+ExecStart=/usr/local/sbin/yupei-modload.sh qcom_dma_heaps i2c-msm-geni bam_dma msm_gpi msm_geni_serial spi-msm-geni nt36532_touch xiaomi_touch msm_drm sync_fence msm_hw_fence msm_kgsl xiaomi_keyboard_driver nanosic_driver pinctrl-spmi-gpio pinctrl-spmi-mpp smp2p smp2p_sleepstate rfkill qcom_q6v5_pas qrtr-smd btpower xiaomi_wifi_gpio icnss2
+ExecStartPost=/usr/local/sbin/yupei-devnode scan
+
+[Install]
+WantedBy=multi-user.target
+===MODSTRINGS===
+===/opt/yupei/mods/vendor_dlkm/xiaomi_hall.ko===
+ No memory for xiaomi_hall_data
+ No memory for xiaomi_hall_drv_data
+ failed to get hall_pin
+ hall_count
+ hall_data-
+ invalid open irq or close irq
+ lid hall not found
+ lid_hall_gpio_irq_handler
+ not find lid hall gpio
+ register xiaomi hall irq done
+ xiaomi_hall changes to gpio mode
+ xiaomi_hall changes to hall algo mode
+ xiaomi_hall_close
+ xiaomi_hall_fops_open
+ xiaomi_hall_fops_read
+ xiaomi_hall_fops_release
+ xiaomi_hall_open
+ xiaomi_hall_probe start
+ xiaomi_hall_remove start
+hall
+hall algo is disable
+hall algo is enable
+hall_algo_disable
+hall_count
+lid_hall
+lid_hall_gpio_irq
+lid_hall_gpio_irq_handler
+xiaomi-hall
+xiaomi_hall
+xiaomi_hall_attrs
+xiaomi_hall_attrs_group
+xiaomi_hall_cdev
+xiaomi_hall_close
+xiaomi_hall_data
+xiaomi_hall_dev
+xiaomi_hall_driver
+xiaomi_hall_drv_data
+xiaomi_hall_fops
+xiaomi_hall_fops_open
+xiaomi_hall_fops_read
+xiaomi_hall_fops_release
+xiaomi_hall_fops_write
+xiaomi_hall_of_match
+xiaomi_hall_open
+xiaomi_hall_probe
+xiaomi_hall_remove
+===DT_HALL_PROPS===
+compatible=
+ 78 69 61 6f 6d 69 2d 68 61 6c 6c 00
+lid_hall=
+name=
+ 78 69 61 6f 6d 69 5f 68 61 6c 6c 00
+status=
+ 6f 6b 00
+table_hall=
+===KEYBOARD_HALL_LOG=
+[    9.123191] [   T9184] [14:32:27.586] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+exit

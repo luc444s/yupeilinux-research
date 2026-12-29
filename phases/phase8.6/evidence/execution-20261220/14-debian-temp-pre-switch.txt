@@ -1,0 +1,41 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <=; yupei-boot linux --dry-run; echo DRY_RC=$?; exit
+===STATUS_TEMP===
+yupei-boot 0.1.0
+SO en ejecución: Debian/YupeiLinux
+Slot activo (GPT): b (Android/HyperOS)
+Slot de arranque del kernel: no detectado en cmdline/bootconfig/DT
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 2 (B; lectura vía BSG)
+Partición raíz Debian (yupeilinux): sda LBA 14135296, 190.86 GiB
+boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+boot_b: Android (boot v4)
+Virtual A/B: merge_status=0 (NONE), source_slot=b
+BCB (misc): comando pendiente 'bootonce-bootloader'
+===DOCTOR_TEMP===
+yupei-boot 0.1.0 — doctor (solo lectura)
+[OK] GPT A/B coherente: slot activo b (Android/HyperOS), 32 parejas
+[INFO] kernel boot slot no expuesto en cmdline/bootconfig/DT
+[AVISO] Debian está arrancado temporalmente (probablemente fastboot boot) mientras GPT sigue activo en B/Android
+[INFO] boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+[OK] boot_a contiene kernel YupeiLinux
+[INFO] boot_b: Android (boot v4)
+[OK] raíz Debian yupeilinux en sda LBA 14135296, 190.86 GiB
+[INFO] Virtual A/B: version=2, merge_status=0 (NONE), source_slot=b
+[OK] sin merge Virtual A/B pendiente
+[AVISO] BCB de misc contiene comando pendiente 'bootonce-bootloader'
+[INFO] misc.reserved[0..2]=0x00,0x00,0x00
+[INFO] UFS boot LUN actual (lectura BSG): 2
+[OK] UFS boot LUN coincide con slot activo
+[INFO] ro.vendor.bootctrl.enable (GVMQ/BCB): false
+[INFO] uid efectivo actual: 0
+Resumen doctor: 0 error(es), 2 aviso(s)
+DOCTOR_RC=0
+===DRY_LINUX===
+yupei-boot [dry-run]: cambiaría slot b→a (32 parejas), type GUID activo, byte attr 0x3F, UFS boot LUN 1 (1=A,2=B), BCB GVMQ=false; luego reiniciaría
+DRY_RC=0
+exit

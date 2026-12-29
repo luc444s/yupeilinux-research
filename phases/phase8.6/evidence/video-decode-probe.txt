@@ -1,0 +1,56 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <de/archpad/README.md 2>/dev/null | head -n 50; exit
+===MODULES===
+msm_kgsl             2068480  4
+coresight              98304  1 msm_kgsl
+msm_performance        45056  1 msm_kgsl
+msm_sysstats           32768  1 msm_kgsl
+perfmgr                65536  1 msm_kgsl
+governor_msm_adreno_tz    20480  0
+msm_drm              3293184  9 nt36532_touch
+msm_ext_display        20480  2 hdmi_dlkm,msm_drm
+fsa4480_i2c            20480  4 machine_dlkm,mbhc_dlkm,mca_business_charger_comp,msm_drm
+gh_mem_notifier        16384  1 msm_drm
+msm_mmrm               57344  1 msm_drm
+panel_event_notifier    16384  4 nanosic_driver,xiaomi_touch,msm_drm,mi_thermal_interface
+drm_display_helper    176128  1 msm_drm
+hdcp_qseecom_dlkm      49152  1 msm_drm
+gh_irq_lend            20480  1 msm_drm
+altmode_glink          24576  1 msm_drm
+sync_fence             24576  1 msm_drm
+smmu_proxy_dlkm        24576  1 msm_drm
+qcom_va_minidump       24576  3 qca_cld3_wcn7750,msm_kgsl,msm_drm
+synx_driver           139264  2 msm_kgsl,msm_drm
+msm_hw_fence          180224  2 msm_drm,synx_driver
+qcom_q6v5_pas          65536  5 msm_kgsl,msm_hw_fence
+spi_msm_geni           61440  0
+msm_geni_serial       122880  0
+i2c_msm_geni           69632  0
+msm_gpi                81920  3 i2c_msm_geni
+phy_msm_snps_eusb2     28672  2
+phy_msm_m31_eusb2      24576  0
+dwc3_msm              110592  2 msm_drm
+phy_msm_ssusb_qmp      20480  3
+===FILES===
+===LOADLIST===
+===DMESG===
+[    0.000000] [      T0] OF: reserved mem: 0x0000000095f00000..0x00000000966fffff (8192 KiB) nomap non-reusable video_region@95f00000
+[    0.000000] [      T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 \
+[    0.118384] [      T1] videodev: Linux video capture interface: v2.00
+[    0.141900] [      T1] usbcore: registered new interface driver uvcvideo
+[    1.180690] [      T1] yupei-init: loaded videocc-sun
+[    1.510722] [    T111] Modules linked in: spmi_pmic_arb sg qcom_spmi_pmic mi_sw_sync hwid perf_helper mi_power zram qti_regmap_debugfs arm_smmu iommu_logger qcom_iommu_util stub_regulator rpmh_regulator pmic_pon_log qcom_cpu_vendor_hooks mem_buf mem_buf_msgq cpucp_fast qcom_ice gic_intr_routing qcom_logbuf_boot_log qcom_logbuf_vendor_hooks memory_dump_v2 llcc_qcom qcom_wdt_core dcc_v2 mdt_loader qcom_aoss videocc_sun tcsrcc_sun cambistmclkcc_sun dispcc_sun gpucc_sun evacc_sun camcc_sun camcc_kera tcsrcc_tuna camcc_tuna cambistmclkcc_tuna gpucc_kera gpucc_tuna gcc_tuna gcc_kera gcc_sun dispcc_tuna clk_rpmh clk_dummy pinctrl_sun pinctrl_kera pinctrl_tuna pinctrl_msm phy_qcom_ufs_qrbtc_sdm845 phy_qcom_ufs_qmp_v4_sun phy_qcom_ufs_qmp_v4_niobe phy_qcom_ufs qcom_pdc cpq dynamic_readahead zsmalloc sched_penalty mi_game sched_walt mist qcom_dcvs dcvs_fp qcom_rpmh cmd_db qcom_pmu_lib qcom_llcc_pmu socinfo clk_qcom gdsc_regulator debug_regulator proxy_consumer crm_v2 qcom_ipc_logging minidump qcom_dma_heaps msm_dma_iommu_mapping
+[    6.569572] [   T8623] [mi_disp:mi_dsi_panel_parse_multi_timing_config [msm_drm]] [I]mi-video-mode-multi-timing: 1 
+[    6.569793] [   T8623] [drm:dsi_panel_get_mode_count [msm_drm]] [msm-dsi-info]: mi-video-mode-multi-timing num_video_modes:3,  func:dsi_panel_get_mode_count , line: 5201
+[   31.200293] [     T96] qnoc-tuna 1780000.interconnect: sync_state() pending due to aa00000.qcom,vidc
+[   31.200295] [     T96] qnoc-tuna soc:interconnect@1: sync_state() pending due to aa00000.qcom,vidc
+[   31.200297] [     T96] qnoc-tuna 1600000.interconnect: sync_state() pending due to aa00000.qcom,vidc
+[   31.200298] [     T96] qnoc-tuna 24100000.interconnect: sync_state() pending due to aa00000.qcom,vidc
+[   31.200300] [     T96] gcc-tuna 100000.clock-controller: sync_state() pending due to aa00000.qcom,vidc
+===VIDEODEV_FULL===
+===ARCHPAD_VIDEO_DOC===
+exit

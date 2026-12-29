@@ -1,0 +1,109 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# python3 - <<"PY"
+> import wave, math, struct
+> rate=48000
+> with wave.open("/tmp/yupei-tone.wav","wb") as w:
+>     w.setnchannels(2); w.setsampwidth(2); w.setframerate(rate)
+>     for i in range(int(rate*1.2)):
+>         t=i/rate
+>         env=min(1.0,t/0.03,(1.2-t)/0.06)
+>         s=int(0.18*32767*env*math.sin(2*math.pi*349.23*t))
+>         w.writeframesraw(struct.pack("<hh",s,s))
+> PY
+runuser -u yupei -- env XDG_RUNTIME_DIR=/run/user/1000 wpctl set-volume 45 0.3
+runuser -u yupei -- env XDG_RUNTIME_DIR=/run/user/1000 wpctl get-volume 45
+runuser -u yupei -- env XDG_RUNTIME_DIR=/run/user/1000 pw-play --target 45 /tmp/yupei-tone.wav; echo tone_rc=$?
+sleep 1
+runuser -u yupei -- env XDG_RUNTIME_DIR=/run/user/1000 wpctl set-volume 45 1.0
+echo ===DMESG_TONE===; dmesg | grep -iE "sia91xx|sipa_mute|smartpa_start|sipa_startup|hw_params" | tail -n 70
+exit
+root@yupei:/# chown yupei:yupei /tmp/yupei-tone.wav
+root@yupei:/# <_RUNTIME_DIR=/run/user/1000 wpctl set-volume 45 0.3
+root@yupei:/# < XDG_RUNTIME_DIR=/run/user/1000 wpctl get-volume 45
+Volume: 0.30
+root@yupei:/# <ay --target 45 /tmp/yupei-tone.wav; echo tone_rc=$?
+tone_rc=0
+root@yupei:/# sleep 1
+root@yupei:/# <_RUNTIME_DIR=/run/user/1000 wpctl set-volume 45 1.0
+[1;93mW 14:13:51.966466 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 14:13:51.966545 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:995:do_rtkit_setup:[0m RTKit does not give us MaxRealtimePriority, using 1
+[1;93mW 14:13:51.967083 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 14:13:51.967097 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:1000:do_rtkit_setup:[0m RTKit does not give us MinNiceLevel, using 0
+root@yupei:/# <|smartpa_start|sipa_startup|hw_params" | tail -n 70
+===DMESG_TONE===
+[  120.760230] [  T20943] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[  120.760231] [  T20943] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[  120.760233] [  T20943] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6e subdevice #0 i2s rate: 48000 !!! 
+[  120.760234] [  T20943] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[  120.760235] [  T20943] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[  120.760235] [  T20943] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[  120.760238] [  T20943] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6f subdevice #0 i2s rate: 48000 !!! 
+[  120.760239] [  T20943] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[  120.760239] [  T20943] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[  120.760240] [  T20943] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[  120.798726] [  T20943] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 0
+[  120.798732] [  T20943] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 0
+[  120.798734] [  T20943] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 0
+[  120.798735] [  T20943] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 0
+[  122.675331] [  T20050] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[  122.677612] [  T20050] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  122.677620] [  T20050] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[  122.679314] [  T20050] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  122.679320] [  T20050] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[  122.680749] [  T20050] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  122.680756] [  T20050] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[  122.682191] [  T20050] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  122.687563] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 3 
+[  122.687572] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 1 
+[  122.687576] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 2 
+[  122.687578] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 0 
+[  132.103264] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 0 
+[  132.103272] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 2 
+[  132.103274] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 1 
+[  132.103275] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 3 
+[  132.103895] [  T21032] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6c, substream:subdevice #0, startup, stream = 0 
+[  132.111842] [  T21032] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[  132.115396] [  T21032] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6d, substream:subdevice #0, startup, stream = 0 
+[  132.120752] [  T21032] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[  132.124378] [  T21032] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6e, substream:subdevice #0, startup, stream = 0 
+[  132.130457] [  T21032] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[  132.134000] [  T21032] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6f, substream:subdevice #0, startup, stream = 0 
+[  132.139447] [  T21032] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[  132.144822] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6c subdevice #0 i2s rate: 48000 !!! 
+[  132.144824] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[  132.144826] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[  132.144826] [  T21032] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[  132.144829] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6d subdevice #0 i2s rate: 48000 !!! 
+[  132.144830] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[  132.144831] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[  132.144831] [  T21032] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[  132.144833] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6e subdevice #0 i2s rate: 48000 !!! 
+[  132.144834] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[  132.144835] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[  132.144835] [  T21032] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[  132.144837] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6f subdevice #0 i2s rate: 48000 !!! 
+[  132.144838] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[  132.144838] [  T21032] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[  132.144839] [  T21032] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[  132.180537] [  T21032] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 0
+[  132.180541] [  T21032] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 0
+[  132.180543] [  T21032] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 0
+[  132.180544] [  T21032] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 0
+[  133.353530] [  T20050] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[  133.355140] [  T20050] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  133.355142] [  T20050] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[  133.356529] [  T20050] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  133.356530] [  T20050] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[  133.358114] [  T20050] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  133.358115] [  T20050] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[  133.359698] [  T20050] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  133.363832] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 3 
+[  133.363834] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 1 
+[  133.363836] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 2 
+[  133.363838] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 0 
+root@yupei:/# exit
+exit

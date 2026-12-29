@@ -1,0 +1,25 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# SND_DEV=/sys/bus/platform/devices/soc:spf_core_platform:sound
+root@yupei:/# echo ===BEFORE===; cat "$SND_DEV/driver_override"
+===BEFORE===
+(null)
+root@yupei:/# <est" > "$SND_DEV/driver_override"; echo write_rc=$?
+write_rc=0
+root@yupei:/# echo ===AFTER_SET===; cat "$SND_DEV/driver_override"
+===AFTER_SET===
+yupei-test
+echo ===PLATFORM_FILES===; ls -l "$SND_DEV" | grep -E "driver|override|modalias|uevent" | head
+exit
+root@yupei:/# echo > "$SND_DEV/driver_override"; echo clear_rc=$?
+clear_rc=0
+root@yupei:/# echo ===AFTER_CLEAR===; cat "$SND_DEV/driver_override"
+===AFTER_CLEAR===
+(null)
+root@yupei:/# < | grep -E "driver|override|modalias|uevent" | head
+===PLATFORM_FILES===
+root@yupei:/# exit
+exit

@@ -1,0 +1,12 @@
+ls: /system/bin/su: No such file or directory
+ls: /system/xbin/su: No such file or directory
+ls: /su/bin/su: No such file or directory
+-rwxr-xr-x 1 root root 384440 1970-09-11 03:29 /debug_ramdisk/magisk
+lrwxrwxrwx 1 root root      8 1970-09-11 03:29 /debug_ramdisk/su -> ./magisk
+===MAGISK_PATH===
+/debug_ramdisk
+===PROPS===
+===LOG===
+11-18 11:26:16.278  2861  2861 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:ls -l /system/bin/su /system/xbin/su /su/bin/su /debug_ramdisk/su /debug_ramdisk/magisk 2>&1; echo ===MAGISK_PATH===; /debug_ramdisk/magisk --path 2>&1; echo ===PROPS===; getprop | grep -iE "magisk|zygisk" | head -n 20; echo ===LOG===; logcat -d -t 300 2>/dev/null | grep -iE "magisk|su:|superuser|denied" | tail -n 30'
+11-18 11:26:16.347  9600  9600 W libc    : Access denied finding property "persist.vendor.track.malloc.enable"
+11-18 11:26:16.347  9600  9600 W libc    : Access denied finding property "persist.vendor.fd.monitor.enable"

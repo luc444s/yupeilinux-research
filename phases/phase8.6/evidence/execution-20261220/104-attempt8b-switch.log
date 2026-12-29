@@ -1,0 +1,9 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <echo SWITCH_RC=$?; else echo ABORT_NOT_32; fi; exit
+PAIRS=32
+yupei-boot: slot cambiado b→a (32 parejas GPT, UFS boot LUN 1)
+yupei-boot: reiniciando para arrancar Debian/YupeiLinux...

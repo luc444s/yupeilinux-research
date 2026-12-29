@@ -1,0 +1,15 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <| grep -E "ExecStart|Before"; echo INSTALL_OK; exit
+734a5333b11726631e8d002e068c3f933dd36f1f6d2fc19e2f210340dbb3209f  /usr/local/bin/kmsatomic-archpad
+b7374e30c5c552befa2b21c8ca61cc0b50cac4f6f495e5ce47d52d1914806bef  /root/kmsatomic-archpad.orig-20261220
+-rwxr-xr-x 1 root root 702680 Apr 13  2026 /root/kmsatomic-archpad.orig-20261220
+-rwxr-xr-x 1 root root 597944 Apr 13 19:41 /usr/local/bin/kmsatomic-archpad
+===SERVICE===
+Before=yupei-gnome-shell.service
+ExecStart=/usr/local/bin/kmsatomic-archpad 2 2
+INSTALL_OK
+exit

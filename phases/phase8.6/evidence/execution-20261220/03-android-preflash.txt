@@ -1,0 +1,6 @@
+_b
+OS4.0.2.0.XPZMIXM
+1
+  level: 64
+  temperature: 320
+  Capacity level: 3

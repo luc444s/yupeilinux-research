@@ -1,0 +1,31 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <sha256sum /root/yupei-persist-marker.txt 2>&1; exit
+UPTIME=8.61 57.72
+yupei-boot 0.1.0
+SO en ejecución: Debian/YupeiLinux
+Slot activo (GPT): a (Debian/YupeiLinux)
+Slot de arranque del kernel: no detectado en cmdline/bootconfig/DT
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 1 (A; lectura vía BSG)
+Partición raíz Debian (yupeilinux): sda LBA 14135296, 190.86 GiB
+boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+boot_b: Android (boot v4)
+Virtual A/B: merge_status=0 (NONE), source_slot=b
+BCB (misc): comando pendiente 'bootonce-bootloader'
+===SERVICE===
+     Active: inactive (dead) since Mon 2026-04-13 19:38:06 UTC; 2s ago
+    Process: 7323 ExecStart=/usr/local/sbin/yupei-boot mark-boot-successful (code=exited, status=0/SUCCESS)
+Apr 13 19:38:06 yupei yupei-boot[7323]: yupei-boot: slot a marcado como exitoso (32 particiones, 4 GPT secundarias reparadas)
+===DOCTOR===
+[INFO] UFS boot LUN actual (lectura BSG): 1
+[OK] UFS boot LUN coincide con slot activo
+[INFO] ro.vendor.bootctrl.enable (GVMQ/BCB): false
+[INFO] uid efectivo actual: 0
+Resumen doctor: 0 error(es), 1 aviso(s)
+===PERSIST===
+6044406d3fae1f0c4a576422b15527c0fa1a19594466fc6665239d80205f5429  /root/yupei-persist-marker.txt
+exit

@@ -1,0 +1,59 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <d.sh.orig-20261220 /usr/local/sbin/yupei-modload.sh
+/usr/lib/yupei/load-audio-modules 2>&1 | grep -E "loaded: (machine|aw882|sia91|fs19|tas25|tfa98)|insmod FAILED|missing" | tail -n 30
+lsmod | grep -E "^(machine_dlkm|sia91xx_dlkm|aw882xx_dlkm|fs19xx_dlkm|tas25xx_dlkm|tfa98xx_dlkm)"
+echo ===CARDS_BEFORE===
+cat /proc/asound/cards; amixer -c0 controls 2>/dev/null | wc -l
+exit
+root@yupei:/# echo ===SOUND_DEV_SYSFS===
+===SOUND_DEV_SYSFS===
+root@yupei:/# <orm/devices/soc:spf_core_platform:sound/driver 2>&1
+lrwxrwxrwx 1 root root 0 Dec 20 14:01 /sys/bus/platform/devices/soc:spf_core_platform:sound -> ../../../devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:sound
+lrwxrwxrwx 1 root root 0 Dec 20 14:01 /sys/bus/platform/devices/soc:spf_core_platform:sound/driver -> ../../../../../bus/platform/drivers/sun-asoc-snd
+root@yupei:/# < grep -iE "sound|asoc|snd|machine|sun" | head -n 20
+cam_bist_mclk_cc-sun
+cam_cc-sun
+disp_cc-sun
+disp_cc_mx-sun
+eva_cc-sun
+gcc-sun
+gpu_cc-sun
+gx_clkctl-sun
+qnoc-sun
+samsung-uart
+snd-soc-dummy
+sun-asoc-snd
+sun-pinctrl
+sun6i-msgbox
+tcsr_cc-sun
+ufs_qcom_phy_qmp_v4_sun
+video_cc-sun
+root@yupei:/# echo ===LOAD_MISSING===
+===LOAD_MISSING===
+root@yupei:/# <19|tas25|tfa98)|insmod FAILED|missing" | tail -n 30
+already loaded: machine_dlkm
+loaded: aw882xx_dlkm (/opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko)
+loaded: sia91xx_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_dlkm.ko)
+loaded: fs19xx_dlkm (/opt/yupei/mods/vendor_dlkm/fs19xx_dlkm.ko)
+already loaded: tas25xx_dlkm
+loaded: tfa98xx_dlkm (/opt/yupei/mods/vendor_dlkm/tfa98xx_dlkm.ko)
+already loaded: sia91xx_tuning_dlkm
+root@yupei:/# <w882xx_dlkm|fs19xx_dlkm|tas25xx_dlkm|tfa98xx_dlkm)"
+tfa98xx_dlkm          200704  0
+fs19xx_dlkm            65536  0
+sia91xx_dlkm           94208  0
+aw882xx_dlkm          176128  0
+machine_dlkm          135168  4 fs19xx_dlkm,sia91xx_dlkm,aw882xx_dlkm,tfa98xx_dlkm
+tas25xx_dlkm          102400  0
+root@yupei:/# echo ===CARDS_BEFORE===
+===CARDS_BEFORE===
+root@yupei:/# cat /proc/asound/cards; amixer -c0 controls 2>/dev/null | wc -l
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+233
+root@yupei:/# exit
+exit

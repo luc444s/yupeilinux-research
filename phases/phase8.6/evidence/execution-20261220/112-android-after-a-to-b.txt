@@ -1,0 +1,6 @@
+slot=_b
+build=OS4.0.2.0.XPZMIXM
+uptime=14.15 57.42
+package:org.yupeilinux.boot
+package:com.topjohnwu.magisk
+lrwxrwxrwx 1 root root 8 1970-09-11 03:23 /debug_ramdisk/su -> ./magisk

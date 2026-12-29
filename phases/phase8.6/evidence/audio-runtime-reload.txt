@@ -1,0 +1,28 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <dep in \$(deps_of" /usr/local/sbin/yupei-modload.sh
+===PATCH_VERIFY===
+45:    for dep in $(deps_of "$name"); do
+46-        if [ "$dep" = "machine_dlkm" ] && [ "$name" != "machine_dlkm" ]; then
+47-            continue
+48-        fi
+49-        load_one "$dep"
+50-    done
+51-    args=""
+52-    for t in $(cat /proc/cmdline); do
+53-        case "$t" in
+root@yupei:/# < pipewire.socket pipewire-pulse.socket 2>&1 || true
+echo ===CARDS_AFTER===; cat /proc/asound/cards 2>&1; amixer -c0 controls 2>/dev/null | wc -l; amixer -c0 controls 2>/dev/null | grep -iE "Sipa|Spkr|FSM" | head -n 40
+echo ===DMESG_NEW===; dmesg | grep -iE "sipa_component_probe|smartpa_dai_link_select|Sound card tuna|sia91xx|sipa_i2c_probe" | tail -n 40
+exit
+root@yupei:/# <u yupei -x wireplumber 2>/dev/null || true; sleep 1
+root@yupei:/# <$m" 2>&1 && echo removed $m || echo FAILED $m; done
+===RMOD===
+removed aw882xx_dlkm
+removed fs19xx_dlkm
+removed tas25xx_dlkm
+removed tfa98xx_dlkm
+removed sia91xx_tuning_dlkm

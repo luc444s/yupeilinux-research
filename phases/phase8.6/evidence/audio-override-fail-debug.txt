@@ -1,0 +1,66 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <-o short-precise --no-pager 2>&1 | head -n 12; exit
+===EXACT===
+Dec 20 14:08:49.656188 yupei kernel: smartpa_dai_link_select smartpa_count:0 return 
+Dec 20 14:08:49.658340 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.658493 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.691633 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.691704 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.693220 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6c 
+Dec 20 14:08:49.696801 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Dec 20 14:08:49.697436 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.697508 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.705766 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Dec 20 14:08:49.705992 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6c, name:sipa-spk.0, channel:0
+Dec 20 14:08:49.708808 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6d 
+Dec 20 14:08:49.708839 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Dec 20 14:08:49.709433 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.709502 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.720891 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Dec 20 14:08:49.721012 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6d, name:sipa-spk.1, channel:1
+Dec 20 14:08:49.721019 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6e 
+Dec 20 14:08:49.721032 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Dec 20 14:08:49.721602 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.721673 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.732822 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Dec 20 14:08:49.732947 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6e, name:sipa-spk.2, channel:2
+Dec 20 14:08:49.732954 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6f 
+Dec 20 14:08:49.732967 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Dec 20 14:08:49.733526 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.733599 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.744532 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Dec 20 14:08:49.744798 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6f, name:sipa-spk.3, channel:3
+Dec 20 14:08:49.745970 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.746109 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.774790 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.774935 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.778225 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.778370 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.926235 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.926492 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.932999 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Dec 20 14:08:49.933158 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Dec 20 14:08:49.953513 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+===OVERRIDE_NOW===
+-rw-r--r-- 1 root root 4096 Dec 20 14:08 /sys/bus/platform/devices/soc:spf_core_platform:sound/driver_override
+(null)
+===DRIVER_LINK===
+../../../../../bus/platform/drivers/sun-asoc-snd
+===LOADLOG_START===
+Dec 20 14:08:49.073202 yupei load-audio-modules[13142]: already loaded: qcom_q6v5_pas
+Dec 20 14:08:49.091704 yupei load-audio-modules[13142]: already loaded: pdr_interface
+Dec 20 14:08:49.091704 yupei load-audio-modules[13142]: already loaded: qmi_helpers
+Dec 20 14:08:49.091704 yupei load-audio-modules[13142]: already loaded: rproc_qcom_common
+Dec 20 14:08:49.091704 yupei load-audio-modules[13142]: already loaded: qcom_smd
+Dec 20 14:08:49.091704 yupei load-audio-modules[13142]: already loaded: qcom_glink_smem
+Dec 20 14:08:49.091704 yupei load-audio-modules[13142]: already loaded: qcom_glink
+Dec 20 14:08:49.096256 yupei load-audio-modules[13142]: loaded: q6_pdr_dlkm (/opt/yupei/mods/vendor_dlkm/q6_pdr_dlkm.ko)
+Dec 20 14:08:49.101217 yupei load-audio-modules[13142]: loaded: q6_notifier_dlkm (/opt/yupei/mods/vendor_dlkm/q6_notifier_dlkm.ko)
+Dec 20 14:08:49.138636 yupei load-audio-modules[13142]: loaded: snd_event_dlkm (/opt/yupei/mods/vendor_dlkm/snd_event_dlkm.ko)
+Dec 20 14:08:49.144068 yupei load-audio-modules[13142]: loaded: gpr_dlkm (/opt/yupei/mods/vendor_dlkm/gpr_dlkm.ko)
+Dec 20 14:08:49.153901 yupei load-audio-modules[13142]: loaded: spf_core_dlkm (/opt/yupei/mods/vendor_dlkm/spf_core_dlkm.ko)
+exit

@@ -1,0 +1,12 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ctor | grep -E "GPT A/B|boot_a|Resumen|ERROR"; exit
+[OK] GPT A/B coherente: slot activo b (Android/HyperOS), 32 parejas
+[INFO] boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+[OK] boot_a contiene kernel YupeiLinux
+Resumen doctor: 0 error(es), 2 aviso(s)
+exit
+PAIRS=

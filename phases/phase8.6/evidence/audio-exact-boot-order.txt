@@ -1,0 +1,108 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <pa_tuning_if_init|sipa_fw_load" | head -n 140; exit
+Apr 13 19:38:12.225009 yupei kernel: smartpa_dai_link_select smartpa_count:0 return 
+Apr 13 19:38:12.227063 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.227209 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.258986 yupei kernel: [ info][sipa_driver] sipa_probe: probe 
+Apr 13 19:38:12.258994 yupei kernel: check_smartpa_type smartpa_type: none 
+Apr 13 19:38:12.260734 yupei kernel: [ info][sipa_driver] sipa_probe: finish, channel:0
+Apr 13 19:38:12.262116 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.262275 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.262518 yupei kernel: [ info][sipa_driver] sipa_probe: probe 
+Apr 13 19:38:12.262541 yupei kernel: check_smartpa_type smartpa_type: none 
+Apr 13 19:38:12.262790 yupei kernel: [ info][sipa_driver] sipa_probe: finish, channel:1
+Apr 13 19:38:12.262806 yupei kernel: [ info][sipa_driver] sipa_probe: probe 
+Apr 13 19:38:12.262815 yupei kernel: check_smartpa_type smartpa_type: none 
+Apr 13 19:38:12.263052 yupei kernel: [ info][sipa_driver] sipa_probe: finish, channel:2
+Apr 13 19:38:12.263067 yupei kernel: [ info][sipa_driver] sipa_probe: probe 
+Apr 13 19:38:12.263076 yupei kernel: check_smartpa_type smartpa_type: none 
+Apr 13 19:38:12.263305 yupei kernel: [ info][sipa_driver] sipa_probe: finish, channel:3
+Apr 13 19:38:12.264429 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.264581 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.264739 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6c 
+Apr 13 19:38:12.264754 yupei kernel: check_smartpa_type smartpa_type: none 
+Apr 13 19:38:12.264764 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12.275506 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12.275518 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.275527 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12.275535 yupei kernel: sipa 15-006c: set_smartpa_codec smartpa_dails name:sipa.15-006c  dai_name:sia91xx-aif-f-6c 
+Apr 13 19:38:12.275913 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6c, name:sipa-spk.0, channel:0
+Apr 13 19:38:12.275941 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6d 
+Apr 13 19:38:12.275956 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.275965 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12.277586 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.277656 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.287260 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12.287275 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.287301 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12.287315 yupei kernel: sipa 15-006d: set_smartpa_codec smartpa_dails name:sipa.15-006d  dai_name:sia91xx-aif-f-6d 
+Apr 13 19:38:12.287572 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6d, name:sipa-spk.1, channel:1
+Apr 13 19:38:12.287587 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6e 
+Apr 13 19:38:12.287596 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.287605 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12.289593 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.289668 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.301051 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12.301060 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.301067 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12.301074 yupei kernel: sipa 15-006e: set_smartpa_codec smartpa_dails name:sipa.15-006e  dai_name:sia91xx-aif-f-6e 
+Apr 13 19:38:12.301184 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6e, name:sipa-spk.2, channel:2
+Apr 13 19:38:12.301191 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6f 
+Apr 13 19:38:12.301211 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.301217 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12.301774 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.301843 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.312012 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12.312023 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.312032 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12.312054 yupei kernel: sipa 15-006f: set_smartpa_codec smartpa_dails name:sipa.15-006f  dai_name:sia91xx-aif-f-6f 
+Apr 13 19:38:12.312275 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6f, name:sipa-spk.3, channel:3
+Apr 13 19:38:12.312290 yupei kernel: BOOTTIME:     11601.171806:initcall: init_module [sia91xx_dlkm]    52.884427ms
+Apr 13 19:38:12.313498 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.313648 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.343734 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.343750 yupei kernel: fs16xx 15-0034: other smartpa type already set, no need to probe
+Apr 13 19:38:12.344386 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.344400 yupei kernel: fs16xx 15-0035: other smartpa type already set, no need to probe
+Apr 13 19:38:12.345070 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.345085 yupei kernel: fs16xx 15-0037: other smartpa type already set, no need to probe
+Apr 13 19:38:12.345696 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12.345712 yupei kernel: fs16xx 15-0036: other smartpa type already set, no need to probe
+Apr 13 19:38:12.346964 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.347104 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.403323 yupei kernel: [ info] sipa_tuning_if_init: run
+Apr 13 19:38:12.403339 yupei kernel: [ info] sipa_tuning_if_init: success
+Apr 13 19:38:12.494337 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.494498 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.501311 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.501459 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.521879 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.521954 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.602264 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.602417 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.604885 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.604958 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.607635 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.607708 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.706788 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12.707019 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12.722958 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: ASoC: driver name too long 'tuna-mtp-snd-card' -> 'tuna-mtp-snd-ca'
+Apr 13 19:38:12.725063 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+Apr 13 19:38:12.726235 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: setting snd_card to ONLINE
+Apr 13 19:38:14.277183 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: enter load bin
+Apr 13 19:38:14.281010 yupei kernel: [ info][sipa_driver] sipa_pending_actions: sipa 0 driver init done 
+Apr 13 19:38:14.281049 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: out load
+Apr 13 19:38:14.309552 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: enter load bin
+Apr 13 19:38:14.309609 yupei kernel: [ info][sipa_driver] sipa_pending_actions: sipa 3 driver init done 
+Apr 13 19:38:14.309623 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: out load
+Apr 13 19:38:14.309633 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: enter load bin
+Apr 13 19:38:14.309641 yupei kernel: [ info][sipa_driver] sipa_pending_actions: sipa 2 driver init done 
+Apr 13 19:38:14.309650 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: out load
+Apr 13 19:38:14.309658 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: enter load bin
+Apr 13 19:38:14.309666 yupei kernel: [ info][sipa_driver] sipa_pending_actions: sipa 1 driver init done 
+Apr 13 19:38:14.309701 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: out load
+exit

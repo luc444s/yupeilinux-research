@@ -1,0 +1,13 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ression-algorithm|swap-priority" | head -n 80; exit
+===DOCFILES===
+total 12
+-rw-r--r-- 1 root root 1308 May 15  2025 changelog.Debian.gz
+-rw-r--r-- 1 root root 1768 May 15  2025 copyright
+-rw-r--r-- 1 root root 2623 Jul 24  2006 zram-generator.conf.example
+===MAN===
+exit

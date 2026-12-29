@@ -1,0 +1,35 @@
+D=/sys/devices/platform/soc/soc:mca_charge_interface
+root@yupei:/# <tatus=$(cat /sys/class/power_supply/battery/status)
+START dpms=Off l22=disabled l23=enabled status=Charging
+root@yupei:/# <class/power_supply/usb/voltage_now)"; sleep 2; done
+A l22_off i=0 ibat=-396000 vbat=4256000 iusb=456000 vusb=4873000
+A l22_off i=1 ibat=-335000 vbat=4256000 iusb=456000 vusb=4875000
+A l22_off i=2 ibat=-394000 vbat=4257000 iusb=456000 vusb=4874000
+A l22_off i=3 ibat=-393000 vbat=4257000 iusb=456000 vusb=4873000
+A l22_off i=4 ibat=-377000 vbat=4257000 iusb=456000 vusb=4874000
+A l22_off i=5 ibat=-372000 vbat=4257000 iusb=456000 vusb=4876000
+A l22_off i=6 ibat=-369000 vbat=4256000 iusb=453000 vusb=4873000
+A l22_off i=7 ibat=-394000 vbat=4257000 iusb=453000 vusb=4873000
+A l22_off i=8 ibat=-390000 vbat=4257000 iusb=456000 vusb=4876000
+A l22_off i=9 ibat=-394000 vbat=4257000 iusb=456000 vusb=4874000
+root@yupei:/# echo vdd_on > /dev/yupei_pogo_pm; sleep 2
+root@yupei:/# <l22=$(cat /sys/class/regulator/regulator.26/state)"
+B_BEGIN l22=enabled
+root@yupei:/# <class/power_supply/usb/voltage_now)"; sleep 2; done
+B l22_on i=0 ibat=-347000 vbat=4256000 iusb=456000 vusb=4875000
+B l22_on i=1 ibat=-361000 vbat=4257000 iusb=453000 vusb=4874000
+B l22_on i=2 ibat=-382000 vbat=4257000 iusb=456000 vusb=4874000
+B l22_on i=3 ibat=-369000 vbat=4257000 iusb=453000 vusb=4873000
+B l22_on i=4 ibat=-380000 vbat=4257000 iusb=453000 vusb=4870000
+B l22_on i=5 ibat=-268000 vbat=4255000 iusb=456000 vusb=4875000
+B l22_on i=6 ibat=-390000 vbat=4255000 iusb=456000 vusb=4874000
+B l22_on i=7 ibat=-384000 vbat=4257000 iusb=456000 vusb=4872000
+B l22_on i=8 ibat=-372000 vbat=4257000 iusb=453000 vusb=4874000
+B l22_on i=9 ibat=-380000 vbat=4257000 iusb=456000 vusb=4872000
+root@yupei:/# echo vdd_off > /dev/yupei_pogo_pm; sleep 1
+root@yupei:/# <$(systemctl is-active yupei-pogo-governor.service)"
+END dpms=Off l22=disabled l23=enabled status=Charging service=active
+root@yupei:/# echo MEASURE2_DONE
+MEASURE2_DONE
+root@yupei:/# exit
+exit

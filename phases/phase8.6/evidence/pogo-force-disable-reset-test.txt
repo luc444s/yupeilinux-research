@@ -1,0 +1,35 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <030|switch_regulator|probe|GPIO" | tail -n 40; exit
+Sun Dec 20 15:03:19 UTC 2026
+ 15:03:19 up 0 min,  1 user,  load average: 0.87, 0.21, 0.07
+===BOOT_STATE===
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+265
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+nanosic_driver        159744  0
+xiaomi_keyboard_driver    40960  1 nanosic_driver
+panel_event_notifier    16384  4 nanosic_driver,xiaomi_touch,msm_drm,mi_thermal_interface
+Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+===FIND_REG_DEBUG===
+/sys/kernel/debug/regulator/17a00000.rsc:drv@2:rpmh-regulator-ldob22-pmxr2230_l22
+===FORCE_OFF===
+disabled 17a00000.rsc:drv@2:rpmh-regulator-ldob22-pmxr2230_l22
+pmxr2230_l22=disabled
+pmxr2230_l23=enabled
+dbg 17a00000.rsc:drv@2:rpmh-regulator-ldob22-pmxr2230_l22: force_disable=0 enable=0 use=1
+===RESTORE===
+pmxr2230_l22=disabled
+pmxr2230_l23=enabled
+dbg 17a00000.rsc:drv@2:rpmh-regulator-ldob22-pmxr2230_l22: force_disable=0 enable=0 use=2
+===RESET8030===
+reset_rc=0
+===AFTER_RESET===
+Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+exit

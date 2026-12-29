@@ -1,0 +1,76 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <INPUT_STATE===; command -v evtest; python3 - <<"PY"
+> import fcntl, struct, glob, os
+> EVIOCGNAME=0x81004506
+> EVIOCGSW=0x8008451b
+> for p in sorted(glob.glob("/dev/input/event*")):
+>     try:
+>         fd=os.open(p, os.O_RDONLY|os.O_NONBLOCK)
+> <b"\0"*128).split(b"\0")[0].decode(errors="replace")
+>         if "hall" in name.lower():
+> <Q", fcntl.ioctl(fd,EVIOCGSW,struct.pack("Q",0)))[0]
+> <"SW_LID=", (sw>>0)&1, "SW_TABLET_MODE=", (sw>>1)&1)
+>         os.close(fd)
+>     except Exception as e: pass
+> PY
+===LID_LOG===
+Dec 20 14:50:46 yupei yupei-lid-handler[21227]: yupei-lid: initial SW_LID=0 SW_TABLET_MODE=0
+===DMESG_RECENT===
+[ 1146.575305] [   T8533] [14:51:25.038] <5> [nanodev] keyboard_drm_notifier_callback 217: early_trigger keyboard suspend
+[ 1146.575722] [   T2326] [14:51:25.038] <5> [nanodev] rawdata_show 329: write screen state cmd -> [[[32004E3180382501005D000000000000000000000000000000000000000000000000000000000000]]]
+[ 1146.577532] [   T2326] [14:51:25.040] <5> [nanodev] keyboard_early_suspend_work 629: send screen off:66
+[ 1146.582600] [   T9184] [14:51:25.045] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880F00225002200000000000000]]]
+[ 1146.595036] [   T9184] [14:51:25.057] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280101350000000000000000]]]
+[ 1146.597488] [   T9184] [14:51:25.060] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880250100310000000000000000]]]
+[ 1148.841200] [   T9184] [14:51:27.304] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067CFF57016BF0A3000000]]]
+[ 1148.850413] [   T9184] [14:51:27.313] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[ 1148.850423] [   T9184] [14:51:27.313] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[ 1148.941991] [   T9184] [14:51:27.404] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064063000160190F03C000000]]]
+[ 1149.097892] [   T9184] [14:51:27.560] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064069C01AB0123F1D2000000]]]
+[ 1149.554507] [   T9184] [14:51:28.017] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640618FD8D01CEF3D9000000]]]
+[ 1149.656124] [   T9184] [14:51:28.118] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640682F7CF019CF650000000]]]
+[ 1149.756210] [   T9184] [14:51:28.219] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064069BF24E0163FCB0000000]]]
+[ 1149.857789] [   T9184] [14:51:28.320] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640631F1670152FD4E000000]]]
+[ 1149.956847] [   T9184] [14:51:28.419] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406EDF094015FFC42000000]]]
+[ 1150.059474] [   T9184] [14:51:28.522] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640646F186017BFCAA000000]]]
+[ 1150.159525] [   T9184] [14:51:28.622] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064066EF07D01F6FC43000000]]]
+[ 1150.260619] [   T9184] [14:51:28.723] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064060FF08801ECFEE7000000]]]
+[ 1150.361198] [   T9184] [14:51:28.824] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640637F08001310250000000]]]
+[ 1150.462370] [   T9184] [14:51:28.925] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064063BF06301AA02B0000000]]]
+[ 1150.683989] [   T9184] [14:51:29.146] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640645F05F01FF010A000000]]]
+[ 1150.783670] [   T9184] [14:51:29.246] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406C8F057016300E8000000]]]
+[ 1150.885650] [   T9184] [14:51:29.348] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640651F077018BFFB8000000]]]
+[ 1150.986249] [   T9184] [14:51:29.449] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640695F07201A9FE14000000]]]
+[ 1151.087294] [   T9184] [14:51:29.550] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640673F0840105FE60000000]]]
+[ 1151.187909] [   T9184] [14:51:29.650] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640673F08101EEFD45000000]]]
+[ 1151.288470] [   T9184] [14:51:29.751] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640631F07301B5FDBC000000]]]
+[ 1151.389538] [   T9184] [14:51:29.852] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064064BF1500103FD02000000]]]
+[ 1151.732018] [   T9184] [14:51:30.194] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406D8F38A01F8F9BC000000]]]
+[ 1151.832501] [   T9184] [14:51:30.295] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640617F85101E4F5AF000000]]]
+[ 1151.933581] [   T9184] [14:51:30.396] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064065BF97201AAF4DA000000]]]
+[ 1152.283485] [   T9184] [14:51:30.746] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640653FBD10064F3EB000000]]]
+[ 1152.446842] [   T9184] [14:51:30.909] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406D0FC5C01A7F237000000]]]
+[ 1152.546942] [   T9184] [14:51:31.009] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640627FFF2013BF1BA000000]]]
+[ 1152.648529] [   T9184] [14:51:31.111] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064065A00510111F123000000]]]
+[ 1153.030065] [   T9184] [14:51:31.492] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640683004E01B0F0E7000000]]]
+[ 1153.131440] [   T9184] [14:51:31.594] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067E008901C6F033000000]]]
+[ 1153.700724] [   T9184] [14:51:32.163] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067B007E0127F187000000]]]
+[ 1153.799950] [   T9184] [14:51:32.262] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068C0083019CF011000000]]]
+[ 1159.953752] [   T9184] [14:51:38.416] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068E0087018AF005000000]]]
+[ 1160.055031] [   T9184] [14:51:38.517] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068D008B01FDF07B000000]]]
+[ 1162.733556] [   T9184] [14:51:41.196] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068A008B01BEF039000000]]]
+[ 1162.832873] [   T9184] [14:51:41.295] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068D007D0193F003000000]]]
+[ 1163.734889] [   T9184] [14:51:42.197] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280100340000000000000000]]]
+===INPUT_STATE===
+/usr/bin/evtest
+  File [35m"<stdin>"[0m, line [35m10[0m
+    print(p, name, [1;31m"sw=0x0"w[0m, "SW_LID=", (sw>>0)&1, "SW_TABLET_MODE=", (sw>>1)&1)
+                   [1;31m^^^^^^^^^[0m
+[1;35mSyntaxError[0m: [35minvalid syntax. Perhaps you forgot a comma?[0m
+root@yupei:/# exit
+exit

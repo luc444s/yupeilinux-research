@@ -1,0 +1,9 @@
+slot=_b
+boot=1
+bootreason=bootloader
+uptime=40.64 182.95
+avb=orange
+yupei-phase8.6-android-marker 2026-12-20T06:15:07Z
+  level: 63
+  temperature: 350
+  Capacity level: 3

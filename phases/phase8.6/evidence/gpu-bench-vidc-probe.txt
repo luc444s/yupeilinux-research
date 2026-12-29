@@ -1,0 +1,19 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# </*vidc* /sys/bus/platform/drivers/*vidc* 2>&1; exit
+===LIBM===
+ls: cannot access '/lib/modules': No such file or directory
+ls: cannot access '/lib/modules/*': No such file or directory
+===GPU_BENCH===
+renderer: zink Vulkan 1.4(Turnip Adreno (TM) 825 (MESA_TURNIP))
+20 full-screen passes at 3200x2136 in 0.10 s = 194.5 fps; centre pixel 64,128,191 (correct)
+===MODPROBE===
+modprobe: FATAL: Module msm_vidc not found in directory /lib/modules/6.6.118-4k
+modprobe: FATAL: Module qcom-vidc not found in directory /lib/modules/6.6.118-4k
+===SYSFS===
+ls: cannot access '/sys/bus/platform/drivers/*vidc*': No such file or directory
+ /sys/bus/platform/devices/aa00000.qcom,vidc
+exit

@@ -1,0 +1,28 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <de fw|versionKeyboard|Connected" | tail -n 12; exit
+===BEFORE===
+On
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+===SCREEN_OFF===
+off_rc=0
+Off
+pmxr2230_l22=disabled
+pmxr2230_l23=disabled
+===SCREEN_ON===
+on_rc=0
+On
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+===JOURNAL===
+Dec 20 15:12:46 yupei yupei-pogo-governor[20528]: yupei-pogo-governor: panel Off -> pogo rails cut
+Dec 20 15:12:52 yupei yupei-pogo-governor[20528]: yupei-pogo-governor: panel On -> pogo rails restored and keyboard reset
+===DMESG===
+[   54.691094] [    T111] [15:12:52.083] <5> [nanodev] Nanosic_firmware_upgrade 431: upgrade fw end
+exit

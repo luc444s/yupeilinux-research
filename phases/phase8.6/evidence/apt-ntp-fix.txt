@@ -1,0 +1,61 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <-timesyncd.service --no-pager -l | head -n 18; exit
+0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.
+Need to get 98.7 kB of archives.
+After this operation, 305 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main arm64 systemd-timesyncd arm64 257.13-1~deb13u1 [91.5 kB]
+Get:2 http://deb.debian.org/debian trixie/main arm64 fake-hwclock all 0.14 [7208 B]
+Fetched 98.7 kB in 0s (744 kB/s)
+Selecting previously unselected package systemd-timesyncd.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35791 files and directories currently installed.)
+Preparing to unpack .../systemd-timesyncd_257.13-1~deb13u1_arm64.deb ...
+Unpacking systemd-timesyncd (257.13-1~deb13u1) ...
+Selecting previously unselected package fake-hwclock.
+Preparing to unpack .../fake-hwclock_0.14_all.deb ...
+Unpacking fake-hwclock (0.14) ...
+Setting up fake-hwclock (0.14) ...
+update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults
+Created symlink '/etc/systemd/system/sysinit.target.wants/fake-hwclock-load.service' → '/usr/lib/systemd/system/fake-hwclock-load.service'.
+Created symlink '/etc/systemd/system/shutdown.target.wants/fake-hwclock-save.service' → '/usr/lib/systemd/system/fake-hwclock-save.service'.
+Created symlink '/etc/systemd/system/timers.target.wants/fake-hwclock-save.timer' → '/usr/lib/systemd/system/fake-hwclock-save.timer'.
+Setting up systemd-timesyncd (257.13-1~deb13u1) ...
+Creating group 'systemd-timesync' with GID 990.
+Creating user 'systemd-timesync' (systemd Time Synchronization) with UID 990 and GID 990.
+Created symlink '/etc/systemd/system/dbus-org.freedesktop.timesync1.service' → '/usr/lib/systemd/system/systemd-timesyncd.service'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service' → '/usr/lib/systemd/system/systemd-timesyncd.service'.
+systemd-time-wait-sync.service is a disabled or a static unit, not starting it.
+Processing triggers for dbus (1.16.2-2) ...
+===ENABLE===
+Synchronizing state of fake-hwclock.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable fake-hwclock
+Failed to enable unit: Unit /usr/lib/systemd/system/fake-hwclock.service is masked
+===TIMEDATECTL===
+               Local time: Sun 2026-12-20 07:16:38 UTC
+           Universal time: Sun 2026-12-20 07:16:38 UTC
+                 RTC time: Fri 1970-09-11 07:39:07
+                Time zone: Etc/UTC (UTC, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+===FAKEHW===
+Sun Dec 20 07:16:38 UTC 2026
+===TIMESYNCD===
+● systemd-timesyncd.service - Network Time Synchronization
+     Loaded: loaded (/usr/lib/systemd/system/systemd-timesyncd.service; enabled; preset: enabled)
+     Active: active (running) since Sun 2026-12-20 07:16:30 UTC; 8s ago
+ Invocation: f04416befa56455d8459c617f178ed14
+       Docs: man:systemd-timesyncd.service(8)
+   Main PID: 20683 (systemd-timesyn)
+     Status: "Contacted time server 162.159.200.1:123 (0.debian.pool.ntp.org)."
+     Memory: 1M (peak: 2.1M)
+        CPU: 24ms
+     CGroup: /system.slice/systemd-timesyncd.service
+             └─20683 /usr/lib/systemd/systemd-timesyncd
+
+Dec 20 07:16:33 yupei systemd-timesyncd[20683]: Contacted time server 162.159.200.1:123 (0.debian.pool.ntp.org).
+Dec 20 07:16:33 yupei systemd-timesyncd[20683]: Initial clock synchronization to Sun 2026-12-20 07:16:33.184197 UTC.
+exit

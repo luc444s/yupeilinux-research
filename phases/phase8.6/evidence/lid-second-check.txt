@@ -1,0 +1,232 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# < dmesg | grep -iE "HALL_HOLSTER" | tail -n 20; exit
+Sun Dec 20 14:57:59 UTC 2026
+ 14:57:59 up 25 min,  1 user,  load average: 1.00, 1.08, 1.00
+===RECENT_LOG===
+Dec 20 14:55:11 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1351652 ms , active_count: 1
+Dec 20 14:55:11 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1370268 ms , active_count: 1
+Dec 20 14:55:11 yupei kernel: PowerDet:dump_top5_task:2026-12-20 14:55:11.359078(android time)
+Dec 20 14:55:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:20150, pcomm:gnome-shell, ppid:20150
+Dec 20 14:55:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+Dec 20 14:55:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+Dec 20 14:55:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:0, pid:21354, pcomm:kworker/u17:0, ppid:21354
+Dec 20 14:55:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:glink-PMIC_RTR_, pid:12903, pcomm:glink-PMIC_RTR_, ppid:12903
+Dec 20 14:55:21 yupei kernel: PowerDet:start 
+Dec 20 14:55:21 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1371403 ms , active_count: 1
+Dec 20 14:55:21 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1361636 ms , active_count: 1
+Dec 20 14:55:21 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1380252 ms , active_count: 1
+Dec 20 14:55:28 yupei kernel: [xiaomi_power] pm_get_batt_current_now:  battery current: -403mA 
+Dec 20 14:55:31 yupei kernel: PowerDet:start 
+Dec 20 14:55:31 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1381387 ms , active_count: 1
+Dec 20 14:55:31 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1371620 ms , active_count: 1
+Dec 20 14:55:31 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1390236 ms , active_count: 1
+Dec 20 14:55:41 yupei kernel: PowerDet:start 
+Dec 20 14:55:41 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1391371 ms , active_count: 1
+Dec 20 14:55:41 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1381604 ms , active_count: 1
+Dec 20 14:55:41 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1400220 ms , active_count: 1
+Dec 20 14:55:41 yupei kernel: PowerDet:dump_top5_task:2026-12-20 14:55:41.311092(android time)
+Dec 20 14:55:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:0, pid:21354, pcomm:kworker/u17:0, ppid:21354
+Dec 20 14:55:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:20150, pcomm:gnome-shell, ppid:20150
+Dec 20 14:55:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+Dec 20 14:55:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:glink-PMIC_RTR_, pid:12903, pcomm:glink-PMIC_RTR_, ppid:12903
+Dec 20 14:55:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+Dec 20 14:55:51 yupei kernel: PowerDet:start 
+Dec 20 14:55:51 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1401356 ms , active_count: 1
+Dec 20 14:55:51 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1391588 ms , active_count: 1
+Dec 20 14:55:51 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1410205 ms , active_count: 1
+Dec 20 14:55:58 yupei kernel: [xiaomi_power] pm_get_batt_current_now:  battery current: -399mA 
+Dec 20 14:56:01 yupei kernel: PowerDet:start 
+Dec 20 14:56:01 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1411339 ms , active_count: 1
+Dec 20 14:56:01 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1401572 ms , active_count: 1
+Dec 20 14:56:01 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1420188 ms , active_count: 1
+Dec 20 14:56:11 yupei kernel: PowerDet:start 
+Dec 20 14:56:11 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1421324 ms , active_count: 1
+Dec 20 14:56:11 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1411556 ms , active_count: 1
+Dec 20 14:56:11 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1430173 ms , active_count: 1
+Dec 20 14:56:11 yupei kernel: PowerDet:dump_top5_task:2026-12-20 14:56:11.263825(android time)
+Dec 20 14:56:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:20150, pcomm:gnome-shell, ppid:20150
+Dec 20 14:56:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:0, pid:21354, pcomm:kworker/u17:0, ppid:21354
+Dec 20 14:56:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+Dec 20 14:56:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:glink-PMIC_RTR_, pid:12903, pcomm:glink-PMIC_RTR_, ppid:12903
+Dec 20 14:56:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+Dec 20 14:56:21 yupei kernel: PowerDet:start 
+Dec 20 14:56:21 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1431307 ms , active_count: 1
+Dec 20 14:56:21 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1421540 ms , active_count: 1
+Dec 20 14:56:21 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1440156 ms , active_count: 1
+Dec 20 14:56:29 yupei kernel: [xiaomi_power] pm_get_batt_current_now:  battery current: -398mA 
+Dec 20 14:56:31 yupei kernel: PowerDet:start 
+Dec 20 14:56:31 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1441292 ms , active_count: 1
+Dec 20 14:56:31 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1431524 ms , active_count: 1
+Dec 20 14:56:31 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1450141 ms , active_count: 1
+Dec 20 14:56:40 yupei pipewire[19910]: getSpeakerTemperature: 376: Invalid mixer control: SpkrRight WSA Temp
+Dec 20 14:56:40 yupei pipewire[19910]: getSpeakerTemperature: 376: Invalid mixer control: SpkrLeft WSA Temp
+Dec 20 14:56:40 yupei pipewire[19910]: getSpeakerTemperature: 376: Invalid mixer control: SpkrRight WSA Temp
+Dec 20 14:56:40 yupei pipewire[19910]: getSpeakerTemperature: 376: Invalid mixer control: SpkrRight WSA Temp
+Dec 20 14:56:41 yupei kernel: PowerDet:start 
+Dec 20 14:56:41 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1451531 ms , active_count: 1
+Dec 20 14:56:41 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1441764 ms , active_count: 1
+Dec 20 14:56:41 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1460380 ms , active_count: 1
+Dec 20 14:56:41 yupei kernel: PowerDet:dump_top5_task:2026-12-20 14:56:41.471087(android time)
+Dec 20 14:56:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+Dec 20 14:56:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:20150, pcomm:gnome-shell, ppid:20150
+Dec 20 14:56:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+Dec 20 14:56:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:0, pid:21354, pcomm:kworker/u17:0, ppid:21354
+Dec 20 14:56:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:glink-PMIC_RTR_, pid:12903, pcomm:glink-PMIC_RTR_, ppid:12903
+Dec 20 14:56:51 yupei kernel: PowerDet:start 
+Dec 20 14:56:51 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1461515 ms , active_count: 1
+Dec 20 14:56:51 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1451748 ms , active_count: 1
+Dec 20 14:56:51 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1470364 ms , active_count: 1
+Dec 20 14:57:00 yupei kernel: [xiaomi_power] pm_get_batt_current_now:  battery current: -391mA 
+Dec 20 14:57:01 yupei kernel: PowerDet:start 
+Dec 20 14:57:01 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1471500 ms , active_count: 1
+Dec 20 14:57:01 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1461732 ms , active_count: 1
+Dec 20 14:57:01 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1480349 ms , active_count: 1
+Dec 20 14:57:11 yupei kernel: PowerDet:start 
+Dec 20 14:57:11 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1481483 ms , active_count: 1
+Dec 20 14:57:11 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1471716 ms , active_count: 1
+Dec 20 14:57:11 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1490332 ms , active_count: 1
+Dec 20 14:57:11 yupei kernel: PowerDet:dump_top5_task:2026-12-20 14:57:11.423086(android time)
+Dec 20 14:57:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:20150, pcomm:gnome-shell, ppid:20150
+Dec 20 14:57:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+Dec 20 14:57:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:0, pid:21354, pcomm:kworker/u17:0, ppid:21354
+Dec 20 14:57:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+Dec 20 14:57:11 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:glink-PMIC_RTR_, pid:12903, pcomm:glink-PMIC_RTR_, ppid:12903
+Dec 20 14:57:21 yupei kernel: PowerDet:start 
+Dec 20 14:57:21 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1491467 ms , active_count: 1
+Dec 20 14:57:21 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1481700 ms , active_count: 1
+Dec 20 14:57:21 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1500316 ms , active_count: 1
+Dec 20 14:57:22 yupei kernel: [14:57:22.923] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+Dec 20 14:57:22 yupei kernel: [14:57:22.924] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+Dec 20 14:57:22 yupei kernel: [14:57:22.983] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+Dec 20 14:57:23 yupei kernel: [14:57:23.009] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+Dec 20 14:57:23 yupei kernel: [14:57:23.009] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+Dec 20 14:57:23 yupei kernel: [14:57:23.742] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+Dec 20 14:57:30 yupei kernel: [xiaomi_power] pm_get_batt_current_now:  battery current: -388mA 
+Dec 20 14:57:31 yupei kernel: PowerDet:start 
+Dec 20 14:57:31 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1501451 ms , active_count: 1
+Dec 20 14:57:31 yupei kernel: PowerDet:active wake lock: 5-004c, active_since: 8466 ms , active_count: 3
+Dec 20 14:57:31 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1491683 ms , active_count: 1
+Dec 20 14:57:31 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1510300 ms , active_count: 1
+Dec 20 14:57:41 yupei kernel: PowerDet:start 
+Dec 20 14:57:41 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1511435 ms , active_count: 1
+Dec 20 14:57:41 yupei kernel: PowerDet:active wake lock: 5-004c, active_since: 18451 ms , active_count: 3
+Dec 20 14:57:41 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1501668 ms , active_count: 1
+Dec 20 14:57:41 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1520284 ms , active_count: 1
+Dec 20 14:57:41 yupei kernel: PowerDet:dump_top5_task:2026-12-20 14:57:41.375097(android time)
+Dec 20 14:57:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:irq/246-8030_io, pid:9184, pcomm:irq/246-8030_io, ppid:9184
+Dec 20 14:57:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:systemd-journal, pid:4726, pcomm:systemd-journal, ppid:4726
+Dec 20 14:57:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+Dec 20 14:57:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:20150, pcomm:gnome-shell, ppid:20150
+Dec 20 14:57:41 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+Dec 20 14:57:51 yupei kernel: PowerDet:start 
+Dec 20 14:57:51 yupei kernel: PowerDet:active wake lock: charger_wakelock, active_since: 1521419 ms , active_count: 1
+Dec 20 14:57:51 yupei kernel: PowerDet:active wake lock: 5-004c, active_since: 28435 ms , active_count: 3
+Dec 20 14:57:51 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1511652 ms , active_count: 1
+Dec 20 14:57:51 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 1530268 ms , active_count: 1
+===DMESG_RECENT===
+[ 1512.617102] [   T9184] [14:57:31.079] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640636FA44012EF60E000000]]]
+[ 1512.718405] [   T9184] [14:57:31.181] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406C9FFA701CAF1A0000000]]]
+[ 1512.755933] [   T7348] [14:57:31:218-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4252
+[ 1512.757090] [   T7348] [14:57:31:219-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 5, 82
+[ 1512.819461] [   T9184] [14:57:31.282] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640685006001E2F02D000000]]]
+[ 1512.920280] [   T9184] [14:57:31.383] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064066F0094010FF179000000]]]
+[ 1513.797174] [   T9184] [14:57:32.260] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640671008E01CDF032000000]]]
+[ 1513.897886] [   T9184] [14:57:32.360] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064068800940142F1C5000000]]]
+[ 1515.051863] [   T9184] [14:57:33.514] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406A0007C0173F1F6000000]]]
+[ 1515.152962] [   T9184] [14:57:33.615] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640690009601FFF08B000000]]]
+[ 1516.267031] [     T83] [14:57:34:729-E][   83][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -373000, volt: 4252, temp: 330, rsoc: 82, rm: 7525000, fcc: 9075000, cc: 134, soh: 100, pack: 2
+[ 1516.267044] [     T83] [14:57:34:729-E][   83][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1516.267047] [     T83] [14:57:34:729-E][   83][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1516.271085] [     T83] [14:57:34:733-E][   83][mca_strategy_fg]fg_update_status:2707 UISOC:86 CURRENT:-373000 RSOC:82 VOLTAGE:4252 TEMP:330 PVBAT:4252 PIBAT:-373 PTBAT:33 HEALTH:1
+[ 1516.271095] [     T83] [14:57:34:733-E][   83][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1516.272184] [     T83] [14:57:34:735-E][   83][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1516.272186] [     T83] [14:57:34:735-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:86, rm:0
+[ 1516.272189] [     T83] [14:57:34:735-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1511 plugin:11
+[ 1516.744415] [      C0] [soft_i][0x6cf4fb202][14:57:35.207248] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 1516.744513] [  T20543] [kworke][0x6cf4fb989][14:57:35.207349] wcn7750: [20543:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 1516.745685] [      C0] [soft_i][0x6cf50116c][14:57:35.208520] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 1516.745714] [      C0] [soft_i][0x6cf50139e][14:57:35.208550] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 1517.809874] [  T20706] [14:57:36:272-E][20706][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 4252, vbus: 4875000, ibus: 456000
+[ 1517.809883] [  T20706] [14:57:36:272-E][20706][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 1518.765273] [   T7348] [14:57:37:228-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4252
+[ 1518.765893] [   T7348] [14:57:37:228-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 5, 82
+[ 1519.500994] [   T9184] [14:57:37.963] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280100340000000000000000]]]
+[ 1521.386830] [     T83] [14:57:39:849-E][   83][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -382000, volt: 4252, temp: 330, rsoc: 82, rm: 7525000, fcc: 9075000, cc: 134, soh: 100, pack: 2
+[ 1521.386840] [     T83] [14:57:39:849-E][   83][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1521.386842] [     T83] [14:57:39:849-E][   83][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1521.390726] [     T83] [14:57:39:853-E][   83][mca_strategy_fg]fg_update_status:2707 UISOC:86 CURRENT:-382000 RSOC:82 VOLTAGE:4252 TEMP:330 PVBAT:4252 PIBAT:-382 PTBAT:33 HEALTH:1
+[ 1521.390734] [     T83] [14:57:39:853-E][   83][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1521.391589] [     T83] [14:57:39:854-E][   83][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1521.391592] [     T83] [14:57:39:854-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:86, rm:0
+[ 1521.391594] [     T83] [14:57:39:854-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1516 plugin:11
+[ 1521.888242] [  T20706] [kworke][0x6d532ad2c][14:57:40.351077] wcn7750: [20706:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 1522.912260] [    T835] PowerDet:dump_top5_task:2026-12-20 14:57:41.375097(android time)
+[ 1524.776359] [   T7348] [14:57:43:239-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4252
+[ 1524.777519] [   T7348] [14:57:43:240-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 5, 82
+[ 1526.504679] [     T83] [14:57:44:967-E][   83][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -376000, volt: 4253, temp: 330, rsoc: 82, rm: 7527000, fcc: 9075000, cc: 134, soh: 100, pack: 2
+[ 1526.504690] [     T83] [14:57:44:967-E][   83][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1526.504692] [     T83] [14:57:44:967-E][   83][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1526.509492] [     T83] [14:57:44:972-E][   83][mca_strategy_fg]fg_update_status:2707 UISOC:86 CURRENT:-376000 RSOC:82 VOLTAGE:4253 TEMP:330 PVBAT:4253 PIBAT:-376 PTBAT:33 HEALTH:1
+[ 1526.509500] [     T83] [14:57:44:972-E][   83][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1526.510357] [     T83] [14:57:44:973-E][   83][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1526.510359] [     T83] [14:57:44:973-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:86, rm:0
+[ 1526.510362] [     T83] [14:57:44:973-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1521 plugin:11
+[ 1528.048535] [  T20706] [14:57:46:511-E][20706][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 4252, vbus: 4873000, ibus: 456000
+[ 1528.048546] [  T20706] [14:57:46:511-E][20706][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 1530.789352] [   T7348] [14:57:49:252-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4253
+[ 1530.790476] [   T7348] [14:57:49:253-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 5, 82
+[ 1531.626837] [   T2324] [14:57:50:089-E][ 2324][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -350000, volt: 4253, temp: 330, rsoc: 82, rm: 7527000, fcc: 9075000, cc: 134, soh: 100, pack: 2
+[ 1531.626850] [   T2324] [14:57:50:089-E][ 2324][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1531.626853] [   T2324] [14:57:50:089-E][ 2324][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1531.630776] [   T2324] [14:57:50:093-E][ 2324][mca_strategy_fg]fg_update_status:2707 UISOC:86 CURRENT:-350000 RSOC:82 VOLTAGE:4253 TEMP:330 PVBAT:4253 PIBAT:-350 PTBAT:33 HEALTH:1
+[ 1531.630785] [   T2324] [14:57:50:093-E][ 2324][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1531.631666] [   T2324] [14:57:50:094-E][ 2324][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1531.631669] [   T2324] [14:57:50:094-E][ 2324][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:86, rm:0
+[ 1531.631671] [   T2324] [14:57:50:094-E][ 2324][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1526 plugin:11
+[ 1533.333723] [      C0] [soft_i][0x6e24bd834][14:57:51.796558] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 1533.333813] [  T20543] [kworke][0x6e24bdf04][14:57:51.796648] wcn7750: [20543:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 1533.335261] [      C0] [soft_i][0x6e24c4b99][14:57:51.798096] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 1533.335339] [      C0] [soft_i][0x6e24c517e][14:57:51.798175] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 1535.176339] [      C0] [soft_i][0x6e467ac69][14:57:53.639174] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 1535.176411] [  T20543] [kworke][0x6e467b1ed][14:57:53.639247] wcn7750: [20543:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 1535.177606] [      C0] [soft_i][0x6e4680b76][14:57:53.640441] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 1535.177633] [      C0] [soft_i][0x6e4680d88][14:57:53.640468] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 1536.746188] [     T83] [14:57:55:209-E][   83][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -388000, volt: 4253, temp: 330, rsoc: 82, rm: 7527000, fcc: 9075000, cc: 134, soh: 100, pack: 2
+[ 1536.746201] [     T83] [14:57:55:209-E][   83][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1536.746204] [     T83] [14:57:55:209-E][   83][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1536.751098] [     T83] [14:57:55:213-E][   83][mca_strategy_fg]fg_update_status:2707 UISOC:86 CURRENT:-388000 RSOC:82 VOLTAGE:4253 TEMP:330 PVBAT:4253 PIBAT:-388 PTBAT:33 HEALTH:1
+[ 1536.751107] [     T83] [14:57:55:213-E][   83][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1536.751109] [     T83] [14:57:55:213-E][   83][mca_strategy_fg]strategy_fg_monitor_workfunc:2981 RM/FCC abnormal: rm=7527000, fcc=9075000, dc=9200000, enable_fcc_default=0, batt_auth=1, fg_error=0
+[ 1536.751959] [     T83] [14:57:55:214-E][   83][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1536.751961] [     T83] [14:57:55:214-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:86, rm:0
+[ 1536.751963] [     T83] [14:57:55:214-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1531 plugin:11
+[ 1536.802990] [   T7348] [14:57:55:265-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4253
+[ 1536.803925] [   T7348] [14:57:55:266-E][ 7348][qcom_battery_gauge]qbg_sysfs_show:1570 5, 82
+[ 1538.286871] [  T20568] [14:57:56:749-E][20568][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 4253, vbus: 4875000, ibus: 456000
+[ 1538.286882] [  T20568] [14:57:56:749-E][20568][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+===LID_PROC===
+  21227 /usr/local/sbin/yupei-lid-handler
+  21486 timeout 600 sh -c evtest /dev/input/event16 > /tmp/lid-event16.log 2>&1
+  21491 sh -c evtest /dev/input/event16 > /tmp/lid-event16.log 2>&1
+  21492 evtest /dev/input/event16
+===EVENT16_TAIL===
+Input driver version is 1.0.1
+Input device ID: bus 0x19 vendor 0xefa product 0x1 version 0x100
+Input device name: "xiaomi-hall"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 5 (EV_SW)
+    Event code 0 (SW_LID) state 0
+    Event code 1 (SW_TABLET_MODE) state 0
+Properties:
+Testing ... (interrupt to exit)
+===HOLSTER_ALL_NEAR===
+[    9.123191] [   T9184] [14:32:27.586] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1124.547697] [   T9184] [14:51:03.010] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1504.520605] [   T9184] [14:57:22.983] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+exit

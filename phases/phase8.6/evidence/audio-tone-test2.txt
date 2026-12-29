@@ -1,0 +1,318 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <; wait $R; echo rec_rc=$?; ls -l /tmp/cap.wav; exit
+Sun Dec 20 14:52:24 UTC 2026
+ 14:52:24 up  7:37,  1 user,  load average: 2.33, 1.59, 1.22
+===DMESG_TAIL===
+[27447.757803] [  T31529] [14:52:20:734-E][31529][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 424000, volt: 4268, temp: 320, rsoc: 86, rm: 7811000, fcc: 9075000, cc: 134, soh: 100, pack: 2
+[27447.757817] [  T31529] [14:52:20:734-E][31529][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[27447.757820] [  T31529] [14:52:20:734-E][31529][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[27447.759639] [  T31529] [14:52:20:736-E][31529][mca_strategy_fg]fg_update_status:2707 UISOC:89 CURRENT:424000 RSOC:86 VOLTAGE:4268 TEMP:320 PVBAT:4268 PIBAT:424 PTBAT:32 HEALTH:1
+[27447.759647] [  T31529] [14:52:20:736-E][31529][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[27447.759723] [  T31529] [14:52:20:736-E][31529][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[27447.759725] [  T31529] [14:52:20:736-E][31529][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:89, rm:0
+[27447.759727] [  T31529] [14:52:20:736-E][31529][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:27442 plugin:11
+[27447.852367] [   T9289] [14:52:20.828] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[27447.852404] [   T9289] [14:52:20.828] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[27448.012342] [   T7331] [14:52:20:988-E][ 7331][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4253
+[27448.012479] [   T7331] [14:52:20:988-E][ 7331][qcom_battery_gauge]qbg_sysfs_show:1570 5, 86
+[27448.066125] [   T9289] [14:52:21.042] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[27448.066139] [   T9289] [14:52:21.042] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[27448.555472] [   T9289] [14:52:21.531] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406A900BF01D1F09F000000]]]
+===PW_STATUS===
+W 14:52:24.313272             mod.rt ../src/modules/module-rt.c:330:translate_error: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+W 14:52:24.313309             mod.rt ../src/modules/module-rt.c:995:do_rtkit_setup: RTKit does not give us MaxRealtimePriority, using 1
+W 14:52:24.313391             mod.rt ../src/modules/module-rt.c:330:translate_error: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+W 14:52:24.313394             mod.rt ../src/modules/module-rt.c:1000:do_rtkit_setup: RTKit does not give us MinNiceLevel, using 0
+W 14:52:24.313460             mod.rt ../src/modules/module-rt.c:330:translate_error: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+W 14:52:24.313462             mod.rt ../src/modules/module-rt.c:1005:do_rtkit_setup: RTKit does not give us RTTimeUSecMax, using -1
+PipeWire 'pipewire-0' [1.4.2, yupei@yupei, cookie:1531995128]
+ └─ Clients:
+        39. WirePlumber                         [1.4.2, yupei@yupei, pid:19969]
+        40. pipewire                            [1.4.2, yupei@yupei, pid:19970]
+        41. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        42. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        43. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        44. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        56. WirePlumber [export]                [1.4.2, yupei@yupei, pid:19969]
+        73. GNOME Shell Volume Control          [1.4.2, root@yupei, pid:20049]
+        74. GNOME Volume Control Media Keys     [1.4.2, root@yupei, pid:20215]
+        79. Firefox                             [1.4.2, root@yupei, pid:33778]
+        89. wpctl                               [1.4.2, yupei@yupei, pid:34794]
+
+Audio
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  *   45. Speakers                            [vol: 1.00]
+ │      46. Headphones                          [vol: 1.00]
+ │  
+ ├─ Sources:
+ │      47. Microphone                          [vol: 1.00]
+ │      48. Headset microphone                  [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        86. Firefox                                                     
+             85. output_FR       > Speakers:playback_FR [active]
+             90. output_RR       > Speakers:playback_RR [active]
+             92. output_FL       > Speakers:playback_FL [active]
+             94. output_RL       > Speakers:playback_RL [active]
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    pal_sink_speaker_db
+===PLAY_LONG===
+[1] 34798
+===PWTOP===
+S   ID  QUANT   RATE    WAIT    BUSY   W/Q   B/Q  ERR FORMAT           NAME 
+C   36      0      0    ---     ---   ---   ---     0                  Dummy-Driver
+C   37      0      0    ---     ---   ---   ---     0                  Freewheel-Driver
+C   45      0      0    ---     ---   ---   ---     0                  pal_sink_speaker_db
+C   46      0      0    ---     ---   ---   ---     0                  pal_sink_headset_db
+C   47      0      0    ---     ---   ---   ---     0                  pal_source_speaker_mic
+C   48      0      0    ---     ---   ---   ---     0                  pal_source_headset_mic
+C   86      0      0    ---     ---   ---   ---     0                  Firefox
+C   96      0      0    ---     ---   ---   ---     0                  pw-play
+===STATUS_DURING===
+W 14:52:25.344772             mod.rt ../src/modules/module-rt.c:330:translate_error: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+W 14:52:25.344832             mod.rt ../src/modules/module-rt.c:995:do_rtkit_setup: RTKit does not give us MaxRealtimePriority, using 1
+PipeWire 'pipewire-0' [1.4.2, yupei@yupei, cookie:1531995128]
+ └─ Clients:
+        39. WirePlumber                         [1.4.2, yupei@yupei, pid:19969]
+        40. pipewire                            [1.4.2, yupei@yupei, pid:19970]
+        41. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        42. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        43. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        44. pipewire                            [1.4.2, yupei@yupei, pid:19967]
+        56. WirePlumber [export]                [1.4.2, yupei@yupei, pid:19969]
+        73. GNOME Shell Volume Control          [1.4.2, root@yupei, pid:20049]
+        74. GNOME Volume Control Media Keys     [1.4.2, root@yupei, pid:20215]
+        79. Firefox                             [1.4.2, root@yupei, pid:33778]
+        84. wpctl                               [1.4.2, yupei@yupei, pid:34812]
+        89. pw-cat                              [1.4.2, yupei@yupei, pid:34801]
+
+Audio
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  *   45. Speakers                            [vol: 1.00]
+ │      46. Headphones                          [vol: 1.00]
+ │  
+ ├─ Sources:
+ │      47. Microphone                          [vol: 1.00]
+ │      48. Headset microphone                  [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        86. Firefox                                                     
+             85. output_FR       > Speakers:playback_FR [active]
+             90. output_RR       > Speakers:playback_RR [active]
+             92. output_FL       > Speakers:playback_FL [active]
+             94. output_RL       > Speakers:playback_RL [active]
+        96. pw-play                                                     
+             75. output_RR       > Speakers:playback_RR [active]
+             76. output_RL       > Speakers:playback_RL [active]
+             81. output_FR       > Speakers:playback_FR [active]
+             88. output_FL       > Speakers:playback_FL [active]
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    pal_sink_speaker_db
+[1]+  Done                    runuser -u yupei -- env XDG_RUNTIME_DIR=/run/user/1000 timeout 4 pw-play --target 45 /tmp/yupei-tone.wav > /tmp/pwplay.out 2>&1
+rc=0
+===DMESG_AFTER===
+[27437.518319] [  T31529] [14:52:10:494-E][31529][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[27437.518321] [  T31529] [14:52:10:494-E][31529][mca_strategy_fg]strategy_fg_monitor_workfunc:2981 RM/FCC abnormal: rm=7811000, fcc=9075000, dc=9200000, enable_fcc_default=0, batt_auth=1, fg_error=0
+[27437.518408] [  T31529] [14:52:10:494-E][31529][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[27437.518411] [  T31529] [14:52:10:494-E][31529][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:89, rm:0
+[27437.518413] [  T31529] [14:52:10:494-E][31529][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:27432 plugin:11
+[27441.865286] [  T23663] PowerDet:start 
+[27441.865298] [  T23663] PowerDet:active wake lock: charger_wakelock, active_since: 27430096 ms , active_count: 1
+[27441.865304] [  T23663] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 27420719 ms , active_count: 1
+[27441.865305] [  T23663] PowerDet:active wake lock: a600000.ssusb, active_since: 27439277 ms , active_count: 1
+[27442.004094] [   T7331] [14:52:14:980-E][ 7331][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4268
+[27442.004185] [   T7331] [14:52:14:980-E][ 7331][qcom_battery_gauge]qbg_sysfs_show:1570 5, 86
+[27442.637483] [  T31529] [14:52:15:613-E][31529][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 398000, volt: 4267, temp: 320, rsoc: 86, rm: 7811000, fcc: 9075000, cc: 134, soh: 100, pack: 2
+[27442.637497] [  T31529] [14:52:15:613-E][31529][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[27442.637500] [  T31529] [14:52:15:613-E][31529][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[27442.639891] [  T31529] [14:52:15:616-E][31529][mca_strategy_fg]fg_update_status:2707 UISOC:89 CURRENT:398000 RSOC:86 VOLTAGE:4267 TEMP:320 PVBAT:4267 PIBAT:398 PTBAT:32 HEALTH:1
+[27442.639902] [  T31529] [14:52:15:616-E][31529][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[27442.640244] [  T31529] [14:52:15:616-E][31529][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[27442.640251] [  T31529] [14:52:15:616-E][31529][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:89, rm:0
+[27442.640254] [  T31529] [14:52:15:616-E][31529][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:27437 plugin:11
+[27445.712794] [  T34380] [14:52:18:689-E][34380][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 4266, vbus: 4874000, ibus: 456000
+[27445.712806] [  T34380] [14:52:18:689-E][34380][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[27447.404090] [   T9289] [14:52:20.380] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 1
+[27447.405124] [   T9289] [14:52:20.381] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[27447.419392] [   T9289] [14:52:20.395] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[27447.419404] [   T9289] [14:52:20.395] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[27447.455240] [   T9289] [14:52:20.431] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406480088019CF1D3000000]]]
+[27447.463620] [   T9289] [14:52:20.440] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[27447.463627] [   T9289] [14:52:20.440] <5> [nanodev] rawdata_show 329: _vendor_one_32byte_ -> [[[23313880A405010000FFFFB40000000000000000000000000000000000000000]]]
+[27447.492369] [   T9289] [14:52:20.468] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[27447.492379] [   T9289] [14:52:20.468] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[27447.492385] [   T9289] [14:52:20.468] <5> [nanodev] rawdata_show 329: _vendor_one_32byte_ -> [[[23313880A20D0100FF330000B93952F04F900001000000000000000000000000]]]
+[27447.505942] [   T9289] [14:52:20.482] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880280101350000000000000000]]]
+[27447.557902] [   T9289] [14:52:20.534] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[22313880640698009801E0F076000000]]]
+[27447.659344] [   T9289] [14:52:20.635] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[2231388064067C00AC010CF19B000000]]]
+[27447.757803] [  T31529] [14:52:20:734-E][31529][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 424000, volt: 4268, temp: 320, rsoc: 86, rm: 7811000, fcc: 9075000, cc: 134, soh: 100, pack: 2
+[27447.757817] [  T31529] [14:52:20:734-E][31529][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[27447.757820] [  T31529] [14:52:20:734-E][31529][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[27447.759639] [  T31529] [14:52:20:736-E][31529][mca_strategy_fg]fg_update_status:2707 UISOC:89 CURRENT:424000 RSOC:86 VOLTAGE:4268 TEMP:320 PVBAT:4268 PIBAT:424 PTBAT:32 HEALTH:1
+[27447.759647] [  T31529] [14:52:20:736-E][31529][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[27447.759723] [  T31529] [14:52:20:736-E][31529][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[27447.759725] [  T31529] [14:52:20:736-E][31529][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:89, rm:0
+[27447.759727] [  T31529] [14:52:20:736-E][31529][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:27442 plugin:11
+[27447.852367] [   T9289] [14:52:20.828] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[27447.852404] [   T9289] [14:52:20.828] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[27448.012342] [   T7331] [14:52:20:988-E][ 7331][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4253
+[27448.012479] [   T7331] [14:52:20:988-E][ 7331][qcom_battery_gauge]qbg_sysfs_show:1570 5, 86
+[27448.066125] [   T9289] [14:52:21.042] <5> [nanodev] Nanosic_input_write 150: release limit NOW!
+[27448.066139] [   T9289] [14:52:21.042] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[27448.555472] [   T9289] [14:52:21.531] <5> [nanodev] rawdata_show 329: _vendor_one_16byte_ -> [[[223138806406A900BF01D1F09F000000]]]
+[27451.849253] [  T23663] PowerDet:start 
+[27451.849263] [  T23663] PowerDet:active wake lock: charger_wakelock, active_since: 27440080 ms , active_count: 1
+[27451.849268] [  T23663] PowerDet:active wake lock: 5-004c, active_since: 4445 ms , active_count: 9
+[27451.849271] [  T23663] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 27430703 ms , active_count: 1
+[27451.849272] [  T23663] PowerDet:active wake lock: a600000.ssusb, active_since: 27449261 ms , active_count: 1
+[27451.849700] [  T23663] PowerDet:dump_top5_task:2026-12-20 14:52:24.826197(android time)
+[27451.849703] [  T23663] PowerDet:Cpu usage:5% user + 0% kernel, comm:Isolated Web Co, pid:34051, pcomm:Isolated Web Co, ppid:34051
+[27451.849705] [  T23663] PowerDet:Cpu usage:0% user + 4% kernel, comm:irq/240-xiaomi_, pid:8965, pcomm:irq/240-xiaomi_, ppid:8965
+[27451.849707] [  T23663] PowerDet:Cpu usage:2% user + 0% kernel, comm:gnome-shell, pid:20049, pcomm:gnome-shell, ppid:20049
+[27451.849708] [  T23663] PowerDet:Cpu usage:1% user + 0% kernel, comm:firefox-esr, pid:33778, pcomm:firefox-esr, ppid:33778
+[27451.849709] [  T23663] PowerDet:Cpu usage:2% user + 0% kernel, comm:dav1d-worker, pid:34746, pcomm:RDD Process, ppid:33905
+===JOURNAL_TAIL===
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_tag_info_get: 1543 amp_pcm_tag_info_get: enter
+Dec 20 14:52:04 yupei pipewire[19967]: session_obj_get_tag_with_module_info: 1927 : aif_id=32 , session mode=0
+Dec 20 14:52:04 yupei pipewire[19967]: getModuleInstanceId: 1108: No matching MIID found for tag: 0xc0000028, error:-22
+Dec 20 14:52:04 yupei pipewire[19967]: viTxSetupThreadLoop: 1020: Failed to get tag info c0000028, status = -22
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_aif_connect_put: 1059 amp_pcm_aif_connect_put: enter
+Dec 20 14:52:04 yupei pipewire[19967]: agm_session_aif_connect: 741 disconnecting aifid:32 with session id=121
+Dec 20 14:52:04 yupei pipewire[19967]: amp_be_metadata_put: 1014 amp_be_metadata_put: enter
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 526 entry
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 81 *************************Metadata*************************
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 82 GKV size:4
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 84 key:0xa1000000, value:0xa1000001
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 84 key:0xab000000, value:0x1
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 84 key:0xa2000000, value:0xa2000001
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 84 key:0xac000000, value:0xac000100
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 89 CKV count:3
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 91 key:0xa4000000, value:0xf
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 91 key:0xd2000000, value:0x0
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 91 key:0xbe000000, value:0x6
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 95 Property ID:134217744
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 96 property count:4
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 99 Property Values:
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 101 0x1
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 101 0x3
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 101 0x2
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 101 0x5
+Dec 20 14:52:04 yupei pipewire[19967]: metadata_print: 103 ****************Metadata Done***************************
+Dec 20 14:52:04 yupei pipewire[19967]: print_graph_alias: 2408 GKV Alias 5002 | StreamRX_PCM_Deep_Buffer_DeviceRX_Speaker_Instance_Instance_1_DevicePP_Rx_Audio_MIPLAY
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 606 miid 4001 mid 7001000 tag c0000002
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 654 miid 4023 mid 700100e tag c0000004
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 606 miid 4019 mid 7001019 tag c0000006
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 606 miid 4003 mid 7001005 tag c000000e
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 606 miid 4004 mid 7001003 tag c0000010
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 606 miid 4163 mid 7001032 tag c0000013
+Dec 20 14:52:04 yupei pipewire[19967]: GPR: - gpr_drv.c:__gpr_cmd_register_v2:926 GPR Register: Source Port is 8208 heap_index: 0
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:BuildCalKeyVectorList:11912 Error[17]: CKV key table and value table offsets
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:GetUsecaseKeyVectorList:12456 Error[17]: Unable to build calibration key vector list
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetGraphCalKeyVectors:12486 Error[17]: An error occured while retrieving CKV list
+Dec 20 14:52:04 yupei pipewire[19967]: gsl - gsl_main.c:gsl_get_graph_ckvs:835 acdb query ACDB_CMD_GET_GRAPH_CAL_KVS failed 17
+Dec 20 14:52:04 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_check_ckvs:773 gsl_get_graph_ckvs failed: 17
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 688 graph_handle 0x47534c
+Dec 20 14:52:04 yupei pipewire[19967]: graph_open: 724 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: graph_set_config: 1098 entry graph_handle 0x47534c
+Dec 20 14:52:04 yupei pipewire[19967]: graph_set_config: 1106 exit, graph handle 0x47534c, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: agm_pcm_hw_params: 493 agm_pcm_hw_params: mode: 0
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_tag_info_get: 1543 amp_pcm_tag_info_get: enter
+Dec 20 14:52:04 yupei pipewire[19967]: session_obj_get_tag_with_module_info: 1927 : aif_id=28 , session mode=0
+Dec 20 14:52:04 yupei pipewire[19967]: updateCustomPayload: 5639: customPayloadSize = 32
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_set_param_put: 1420 amp_pcm_set_param_put: enter
+Dec 20 14:52:04 yupei pipewire[19967]: graph_set_config: 1098 entry graph_handle 0x47534c
+Dec 20 14:52:04 yupei pipewire[19967]: graph_set_config: 1106 exit, graph handle 0x47534c, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_calibration_put: 1306 amp_pcm_calibration_put: enter sesid:126 audif:28
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:52:04 yupei pipewire[19967]: graph_prepare: 788 entry graph_handle 0x47534c
+Dec 20 14:52:04 yupei pipewire[19967]: configure_pcm_shared_mem_ep: 1984 entry mod tag c0000002 miid 4001 mid 7001000
+Dec 20 14:52:04 yupei pipewire[19967]: configure_pcm_shared_mem_ep: 2060 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: configure_hw_ep_media_config: 877 entry mod tag c0000004 miid 4023 mid 700100e
+Dec 20 14:52:04 yupei pipewire[19967]: configure_hw_ep_media_config: 905 rate 48000 bw 32 ch 4, data_fmt 1
+Dec 20 14:52:04 yupei pipewire[19967]: configure_hw_ep_media_config: 939 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: configure_tdm_ep: 583 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: configure_output_media_format: 1043 entry mod tag c000000e miid 4003 mid 7001005
+Dec 20 14:52:04 yupei pipewire[19967]: configure_output_media_format: 1174 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: configure_output_media_format: 1043 entry mod tag c0000010 miid 4004 mid 7001003
+Dec 20 14:52:04 yupei pipewire[19967]: configure_output_media_format: 1174 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: configure_spr: 2223 SPR module IID 4163
+Dec 20 14:52:04 yupei pipewire[19967]: configure_spr: 2246 HW EP module IID 4023
+Dec 20 14:52:04 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_apm_config_inband:436 Graph cfg cmd 0x1001006 failure:3
+Dec 20 14:52:04 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_set_custom_config:1858 Graph set custom cfg failed 3
+Dec 20 14:52:04 yupei pipewire[19967]: gsl - gsl_main.c:gsl_set_custom_config:1503 graph set custom config failed: 3
+Dec 20 14:52:04 yupei pipewire[19967]: configure_spr_session_time_reset_info: 2199 failed for PARAM_ID_SPR_SESSION_TIME_RESET_INFO: -95
+Dec 20 14:52:04 yupei pipewire[19967]: configure_buffer_params: 173 Enter
+Dec 20 14:52:04 yupei pipewire[19967]: configure_buffer_params: 234 Playback sess buf_sz 7680 num_bufs 4
+Dec 20 14:52:04 yupei pipewire[19967]: configure_buffer_params: 269 Unsupported buffer mode : 0, Default to Blocking
+Dec 20 14:52:04 yupei pipewire[19967]: configure_buffer_params: 289 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: graph_prepare: 866 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: graph_start: 880 entry graph_handle 0x47534c
+Dec 20 14:52:04 yupei pipewire[19967]: graph_start: 895 exit, ret 0
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_tag_info_get: 1543 amp_pcm_tag_info_get: enter
+Dec 20 14:52:04 yupei pipewire[19967]: session_obj_get_tag_with_module_info: 1927 : aif_id=28 , session mode=0
+Dec 20 14:52:04 yupei pipewire[19967]: setUltrasoundGain: 10353: Entered. Gain = 2
+Dec 20 14:52:04 yupei pipewire[19967]: setUltrasoundGain: 10398: Either UPD Stream not found or not active, returning
+Dec 20 14:52:04 yupei pipewire[19967]: pal_stream_start: 499: Exit. status 0 type 2 stream_handle 0x559f2aeb60K
+Dec 20 14:52:04 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:52:04 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:52:04 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:52:04 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:52:04 yupei pipewire[19967]: amp_pcm_calibration_put: 1306 amp_pcm_calibration_put: enter sesid:126 audif:28
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbComputeDeltaCKV:5922 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+Dec 20 14:52:04 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:6139 Error[19]: Failed to get the delta CKV
+Dec 20 14:52:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+===LOOPBACK_CAPTURE===
+[1] 34823
+[1]+  Exit 124                runuser -u yupei -- env XDG_RUNTIME_DIR=/run/user/1000 timeout 2 pw-record --target 47 --rate 48000 --channels 2 --format s16 /tmp/cap.wav > /tmp/pwrec.out 2>&1
+rec_rc=124
+-rw-r--r-- 1 yupei yupei 385068 Dec 20 14:52 /tmp/cap.wav
+exit

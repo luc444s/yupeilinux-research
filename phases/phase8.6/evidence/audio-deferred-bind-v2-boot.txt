@@ -1,0 +1,23 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <98)|insmod FAILED|drivers_probe" | tail -n 40; exit
+Sun Dec 20 14:12:04 UTC 2026
+ 14:12:04 up 0 min,  0 users,  load average: 0.06, 0.01, 0.00
+===TARGET===
+inactive
+inactive
+inactive
+inactive
+inactive
+===ZRAM===
+===CARDS===
+--- no soundcards ---
+===CONTROLS===
+0
+===SIPA_CONTROLS===
+===BOOT_SMART===
+===LOADLOG===
+exit

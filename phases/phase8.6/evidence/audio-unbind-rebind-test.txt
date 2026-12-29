@@ -1,0 +1,58 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# < pipewire.socket pipewire-pulse.socket 2>&1 || true
+amixer -c0 controls 2>/dev/null | wc -l
+amixer -c0 controls 2>/dev/null | grep -iE "Sipa|Spkr|FSM" | head -n 40
+echo ===DMESG===
+dmesg | grep -iE "sipa_component_probe|smartpa_dai_link_select|smartpa_count|Sound card tuna|sia91xx_mute|sipa_i2c_probe" | tail -n 60
+exit
+root@yupei:/# sleep 1
+root@yupei:/# echo ===UNBIND===
+===UNBIND===
+root@yupei:/# <drivers/sun-asoc-snd/unbind 2>&1; echo unbind_rc=$?
+bash: /sys/bus/platform/drivers/sun-asoc-snd/unbind: Permission denied
+unbind_rc=1
+root@yupei:/# sleep 1
+root@yupei:/# cat /proc/asound/cards 2>&1
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+root@yupei:/# echo ===BIND===
+===BIND===
+root@yupei:/# <orm/drivers/sun-asoc-snd/bind 2>&1; echo bind_rc=$?
+bash: /sys/bus/platform/drivers/sun-asoc-snd/bind: Permission denied
+bind_rc=1
+root@yupei:/# sleep 2
+root@yupei:/# cat /proc/asound/cards 2>&1
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+root@yupei:/# echo ===CONTROLS===
+===CONTROLS===
+root@yupei:/# amixer -c0 controls 2>/dev/null | wc -l
+233
+root@yupei:/# <2>/dev/null | grep -iE "Sipa|Spkr|FSM" | head -n 40
+root@yupei:/# echo ===DMESG===
+===DMESG===
+root@yupei:/# <card tuna|sia91xx_mute|sipa_i2c_probe" | tail -n 60
+[  100.867474] [  T14303] smartpa_dai_link_select smartpa_count:0 return 
+[  101.165573] [     T10] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+[  286.603317] [  T20453] [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6c 
+[  286.603487] [  T20453] [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+[  286.615977] [  T20453] [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+[  286.615982] [  T20453] [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6c, name:sipa-spk.0, channel:0
+[  286.616018] [  T20453] [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6d 
+[  286.616287] [  T20453] [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+[  286.628041] [  T20453] [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+[  286.628046] [  T20453] [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6d, name:sipa-spk.1, channel:1
+[  286.628076] [  T20453] [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6e 
+[  286.628183] [  T20453] [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+[  286.639831] [  T20453] [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+[  286.639836] [  T20453] [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6e, name:sipa-spk.2, channel:2
+[  286.639871] [  T20453] [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6f 
+[  286.639937] [  T20453] [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+[  286.652404] [  T20453] [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+[  286.652408] [  T20453] [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6f, name:sipa-spk.3, channel:3
+root@yupei:/# exit
+exit

@@ -1,0 +1,218 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <CS===; ps -eo pid,stat,comm,args | head -n 40; exit
+===JOBS===
+JOB UNIT                                   TYPE  STATE
+102 getty-static.service                   start waiting
+95  systemd-user-sessions.service          start waiting
+96  yupei-battery-guard.service            start waiting
+119 accounts-daemon.service                start waiting
+123 yupei-gnome-shell.service              start waiting
+55  systemd-machine-id-commit.service      start waiting
+87  dbus.socket                            start waiting
+111 yupei-qcom-lpm.service                 start waiting
+126 yupei-powerkey.service                 start waiting
+80  systemd-tmpfiles-clean.timer           start waiting
+112 yupei-touchd.service                   start waiting
+99  network.target                         start waiting
+127 upower.service                         start waiting
+2   multi-user.target                      start waiting
+30  ldconfig.service                       start waiting
+29  systemd-pcrphase.service               start waiting
+14  systemd-binfmt.service                 start waiting
+63  dev-zram0.device                       start running
+78  apt-daily.timer                        start waiting
+110 yupei-boot-mark-successful.service     start waiting
+101 getty.target                           start waiting
+60  dev-zram0.swap                         start waiting
+94  yupei-bluetooth.service                start waiting
+93  yupei-vendor-modules.service           start waiting
+81  fake-hwclock-save.timer                start waiting
+82  apt-daily-upgrade.timer                start waiting
+109 wpa_supplicant.service                 start waiting
+121 yupei-display-quirks.service           start waiting
+118 yupei-audiopd.service                  start waiting
+77  yupei-battery-telemetry.timer          start waiting
+79  dpkg-db-backup.timer                   start waiting
+4   sysinit.target                         start waiting
+59  swap.target                            start waiting
+53  systemd-firstboot.service              start waiting
+84  sockets.target                         start waiting
+3   basic.target                           start waiting
+54  first-boot-complete.target             start waiting
+104 systemd-logind.service                 start waiting
+117 yupei-pd-mapper.service                start waiting
+65  systemd-tmpfiles-setup.service         start waiting
+1   graphical.target                       start waiting
+115 yupei-dsp.service                      start waiting
+76  fstrim.timer                           start waiting
+90  systemd-hostnamed.socket               start waiting
+125 udisks2.service                        start waiting
+39  tmp.mount                              start waiting
+85  systemd-sysext.socket                  start waiting
+58  systemd-pcrphase-sysinit.service       start waiting
+128 yupei-charger-quickchg.service         start waiting
+116 yupei-audio-modules.service            start waiting
+24  systemd-update-done.service            start waiting
+61  systemd-zram-setup@zram0.service       start waiting
+103 yupei-wifi.service                     start waiting
+98  dbus.service                           start waiting
+108 yupei-charger-modules.service          start waiting
+97  NetworkManager.service                 start waiting
+122 yupei-display-prime.service            start waiting
+43  systemd-journal-catalog-update.service start waiting
+34  local-fs.target                        start waiting
+75  timers.target                          start waiting
+
+60 jobs listed.
+===BOOT_TAIL===
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to a90000.spi
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to a90000.spi
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to a90000.spi
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to a90000.spi
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@1: sync_state() pending due to a94000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 16e0000.interconnect: sync_state() pending due to a94000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to a94000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to a94000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to a94000.i2c
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to a94000.i2c
+Dec 20 14:00:08 yupei kernel: qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldob23: sync_state() pending due to a94000.i2c
+Dec 20 14:00:08 yupei kernel: qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldob22: sync_state() pending due to a94000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@1: sync_state() pending due to a98000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 16e0000.interconnect: sync_state() pending due to a98000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to a98000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to a98000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to a98000.i2c
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to a98000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@1: sync_state() pending due to 880000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1700000.interconnect: sync_state() pending due to 880000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to 880000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to 880000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to 880000.i2c
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to 880000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@1: sync_state() pending due to 884000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1700000.interconnect: sync_state() pending due to 884000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to 884000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to 884000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to 884000.i2c
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to 884000.i2c
+Dec 20 14:00:08 yupei kernel: qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldob21: sync_state() pending due to 884000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@1: sync_state() pending due to 888000.spi
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1700000.interconnect: sync_state() pending due to 888000.spi
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to 888000.spi
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to 888000.spi
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to 888000.spi
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to 888000.spi
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@1: sync_state() pending due to 88c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1700000.interconnect: sync_state() pending due to 88c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to 88c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to 88c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to 88c000.i2c
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to 88c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@1: sync_state() pending due to 898000.qcom,qup_uart
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1700000.interconnect: sync_state() pending due to 898000.qcom,qup_uart
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to 898000.qcom,qup_uart
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to 898000.qcom,qup_uart
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to 898000.qcom,qup_uart
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to 898000.qcom,qup_uart
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@1: sync_state() pending due to 89c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1700000.interconnect: sync_state() pending due to 89c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 1600000.interconnect: sync_state() pending due to 89c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna 24100000.interconnect: sync_state() pending due to 89c000.i2c
+Dec 20 14:00:08 yupei kernel: qnoc-tuna soc:interconnect@0: sync_state() pending due to 89c000.i2c
+Dec 20 14:00:08 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to 89c000.i2c
+Dec 20 14:00:17 yupei kernel: PowerDet:start 
+Dec 20 14:00:17 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 19378 ms , active_count: 1
+Dec 20 14:00:19 yupei runuser[7680]: pam_unix(runuser:session): session opened for user yupei(uid=1000) by LOGIN(uid=0)
+Dec 20 14:00:19 yupei runuser[7680]: pam_unix(runuser:session): session closed for user yupei
+Dec 20 14:00:26 yupei kernel: Mi-task world init suc 208, fai 0 tcost 93
+Dec 20 14:00:27 yupei kernel: display_panel_vsn: disabling
+Dec 20 14:00:27 yupei kernel: display_panel_vsp: disabling
+Dec 20 14:00:27 yupei kernel: cam_cc_titan_top_gdsc: disabling
+Dec 20 14:00:27 yupei kernel: regulator regulator.68: cam_cc_titan_top_gdsc cannot disable GDSC while parent is disabled
+Dec 20 14:00:27 yupei kernel: cam_cc_titan_top_gdsc: couldn't disable: -EIO
+Dec 20 14:00:27 yupei kernel: PowerDet:start 
+Dec 20 14:00:27 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 29362 ms , active_count: 1
+Dec 20 14:00:29 yupei kernel: [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+Dec 20 14:00:37 yupei kernel: PowerDet:start 
+Dec 20 14:00:37 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 39346 ms , active_count: 1
+Dec 20 14:00:47 yupei kernel: PowerDet:start 
+Dec 20 14:00:47 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 49331 ms , active_count: 1
+Dec 20 14:00:47 yupei kernel: PowerDet:dump_top5_task:2026-12-20 14:00:47.915885(android time)
+Dec 20 14:00:47 yupei kernel: PowerDet:Cpu usage:0% user + 1% kernel, comm:systemd, pid:1, pcomm:systemd, ppid:1
+Dec 20 14:00:47 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:systemd-udevd, pid:5504, pcomm:systemd-udevd, ppid:5504
+Dec 20 14:00:47 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+Dec 20 14:00:47 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:systemd-journal, pid:4700, pcomm:systemd-journal, ppid:4700
+Dec 20 14:00:47 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+Dec 20 14:00:57 yupei kernel: PowerDet:start 
+Dec 20 14:00:57 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 59314 ms , active_count: 1
+===UDEV===
+● systemd-udevd.service - Rule-based Manager for Device Events and Files
+     Loaded: loaded (/usr/lib/systemd/system/systemd-udevd.service; static)
+    Drop-In: /usr/lib/systemd/system/systemd-udevd.service.d
+             └─syscall-architecture.conf
+     Active: active (running) since Sun 2026-12-20 14:00:01 UTC; 56s ago
+ Invocation: 1ef7aa96614d4cce892b46db831beb23
+TriggeredBy: ● systemd-udevd-kernel.socket
+             ● systemd-udevd-control.socket
+       Docs: man:systemd-udevd.service(8)
+             man:udev(7)
+   Main PID: 5504 (systemd-udevd)
+     Status: "Processing with 32 children at max"
+     Memory: 21.3M (peak: 39.3M)
+        CPU: 1.964s
+     CGroup: /system.slice/systemd-udevd.service
+             └─udev
+               └─5504 /usr/lib/systemd/systemd-udevd
+
+○ systemd-tmpfiles-setup.service - Create System Files and Directories
+     Loaded: loaded (/usr/lib/systemd/system/systemd-tmpfiles-setup.service; static)
+     Active: inactive (dead)
+        Job: 65
+       Docs: man:tmpfiles.d(5)
+             man:systemd-tmpfiles(8)
+===PROCS===
+    PID STAT COMMAND         COMMAND
+      1 Ss   systemd         /sbin/init
+      2 S    kthreadd        [kthreadd]
+      3 S    pool_workqueue_ [pool_workqueue_release]
+      4 I<   kworker/R-rcu_g [kworker/R-rcu_g]
+      5 I<   kworker/R-slub_ [kworker/R-slub_]
+      6 I<   kworker/R-netns [kworker/R-netns]
+      7 I    kworker/0:0-dev [kworker/0:0-device_link_wq]
+      8 I    kworker/0:1-eve [kworker/0:1-events]
+      9 I<   kworker/0:0H-ev [kworker/0:0H-events_highpri]
+     10 I    kworker/u16:0-e [kworker/u16:0-events_unbound]
+     11 I    kworker/u16:1-e [kworker/u16:1-events_unbound]
+     12 I<   kworker/R-mm_pe [kworker/R-mm_pe]
+     13 I    rcu_tasks_kthre [rcu_tasks_kthread]
+     14 I    rcu_tasks_trace [rcu_tasks_trace_kthread]
+     15 S    ksoftirqd/0     [ksoftirqd/0]
+     16 I    rcu_preempt     [rcu_preempt]
+     17 S    rcuog/0         [rcuog/0]
+     18 S    rcuop/0         [rcuop/0]
+     19 S    rcub/0          [rcub/0]
+     20 S    rcu_exp_gp_kthr [rcu_exp_gp_kthread_worker]
+     21 S    rcu_exp_par_gp_ [rcu_exp_par_gp_kthread_worker]
+     22 S    migration/0     [migration/0]
+     23 S    idle_inject/0   [idle_inject/0]
+     24 S    cpuhp/0         [cpuhp/0]
+     25 S    cpuhp/1         [cpuhp/1]
+     26 S    idle_inject/1   [idle_inject/1]
+     27 S    migration/1     [migration/1]
+     28 S    ksoftirqd/1     [ksoftirqd/1]
+     29 I    kworker/1:0-rcu [kworker/1:0-rcu_gp]
+     30 I<   kworker/1:0H-ev [kworker/1:0H-events_highpri]
+     31 S    rcuop/1         [rcuop/1]
+     32 S    cpuhp/2         [cpuhp/2]
+     33 S    idle_inject/2   [idle_inject/2]
+     34 S    migration/2     [migration/2]
+     35 S    ksoftirqd/2     [ksoftirqd/2]
+     36 I    kworker/2:0-mm_ [kworker/2:0-mm_percpu_wq]
+     37 I<   kworker/2:0H-mi [kworker/2:0H-migt_wq]
+     38 S    rcuop/2         [rcuop/2]
+     39 S    cpuhp/3         [cpuhp/3]
+exit

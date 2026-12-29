@@ -1,0 +1,29 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <===; ls -l /dev/sde /sys/class/block/sde 2>&1; exit
+===DOCTOR===
+yupei-boot 0.1.0 — doctor (solo lectura)
+[OK] GPT A/B coherente: slot activo b (Android/HyperOS), 32 parejas
+[INFO] kernel boot slot no expuesto en cmdline/bootconfig/DT
+[AVISO] Debian está arrancado temporalmente (probablemente fastboot boot) mientras GPT sigue activo en B/Android
+[INFO] boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+[OK] boot_a contiene kernel YupeiLinux
+[INFO] boot_b: Android (boot v4)
+[OK] raíz Debian yupeilinux en sda LBA 14135296, 190.86 GiB
+[INFO] Virtual A/B: version=2, merge_status=0 (NONE), source_slot=b
+[OK] sin merge Virtual A/B pendiente
+[AVISO] BCB de misc contiene comando pendiente 'bootonce-bootloader'
+[INFO] misc.reserved[0..2]=0x00,0x00,0x00
+[INFO] UFS boot LUN actual (lectura BSG): 2
+[OK] UFS boot LUN coincide con slot activo
+[INFO] ro.vendor.bootctrl.enable (GVMQ/BCB): false
+[INFO] uid efectivo actual: 0
+Resumen doctor: 0 error(es), 2 aviso(s)
+DOCTOR_RC=0
+===SDE===
+brw-rw---- 1 root disk 8, 64 Apr 13 19:38 /dev/sde
+lrwxrwxrwx 1 root root     0 Sep 11  1970 /sys/class/block/sde -> ../../devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:5/block/sde
+exit

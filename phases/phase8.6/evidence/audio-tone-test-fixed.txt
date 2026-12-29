@@ -1,0 +1,68 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <art|sipa_startup|sipa_hw_params" | tail -n 60; exit
+Sun Dec 20 14:13:33 UTC 2026
+ 14:13:33 up 1 min,  1 user,  load average: 1.10, 0.28, 0.09
+===ACTIVE===
+active
+active
+active
+active
+active
+===JOBS===
+No jobs running.
+===WP===
+ ├─ Sinks:
+ │  *   45. Speakers                            [vol: 1.00]
+ │      46. Headphones                          [vol: 1.00]
+ └─ Streams:
+ ├─ Sinks:
+ └─ Streams:
+===TONE===
+Volume: 1.00
+sndfile: failed to open audio file "/tmp/yupei-tone.wav": System error : No such file or directory.
+error: open failed: Input/output error
+tone_rc=1
+===DMESG_TONE===
+[   91.434892] [  T14813] [debug][sipa_91xx] sia91xx_get_rst_value: reset pin num:636, value:0 
+[   91.436050] [  T14813] set_smartpa_type find: sia91xx 
+[   91.436051] [  T14813] set_smartpa_type smartpa_type: sia91xx 
+[   91.436058] [  T14813] sipa 15-006c: set_smartpa_codec smartpa_dails name:sipa.15-006c  dai_name:sia91xx-aif-f-6c 
+[   91.436434] [  T14813] check_smartpa_type smartpa_type: sia91xx 
+[   91.448608] [  T14813] [debug][sipa_91xx] sia91xx_get_rst_value: reset pin num:670, value:0 
+[   91.448810] [  T14813] set_smartpa_type find: sia91xx 
+[   91.448811] [  T14813] set_smartpa_type smartpa_type: sia91xx 
+[   91.448816] [  T14813] sipa 15-006d: set_smartpa_codec smartpa_dails name:sipa.15-006d  dai_name:sia91xx-aif-f-6d 
+[   91.448865] [  T14813] check_smartpa_type smartpa_type: sia91xx 
+[   91.460973] [  T14813] [debug][sipa_91xx] sia91xx_get_rst_value: reset pin num:660, value:0 
+[   91.462109] [  T14813] set_smartpa_type find: sia91xx 
+[   91.462110] [  T14813] set_smartpa_type smartpa_type: sia91xx 
+[   91.462114] [  T14813] sipa 15-006e: set_smartpa_codec smartpa_dails name:sipa.15-006e  dai_name:sia91xx-aif-f-6e 
+[   91.462146] [  T14813] check_smartpa_type smartpa_type: sia91xx 
+[   91.474568] [  T14813] [debug][sipa_91xx] sia91xx_get_rst_value: reset pin num:514, value:0 
+[   91.474763] [  T14813] set_smartpa_type find: sia91xx 
+[   91.474764] [  T14813] set_smartpa_type smartpa_type: sia91xx 
+[   91.474771] [  T14813] sipa 15-006f: set_smartpa_codec smartpa_dails name:sipa.15-006f  dai_name:sia91xx-aif-f-6f 
+[   91.475199] [  T14813] BOOTTIME:     91475.198403:initcall: init_module [sia91xx_dlkm]    59.726303ms
+[   91.503241] [  T14866] check_smartpa_type smartpa_type: sia91xx 
+[   91.503357] [  T14866] check_smartpa_type smartpa_type: sia91xx 
+[   91.503423] [  T14866] check_smartpa_type smartpa_type: sia91xx 
+[   91.503491] [  T14866] check_smartpa_type smartpa_type: sia91xx 
+[   91.561208] [  T13231] smartpa_dai_link_select dailink:TDM-LPAIF-RX-PRIMARY codec_name: sipa.15-006c codec_dai: sia91xx-aif-f-6c 
+[   91.561210] [  T13231] smartpa_dai_link_select dailink:TDM-LPAIF-TX-PRIMARY codec_name: sipa.15-006c codec_dai: sia91xx-aif-f-6c 
+[   91.564269] [  T13231] [  err][sipa_91xx] sia91xx_register_interrupt: irq pin error !!! 
+[   91.564297] [  T13231] [  err][sipa_91xx] sia91xx_register_interrupt: irq pin error !!! 
+[   91.564321] [  T13231] [  err][sipa_91xx] sia91xx_register_interrupt: irq pin error !!! 
+[   91.564344] [  T13231] [  err][sipa_91xx] sia91xx_register_interrupt: irq pin error !!! 
+[  101.438398] [  T20050] [debug][sipa_driver] sipa_mute_get: ucontrol = 0x0, channle = 0 
+[  101.438413] [  T20050] [debug][sipa_driver] sipa_mute_get: ucontrol = 0x0, channle = 1 
+[  101.438424] [  T20050] [debug][sipa_driver] sipa_mute_get: ucontrol = 0x0, channle = 2 
+[  101.438435] [  T20050] [debug][sipa_driver] sipa_mute_get: ucontrol = 0x0, channle = 3 
+[  101.441291] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 0 
+[  101.441296] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 1 
+[  101.441298] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 2 
+[  101.441300] [  T20050] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 3 
+exit

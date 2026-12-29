@@ -1,0 +1,145 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <sr/local/sbin/yupei-idle-policy | head -n 120; exit
+===STATE===
+===DMESG_RECENT===
+[ 1016.143893] [  T20968] [14:49:14.606] [xiaomi-hall]: xiaomi_hall_probe start.
+[ 1016.143898] [  T20968] [14:49:14.606] [xiaomi-hall]: devicetree has 2 child nodes.
+[ 1016.143901] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 lable = lid_hall.
+[ 1016.143902] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 linux,code = 0.
+[ 1016.143904] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 linux,type = 5.
+[ 1016.144003] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 lid_hall_pin=646, open_irq=319, close_irq=320, is_gpio_active_low=1
+[ 1016.144005] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 lable = table_hall.
+[ 1016.144006] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 linux,code = 1.
+[ 1016.144007] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 linux,type = 5.
+[ 1016.144046] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 table_hall_pin=558, open_irq=321, close_irq=322, is_gpio_active_low=1
+[ 1016.144106] [  T20968] input: xiaomi-hall as /devices/platform/soc/soc:xiaomi_hall/input/input16
+[ 1016.144127] [  T20968] [14:49:14.606] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi-hall
+[ 1016.144133] [  T20968] [14:49:14.606] [xiaomi-hall]: register input device done.
+[ 1016.144134] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=lid_hall_open.
+[ 1016.144143] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=lid_hall_close.
+[ 1016.144146] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=table_hall_open.
+[ 1016.144150] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=table_hall_close.
+[ 1016.144153] [  T20968] [14:49:14.606] [xiaomi-hall]: register xiaomi hall irq done.
+[ 1016.155594] [   T7329] [14:49:14.618] [xiaomi-hall]: xiaomi_hall_open, lid_hall value=0
+[ 1016.155600] [   T7329] [14:49:14.618] [xiaomi-hall]: xiaomi_hall_open, table_hall value=0
+===SCREEN_HELPER===
+    return 0
+}
+
+as_session() {
+    find_session || return 1
+    setpriv --reuid="$SUID" --regid="$(id -g "$SUID")" --init-groups \
+        env HOME="$SHOME" USER="$SNAME" LOGNAME="$SNAME" \
+            XDG_RUNTIME_DIR=/run/yupei-desktop \
+            XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME \
+            DBUS_SESSION_BUS_ADDRESS="$GBUS" \
+            "$@"
+}
+
+# Panel power via Mutter's DisplayConfig D-Bus API (0 = on, 3 = power-save/off).
+# This is the same path validated in Phase 5.4/5.8; it does not call suspend.
+panel_power() {
+    case "$1" in
+        on)  mode=0 ;;
+        *)   mode=3 ;;
+    esac
+    as_session gdbus call --session \
+        --dest org.gnome.Mutter.DisplayConfig \
+        --object-path /org/gnome/Mutter/DisplayConfig \
+        --method org.freedesktop.DBus.Properties.Set \
+        org.gnome.Mutter.DisplayConfig PowerSaveMode "<int32 $mode>" >/dev/null
+}
+
+panel_is_on() {
+    [ "$(cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null || echo On)" != "Off" ]
+}
+===IDLE_UNIT===
+# /etc/systemd/system/yupei-idle-policy.service
+[Unit]
+Description=Yupei Ultra Deep Idle policy helper (manual/reversible)
+After=yupei-dsp.service yupei-battery-telemetry.service graphical.target
+ConditionPathExists=/etc/yupei-idle-policy.enable
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/yupei-idle-policy audio-auto
+
+[Install]
+WantedBy=multi-user.target
+#!/bin/sh
+# Phase 7.0 reversible Ultra Deep Idle policy helper.
+# Levels are explicit and reversible; no forced clocks/regulators/MMIO/votes.
+# Usage:
+#   yupei-idle-policy status
+#   yupei-idle-policy audio-release|audio-resume
+#   yupei-idle-policy suspend <s2idle|freeze|deep> <seconds> [--keep-display-off]
+#   yupei-idle-policy awake-enter [--freeze-users] [--keep-display-off]
+#   yupei-idle-policy awake-leave
+set -u
+DISPLAY_HELPER=/usr/local/bin/yupei-display.py
+AUDIO_HELPER=/usr/local/sbin/yupei-audio-idle
+SUSPEND_HELPER=/usr/local/sbin/yupei-suspend-guard
+FREEZE_FILE=/sys/fs/cgroup/user.slice/cgroup.freeze
+as_session(){
+    gpid=$(pgrep -x gnome-shell | head -1)
+    [ -n "$gpid" ] || return 0
+    uid=$(stat -c %u "/proc/$gpid")
+    bus=$(tr '\0' '\n' < "/proc/$gpid/environ" | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+    [ -n "$bus" ] || return 0
+    uname=$(id -nu "$uid")
+    setpriv --reuid="$uid" --regid="$(id -g "$uid")" --init-groups \
+        env HOME="$(getent passwd "$uid" | cut -d: -f6)" USER="$uname" LOGNAME="$uname" \
+        XDG_RUNTIME_DIR=/run/yupei-desktop XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME \
+        DBUS_SESSION_BUS_ADDRESS="$bus" "$@"
+}
+display(){ [ -x "$DISPLAY_HELPER" ] && as_session python3 "$DISPLAY_HELPER" "$@" >/dev/null 2>&1 || true; }
+case "${1:-status}" in
+    status)
+        echo "profile=$(head -1 /etc/yupei-profile 2>/dev/null)"
+        echo "qcom_lpm_sleep_disabled=$(cat /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled 2>/dev/null)"
+        echo "cpuidle_governor=$(cat /sys/devices/system/cpu/cpuidle/current_governor 2>/dev/null)"
+        echo "display bl=$(cat /sys/class/backlight/panel0-backlight/bl_power 2>/dev/null) dpms=$(cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null)"
+        echo "user_frozen=$(cat $FREEZE_FILE 2>/dev/null || echo n/a)"
+        echo "audio=[$($AUDIO_HELPER status 2>/dev/null | tr '\n' ';')]"
+        echo "wifi=$(cat /sys/class/net/wlan0/operstate 2>/dev/null) bt=$(rfkill list bluetooth 2>/dev/null | grep -c 'Soft blocked: yes')"
+        echo "suspend_stats=$(tr '\n' ';' < /sys/kernel/debug/suspend_stats 2>/dev/null | head -c 240)" ;;
+    audio-release) "$AUDIO_HELPER" release ;;
+    audio-resume) "$AUDIO_HELPER" resume ;;
+    audio-auto) "$AUDIO_HELPER" auto ;;
+    freeze-users)
+        if [ -w "$FREEZE_FILE" ]; then echo 1 > "$FREEZE_FILE"; echo frozen; else echo "cgroup freeze unavailable" >&2; exit 3; fi ;;
+    unfreeze-users)
+        if [ -w "$FREEZE_FILE" ]; then echo 0 > "$FREEZE_FILE"; echo unfrozen; fi ;;
+    awake-enter)
+        keep=0; freeze=0
+        for a in "$@"; do case "$a" in --keep-display-off) keep=1;; --freeze-users) freeze=1;; esac; done
+        display blank
+        [ "$keep" = 1 ] || true
+        "$AUDIO_HELPER" auto
+        [ "$freeze" = 1 ] && { [ -w "$FREEZE_FILE" ] && echo 1 > "$FREEZE_FILE"; }
+        echo "awake-idle entered" ;;
+    awake-leave)
+        [ -w "$FREEZE_FILE" ] && echo 0 > "$FREEZE_FILE"
+        "$AUDIO_HELPER" resume
+        display unblank
+        echo "awake-idle left" ;;
+    suspend)
+        mode=${2:-s2idle}; dur=${3:-100}; keep=0
+        [ "${4:-}" = "--keep-display-off" ] && keep=1
+        display blank
+        "$AUDIO_HELPER" auto
+        [ -w "$FREEZE_FILE" ] && echo 1 > "$FREEZE_FILE"
+        if "$SUSPEND_HELPER" "$mode" "$dur"; then rc=0; else rc=$?; fi
+        [ -w "$FREEZE_FILE" ] && echo 0 > "$FREEZE_FILE"
+        "$AUDIO_HELPER" resume
+        [ "$keep" = 1 ] || display unblank
+        exit "$rc" ;;
+    *) echo "usage: $0 status|audio-release|audio-resume|audio-auto|freeze-users|unfreeze-users|awake-enter [--freeze-users]|awake-leave|suspend <mode> <seconds> [--keep-display-off]" >&2; exit 2 ;;
+esac
+exit

@@ -1,0 +1,13 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <i-boot doctor | grep -E "Resumen|ERROR|AVISO"; exit
+Slot activo (GPT): b (Android/HyperOS)
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 2 (B; lectura vía BSG)
+[AVISO] Debian está arrancado temporalmente (probablemente fastboot boot) mientras GPT sigue activo en B/Android
+[AVISO] BCB de misc contiene comando pendiente 'bootonce-bootloader'
+Resumen doctor: 0 error(es), 2 aviso(s)
+exit

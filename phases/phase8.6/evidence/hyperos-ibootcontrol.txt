@@ -1,0 +1,4 @@
+===CMD===
+cmd: Failure calling service android.hardware.boot.IBootControl/default: Failed transaction (2147483646)
+===CMD2===
+cmd: Can't find service: -h

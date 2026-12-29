@@ -1,0 +1,70 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# </base/soc/spf_core_platform/sound 2>&1 | head; exit
+===PLATFORM_BUS===
+-rw-r--r-- 1 root root 4096 Dec 20 14:06 /sys/bus/platform/drivers_autoprobe
+--w------- 1 root root 4096 Dec 20 14:06 /sys/bus/platform/drivers_probe
+--w------- 1 root root 4096 Dec 20 14:00 /sys/bus/platform/uevent
+===DEV_FILES===
+total 0
+drwxr-xr-x 3 root root    0 Dec 20 14:06 BTFM_PROXY-RX-0
+drwxr-xr-x 3 root root    0 Dec 20 14:06 BTFM_PROXY-TX-0
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_RXTX-RX-0
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_RXTX-RX-1
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_RXTX-RX-2
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_RXTX-RX-3
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_RXTX-RX-5
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_RXTX-TX-3
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_RXTX-TX-4
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_VA-TX-0
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_VA-TX-1
+drwxr-xr-x 3 root root    0 Dec 20 14:06 CODEC_DMA-LPAIF_VA-TX-2
+drwxr-xr-x 3 root root    0 Dec 20 14:06 DISPLAY_PORT-RX-0
+drwxr-xr-x 3 root root    0 Dec 20 14:06 DISPLAY_PORT-RX-1
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF-RX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF-RX-SECONDARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF-TX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF-TX-SECONDARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_AUD-RX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_AUD-RX-SECONDARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_AUD-TX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_AUD-TX-SECONDARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_RXTX-RX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_RXTX-TX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_VA-RX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_VA-TX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_WSA-RX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 MI2S-LPAIF_WSA-TX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 PCM_DUMMY-RX-0
+drwxr-xr-x 3 root root    0 Dec 20 14:06 PCM_DUMMY-TX-0
+drwxr-xr-x 3 root root    0 Dec 20 14:06 PCM_DUMMY-TX-1
+drwxr-xr-x 3 root root    0 Dec 20 14:06 PCM_RT_PROXY-RX-1
+drwxr-xr-x 3 root root    0 Dec 20 14:06 PCM_RT_PROXY-RX-2
+drwxr-xr-x 3 root root    0 Dec 20 14:06 PCM_RT_PROXY-TX-1
+drwxr-xr-x 3 root root    0 Dec 20 14:06 PCM_RT_PROXY-TX-2
+drwxr-xr-x 3 root root    0 Dec 20 14:06 TDM-LPAIF-RX-PRIMARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 TDM-LPAIF-RX-PRIMARY-VIRT-2
+drwxr-xr-x 3 root root    0 Dec 20 14:06 TDM-LPAIF-RX-SECONDARY
+drwxr-xr-x 3 root root    0 Dec 20 14:06 TDM-LPAIF-RX-SECONDARY-VIRT-2
+===DRIVER_DIR===
+total 0
+lrwxrwxrwx 1 root root    0 Dec 20 14:06 module -> ../../../../module/machine_dlkm
+lrwxrwxrwx 1 root root    0 Dec 20 14:06 soc:spf_core_platform:sound -> ../../../../devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:sound
+--w------- 1 root root 4096 Dec 20 14:06 uevent
+===OVERRIDE===
+(null)
+===DT_DEV===
+total 0
+-r--r--r-- 1 root root  20 Dec 20 14:06 asoc-codec
+-r--r--r-- 1 root root  63 Dec 20 14:06 asoc-codec-names
+-r--r--r-- 1 root root  20 Dec 20 14:06 clock-names
+-r--r--r-- 1 root root   8 Dec 20 14:06 clocks
+-r--r--r-- 1 root root  18 Dec 20 14:06 compatible
+-r--r--r-- 1 root root   4 Dec 20 14:06 fsa4480-i2c-handle
+-r--r--r-- 1 root root   6 Dec 20 14:06 name
+-r--r--r-- 1 root root   4 Dec 20 14:06 phandle
+-r--r--r-- 1 root root   4 Dec 20 14:06 qcom,afe-rxtx-lb
+exit

@@ -1,0 +1,264 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <a|spkr|speaker|aw|fs19|tas|tfa" | head -n 100; exit
+===APT_HISTORY===
+
+Start-Date: 2026-12-17  12:16:31
+Commandline: apt-get --yes -oDPkg::Chroot-Directory= -oDPkg::Options::=--force-not-root -oDPkg::Options::=--force-script-chrootless -oDPkg::Options::=--root=/tmp/opencode/kbuild/analysis/phase3.0/rootfs -oDPkg::Options::=--log=/tmp/opencode/kbuild/analysis/phase3.0/rootfs/var/log/dpkg.log install -oAPT::Status-Fd=7 -oDpkg::Use-Pty=false systemd-sysv udev kmod dbus iproute2 usbutils libdrm-tests libdrm-dev evtest procps psmisc strace file pciutils busybox-static ca-certificates apt ?narrow(?or(?archive(^trixie$),?codename(^trixie$)),?architecture(arm64),?and(?priority(required),?not(?essential)))
+Install: evtest:arm64 (1:1.35-1+b1), libkeyutils1:arm64 (1.6.3-6, automatic), libxtables12:arm64 (1.8.11-2, automatic), udev:arm64 (257.13-1~deb13u1), libdrm-dev:arm64 (2.4.124-2), libdrm-tests:arm64 (2.4.124-2), pciutils:arm64 (1:3.13.0-2), libgssapi-krb5-2:arm64 (1.21.3-5+deb13u1, automatic), apt:arm64 (3.0.4), libpciaccess-dev:arm64 (0.17-3+b3, automatic), libtirpc3t64:arm64 (1.3.6+ds-1, automatic), libtirpc-common:arm64 (1.3.6+ds-1, automatic), tzdata:arm64 (2026f-0+deb13u1), libmagic-mgc:arm64 (1:5.46-5, automatic), libhogweed6t64:arm64 (3.10.1-1, automatic), sqv:arm64 (1.3.0-3+b2, automatic), libdrm-freedreno1:arm64 (2.4.124-2, automatic), libcap2-bin:arm64 (1:2.75-10+deb13u1+b3, automatic), libpciaccess0:arm64 (0.17-3+b3, automatic), libexpat1:arm64 (2.9.0-1~deb13u1, automatic), libapt-pkg7.0:arm64 (3.0.4, automatic), kmod:arm64 (34.2-2), busybox-static:arm64 (1:1.37.0-6+b9), dbus-daemon:arm64 (1.16.2-2, automatic), libproc2-0:arm64 (2:4.0.4-9, automatic), libdrm-nouveau2:arm64 (2.4.124-2, automatic), pci.ids:arm64 (0.0~2025.06.09-1, automatic), file:arm64 (1:5.46-5), libapparmor1:arm64 (4.1.0-1, automatic), libdbus-1-3:arm64 (1.16.2-2, automatic), dbus-bin:arm64 (1.16.2-2, automatic), libkrb5support0:arm64 (1.21.3-5+deb13u1, automatic), libsepol2:arm64 (3.8.1-1, automatic), libbpf1:arm64 (1:1.5.0-3, automatic), libmnl0:arm64 (1.0.5-3, automatic), libbsd0:arm64 (0.12.2-2, automatic), psmisc:arm64 (23.7-2), systemd:arm64 (257.13-1~deb13u1, automatic), libnettle8t64:arm64 (3.10.1-1, automatic), debian-archive-keyring:arm64 (2025.1, automatic), libcom-err2:arm64 (1.47.2-3+b12, automatic), strace:arm64 (6.13+ds-1), libdrm-common:arm64 (2.4.124-2, automatic), usbutils:arm64 (1:018-2), libkrb5-3:arm64 (1.21.3-5+deb13u1, automatic), libusb-1.0-0:arm64 (2:1.0.28-1, automatic), libsemanage2:arm64 (3.8.1-1, automatic), libk5crypto3:arm64 (1.21.3-5+deb13u1, automatic), login:arm64 (1:4.16.0-2+really2.41.5-0+deb13u1), login.defs:arm64 (1:4.17.4-2), dbus-session-bus-common:arm64 (1.16.2-2, automatic), libxxhash0:arm64 (0.8.3-2, automatic), ca-certificates:arm64 (20250419+deb13u1), libsemanage-common:arm64 (3.8.1-1, automatic), libseccomp2:arm64 (2.6.0-2, automatic), procps:arm64 (2:4.0.4-9), mount:arm64 (2.41.5-0+deb13u1), libdrm-amdgpu1:arm64 (2.4.124-2, automatic), libdrm-radeon1:arm64 (2.4.124-2, automatic), libdrm2:arm64 (2.4.124-2, automatic), libsystemd-shared:arm64 (257.13-1~deb13u1, automatic), libkmod2:arm64 (34.2-2, automatic), systemd-sysv:arm64 (257.13-1~deb13u1), liblz4-1:arm64 (1.10.0-4, automatic), libpci3:arm64 (1:3.13.0-2, automatic), libncursesw6:arm64 (6.5+20250216-2, automatic), libdrm-tegra0:arm64 (2.4.124-2, automatic), libmagic1t64:arm64 (1:5.46-5, automatic), libdrm-etnaviv1:arm64 (2.4.124-2, automatic), dbus-system-bus-common:arm64 (1.16.2-2, automatic), dbus:arm64 (1.16.2-2), libelf1t64:arm64 (0.192-4, automatic), iproute2:arm64 (6.15.0-1), libstdc++6:arm64 (14.2.0-19, automatic), openssl:arm64 (3.5.9-1~deb13u1, automatic), passwd:arm64 (1:4.17.4-2)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-12-17  12:16:36
+
+Start-Date: 2026-12-17  12:17:10
+Commandline: apt-get --yes -oDPkg::Chroot-Directory= -oDPkg::Options::=--force-not-root -oDPkg::Options::=--force-script-chrootless -oDPkg::Options::=--root=/tmp/opencode/kbuild/analysis/phase3.0/rootfs -oDPkg::Options::=--log=/tmp/opencode/kbuild/analysis/phase3.0/rootfs/var/log/dpkg.log install systemd-sysv udev kmod dbus iproute2 usbutils libdrm-tests libdrm-dev evtest procps psmisc strace file pciutils busybox-static ca-certificates
+Install: evtest:arm64 (1:1.35-1+b1), libkeyutils1:arm64 (1.6.3-6, automatic), libxtables12:arm64 (1.8.11-2, automatic), udev:arm64 (257.13-1~deb13u1), libdrm-dev:arm64 (2.4.124-2), libdrm-tests:arm64 (2.4.124-2), pciutils:arm64 (1:3.13.0-2), libgssapi-krb5-2:arm64 (1.21.3-5+deb13u1, automatic), libpciaccess-dev:arm64 (0.17-3+b3, automatic), libtirpc3t64:arm64 (1.3.6+ds-1, automatic), libtirpc-common:arm64 (1.3.6+ds-1, automatic), libmagic-mgc:arm64 (1:5.46-5, automatic), libdrm-freedreno1:arm64 (2.4.124-2, automatic), libcap2-bin:arm64 (1:2.75-10+deb13u1+b3, automatic), libpciaccess0:arm64 (0.17-3+b3, automatic), libexpat1:arm64 (2.9.0-1~deb13u1, automatic), kmod:arm64 (34.2-2), busybox-static:arm64 (1:1.37.0-6+b9), dbus-daemon:arm64 (1.16.2-2, automatic), libproc2-0:arm64 (2:4.0.4-9, automatic), libdrm-nouveau2:arm64 (2.4.124-2, automatic), pci.ids:arm64 (0.0~2025.06.09-1, automatic), file:arm64 (1:5.46-5), libdbus-1-3:arm64 (1.16.2-2, automatic), dbus-bin:arm64 (1.16.2-2, automatic), libkrb5support0:arm64 (1.21.3-5+deb13u1, automatic), libbpf1:arm64 (1:1.5.0-3, automatic), libmnl0:arm64 (1.0.5-3, automatic), psmisc:arm64 (23.7-2), libcom-err2:arm64 (1.47.2-3+b12, automatic), strace:arm64 (6.13+ds-1), libdrm-common:arm64 (2.4.124-2, automatic), usbutils:arm64 (1:018-2), libkrb5-3:arm64 (1.21.3-5+deb13u1, automatic), libusb-1.0-0:arm64 (2:1.0.28-1, automatic), libk5crypto3:arm64 (1.21.3-5+deb13u1, automatic), dbus-session-bus-common:arm64 (1.16.2-2, automatic), ca-certificates:arm64 (20250419+deb13u1), procps:arm64 (2:4.0.4-9), libdrm-amdgpu1:arm64 (2.4.124-2, automatic), libdrm-radeon1:arm64 (2.4.124-2, automatic), libdrm2:arm64 (2.4.124-2, automatic), libkmod2:arm64 (34.2-2, automatic), systemd-sysv:arm64 (257.13-1~deb13u1), libpci3:arm64 (1:3.13.0-2, automatic), libncursesw6:arm64 (6.5+20250216-2, automatic), libdrm-tegra0:arm64 (2.4.124-2, automatic), libmagic1t64:arm64 (1:5.46-5, automatic), libdrm-etnaviv1:arm64 (2.4.124-2, automatic), dbus-system-bus-common:arm64 (1.16.2-2, automatic), dbus:arm64 (1.16.2-2), libelf1t64:arm64 (0.192-4, automatic), iproute2:arm64 (6.15.0-1), openssl:arm64 (3.5.9-1~deb13u1, automatic)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-12-17  12:17:31
+
+Start-Date: 2026-12-17  12:17:52
+Commandline: apt-get --yes -oDPkg::Chroot-Directory= -oDPkg::Options::=--force-not-root -oDPkg::Options::=--force-script-chrootless -oDPkg::Options::=--root=/tmp/opencode/kbuild/analysis/phase3.0/rootfs -oDPkg::Options::=--log=/tmp/opencode/kbuild/analysis/phase3.0/rootfs/var/log/dpkg.log install libc6-dev linux-libc-dev
+Install: rpcsvc-proto:arm64 (1.4.3-1+b1, automatic), libcrypt-dev:arm64 (1:4.4.38-1, automatic), libc-dev-bin:arm64 (2.41-12+deb13u5, automatic), libc6-dev:arm64 (2.41-12+deb13u5), linux-libc-dev:arm64 (6.12.117-1)
+End-Date: 2026-12-17  12:17:56
+
+Start-Date: 2026-12-17  12:18:16
+Commandline: apt-get --yes -oDPkg::Chroot-Directory= -oDPkg::Options::=--force-not-root -oDPkg::Options::=--force-script-chrootless -oDPkg::Options::=--root=/tmp/opencode/kbuild/analysis/phase3.0/rootfs -oDPkg::Options::=--log=/tmp/opencode/kbuild/analysis/phase3.0/rootfs/var/log/dpkg.log install libgcc-14-dev
+Install: libgomp1:arm64 (14.2.0-19, automatic), libgcc-14-dev:arm64 (14.2.0-19), libtsan2:arm64 (14.2.0-19, automatic), libhwasan0:arm64 (14.2.0-19, automatic), libasan8:arm64 (14.2.0-19, automatic), libitm1:arm64 (14.2.0-19, automatic), libubsan1:arm64 (14.2.0-19, automatic), liblsan0:arm64 (14.2.0-19, automatic), libstdc++6:arm64 (14.2.0-19, automatic), libatomic1:arm64 (14.2.0-19, automatic)
+End-Date: 2026-12-17  12:18:21
+
+Start-Date: 2026-12-17  22:17:45
+Commandline: /usr/bin/apt-get install -y --no-install-recommends libwayland-client0 libwayland-server0 libwayland-egl1 libglvnd0 libegl1 libgles2 libvulkan1 vulkan-tools libdrm2 libexpat1 libzstd1 libelf1t64 libffi8 libstdc++6 zlib1g
+Install: libvulkan1:arm64 (1.4.309.0-1), libxcb-present0:arm64 (1.17.0-2+b1, automatic), libffi8:arm64 (3.4.8-2), libglvnd0:arm64 (1.7.0-1+b2), libsensors-config:arm64 (1:3.6.2-2, automatic), vulkan-tools:arm64 (1.4.304.0+dfsg1-1), libx11-xcb1:arm64 (2:1.8.12-1, automatic), libxshmfence1:arm64 (1.3.3-1, automatic), libxcb-dri3-0:arm64 (1.17.0-2+b1, automatic), libgbm1:arm64 (25.0.7-2+deb13u1, automatic), libwayland-server0:arm64 (1.23.1-3), mesa-libgallium:arm64 (25.0.7-2+deb13u1, automatic), libxau6:arm64 (1:1.0.11-1, automatic), libxcb1:arm64 (1.17.0-2+b1, automatic), libllvm19:arm64 (1:19.1.7-3+b1, automatic), libxml2:arm64 (2.12.7+dfsg+really2.9.14-2.1+deb13u3, automatic), libbsd0:arm64 (0.12.2-2, automatic), libz3-4:arm64 (4.13.3-1, automatic), libgles2:arm64 (1.7.0-1+b2), libx11-data:arm64 (2:1.8.12-1, automatic), libwayland-egl1:arm64 (1.23.1-3), libsensors5:arm64 (1:3.6.2-2, automatic), libxcb-randr0:arm64 (1.17.0-2+b1, automatic), libegl-mesa0:arm64 (25.0.7-2+deb13u1, automatic), libxcb-shm0:arm64 (1.17.0-2+b1, automatic), libegl1:arm64 (1.7.0-1+b2), libx11-6:arm64 (2:1.8.12-1, automatic), libwayland-client0:arm64 (1.23.1-3), libxcb-sync1:arm64 (1.17.0-2+b1, automatic), libedit2:arm64 (3.1-20250104-1, automatic), libxdmcp6:arm64 (1:1.1.5-1, automatic), libxcb-xfixes0:arm64 (1.17.0-2+b1, automatic)
+End-Date: 2026-12-17  22:18:29
+
+Start-Date: 2026-12-17  23:14:20
+Commandline: /usr/bin/apt-get install -y --no-install-recommends mutter foot fonts-dejavu-core
+Install: fontconfig:arm64 (2.15.0-2.3, automatic), libserd-0-0:arm64 (0.32.4-1, automatic), libxxf86vm1:arm64 (1:1.1.4-1+b4, automatic), python3.13:arm64 (3.13.5-2+deb13u5, automatic), libltdl7:arm64 (2.5.4-4, automatic), libxcb-util1:arm64 (0.4.1-1, automatic), python3-gi:arm64 (3.50.0-4+b1, automatic), libsharpyuv0:arm64 (1.5.0-0.1, automatic), netbase:arm64 (6.5, automatic), libwacom9:arm64 (2.14.0-1, automatic), readline-common:arm64 (8.2-6, automatic), libglx-mesa0:arm64 (25.0.7-2+deb13u1, automatic), libdatrie1:arm64 (0.2.13-3+b1, automatic), libthai0:arm64 (0.1.29-2+b1, automatic), bubblewrap:arm64 (0.12.0-1~deb13u1, automatic), libwacom-common:arm64 (2.14.0-1, automatic), xkb-data:arm64 (2.42-1, automatic), libxrender1:arm64 (1:0.9.12-1, automatic), dbus-user-session:arm64 (1.16.2-2, automatic), mutter-common-bin:arm64 (48.7-0+deb13u1, automatic), libgtk-4-common:arm64 (4.18.6+ds-2, automatic), hicolor-icon-theme:arm64 (0.18-2, automatic), tzdata:arm64 (2026f-0+deb13u1, automatic), libpango-1.0-0:arm64 (1.56.3-1, automatic), libunistring5:arm64 (1.3-2, automatic), libidn2-0:arm64 (2.3.8-2, automatic), libflac14:arm64 (1.5.0+ds-2, automatic), libtasn1-6:arm64 (4.20.0-2+deb13u1, automatic), libdisplay-info2:arm64 (0.2.0-2, automatic), python3-minimal:arm64 (3.13.5-1, automatic), libxkbfile1:arm64 (1:1.1.0-1+b4, automatic), libpam-systemd:arm64 (257.13-1~deb13u1, automatic), liblzo2-2:arm64 (2.10-3+b1, automatic), libgnome-desktop-4-2t64:arm64 (44.3-3, automatic), libwayland-cursor0:arm64 (1.23.1-3, automatic), libharfbuzz-subset0:arm64 (10.2.0-1+deb13u1, automatic), libavahi-common-data:arm64 (0.8-16, automatic), libcolord2:arm64 (1.4.7-3, automatic), gir1.2-glib-2.0:arm64 (2.84.4-3~deb13u5, automatic), libcairo2:arm64 (1.18.4-1+b1, automatic), libxcursor1:arm64 (1:1.2.3-1, automatic), libvorbisfile3:arm64 (1.3.7-3, automatic), libp11-kit0:arm64 (0.25.5-3, automatic), libpython3.13-stdlib:arm64 (3.13.5-2+deb13u5, automatic), libdeflate0:arm64 (1.23-2, automatic), x11-common:arm64 (1:7.7+24+deb13u1, automatic), libglx0:arm64 (1.7.0-1+b2, automatic), libfribidi0:arm64 (1.0.16-1, automatic), libmutter-16-0:arm64 (48.7-0+deb13u1, automatic), adwaita-icon-theme:arm64 (48.1-1, automatic), libtiff6:arm64 (4.7.0-3+deb13u3, automatic), libinput10:arm64 (1.28.1-1+deb13u1, automatic), libpixman-1-0:arm64 (0.44.0-3, automatic), libfreetype6:arm64 (2.13.3+dfsg-1+deb13u2, automatic), libxcomposite1:arm64 (1:0.4.6-1, automatic), libreadline8t64:arm64 (8.2-6, automatic), python3:arm64 (3.13.5-1, automatic), libxdamage1:arm64 (1:1.1.6-1+b2, automatic), libgdk-pixbuf-2.0-0:arm64 (2.42.12+dfsg-4+deb13u1, automatic), foot:arm64 (1.21.0-2), libpython3.13-minimal:arm64 (3.13.5-2+deb13u5, automatic), libcairo-gobject2:arm64 (1.18.4-1+b1, automatic), liblerc4:arm64 (4.0.0+ds-5, automatic), mutter-common:arm64 (48.7-0+deb13u1, automatic), libgraphite2-3:arm64 (1.3.14-2+deb13u1, automatic), libdconf1:arm64 (0.40.0-5, automatic), libfontconfig1:arm64 (2.15.0-2.3, automatic), libcups2t64:arm64 (2.4.10-3+deb13u2, automatic), shared-mime-info:arm64 (2.4-5+b2, automatic), libgl1-mesa-dri:arm64 (25.0.7-2+deb13u1, automatic), gnome-settings-daemon-common:arm64 (48.1-1, automatic), libcairo-script-interpreter2:arm64 (1.18.4-1+b1, automatic), libasound2t64:arm64 (1.2.14-1+deb13u1, automatic), libxrandr2:arm64 (2:1.5.4-1+b3, automatic), fontconfig-config:arm64 (2.15.0-2.3, automatic), libmp3lame0:arm64 (3.100-6+b3, automatic), libfftw3-single3:arm64 (3.3.10-2+b1, automatic), libgudev-1.0-0:arm64 (238-6, automatic), libgirepository-1.0-1:arm64 (1.84.0-1, automatic), libcloudproviders0:arm64 (0.3.6-2, automatic), gir1.2-girepository-2.0:arm64 (1.84.0-1, automatic), libopus0:arm64 (1.5.2-2, automatic), libpangocairo-1.0-0:arm64 (1.56.3-1, automatic), libxkbcommon0:arm64 (1.7.0-2, automatic), libxtst6:arm64 (2:1.2.5-1, automatic), libmysofa1:arm64 (1.3.3+dfsg-1, automatic), libxcb-render0:arm64 (1.17.0-2+b1, automatic), libfcft4t64:arm64 (3.3.1-1, automatic), libjpeg62-turbo:arm64 (1:2.1.5-4, automatic), gsettings-desktop-schemas:arm64 (48.0-1, automatic), media-types:arm64 (13.0.0, automatic), gnome-desktop3-data:arm64 (44.3-3, automatic), libice6:arm64 (2:1.1.1-1, automatic), libvorbisenc2:arm64 (1.3.7-3, automatic), libpangoft2-1.0-0:arm64 (1.56.3-1, automatic), libtdb1:arm64 (2:1.4.13+samba4.22.11+dfsg-0+deb13u1, automatic), libsndfile1:arm64 (1.2.2-2+deb13u1, automatic), libstartup-notification0:arm64 (0.12-8, automatic), libwebp7:arm64 (1.5.0-0.1, automatic), libwebrtc-audio-processing-1-3:arm64 (1.3-3+b1, automatic), fonts-dejavu-mono:arm64 (2.37-8, automatic), libatk1.0-0t64:arm64 (2.56.2-1+deb13u2, automatic), libasound2-data:arm64 (1.2.14-1+deb13u1, automatic), libxcb-res0:arm64 (1.17.0-2+b1, automatic), libthai-data:arm64 (0.1.29-2, automatic), mutter:arm64 (48.7-0+deb13u1), libavahi-common3:arm64 (0.8-16, automatic), libxcb-glx0:arm64 (1.17.0-2+b1, automatic), libxkbregistry0:arm64 (1.7.0-2, automatic), libogg0:arm64 (1.3.5-3+b2, automatic), libutf8proc3:arm64 (2.9.0-1+b2, automatic), libxinerama1:arm64 (2:1.1.4-3+b4, automatic), libsord-0-0:arm64 (0.16.18-1, automatic), libjbig0:arm64 (2.1-6.1+b2, automatic), libpython3-stdlib:arm64 (3.13.5-1, automatic), libzix-0-0:arm64 (0.6.2-1, automatic), libvorbis0a:arm64 (1.3.7-3, automatic), sound-theme-freedesktop:arm64 (0.8-6~deb13u1, automatic), libspa-0.2-modules:arm64 (1.4.2-1, automatic), libbrotli1:arm64 (1.1.0-2+deb13u1, automatic), libabsl20240722:arm64 (20240722.0-4, automatic), libgtk-4-1:arm64 (4.18.6+ds-2, automatic), dconf-gsettings-backend:arm64 (0.40.0-5, automatic), python3.13-minimal:arm64 (3.13.5-2+deb13u5, automatic), libpipewire-0.3-0t64:arm64 (1.4.2-1, automatic), gtk-update-icon-cache:arm64 (4.18.6+ds-2, automatic), libxcb-xkb1:arm64 (1.17.0-2+b1, automatic), libxext6:arm64 (2:1.3.4-1+b3, automatic), libgnutls30t64:arm64 (3.8.9-3+deb13u4, automatic), libharfbuzz0b:arm64 (10.2.0-1+deb13u1, automatic), fonts-dejavu-core:arm64 (2.37-8), liblilv-0-0:arm64 (0.24.26-1, automatic), libmpg123-0t64:arm64 (1.32.10-1+deb13u1, automatic), libebur128-1:arm64 (1.2.6-1+b2, automatic), dconf-service:arm64 (0.40.0-5, automatic), libgl1:arm64 (1.7.0-1+b2, automatic), libeis1:arm64 (1.3.901-1, automatic), libgraphene-1.0-0:arm64 (1.10.8-5, automatic), libxkbcommon-x11-0:arm64 (1.7.0-2, automatic), liblcms2-2:arm64 (2.16-2+deb13u2, automatic), libpng16-16t64:arm64 (1.6.48-1+deb13u6, automatic), ncurses-term:arm64 (6.5+20250216-2, automatic), libepoxy0:arm64 (1.5.10-2, automatic), at-spi2-common:arm64 (2.56.2-1+deb13u2, automatic), libavahi-client3:arm64 (0.8-16, automatic), libsm6:arm64 (2:1.2.6-1, automatic), libcanberra0:arm64 (0.30-18, automatic), libxfixes3:arm64 (1:6.0.0-2+b4, automatic), libxi6:arm64 (2:1.8.2-1, automatic), iso-codes:arm64 (4.18.0-1, automatic), libglib2.0-0t64:arm64 (2.84.4-3~deb13u5, automatic), libinput-bin:arm64 (1.28.1-1+deb13u1, automatic), libmtdev1t64:arm64 (1.1.7-1, automatic), libevdev2:arm64 (1.13.4+dfsg-1, automatic), libsratom-0-0:arm64 (0.6.18-1, automatic), libgdk-pixbuf2.0-common:arm64 (2.42.12+dfsg-4+deb13u1, automatic)
+End-Date: 2026-12-17  23:24:05
+
+Start-Date: 2026-12-18  03:40:20
+Commandline: /usr/bin/apt-get install -y --no-install-recommends gnome-shell gnome-settings-daemon gnome-terminal nautilus
+Install: libparted2t64:arm64 (3.6-5+deb13u1, automatic), libperl5.40:arm64 (5.40.1-6+deb13u1, automatic), geocode-glib-common:arm64 (3.26.4-1, automatic), libtinysparql-3.0-0:arm64 (3.8.2-7, automatic), libhwy1t64:arm64 (1.2.0-2+b2, automatic), gir1.2-adw-1:arm64 (1.7.6-1~deb13u1, automatic), libwrap0:arm64 (7.6.q-36, automatic), libcanberra-gtk3-0:arm64 (0.30-18, automatic), libpolkit-agent-1-0:arm64 (126-2, automatic), libupower-glib3:arm64 (1.90.9-1, automatic), libv4lconvert0t64:arm64 (1.30.1-1, automatic), tecla:arm64 (48.0.2-1, automatic), libecal-2.0-3:arm64 (3.56.2-0+deb13u1, automatic), libpulse0:arm64 (17.0+dfsg1-2+b1, automatic), libwebpmux3:arm64 (1.5.0-0.1, automatic), libimobiledevice-1.0-6:arm64 (1.3.0+git20250228-2, automatic), libosinfo-l10n:arm64 (1.12.0-2, automatic), libngtcp2-16:arm64 (1.11.0-1+deb13u1, automatic), libsecret-1-0:arm64 (0.21.7-1, automatic), libgsf-1-114:arm64 (1.14.53-1, automatic), libmm-glib0:arm64 (1.24.0-1+deb13u1, automatic), libsnmp-base:arm64 (5.9.4+dfsg-2+deb13u1, automatic), libmozjs-128-0:arm64 (128.14.0-1~deb13u1, automatic), libexiv2-data:arm64 (0.28.5+dfsg-1, automatic), libimobiledevice-glue-1.0-0:arm64 (1.3.1-1, automatic), libnma-gtk4-0:arm64 (1.10.6-5, automatic), libmtp-common:arm64 (1.1.22-1, automatic), libnghttp2-14:arm64 (1.64.0-1.1+deb13u2, automatic), libgdata-common:arm64 (0.18.1-9, automatic), libfreeaptx0:arm64 (0.2.2-1, automatic), acl:arm64 (2.3.2-2+b1, automatic), libngtcp2-crypto-gnutls8:arm64 (1.11.0-1+deb13u1, automatic), webp-pixbuf-loader:arm64 (0.2.7-1+b1, automatic), libldap2:arm64 (2.6.10+dfsg-1, automatic), evolution-data-server-common:arm64 (3.56.2-0+deb13u1, automatic), libgnome-bluetooth-ui-3.0-13:arm64 (47.1-1, automatic), libproxy1v5:arm64 (0.5.9-1, automatic), libblockdev-part3:arm64 (3.3.0-2.1, automatic), libgdbm-compat4t64:arm64 (1.24-2, automatic), gjs:arm64 (1.82.3-1, automatic), desktop-base:arm64 (13.0.4, automatic), gpg:arm64 (2.4.7-21+deb13u1+b5, automatic), libgweather-4-common:arm64 (4.4.4-1, automatic), libieee1284-3t64:arm64 (0.2.11-14.1+b1, automatic), libglib2.0-bin:arm64 (2.84.4-3~deb13u5, automatic), polkitd:arm64 (126-2, automatic), libgoa-1.0-common:arm64 (3.54.5-1~deb13u1, automatic), libgjs0g:arm64 (1.82.3-1, automatic), libblockdev-swap3:arm64 (3.3.0-2.1, automatic), libldb2:arm64 (2:2.11.0+samba4.22.11+dfsg-0+deb13u1, automatic), libexiv2-28:arm64 (0.28.5+dfsg-1, automatic), libgusb2:arm64 (0.4.9-1+b1, automatic), gir1.2-gstreamer-1.0:arm64 (1.26.2-2, automatic), libgsound0t64:arm64 (1.0.3-3.2+b4, automatic), libmtp9t64:arm64 (1.1.22-1, automatic), libgeocode-glib-2-0:arm64 (3.26.4-1, automatic), gir1.2-freedesktop:arm64 (1.84.0-1, automatic), libgcr-4-4:arm64 (4.4.0.1-3, automatic), sgml-base:arm64 (1.31+nmu1, automatic), libglibmm-2.4-1t64:arm64 (2.66.8-1, automatic), pipewire-pulse:arm64 (1.4.2-1, automatic), libpwquality-common:arm64 (1.4.5-5, automatic), gnome-bluetooth-3-common:arm64 (47.1-1, automatic), libxmlb2:arm64 (0.3.22-1, automatic), usb.ids:arm64 (2025.07.26-1, automatic), libaom3:arm64 (3.12.1-1+deb13u1, automatic), libbytesize1:arm64 (2.11-2, automatic), libv4l-0t64:arm64 (1.30.1-1, automatic), libheif1:arm64 (1.23.6-2~deb13u1, automatic), libpsl5t64:arm64 (0.21.2-1.1+b1, automatic), libcrack2:arm64 (2.9.6-5.2+b1, automatic), libsasl2-2:arm64 (2.1.28+dfsg1-9, automatic), osinfo-db:arm64 (0.20250606-1, automatic), libmalcontent-0-0:arm64 (0.13.0-2+deb13u1, automatic), libgexiv2-2:arm64 (0.14.3-1+b1, automatic), libext2fs2t64:arm64 (1.47.2-3+b12, automatic), libgnome-desktop-3-20t64:arm64 (44.3-3, automatic), libbluray2:arm64 (1:1.3.4-1+b2, automatic), libheif-plugin-libde265:arm64 (1.23.6-2~deb13u1, automatic), libsnmp40t64:arm64 (5.9.4+dfsg-2+deb13u1, automatic), libgdm1:arm64 (48.0-2, automatic), libgtop-2.0-11:arm64 (2.41.3-1+b2, automatic), gir1.2-gdkpixbuf-2.0:arm64 (2.42.12+dfsg-4+deb13u1, automatic), heif-thumbnailer:arm64 (1.23.6-2~deb13u1, automatic), libgif7:arm64 (5.2.2-1+deb13u1, automatic), libiec61883-0:arm64 (1.2.0-7, automatic), libcolorhug2:arm64 (1.4.7-3, automatic), libblockdev-fs3:arm64 (3.3.0-2.1, automatic), libdav1d7:arm64 (1.5.1-1, automatic), libedataserver-1.2-27t64:arm64 (3.56.2-0+deb13u1, automatic), libjansson4:arm64 (2.14-2+b3, automatic), libraw1394-11:arm64 (2.1.2-2+b2, automatic), librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b5, automatic), colord:arm64 (1.4.7-3, automatic), liblua5.4-0:arm64 (5.4.7-1+b2, automatic), libgoa-1.0-0b:arm64 (3.54.5-1~deb13u1, automatic), libwebpdemux2:arm64 (1.5.0-0.1, automatic), libplist-2.0-4:arm64 (2.6.0-2+b1, automatic), gir1.2-gnomedesktop-4.0:arm64 (44.3-3, automatic), udisks2:arm64 (2.10.1-12.1+deb13u2, automatic), libpopt0:arm64 (1.19+dfsg-2, automatic), libgstreamer-gl1.0-0:arm64 (1.26.2-1+deb13u2, automatic), libwbclient0:arm64 (2:4.22.11+dfsg-0+deb13u1, automatic), librsvg2-common:arm64 (2.60.0+dfsg-1+deb13u1, automatic), libsvtav1enc2:arm64 (2.3.0+dfsg-1, automatic), libatasmart4:arm64 (0.19-5+b2, automatic), libxft2:arm64 (2.3.6-1+b4, automatic), libcdio19t64:arm64 (2.2.0-4.1~deb13u1, automatic), pipewire:arm64 (1.4.2-1, automatic), libusbmuxd-2.0-7:arm64 (2.1.0-1+b1, automatic), gnupg:arm64 (2.4.7-21+deb13u1, automatic), libsasl2-modules-db:arm64 (2.1.28+dfsg1-9, automatic), libmpfr6:arm64 (4.2.2-1, automatic), libgoa-backend-1.0-2:arm64 (3.54.5-1~deb13u1, automatic), libsepol2:arm64 (3.8.1-1, automatic), gir1.2-gtk-3.0:arm64 (3.24.49-3, automatic), gvfs-common:arm64 (1.57.2-2+deb13u1, automatic), libgdbm6t64:arm64 (1.24-2, automatic), gvfs-libs:arm64 (1.57.2-2+deb13u1, automatic), gir1.2-gtk-4.0:arm64 (4.18.6+ds-2, automatic), libglib2.0-data:arm64 (2.84.4-3~deb13u5, automatic), libconfig++11:arm64 (1.7.3-2, automatic), libiptcdata0:arm64 (1.0.5-2.4, automatic), gnome-shell:arm64 (48.7-0+deb13u2), libxpm4:arm64 (1:3.5.17-1+deb13u1, automatic), libnma-common:arm64 (1.10.6-5, automatic), libsbc1:arm64 (2.1-1, automatic), libgav1-1:arm64 (0.19.0-3+b1, automatic), gpg-agent:arm64 (2.4.7-21+deb13u1+b5, automatic), libstemmer0d:arm64 (2.2.0-4+b2, automatic), libgpg-error0:arm64 (1.51-4, automatic), libexempi8:arm64 (2.6.6-2, automatic), libgxps2t64:arm64 (0.3.2-4+b2, automatic), gir1.2-geoclue-2.0:arm64 (2.7.2-2, automatic), libatspi2.0-0t64:arm64 (2.56.2-1+deb13u2, automatic), libopenfec1:arm64 (1.4.2.11+dfsg-1, automatic), glib-networking-common:arm64 (2.80.1-1, automatic), desktop-file-utils:arm64 (0.28-1, automatic), libappstream5:arm64 (1.0.5-1, automatic), libcurl3t64-gnutls:arm64 (8.14.1-2+deb13u7, automatic), libyaml-0-2:arm64 (0.2.5-2, automatic), libcdio-cdda2t64:arm64 (10.2+2.0.2-1+b1, automatic), libbytesize-common:arm64 (2.11-2, automatic), libvolume-key1:arm64 (0.3.12-9, automatic), libarchive13t64:arm64 (3.7.4-4+deb13u1, automatic), libjxl0.11:arm64 (0.11.2-0.1~deb13u3, automatic), libsoup2.4-common:arm64 (2.74.3-10.1, automatic), libfdisk1:arm64 (2.41.5-0+deb13u1, automatic), libsoup-2.4-1:arm64 (2.74.3-10.1, automatic), libassuan9:arm64 (3.0.2-2, automatic), gir1.2-graphene-1.0:arm64 (1.10.8-5, automatic), eject:arm64 (2.41.5-0+deb13u1, automatic), libsoup-3.0-0:arm64 (3.6.5-3, automatic), lsof:arm64 (4.99.4+dfsg-2, automatic), libmsgraph-1-1:arm64 (0.3.3-3, automatic), libgnome-bluetooth-3.0-13:arm64 (47.1-1, automatic), libssh2-1t64:arm64 (1.11.1-1+deb13u2, automatic), xdg-user-dirs:arm64 (0.18-2, automatic), libudfread0:arm64 (1.1.2-1+b2, automatic), libjson-glib-1.0-common:arm64 (1.10.6+ds-2, automatic), libpulse-mainloop-glib0:arm64 (17.0+dfsg1-2+b1, automatic), libudisks2-0:arm64 (2.10.1-12.1+deb13u2, automatic), libpwquality1:arm64 (1.4.5-5, automatic), gir1.2-nm-1.0:arm64 (1.52.1-1, automatic), gir1.2-ibus-1.0:arm64 (1.5.32-2, automatic), libuv1t64:arm64 (1.50.0-2, automatic), libnvme1t64:arm64 (1.13-2, automatic), gir1.2-accountsservice-1.0:arm64 (23.13.9-7, automatic), glib-networking-services:arm64 (2.80.1-1, automatic), libnghttp3-9:arm64 (1.8.0-1, automatic), gnome-settings-daemon:arm64 (48.1-1), gir1.2-gnomebluetooth-3.0:arm64 (47.1-1, automatic), libblockdev-loop3:arm64 (3.3.0-2.1, automatic), libvte-2.91-common:arm64 (0.80.1-1, automatic), libcamel-1.2-64t64:arm64 (3.56.2-0+deb13u1, automatic), libspa-0.2-bluetooth:arm64 (1.4.2-1, automatic), libblockdev3:arm64 (3.3.0-2.1, automatic), libsmbclient0:arm64 (2:4.22.11+dfsg-0+deb13u1, automatic), libgcrypt20:arm64 (1.11.0-7+deb13u1, automatic), libnotify4:arm64 (0.8.6-1, automatic), libsane-common:arm64 (1.3.1-3, automatic), gvfs-backends:arm64 (1.57.2-2+deb13u1, automatic), gir1.2-mutter-16:arm64 (48.7-0+deb13u1, automatic), gvfs:arm64 (1.57.2-2+deb13u1, automatic), gvfs-daemons:arm64 (1.57.2-2+deb13u1, automatic), gstreamer1.0-pipewire:arm64 (1.4.2-1, automatic), fonts-quicksand:arm64 (0.2016-2.1, automatic), libsemanage2:arm64 (3.8.1-1, automatic), libpoppler147:arm64 (25.03.0-5+deb13u4, automatic), libcue2:arm64 (2.2.1-4.1+b2, automatic), libgphoto2-6t64:arm64 (2.5.31-4, automatic), libasyncns0:arm64 (0.8-6+b5, automatic), libnss3:arm64 (2:3.110-1+deb13u5, automatic), libblockdev-utils3:arm64 (3.3.0-2.1, automatic), libpolkit-gobject-1-0:arm64 (126-2, automatic), dmsetup:arm64 (2:1.02.205-2, automatic), gnome-online-accounts:arm64 (3.54.5-1~deb13u1, automatic), libyuv0:arm64 (0.0.1904.20250204-1, automatic), xdg-user-dirs-gtk:arm64 (0.14-1, automatic), libnfs14:arm64 (5.0.2-1+deb13u1, automatic), libnautilus-extension4:arm64 (48.3-2, automatic), librest-1.0-0:arm64 (0.9.1-6+b2, automatic), gir1.2-polkit-1.0:arm64 (126-2, automatic), libportal1:arm64 (0.9.1-1, automatic), liborc-0.4-0t64:arm64 (1:0.4.41-1, automatic), pinentry-curses:arm64 (1.3.1-2, automatic), libjson-c5:arm64 (0.18+ds-1, automatic), libcurl4t64:arm64 (8.14.1-2+deb13u7, automatic), gpgsm:arm64 (2.4.7-21+deb13u1+b5, automatic), pipewire-audio:arm64 (1.4.2-1, automatic), pipewire-bin:arm64 (1.4.2-1, automatic), tinysparql:arm64 (3.8.2-7, automatic), libportal-gtk4-1:arm64 (0.9.1-1, automatic), libxslt1.1:arm64 (1.1.35-1.2+deb13u3, automatic), gnome-shell-common:arm64 (48.7-0+deb13u2, automatic), liblc3-1:arm64 (1.1.3+dfsg-1, automatic), libcryptsetup12:arm64 (2:2.7.5-2, automatic), gnome-control-center-data:arm64 (1:48.4-1~deb13u1, automatic), adduser:arm64 (3.152, automatic), tracker-extract:arm64 (3.8.2-4+b1, automatic), gir1.2-gdm-1.0:arm64 (48.0-2, automatic), libblockdev-mdraid3:arm64 (3.3.0-2.1, automatic), libgstreamer1.0-0:arm64 (1.26.2-2, automatic), gir1.2-atk-1.0:arm64 (2.56.2-1+deb13u2, automatic), libgtop2-common:arm64 (2.41.3-1, automatic), librsvg2-2:arm64 (2.60.0+dfsg-1+deb13u1, automatic), libxml++2.6-2v5:arm64 (2.42.3-2, automatic), libgnome-bg-4-2t64:arm64 (44.3-3, automatic), libimagequant0:arm64 (2.18.0-1+b2, automatic), libtevent0t64:arm64 (2:0.16.2+samba4.22.11+dfsg-0+deb13u1, automatic), gir1.2-gnomebg-4.0:arm64 (44.3-3, automatic), libgphoto2-port12t64:arm64 (2.5.31-4, automatic), libldacbt-enc2:arm64 (2.0.2.3+git20200429+ed310a0-5, automatic), libsemanage-common:arm64 (3.8.1-1, automatic), libbluetooth3:arm64 (5.82-1.1, automatic), libavif16:arm64 (1.2.1-1.2, automatic), gir1.2-pango-1.0:arm64 (1.56.3-1, automatic), libopenjp2-7:arm64 (2.5.3-2.1~deb13u2, automatic), libjson-glib-1.0-0:arm64 (1.10.6+ds-2, automatic), libosinfo-1.0-0:arm64 (1.12.0-2, automatic), libgpgme11t64:arm64 (1.24.2-3, automatic), accountsservice:arm64 (23.13.9-7, automatic), samba-libs:arm64 (2:4.22.11+dfsg-0+deb13u1, automatic), liblmdb0:arm64 (0.9.31-1+b2, automatic), libavahi-glib1:arm64 (0.8-16, automatic), gnome-control-center:arm64 (1:48.4-1~deb13u1, automatic), gnome-terminal-data:arm64 (3.56.2-2, automatic), libadwaita-1-0:arm64 (1.7.6-1~deb13u1, automatic), libharfbuzz-gobject0:arm64 (10.2.0-1+deb13u1, automatic), libtotem-plparser-common:arm64 (3.26.6-2, automatic), gir1.2-rsvg-2.0:arm64 (2.60.0+dfsg-1+deb13u1, automatic), libcdio-paranoia2t64:arm64 (10.2+2.0.2-1+b1, automatic), libgpgmepp6t64:arm64 (1.24.2-3, automatic), libsoup-3.0-common:arm64 (3.6.5-3, automatic), libgtk-3-common:arm64 (3.24.49-3, automatic), libheif-plugin-dav1d:arm64 (1.23.6-2~deb13u1, automatic), parted:arm64 (3.6-5+deb13u1, automatic), nautilus:arm64 (48.3-2), gir1.2-soup-3.0:arm64 (3.6.5-3, automatic), dirmngr:arm64 (2.4.7-21+deb13u1+b5, automatic), libcolord-gtk4-1t64:arm64 (0.3.1-1+b1, automatic), libksba8:arm64 (1.6.7-2+b1, automatic), colord-data:arm64 (1.4.7-3, automatic), libical3t64:arm64 (3.0.20-1+b1, automatic), nautilus-data:arm64 (48.3-2, automatic), libsecret-common:arm64 (0.21.7-1, automatic), gnome-terminal:arm64 (3.56.2-2), libhandy-1-0:arm64 (1.8.3-2, automatic), libnpth0t64:arm64 (1.8-3, automatic), heif-gdk-pixbuf:arm64 (1.23.6-2~deb13u1, automatic), libduktape207:arm64 (2.7.0-2+b2, automatic), libgnome-rr-4-2t64:arm64 (44.3-3, automatic), libsane1:arm64 (1.3.1-3+b1, automatic), libpoppler-glib8t64:arm64 (25.03.0-5+deb13u4, automatic), libpangoxft-1.0-0:arm64 (1.56.3-1, automatic), xml-core:arm64 (0.19, automatic), gnupg-l10n:arm64 (2.4.7-21+deb13u1, automatic), libblockdev-nvme3:arm64 (3.3.0-2.1, automatic), gir1.2-gweather-4.0:arm64 (4.4.4-1, automatic), libpipewire-0.3-modules:arm64 (1.4.2-1, automatic), libgtk-4-media-gstreamer:arm64 (4.18.6+ds-2, automatic), gir1.2-harfbuzz-0.0:arm64 (10.2.0-1+deb13u1, automatic), gir1.2-gdesktopenums-3.0:arm64 (48.0-1, automatic), libgtk-3-0t64:arm64 (3.24.49-3, automatic), gir1.2-upowerglib-1.0:arm64 (1.90.9-1, automatic), libgd3:arm64 (2.3.3-14~deb13u1, automatic), perl-modules-5.40:arm64 (5.40.1-6+deb13u1, automatic), libinih1:arm64 (59-1, automatic), wireplumber:arm64 (0.5.8-2, automatic), libgstreamer-plugins-base1.0-0:arm64 (1.26.2-1+deb13u2, automatic), libgdata22:arm64 (0.18.1-9, automatic), libgnome-autoar-0-0:arm64 (0.4.5-2, automatic), libldacbt-abr2:arm64 (2.0.2.3+git20200429+ed310a0-5, automatic), libroc0.4:arm64 (0.4.0+dfsg-5, automatic), libvte-2.91-0:arm64 (0.80.1-1, automatic), libaccountsservice0:arm64 (23.13.9-7, automatic), libblockdev-crypto3:arm64 (3.3.0-2.1, automatic), libnm0:arm64 (1.52.1-1, automatic), libatk-bridge2.0-0t64:arm64 (2.56.2-1+deb13u2, automatic), libtalloc2:arm64 (2:2.4.3+samba4.22.11+dfsg-0+deb13u1, automatic), libde265-0:arm64 (1.0.15-1+deb13u2, automatic), libsigc++-2.0-0v5:arm64 (2.12.1-3, automatic), liblsof0:arm64 (4.99.4+dfsg-2, automatic), libgeoclue-2-0:arm64 (2.7.2-2, automatic), libicu76:arm64 (76.1-4, automatic), libgck-2-2:arm64 (4.4.0.1-3, automatic), libspeexdsp1:arm64 (1.2.1-3, automatic), gpgconf:arm64 (2.4.7-21+deb13u1+b5, automatic), libibus-1.0-5:arm64 (1.5.32-2, automatic), glib-networking:arm64 (2.80.1-1, automatic), libdevmapper1.02.1:arm64 (2:1.02.205-2, automatic), libtotem-plparser18:arm64 (3.26.6-2, automatic), libgweather-4-0t64:arm64 (4.4.4-1, automatic), gir1.2-gck-2:arm64 (4.4.0.1-3, automatic), gir1.2-nma4-1.0:arm64 (1.10.6-5, automatic), gir1.2-atspi-2.0:arm64 (2.56.2-1+deb13u2, automatic), libinireader0:arm64 (59-1, automatic), pipewire-alsa:arm64 (1.4.2-1, automatic), libexif12:arm64 (0.6.25-1+deb13u1, automatic), libffado2:arm64 (2.4.9-2, automatic), libgsf-1-common:arm64 (1.14.53-1, automatic), librav1e0.7:arm64 (0.7.1-9+b2, automatic), passwd:arm64 (1:4.17.4-2, automatic), libjxl-gdk-pixbuf:arm64 (0.11.2-0.1~deb13u3, automatic), gir1.2-gcr-4:arm64 (4.4.0.1-3, automatic), libwireplumber-0.5-0:arm64 (0.5.8-2, automatic), libnspr4:arm64 (2:4.36-1, automatic)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-12-18  03:52:18
+
+Start-Date: 2026-12-18  04:39:48
+Commandline: /usr/bin/apt-get install -y --no-install-recommends network-manager wpasupplicant bluez bluez-tools iw rfkill gnome-bluetooth-sendto
+Requested-By: yupei (1000)
+Install: libnl-3-200:arm64 (3.7.0-2, automatic), libnl-genl-3-200:arm64 (3.7.0-2, automatic), wpasupplicant:arm64 (2:2.10-24), libebook-1.2-21t64:arm64 (3.56.2-0+deb13u1, automatic), libedata-book-1.2-27t64:arm64 (3.56.2-0+deb13u1, automatic), libnl-route-3-200:arm64 (3.7.0-2, automatic), bluez-obexd:arm64 (5.82-1.1, automatic), libndp0:arm64 (1.9-1+b1, automatic), libpcsclite1:arm64 (2.3.3-1, automatic), libteamdctl0:arm64 (1.31-1+b2, automatic), libphonenumber8:arm64 (8.13.51+ds-4.2, automatic), network-manager:arm64 (1.52.1-1), libebook-contacts-1.2-4t64:arm64 (3.56.2-0+deb13u1, automatic), gnome-bluetooth-sendto:arm64 (47.1-1), libprotobuf32t64:arm64 (3.21.12-11+deb13u1, automatic), rfkill:arm64 (2.41.5-0+deb13u1), libdw1t64:arm64 (0.192-4, automatic), iw:arm64 (6.9-1+b1), bluez:arm64 (5.82-1.1), libslang2:arm64 (2.3.3-5+b2, automatic), bluez-tools:arm64 (2.0~20170911.0.7cb788c-4+b2), libnewt0.52:arm64 (0.52.25-1, automatic), libebackend-1.2-11t64:arm64 (3.56.2-0+deb13u1, automatic)
+End-Date: 2026-12-18  04:42:09
+
+Start-Date: 2026-12-18  05:28:14
+Commandline: /usr/bin/apt-get -o Acquire::ForceIPv4=true install -y --no-install-recommends gnome-keyring
+Requested-By: yupei (1000)
+Install: pinentry-gnome3:arm64 (1.3.1-2, automatic), libgcr-base-3-1:arm64 (3.41.2-3, automatic), gcr:arm64 (3.41.2-3, automatic), libgcr-ui-3-1:arm64 (3.41.2-3, automatic), p11-kit-modules:arm64 (0.25.5-3, automatic), gcr4:arm64 (4.4.0.1-3, automatic), gnome-keyring:arm64 (48.0-1), libgck-1-0:arm64 (3.41.2-3, automatic), p11-kit:arm64 (0.25.5-3, automatic)
+End-Date: 2026-12-18  05:30:14
+
+Start-Date: 2026-12-20  07:16:29
+Commandline: apt-get install -y systemd-timesyncd fake-hwclock
+Install: systemd-timesyncd:arm64 (257.13-1~deb13u1), fake-hwclock:arm64 (0.14)
+End-Date: 2026-12-20  07:16:30
+
+Start-Date: 2026-12-20  07:17:20
+Commandline: apt install htop
+Install: htop:arm64 (3.4.1-5)
+End-Date: 2026-12-20  07:17:20
+
+Start-Date: 2026-12-20  07:18:21
+Commandline: apt-get install -y systemd-zram-generator
+Install: systemd-zram-generator:arm64 (1.2.1-2)
+End-Date: 2026-12-20  07:18:22
+
+Start-Date: 2026-12-20  07:19:19
+Commandline: apt install sudo
+Install: sudo:arm64 (1.9.16p2-3+deb13u5)
+End-Date: 2026-12-20  07:19:20
+
+Start-Date: 2026-12-20  07:20:58
+Commandline: apt-get install -y firefox-esr
+Install: libvpx9:arm64 (1.15.0-2.1+deb13u1, automatic), libevent-2.1-7t64:arm64 (2.1.13-stable-1~deb13u1, automatic), firefox-esr:arm64 (153.5.1esr-1~deb13u1)
+End-Date: 2026-12-20  07:20:59
+
+Start-Date: 2026-12-20  07:25:05
+Commandline: apt install fastfetch
+Install: fastfetch:arm64 (2.40.4+dfsg-1), libyyjson0:arm64 (0.10.0+ds-1+b1, automatic)
+End-Date: 2026-12-20  07:25:05
+
+Start-Date: 2026-12-20  14:50:59
+Commandline: apt-get install -y -qq alsa-utils
+Install: libatopology2t64:arm64 (1.2.14-1+deb13u1, automatic), alsa-utils:arm64 (1.2.14-1), libsamplerate0:arm64 (0.2.2-4+b2, automatic)
+End-Date: 2026-12-20  14:51:01
+===DPKG_AUDIO===
+alsa-utils 1.2.14-1
+gstreamer1.0-pipewire:arm64 1.4.2-1
+libasound2-data 1.2.14-1+deb13u1
+libasound2t64:arm64 1.2.14-1+deb13u1
+libatopology2t64:arm64 1.2.14-1+deb13u1
+libcdio-cdda2t64:arm64 10.2+2.0.2-1+b1
+libcdio-paranoia2t64:arm64 10.2+2.0.2-1+b1
+libflac14:arm64 1.5.0+ds-2
+libmpg123-0t64:arm64 1.32.10-1+deb13u1
+libpipewire-0.3-0t64:arm64 1.4.2-1
+libpipewire-0.3-modules:arm64 1.4.2-1
+libpulse-mainloop-glib0:arm64 17.0+dfsg1-2+b1
+libpulse0:arm64 17.0+dfsg1-2+b1
+libroc0.4:arm64 0.4.0+dfsg-5
+libsamplerate0:arm64 0.2.2-4+b2
+libsndfile1:arm64 1.2.2-2+deb13u1
+libspa-0.2-bluetooth:arm64 1.4.2-1
+libspa-0.2-modules:arm64 1.4.2-1
+libvorbis0a:arm64 1.3.7-3
+libvorbisenc2:arm64 1.3.7-3
+libvorbisfile3:arm64 1.3.7-3
+libwebrtc-audio-processing-1-3:arm64 1.3-3+b1
+libwireplumber-0.5-0:arm64 0.5.8-2
+pipewire:arm64 1.4.2-1
+pipewire-alsa:arm64 1.4.2-1
+pipewire-audio 1.4.2-1
+pipewire-bin 1.4.2-1
+pipewire-pulse 1.4.2-1
+wireplumber 0.5.8-2
+===WP_CONF_FILES===
+/etc/pipewire/client.conf.d/50-yupei-upmix.conf
+/etc/pipewire/pipewire-pulse.conf.d/50-yupei-upmix.conf
+/etc/pipewire/pipewire.conf.d/50-yupei-pal.conf
+/etc/wireplumber/wireplumber.conf.d/50-yupei.conf
+/usr/share/pipewire/client.conf
+/usr/share/pipewire/client.conf.avail/20-upmix.conf
+/usr/share/pipewire/filter-chain.conf
+/usr/share/pipewire/filter-chain/demonic.conf
+/usr/share/pipewire/filter-chain/sink-dolby-surround.conf
+/usr/share/pipewire/filter-chain/sink-eq6.conf
+/usr/share/pipewire/filter-chain/sink-make-LFE.conf
+/usr/share/pipewire/filter-chain/sink-matrix-spatialiser.conf
+/usr/share/pipewire/filter-chain/sink-mix-FL-FR.conf
+/usr/share/pipewire/filter-chain/sink-upmix-5.1-filter.conf
+/usr/share/pipewire/filter-chain/sink-virtual-surround-5.1-kemar.conf
+/usr/share/pipewire/filter-chain/sink-virtual-surround-7.1-hesuvi.conf
+/usr/share/pipewire/filter-chain/source-duplicate-FL.conf
+/usr/share/pipewire/filter-chain/source-rnnoise.conf
+/usr/share/pipewire/jack.conf
+/usr/share/pipewire/minimal.conf
+/usr/share/pipewire/pipewire-aes67.conf
+/usr/share/pipewire/pipewire-avb.conf
+/usr/share/pipewire/pipewire-pulse.conf
+/usr/share/pipewire/pipewire-pulse.conf.avail/20-upmix.conf
+/usr/share/pipewire/pipewire.conf
+/usr/share/pipewire/pipewire.conf.avail/10-rates.conf
+/usr/share/pipewire/pipewire.conf.avail/20-upmix.conf
+/usr/share/wireplumber/scripts/client/access-default.lua
+/usr/share/wireplumber/scripts/client/access-portal.lua
+/usr/share/wireplumber/scripts/client/access-snap.lua
+/usr/share/wireplumber/scripts/default-nodes/apply-default-node.lua
+/usr/share/wireplumber/scripts/default-nodes/find-best-default-node.lua
+/usr/share/wireplumber/scripts/default-nodes/find-selected-default-node.lua
+/usr/share/wireplumber/scripts/default-nodes/rescan.lua
+/usr/share/wireplumber/scripts/default-nodes/state-default-nodes.lua
+/usr/share/wireplumber/scripts/device/apply-profile.lua
+/usr/share/wireplumber/scripts/device/apply-routes.lua
+/usr/share/wireplumber/scripts/device/autoswitch-bluetooth-profile.lua
+/usr/share/wireplumber/scripts/device/find-best-profile.lua
+/usr/share/wireplumber/scripts/device/find-best-routes.lua
+/usr/share/wireplumber/scripts/device/find-preferred-profile.lua
+/usr/share/wireplumber/scripts/device/select-profile.lua
+/usr/share/wireplumber/scripts/device/select-routes.lua
+/usr/share/wireplumber/scripts/device/state-profile.lua
+/usr/share/wireplumber/scripts/device/state-routes.lua
+/usr/share/wireplumber/scripts/fallback-sink.lua
+/usr/share/wireplumber/scripts/lib/common-utils.lua
+/usr/share/wireplumber/scripts/lib/device-info-cache.lua
+/usr/share/wireplumber/scripts/lib/filter-utils.lua
+/usr/share/wireplumber/scripts/lib/linking-utils.lua
+/usr/share/wireplumber/scripts/lib/monitor-utils.lua
+/usr/share/wireplumber/scripts/lib/node-utils.lua
+/usr/share/wireplumber/scripts/linking/find-best-target.lua
+/usr/share/wireplumber/scripts/linking/find-default-target.lua
+/usr/share/wireplumber/scripts/linking/find-defined-target.lua
+/usr/share/wireplumber/scripts/linking/find-filter-target.lua
+/usr/share/wireplumber/scripts/linking/find-media-role-target.lua
+/usr/share/wireplumber/scripts/linking/find-user-target.lua.example
+/usr/share/wireplumber/scripts/linking/get-filter-from-target.lua
+/usr/share/wireplumber/scripts/linking/link-target.lua
+/usr/share/wireplumber/scripts/linking/prepare-link.lua
+/usr/share/wireplumber/scripts/linking/rescan-media-role-links.lua
+/usr/share/wireplumber/scripts/linking/rescan.lua
+/usr/share/wireplumber/scripts/metadata.lua
+/usr/share/wireplumber/scripts/monitors/alsa-midi.lua
+/usr/share/wireplumber/scripts/monitors/alsa.lua
+/usr/share/wireplumber/scripts/monitors/bluez-midi.lua
+/usr/share/wireplumber/scripts/monitors/bluez.lua
+/usr/share/wireplumber/scripts/node/create-item.lua
+/usr/share/wireplumber/scripts/node/filter-forward-format.lua
+/usr/share/wireplumber/scripts/node/software-dsp.lua
+/usr/share/wireplumber/scripts/node/state-stream.lua
+/usr/share/wireplumber/scripts/node/suspend-node.lua
+/usr/share/wireplumber/scripts/session-services.lua
+/usr/share/wireplumber/scripts/sm-objects.lua
+/usr/share/wireplumber/wireplumber.conf
+/usr/share/wireplumber/wireplumber.conf.d/60-disable-alsa.conf
+/usr/share/wireplumber/wireplumber.conf.d/alsa-vm.conf
+===ALSACTL===
+#
+# Sound card
+#
+- card: 0
+  id: tunamtpsndcard
+  name: tuna-mtp-snd-card
+  longname: tuna-mtp-snd-card
+  driver_name: tuna-mtp-snd-ca
+  mixer_name: 
+  components: 
+  controls_count: 233
+  pcm:
+    - stream: PLAYBACK
+      devices:
+        - device: 0
+          id: CODEC_DMA-LPAIF_RXTX-RX-0 rx_macro_rx1-0
+          name: 
+          subdevices:
+            - subdevice: 0
+              name: subdevice #0
+        - device: 1
+          id: CODEC_DMA-LPAIF_RXTX-RX-1 rx_macro_rx2-1
+          name: 
+          subdevices:
+            - subdevice: 0
+              name: subdevice #0
+        - device: 2
+          id: CODEC_DMA-LPAIF_RXTX-RX-2 rx_macro_rx3-2
+          name: 
+          subdevices:
+            - subdevice: 0
+              name: subdevice #0
+        - device: 3
+          id: CODEC_DMA-LPAIF_RXTX-RX-3 rx_macro_rx4-3
+          name: 
+          subdevices:
+            - subdevice: 0
+              name: subdevice #0
+        - device: 4
+          id: CODEC_DMA-LPAIF_RXTX-RX-5 rx_macro_rx5-4
+          name: 
+          subdevices:
+            - subdevice: 0
+              name: subdevice #0
+        - device: 7
+          id: PCM_RT_PROXY-RX-1 snd-soc-dummy-dai-7
+          name: 
+          subdevices:
+            - subdevice: 0
+              name: subdevice #0
+        - device: 8
+          id: USB_AUDIO-RX snd-soc-dummy-dai-8
+          name: 
+          subdevices:
+            - subdevice: 0
+              name: subdevice #0
+        - device: 9
+          id: PCM_RT_PROXY-RX-2 snd-soc-dummy-dai-9
+          name: 
+          subdevices:
+===SIPA_CONTROLS===
+exit

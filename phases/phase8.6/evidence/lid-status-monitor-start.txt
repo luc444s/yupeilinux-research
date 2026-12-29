@@ -1,0 +1,11 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# pkill -f "evtest /dev/input/event16" 2>/dev/null || true
+nohup timeout 900 sh -c 'prev=""; while true; do v=$(cat /sys/devices/virtual/nanodev/nanodev0/_version176x 2>/dev/null); if [ "$v" != "$prev" ]; then echo "$(date +root@yupei:/# <d-event16.log /tmp/lid-status.log /tmp/lid-dpms.log
+root@yupei:/# <nt16 > /tmp/lid-event16.log 2>&1" >/dev/null 2>&1 &
+[1] 21611
+root@yupei:/# </null); if [ "$v" != "$prev" ]; then echo "$(date +

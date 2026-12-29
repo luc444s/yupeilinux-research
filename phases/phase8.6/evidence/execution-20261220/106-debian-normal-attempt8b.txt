@@ -1,0 +1,58 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <970[^ ]*" /var/log/yupei-boot.log | tail -n 3; exit
+===UPTIME===
+10.20 68.40
+===STATUS===
+yupei-boot: no se encontraron parejas A/B de Qualcomm en la GPT
+===DOCTOR===
+yupei-boot 0.1.0 — doctor (solo lectura)
+[AVISO] GPT: sda: CRC de tabla GPT secundaria incorrecto en sda
+[AVISO] GPT: sdb: CRC de tabla GPT secundaria incorrecto en sdb
+[AVISO] GPT: sdc: CRC de tabla GPT secundaria incorrecto en sdc
+[AVISO] GPT: sde: CRC de tabla GPT secundaria incorrecto en sde
+[ERROR] GPT A/B: no se encontraron parejas A/B de Qualcomm en la GPT
+[INFO] kernel boot slot no expuesto en cmdline/bootconfig/DT
+[ERROR] boot_a: partición boot_a no encontrada
+[ERROR] boot_b: partición boot_b no encontrada
+[ERROR] falta partición vendor_boot_a
+[ERROR] falta partición vendor_boot_b
+[ERROR] falta partición init_boot_a
+[ERROR] falta partición init_boot_b
+[ERROR] falta partición dtbo_a
+[ERROR] falta partición dtbo_b
+[ERROR] falta partición vbmeta_a
+[ERROR] falta partición vbmeta_b
+[ERROR] falta partición recovery_a
+[ERROR] falta partición recovery_b
+[ERROR] no existe partición raíz Debian yupeilinux
+[AVISO] no se pudo leer misc: partición misc no encontrada en GPT
+[INFO] UFS boot LUN actual (lectura BSG): 1
+[INFO] ro.vendor.bootctrl.enable (GVMQ/BCB): false
+[INFO] uid efectivo actual: 0
+Resumen doctor: 14 error(es), 5 aviso(s)
+yupei-boot: doctor detectó errores
+DOCTOR_RC=1
+===SERVICE===
+× yupei-boot-mark-successful.service - Marca el slot activo de YupeiLinux como arranque exitoso (one-shot)
+     Loaded: loaded (/etc/systemd/system/yupei-boot-mark-successful.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-04-13 19:38:06 UTC; 4s ago
+ Invocation: 2d99aad5a5f0495ba9c76ab8914be266
+       Docs: file:///usr/local/sbin/yupei-boot
+    Process: 7309 ExecStart=/usr/local/sbin/yupei-boot mark-boot-successful (code=exited, status=1/FAILURE)
+   Main PID: 7309 (code=exited, status=1/FAILURE)
+   Mem peak: 1.4M
+        CPU: 7ms
+
+Apr 13 19:38:06 yupei yupei-boot[7309]: yupei-boot: no se encontraron parejas A/B de Qualcomm en la GPT
+===GNOME===
+inactive
+===BOOTLOG===
+19
+1970-09-11T07:13:24Z
+1970-09-11T07:16:27Z
+1970-09-11T07:17:00Z
+exit

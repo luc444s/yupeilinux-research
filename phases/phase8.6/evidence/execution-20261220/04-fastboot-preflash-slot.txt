@@ -1,0 +1,6 @@
+current-slot: b
+Finished. Total time: 0.005s
+slot-successful:a: yes
+Finished. Total time: 0.005s
+slot-unbootable:a: yes
+Finished. Total time: 0.005s

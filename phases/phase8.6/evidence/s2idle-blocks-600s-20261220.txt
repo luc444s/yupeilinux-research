@@ -1,0 +1,53 @@
+# Yupei s2idle block isolation suite — 2026-12-20
+
+Kernel 6.6.118-4k, Phase 8.9 Nanosic patch, USB physically disconnected.
+6 cycles, 600 s each, RTC wake, hook-edge battery snapshots, panel blanked
+before sleep and pogo L22 governor cut active for every case.
+
+Raw files on device:
+`/var/tmp/yupei-s2idle-blocks-20261220T165005Z/`
+
+## Measurements
+
+All cycles: suspend_stats success 0→6, fail=0, RTC wake only.
+
+| Case | Suspend ms | charge_counter ΔµAh | mW (cc) | rm ΔµAh | mW (rm) | Post-resume I_batt |
+|---|---:|---:|---:|---:|---:|---:|
+| baseline (L22 off, BT off, WiFi NM-off, audio active, ADSP on) | 600681 | 12000 | 301.2 | 9000 | 225.9 | 72 mA |
+| audio_idle (`yupei-audio-idle release`) | 600102 | 15000 | 376.6 | 11000 | 276.2 | 68 mA |
+| wifi_rfkill (`rfkill block wlan`) | 600261 | 14000 | 351.2 | 11000 | 276.0 | 65 mA |
+| adsp_off (remoteproc0 offline) | 600364 | 0 | invalid | 0 | invalid | 678 mA (bogus) |
+| pogo_dvdd (L22+L23 off) | 600178 | 18000 | 451.0 | 13000 | 325.7 | 67 mA |
+| sensors_off (`xiaomi_hall` unbound) | 599988 | 16000 | 401.1 | 13000 | 325.9 | 66 mA |
+
+## Interpretation / limitations
+
+- `charge_counter` and `rm` disagree by up to 4 mAh per 600 s window and are
+  quantized to 1 mAh. Their implied power varies by ~100-150 mW even for tests
+  that should be equal or lower than baseline. This is fuel-gauge estimation
+  noise (aged battery flag=1), not a plausible physical block signal.
+- Audio userspace is already frozen during s2idle; disabling it should not
+  change suspend power.
+- Baseline already has WiFi disconnected by logind/NetworkManager before sleep;
+  therefore `wifi_rfkill` is an additional radio block, not a fresh comparison.
+- Pogo L23 and hall/touch are small loads; their possible savings are below the
+  gauge noise floor in a 10-min window.
+- ADSP offline freezes the fuel-gauge readings (`charge_counter`, `rm`,
+  `ibatt` all constant; ibatt=678000 bogus). ADSP contribution is NOT measurable
+  with the internal battery gauge while ADSP is offline.
+- Post-resume instantaneous battery current is 65-72 mA (~270-300 mW) across all
+  valid cases, consistent with no large (>50 mW) difference among small blocks,
+  and with ~250-300 mW total s2idle drain.
+
+## Conclusion
+
+The suite validated that all cases enter/exit s2idle cleanly with RTC and restore
+hardware, but 10-minute internal-gauge measurements cannot resolve per-block
+savings below ~100 mW. Reliable block isolation needs either:
+1. much longer runs (≥30-60 min per configuration) plus repeated/interleaved
+   baseline A/B to average out fuel-gauge drift, or
+2. an external USB/battery power analyzer, and for ADSP-off an instrument that
+   does not depend on ADSP for battery telemetry.
+
+Device left restored: ADSP running, L22/L23 enabled, hall bound, audio resumed,
+WiFi/Bluetooth active, `yupei-auto-suspend.service` inactive during testing.

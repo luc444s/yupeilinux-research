@@ -1,0 +1,5 @@
+stty -echo
+root@yupei:/# START 15:13:09
+root@yupei:/# root@yupei:/# > > > > > > > > > > > > cycle=1 off=disabled,disabled/Off on=enabled,enabled/On
+cycle=2 off=disabled,disabled/Off on=enabled,enabled/On
+cycle=3 off=disabled,disabled/Off on=enabled,enabled/On

@@ -1,0 +1,7 @@
+_b
+OS4.0.2.0.XPZMIXM
+ls: /system/bin/bootctl: No such file or directory
+ls: /system/bin/boot_control: No such file or directory
+orange
+0
+/system/bin/sh: su: inaccessible or not found

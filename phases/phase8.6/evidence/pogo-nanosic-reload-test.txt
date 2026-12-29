@@ -1,0 +1,108 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <_regulator|chosen|GPIO register" | tail -n 80; exit
+Sun Dec 20 15:00:33 UTC 2026
+ 15:00:33 up 0 min,  1 user,  load average: 1.17, 0.31, 0.11
+===STATE===
+active
+active
+active
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+265
+nanosic_driver        159744  0
+xiaomi_keyboard_driver    40960  1 nanosic_driver
+panel_event_notifier    16384  4 nanosic_driver,xiaomi_touch,msm_drm,mi_thermal_interface
+input10: xiaomi-hall
+input4: Xiaomi Keyboard
+input5: Xiaomi Mouse
+input6: Xiaomi Touch
+input7: Xiaomi Consumer
+input8: xiaomi keyboard WakeUp
+===UNLOAD_NANOSIC_ONLY===
+rm_rc=0
+xiaomi_keyboard_driver    40960  0
+pmxr2230_l22=disabled
+pmxr2230_l23=disabled
+===RELOAD_NANOSIC_ONLY===
+already loaded: xiaomi_keyboard_driver
+already loaded: panel_event_notifier
+loaded: nanosic_driver (/opt/yupei/mods/vendor_dlkm/nanosic_driver.ko)
+===AFTER===
+nanosic_driver        159744  0
+xiaomi_keyboard_driver    40960  1 nanosic_driver
+panel_event_notifier    16384  4 nanosic_driver,xiaomi_touch,msm_drm,mi_thermal_interface
+pmxr2230_l22=disabled
+pmxr2230_l23=disabled
+input10: xiaomi-hall
+input8: xiaomi keyboard WakeUp
+===DMESG===
+[   38.356688] [  T20366] [15:00:33.863] <5> [nanodev] nanosic_803_remove 440: remove
+[   38.356697] [  T20366] [15:00:33.863] <5> [nanodev] Nanosic_chardev_release 614: chardev release begin!
+[   38.356737] [  T20366] [15:00:33.863] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[   38.356740] [  T20366] [15:00:33.863] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[   38.357984] [  T20366] [15:00:33.865] <5> [nanodev] Nanosic_chardev_release 642: chardev release ok!
+[   38.361130] [  T20366] [15:00:33.868] <5> [nanodev] Nanosic_cache_release 246: cache release ok
+[   38.361327] [  T20366] [15:00:33.868] <5> [nanodev] Nanosic_switch_regulator 238: regulator disable success!
+[   38.361333] [  T20366] [15:00:33.868] <5> [nanodev] nanosic_803_remove 475: remove nanosic driver
+[   39.388542] [  T20412] [15:00:34.895] <5> [nanodev] nanosic_803_probe 272: probe adapter nr 5, addr 0x4c
+[   39.388561] [  T20412] [15:00:34.895] <5> [nanodev] Nanosic_regulator_init 98: get vdd-name vdd
+[   39.388625] [  T20412] [15:00:34.895] <5> [nanodev] Nanosic_regulator_init 120: get dvdd-name dvdd
+[   39.388648] [  T20412] [15:00:34.895] <5> [nanodev] Nanosic_regulator_init 139: set vdd 3300000-3300000
+[   39.388654] [  T20412] [15:00:34.895] <5> [nanodev] Nanosic_regulator_init 147: set dvdd 1800000-1800000
+[   39.388656] [  T20412] [15:00:34.895] <5> [nanodev] Nanosic_regulator_init 174: regulator init success!
+[   39.388658] [  T20412] [15:00:34.895] <5> [nanodev] Nanosic_switch_regulator 197: enable vdd start!
+[   39.389225] [  T20412] [15:00:34.896] <5> [nanodev] Nanosic_switch_regulator 204: enable vdd success!
+[   39.389228] [  T20412] [15:00:34.896] <5> [nanodev] Nanosic_switch_regulator 208: enable dvdd start!
+[   39.389261] [  T20412] [15:00:34.896] <5> [nanodev] Nanosic_switch_regulator 215: enable dvdd success!
+[   39.389263] [  T20412] [15:00:34.896] <5> [nanodev] Nanosic_switch_regulator 217: regulator enable success!
+[   39.389270] [  T20412] [15:00:34.896] <5> [nanodev] nanosic_803_probe 312: irq_pin=682,irq_flags=0
+[   39.389273] [  T20412] [15:00:34.896] <5> [nanodev] nanosic_803_probe 314: reset_pin=701
+[   39.389275] [  T20412] [15:00:34.896] <5> [nanodev] nanosic_803_probe 316: status_pin=681
+[   39.389278] [  T20412] [15:00:34.896] <5> [nanodev] nanosic_803_probe 318: sleep_pin=638
+[   39.389470] [  T20412] [15:00:34.896] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[   39.389472] [  T20412] [15:00:34.896] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[   39.389483] [  T20412] [15:00:34.896] <5> [nanodev] Nanosic_chardev_register 601: chardev create ok!
+[   39.389676] [  T20412] [15:00:34.896] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Keyboard!
+[   39.389802] [  T20412] [15:00:34.896] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Xiaomi Mouse
+[   39.389966] [  T20412] [15:00:34.897] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Touch!
+[   39.390085] [  T20412] [15:00:34.897] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Consumer!
+[   39.390102] [  T20412] [15:00:34.897] <5> [nanodev] Nanosic_GPIO_register 138: Nanosic_GPIO_register :gpio_reset_pin:701,gpio_status_pin:681,gpio_irq_pin:682
+[   39.390113] [  T20412] [15:00:34.897] <3> [nanodev] Nanosic_GPIO_register 173: [DIS-TF-KEYBOARD] Failed to request gpio_irq_pin GPIO:682
+[   39.390116] [  T20412] [15:00:34.897] <3> [nanodev] nanosic_803_probe 334: [DIS-TF-KEYBOARD] GPIO register ERROR!
+[   39.390153] [  T20412] [15:00:34.897] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 0000000067a62791 -> 50732
+[   39.390845] [  T20412] [15:00:34.897] <3> [nanodev] Nanosic_firmware_write 161: [DIS-TF-KEYBOARD] i2c_transfer write error,ret =-107
+[   40.415156] [      C7] [15:00:35.922] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[   40.927209] [  T20412] [15:00:36.434] <3> [nanodev] Nanosic_firmware_read 87: [DIS-TF-KEYBOARD] i2c_transfer read error,ret =-110
+[   40.927217] [  T20412] [15:00:36.434] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID 0
+[   40.927220] [  T20412] [15:00:36.434] <3> [nanodev] Nanosic_firmware_upgrade 397: [DIS-TF-KEYBOARD] bootID 0x not match
+[   40.927232] [  T20412] [15:00:36.434] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 0000000067a62791 -> 50732
+[   40.927238] [  T20412] [15:00:36.434] <3> [nanodev] Nanosic_firmware_write 161: [DIS-TF-KEYBOARD] i2c_transfer write error,ret =-6
+[   40.935169] [  T20412] [15:00:36.442] <3> [nanodev] Nanosic_firmware_read 87: [DIS-TF-KEYBOARD] i2c_transfer read error,ret =-6
+[   40.935171] [  T20412] [15:00:36.442] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID 0
+[   40.935173] [  T20412] [15:00:36.442] <3> [nanodev] Nanosic_firmware_upgrade 397: [DIS-TF-KEYBOARD] bootID 0x not match
+[   40.935182] [  T20412] [15:00:36.442] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 0000000067a62791 -> 50732
+[   40.935185] [  T20412] [15:00:36.442] <3> [nanodev] Nanosic_firmware_write 161: [DIS-TF-KEYBOARD] i2c_transfer write error,ret =-6
+[   40.943160] [  T20412] [15:00:36.450] <3> [nanodev] Nanosic_firmware_read 87: [DIS-TF-KEYBOARD] i2c_transfer read error,ret =-6
+[   40.943162] [  T20412] [15:00:36.450] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID 0
+[   40.943164] [  T20412] [15:00:36.450] <3> [nanodev] Nanosic_firmware_upgrade 397: [DIS-TF-KEYBOARD] bootID 0x not match
+[   40.943172] [  T20412] [15:00:36.450] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 0000000067a62791 -> 50732
+[   40.943176] [  T20412] [15:00:36.450] <3> [nanodev] Nanosic_firmware_write 161: [DIS-TF-KEYBOARD] i2c_transfer write error,ret =-6
+[   40.951167] [  T20412] [15:00:36.458] <3> [nanodev] Nanosic_firmware_read 87: [DIS-TF-KEYBOARD] i2c_transfer read error,ret =-6
+[   40.951169] [  T20412] [15:00:36.458] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID 0
+[   40.951171] [  T20412] [15:00:36.458] <3> [nanodev] Nanosic_firmware_upgrade 397: [DIS-TF-KEYBOARD] bootID 0x not match
+[   40.951173] [  T20412] [15:00:36.458] <3> [nanodev] Nanosic_firmware_init 508: [DIS-TF-KEYBOARD] error, retry=4
+[   40.951176] [  T20412] [15:00:36.458] <3> [nanodev] Nanosic_i2c_register 781: [DIS-TF-KEYBOARD] firmware init fail! ret = -1
+[   40.951178] [  T20412] [15:00:36.458] <3> [nanodev] nanosic_803_probe 368: [DIS-TF-KEYBOARD] Nanosic_i2c_register ERROR!
+[   40.954432] [  T20412] [15:00:36.461] <5> [nanodev] Nanosic_chardev_release 614: chardev release begin!
+[   40.954474] [  T20412] [15:00:36.461] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[   40.954478] [  T20412] [15:00:36.461] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[   40.954495] [  T20412] [15:00:36.461] <5> [nanodev] Nanosic_chardev_release 642: chardev release ok!
+[   40.954528] [  T20412] [15:00:36.461] <5> [nanodev] Nanosic_switch_regulator 238: regulator disable success!
+[   40.954653] [  T20412] nanosic,803: probe of 5-004c failed with error -22
+[   40.954740] [  T20412] BOOTTIME:     40954.740228:initcall: init_module [nanosic_driver]  1566.897869ms
+exit

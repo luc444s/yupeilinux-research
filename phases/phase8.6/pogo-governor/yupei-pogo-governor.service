@@ -1,0 +1,14 @@
+[Unit]
+Description=Yupei pogo keyboard power governor
+After=yupei-vendor-modules.service yupei-lid-handler.service
+Requires=yupei-vendor-modules.service
+
+[Service]
+Type=simple
+ExecStartPre=/usr/local/sbin/yupei-pogo-pm-load
+ExecStart=/usr/local/bin/yupei-pogo-governor
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

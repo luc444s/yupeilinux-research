@@ -1,0 +1,7 @@
+slot=_b
+build=OS4.0.2.0.XPZMIXM
+boot=1
+avb=orange
+/dev/block/dm-62  40G 6.1G   34G  16% /data/user/0
+package:org.yupeilinux.boot
+package:com.topjohnwu.magisk

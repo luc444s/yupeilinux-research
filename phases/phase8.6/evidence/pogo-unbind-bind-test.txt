@@ -1,0 +1,92 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <dvdd|803_probe|switch_regulator" | tail -n 60; exit
+===BEFORE===
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+5-004c  bind  module  uevent  unbind
+===UNBIND===
+unbind_rc=0
+===AFTER_UNBIND===
+pmxr2230_l22=disabled
+pmxr2230_l23=disabled
+ls: cannot access '/sys/bus/i2c/devices/5-004c/driver': No such file or directory
+xiaomi keyboard WakeUp
+===BIND===
+bind_rc=0
+===AFTER_BIND===
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+lrwxrwxrwx 1 root root 0 Dec 20 14:31 /sys/bus/i2c/devices/5-004c/driver -> ../../../../../../../bus/i2c/drivers/nanosic,803
+Xiaomi Keyboard
+Xiaomi Mouse
+Xiaomi Touch
+Xiaomi Consumer
+xiaomi keyboard WakeUp
+xiaomi keyboard WakeUp
+===DMESG===
+[ 1216.367187] [  T25778] [14:31:53.973] <5> [nanodev] Nanosic_switch_regulator 217: regulator enable success!
+[ 1216.367196] [  T25778] [14:31:53.973] <5> [nanodev] nanosic_803_probe 312: irq_pin=682,irq_flags=0
+[ 1216.367200] [  T25778] [14:31:53.973] <5> [nanodev] nanosic_803_probe 314: reset_pin=701
+[ 1216.367204] [  T25778] [14:31:53.973] <5> [nanodev] nanosic_803_probe 316: status_pin=681
+[ 1216.367208] [  T25778] [14:31:53.973] <5> [nanodev] nanosic_803_probe 318: sleep_pin=638
+[ 1216.367294] [  T25778] [14:31:53.973] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[ 1216.367298] [  T25778] [14:31:53.973] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[ 1216.367315] [  T25778] [14:31:53.973] <5> [nanodev] Nanosic_chardev_register 601: chardev create ok!
+[ 1216.367613] [  T25778] [14:31:53.973] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Keyboard!
+[ 1216.367883] [  T25778] [14:31:53.974] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Xiaomi Mouse
+[ 1216.370236] [  T25778] [14:31:53.976] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Touch!
+[ 1216.376682] [  T25778] [14:31:53.982] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Consumer!
+[ 1216.376731] [  T25778] [14:31:53.982] <5> [nanodev] Nanosic_GPIO_register 138: Nanosic_GPIO_register :gpio_reset_pin:701,gpio_status_pin:681,gpio_irq_pin:682
+[ 1216.376751] [  T25778] [14:31:53.982] <3> [nanodev] Nanosic_GPIO_register 173: [DIS-TF-KEYBOARD] Failed to request gpio_irq_pin GPIO:682
+[ 1216.376756] [  T25778] [14:31:53.982] <3> [nanodev] nanosic_803_probe 334: [DIS-TF-KEYBOARD] GPIO register ERROR!
+[ 1216.377019] [  T25778] [14:31:53.983] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 00000000070fc8d7 -> 50732
+[ 1216.383675] [  T25778] [14:31:53.989] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID c8
+[ 1216.391111] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x0
+[ 1216.391118] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 210: write Header Command Default Length 512
+[ 1216.391121] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 228: Chip ID: 40 81
+[ 1216.391124] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 235: RAM CODE SOURCE: 45 23 0 0
+[ 1216.391126] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 242: RAM CODE DEST: 40 0 0 0
+[ 1216.391129] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 250: RAM CODE SIZE: EC C5 0 0
+[ 1216.391131] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 258: APP ENTRY ADDRESS: 44 0 FF 1F
+[ 1216.391134] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 263: PID: 94 12
+[ 1216.391136] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 268: VID: 6 32
+[ 1216.391138] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 274: VERSION: 6.2
+[ 1216.391141] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 281: IMAGE SIZE: 0 0 0 0
+[ 1216.391143] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 284: RamCodeSize 50668
+[ 1216.391150] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 286: RamCodeSum 427631177
+[ 1216.391152] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 293: RAM CODE SUM: 49 22 7D 19
+[ 1216.391154] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 300: IMAGE SUM: 0 0 0 0
+[ 1216.391157] [  T25778] [14:31:53.997] <5> [nanodev] Nanosic_firmware_write_header 310: HEADER SUM: 3B
+[ 1216.407132] [  T25778] [14:31:54.013] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x1
+[ 1216.407141] [  T25778] [14:31:54.013] <5> [nanodev] Nanosic_firmware_upgrade 415: ImageSize 50668
+[ 1216.407145] [  T25778] [14:31:54.013] <5> [nanodev] Nanosic_firmware_write_bin 337: AppImageSize 50668 , offset 0
+[ 1217.618962] [  T25778] [14:31:55.225] <5> [nanodev] Nanosic_firmware_write_start 182: write Start Command
+[ 1217.635300] [  T25778] [14:31:55.241] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x3
+[ 1217.642971] [  T25778] [14:31:55.249] <5> [nanodev] Nanosic_firmware_upgrade 431: upgrade fw end
+[ 1217.843495] [  T25778] [14:31:55.449] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi keyboard WakeUp
+[ 1217.843500] [  T25778] [14:31:55.449] <5> [nanodev] Nanosic_i2c_register 825: irq-gpio:682 irq-no:246 irq_flags:0 
+[ 1217.843929] [  T25778] [14:31:55.450] <5> [nanodev] Nanosic_cache_init 227: cache init ok
+[ 1217.843940] [  T25778] [14:31:55.450] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1217.843993] [  T25877] [14:31:55.450] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1217.844659] [  T25778] [14:31:55.450] <5> [nanodev] nanosic_803_probe 407: probe nanosic driver
+[ 1217.845405] [  T25877] [14:31:55.451] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1217.847004] [  T25877] [14:31:55.453] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1217.854851] [  T25877] [14:31:55.461] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1217.863000] [  T25877] [14:31:55.469] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1217.863756] [  T25877] [14:31:55.469] <5> [nanodev] Nanosic_i2c_specified_packets_detect 80: version803x=XM_P81_V206-0828
+[ 1217.991397] [  T25877] [14:31:55.597] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1218.054166] [  T25877] [14:31:55.660] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1218.054923] [  T25877] [14:31:55.661] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[ 1218.054929] [  T25877] [14:31:55.661] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[ 1218.136954] [  T25877] [14:31:55.743] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1218.144590] [  T25877] [14:31:55.750] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1218.145344] [  T25877] [14:31:55.751] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[ 1218.145353] [  T25877] [14:31:55.751] <5> [nanodev] Nanosic_i2c_specified_packets_detect 106: Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0]
+[ 1218.152702] [  T25877] [14:31:55.758] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+[ 1218.160595] [  T25877] [14:31:55.766] <3> [nanodev] Nanosic_GPIO_sleep 250: [DIS-TF-KEYBOARD] need register first
+exit

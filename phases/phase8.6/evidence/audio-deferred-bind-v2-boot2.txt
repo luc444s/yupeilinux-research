@@ -1,0 +1,34 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ei-audio-modules --no-pager 2>&1 | tail -n 20; exit
+Sun Dec 20 14:12:36 UTC 2026
+ 14:12:36 up 0 min,  0 users,  load average: 0.03, 0.01, 0.00
+===TARGET===
+inactive
+inactive
+inactive
+inactive
+inactive
+===JOBS===
+JOB UNIT                                   TYPE  STATE
+62  systemd-update-done.service            start waiting
+118 yupei-audio-modules.service            start waiting
+125 udisks2.service                        start waiting
+129 yupei-charger-quickchg.service         start waiting
+32  dev-zram0.swap                         start waiting
+123 yupei-dsp.service                      start waiting
+82  systemd-sysext.socket                  start waiting
+===ZRAM===
+===CARDS===
+--- no soundcards ---
+===CONTROLS===
+0
+===SIPA===
+===BOOT_SMART===
+===LOADLOG===
+===JOURNAL_ZRAM===
+-- No entries --
+exit

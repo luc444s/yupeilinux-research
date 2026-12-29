@@ -1,0 +1,25 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <l -n 20 | grep -iE "nanodev|HALL|holster|pid"; exit
+===INTERRUPTS_HALL===
+319:          0          0          0          0          0          0          0          0     smp2p   0 Edge      lid_hall_open
+320:          0          0          0          0          0          0          0          0     smp2p   1 Edge      lid_hall_close
+321:          0          0          0          0          0          0          0          0     smp2p   0 Edge      table_hall_open
+322:          0          0          0          0          0          0          0          0     smp2p   1 Edge      table_hall_close
+===GPIO_DEBUG===
+===HALL_CLASS===
+   127705      0 drwxr-xr-x   2 root     root            0 Dec 20 14:49 /sys/class/hall
+   127710      0 lrwxrwxrwx   1 root     root            0 Dec 20 14:58 /sys/class/hall/xiaomi_hall -> ../../devices/virtual/hall/xiaomi_hall
+===VERSION_READ===
+Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+===DMESG_AFTER_READ===
+[ 1582.816278] [    T835] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 1582.816280] [    T835] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 1582.816281] [    T835] PowerDet:Cpu usage:0% user + 0% kernel, comm:glink-PMIC_RTR_, pid:12903, pcomm:glink-PMIC_RTR_, ppid:12903
+[ 1582.816282] [    T835] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:20150, pcomm:gnome-shell, ppid:20150
+[ 1582.816283] [    T835] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:1, pid:20618, pcomm:kworker/u17:1, ppid:20618
+exit

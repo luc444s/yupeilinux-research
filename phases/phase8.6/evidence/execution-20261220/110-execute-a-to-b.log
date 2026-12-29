@@ -1,0 +1,8 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# yupei-boot android; echo SWITCH_RC=$?; exit
+yupei-boot: slot cambiado a→b (32 parejas GPT, UFS boot LUN 2)
+yupei-boot: reiniciando para arrancar Android/HyperOS...

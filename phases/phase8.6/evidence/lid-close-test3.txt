@@ -1,0 +1,38 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# < dmesg | grep -iE "HALL_HOLSTER" | tail -n 20; exit
+===MONITOR===
+nohup: ignoring input
+1797778813.5130916 status Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+1797778813.5131557 dpms Off
+===EVTEST===
+Input driver version is 1.0.1
+Input device ID: bus 0x19 vendor 0xefa product 0x1 version 0x100
+Input device name: "xiaomi-hall"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 5 (EV_SW)
+    Event code 0 (SW_LID) state 0
+    Event code 1 (SW_TABLET_MODE) state 0
+Properties:
+Testing ... (interrupt to exit)
+===HANDLER===
+Dec 20 14:50:46 yupei yupei-lid-handler[21227]: yupei-lid: initial SW_LID=0 SW_TABLET_MODE=0
+===STATE===
+Off
+4
+===HALL_IRQ===
+319:          0          0          0          0          0          0          0          0     smp2p   0 Edge      lid_hall_open
+320:          0          0          0          0          0          0          0          0     smp2p   1 Edge      lid_hall_close
+321:          0          0          0          0          0          0          0          0     smp2p   0 Edge      table_hall_open
+322:          0          0          0          0          0          0          0          0     smp2p   1 Edge      table_hall_close
+===HOLSTER_DMESG===
+[    9.123191] [   T9184] [14:32:27.586] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1124.547697] [   T9184] [14:51:03.010] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1504.520605] [   T9184] [14:57:22.983] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1775.242441] [   T9184] [15:01:53.705] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+exit

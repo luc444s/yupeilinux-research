@@ -1,0 +1,67 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ev/sdc | grep -E "^==|tables_equal|secondary"; exit
+38116f4e740c5a8531841ed08298ad43bf356f5927fe3dbf95aaf42cfb322fec  /usr/local/sbin/yupei-boot
+===DRY_MARK===
+yupei-boot [dry-run]: se marcarían 32 particiones del slot a como exitosas, se resincronizarían 4 GPT secundarias
+===ACTUAL_MARK===
+yupei-boot: slot a marcado como exitoso (32 particiones, 4 GPT secundarias reparadas)
+===STATUS===
+yupei-boot 0.1.0
+SO en ejecución: Debian/YupeiLinux
+Slot activo (GPT): a (Debian/YupeiLinux)
+Slot de arranque del kernel: no detectado en cmdline/bootconfig/DT
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 1 (A; lectura vía BSG)
+Partición raíz Debian (yupeilinux): sda LBA 14135296, 190.86 GiB
+boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+boot_b: Android (boot v4)
+Virtual A/B: merge_status=0 (NONE), source_slot=b
+BCB (misc): comando pendiente 'bootonce-bootloader'
+===DOCTOR===
+yupei-boot 0.1.0 — doctor (solo lectura)
+[OK] GPT A/B coherente: slot activo a (Debian/YupeiLinux), 32 parejas
+[INFO] kernel boot slot no expuesto en cmdline/bootconfig/DT
+[INFO] boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+[OK] boot_a contiene kernel YupeiLinux
+[INFO] boot_b: Android (boot v4)
+[OK] raíz Debian yupeilinux en sda LBA 14135296, 190.86 GiB
+[INFO] Virtual A/B: version=2, merge_status=0 (NONE), source_slot=b
+[OK] sin merge Virtual A/B pendiente
+[AVISO] BCB de misc contiene comando pendiente 'bootonce-bootloader'
+[INFO] misc.reserved[0..2]=0x00,0x00,0x00
+[INFO] UFS boot LUN actual (lectura BSG): 1
+[OK] UFS boot LUN coincide con slot activo
+[INFO] ro.vendor.bootctrl.enable (GVMQ/BCB): false
+[INFO] uid efectivo actual: 0
+Resumen doctor: 0 error(es), 1 aviso(s)
+DOCTOR_RC=0
+===SERVICE===
+○ yupei-boot-mark-successful.service - Marca el slot activo de YupeiLinux como arranque exitoso (one-shot)
+     Loaded: loaded (/etc/systemd/system/yupei-boot-mark-successful.service; enabled; preset: enabled)
+     Active: inactive (dead) since Mon 2026-04-13 19:44:10 UTC; 14ms ago
+ Invocation: 66a920f1ae6140ada95ecafb2145d21b
+       Docs: file:///usr/local/sbin/yupei-boot
+    Process: 20281 ExecStart=/usr/local/sbin/yupei-boot mark-boot-successful (code=exited, status=0/SUCCESS)
+   Main PID: 20281 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.5M
+        CPU: 13ms
+
+Apr 13 19:44:10 yupei yupei-boot[20281]: yupei-boot: slot a ya marcado como exitoso; sin cambios
+===INSPECT===
+== /dev/sda: primary header_crc stored=0x1321f742 calc=0x1321f742 ok=True entries stored=0x8e7199fb calc=0x8e7199fb ok=True cur=1 bak=64167935 elba=2 n=64 esz=128
+   secondary header at lba 64167935: hs=92 crc stored=0x78a49f8d calc=0x78a49f8d ok=True entries stored=0x8e7199fb calc=0x8e7199fb ok=True cur=64167935 bak=1 elba=64167931 n=64 esz=128
+   tables_equal=True len=8192,8192
+== /dev/sde: primary header_crc stored=0x6679a886 calc=0x6679a886 ok=True entries stored=0xad70df52 calc=0xad70df52 ok=True cur=1 bak=378879 elba=2 n=96 esz=128
+   secondary header at lba 378879: hs=92 crc stored=0xbc31b919 calc=0xbc31b919 ok=True entries stored=0xad70df52 calc=0xad70df52 ok=True cur=378879 bak=1 elba=378875 n=96 esz=128
+   tables_equal=True len=12288,12288
+== /dev/sdb: primary header_crc stored=0x9ecb4f43 calc=0x9ecb4f43 ok=True entries stored=0xa6396bd0 calc=0xa6396bd0 ok=True cur=1 bak=3071 elba=2 n=32 esz=128
+   secondary header at lba 3071: hs=92 crc stored=0xf21f5417 calc=0xf21f5417 ok=True entries stored=0xa6396bd0 calc=0xa6396bd0 ok=True cur=3071 bak=1 elba=3067 n=32 esz=128
+   tables_equal=True len=4096,4096
+== /dev/sdc: primary header_crc stored=0xd8077ba2 calc=0xd8077ba2 ok=True entries stored=0xe9c02b7 calc=0xe9c02b7 ok=True cur=1 bak=3071 elba=2 n=32 esz=128
+   secondary header at lba 3071: hs=92 crc stored=0xb4d360f6 calc=0xb4d360f6 ok=True entries stored=0xe9c02b7 calc=0xe9c02b7 ok=True cur=3071 bak=1 elba=3067 n=32 esz=128
+   tables_equal=True len=4096,4096
+exit

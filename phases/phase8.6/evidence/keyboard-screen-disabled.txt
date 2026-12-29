@@ -1,0 +1,10 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <tions screen-keyboard-enabled; break; }; done; exit
+srwxrwxrwx 1 root root 0 Apr 13  2026 /tmp/dbus-GMRbv2t0gj
+TRY=/tmp/dbus-GMRbv2t0gj
+false
+exit

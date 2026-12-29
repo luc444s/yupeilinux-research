@@ -1,0 +1,75 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# cat > /usr/local/bin/firefox-hw-video <<'EOF'
+> #!/bin/sh
+> # Hardware acceleration for Firefox ESR on YupeiLinux (inspired by archpad)
+> set -e
+> D=/usr/local/share/applications
+> F=$D/firefox-esr.desktop
+> BASE=/usr/share/applications/firefox-esr.desktop
+> BIN=/usr/lib/firefox-esr/firefox-esr
+> <S=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json"
+> case "${1:-status}" in
+>   on)
+>     [ "$(id -u)" = 0 ] || exec sudo "$0" on
+>     mkdir -p "$D"
+>     sed "s|^Exec=$BIN|Exec=env $ENVLINE $BIN|" "$BASE" > "$F"
+> <nip/Zink + media sandbox off). Restart Firefox." ;;
+>   off)
+>     [ "$(id -u)" = 0 ] || exec sudo "$0" off
+>     rm -f "$F"
+> <andboxed, GPU env from GNOME). Restart Firefox." ;;
+>   status)
+>     [ -f "$F" ] && echo on || echo off ;;
+>   *) echo "usage: firefox-hw-video on|off|status" >&2; exit 2 ;;
+> esac
+> EOF
+cat > /etc/environment.d/40-yupei-gpu.conf <<'EOF'
+GALLIUM_DRIVER=zink
+MESA_LOADER_DRIVER_OVERRIDE=zink
+VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+MOZ_ENABLE_WAYLAND=1
+EOF
+cp /etc/environment.d/40-yupei-gpu.conf /etc/environment
+firefox-hw-video on
+firefox-hw-video status
+echo ===DESKTOP_OVERRIDE===; grep -E '^Exec=' /usr/local/share/applications/firefox-esr.desktop
+echo ===ENV===; cat /etc/environment
+exit
+root@yupei:/# chmod 755 /usr/local/bin/firefox-hw-video
+root@yupei:/# <firefox-esr/defaults/pref/yupei-hwdecode.js <<'EOF'
+> // YupeiLinux: accelerated video/WebRender for Xiaomi Pad 8 (Adreno 825)
+> pref("media.hardware-video-decoding.force-enabled", true);
+> pref("media.hardware-video-decoding.enabled", true);
+> pref("media.ffvpx-hw.enabled", false);
+> pref("gfx.webrender.all", true);
+> pref("widget.dmabuf.force-enabled", true);
+> EOF
+root@yupei:/# cat > /etc/environment.d/40-yupei-gpu.conf <<'EOF'
+> GALLIUM_DRIVER=zink
+> MESA_LOADER_DRIVER_OVERRIDE=zink
+> VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+> <ES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+> MOZ_ENABLE_WAYLAND=1
+> EOF
+root@yupei:/# cp /etc/environment.d/40-yupei-gpu.conf /etc/environment
+root@yupei:/# firefox-hw-video on
+Hardware acceleration in Firefox ESR: ON (GPU Turnip/Zink + media sandbox off). Restart Firefox.
+root@yupei:/# firefox-hw-video status
+on
+root@yupei:/# <' /usr/local/share/applications/firefox-esr.desktop
+===DESKTOP_OVERRIDE===
+Exec=env MOZ_DISABLE_RDD_SANDBOX=1 MOZ_ENABLE_WAYLAND=1 GALLIUM_DRIVER=zink MESA_LOADER_DRIVER_OVERRIDE=zink VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json /usr/lib/firefox-esr/firefox-esr %u
+root@yupei:/# echo ===ENV===; cat /etc/environment
+===ENV===
+GALLIUM_DRIVER=zink
+MESA_LOADER_DRIVER_OVERRIDE=zink
+VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+MOZ_ENABLE_WAYLAND=1
+root@yupei:/# exit
+exit

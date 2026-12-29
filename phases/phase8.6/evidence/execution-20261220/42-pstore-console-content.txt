@@ -1,0 +1,78 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# < head -n 60; echo ===TAIL===; tail -n 40 "$F"; exit
+===HEAD===
+[    0.000000][    T0] Linux version 6.6.118-android15-8-g0908354dac1b-ab16143355-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Aug 20 09:40:32 UTC 2026
+[    0.000000][    T0] random: crng init done
+[    0.000000][    T0] KVM is not available. Ignoring kvm-arm.mode
+[    0.000000][    T0] CPU features: SYS_ID_AA64MMFR1_EL1[11:8]: forced to 0
+[    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig  debug_ext.initrd_size=39167 bootinfo.pureason=0x80011 \
+[    0.000000][    T0] Kernel command line: bootinfo.pdreason=0x2 hwid.hwid_value=1638400 hwid.project=10 hwid.build_adc=51330 hwid.project_adc=13184 msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff rootwait ro init=/init silent_boot.mode=nonsilent log_buf_len=2M loglevel=6 console=ttynull block2mtd.block2mtd=/dev/block/by-name/oops,2097152,0 mtdoops.mtddev=0 mtdoops.record_size=2097152 mtdoops.dump_oops=1 printk.always_kmsg_dump=1 mtdoops.boot_mode=0 mtdoops.boot_index=283 mca_log.charge_boot_mode=0 bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001 
+[    0.000000][    T0] ITS@0x0000000017140000: Devices Table too large, reduce ids 32->19
+[    0.000000][    T0] ITS@0x0000000017140000: Devices too large, reduce ITS pages 1024->256
+[    0.002833][    T1] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.047027][   T76] audit: type=2000 audit(0.044:1): state=initialized audit_enabled=0 res=1
+[    0.072613][    T1] OF: /soc/spf_core_platform/lpass-cdc/va-macro@7660000: could not get #gpio-cells for /soc/interrupt-controller@17100000
+[    0.075236][    T1] OF: /soc/mi_t1_chip: could not get #gpio-cells for /reserved-memory/non_secure_display_region
+[    0.075328][    T1] OF: /soc/qcom,wcn7750: could not get #gpio-cells for /soc/clocks/pcie_0_pipe_clk
+[    0.075333][    T1] OF: /soc/qcom,wcn7750: could not get #gpio-cells for /cpus/cpu@200
+[    0.075337][    T1] OF: /soc/qcom,wcn7750: could not get #gpio-cells for /reserved-memory/va_md_mem_region
+[    0.075341][    T1] OF: /soc/qcom,wcn7750: could not get #gpio-cells for /cpus/cpu@500
+[    0.089796][    T1] sram 0.mmio-sram: can't request region for resource [mem 0x00000000-0x17d093ff]
+[    0.089800][    T1] sram 0.mmio-sram: could not map SRAM registers
+[    0.089802][    T1] sram: probe of 0.mmio-sram failed with error -16
+[    0.119235][    T1] SCSI subsystem initialized
+===MARKERS===
+1:[    0.000000][    T0] Linux version 6.6.118-android15-8-g0908354dac1b-ab16143355-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Aug 20 09:40:32 UTC 2026
+5:[    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig  debug_ext.initrd_size=39167 bootinfo.pureason=0x80011 \
+342:[    0.655048][    T1] init: Failed to copy /avb into /metadata/gsi/dsu/avb/: No such file or directory
+343:[    0.660913][    T1] init: [libfs_avb] : Error verifying vbmeta image: OK_NOT_SIGNED
+344:[    0.660950][    T1] init: [libfs_avb] public key data shouldn't be empty for /system
+345:[    0.660953][    T1] init: [libfs_avb] Found unknown public key used to sign /system
+493:[    1.446986][    T1] init: Overriding previous property 'ro.vendor.build.ab_ota_partitions':'vendor' with new value 'abl,aop,aop_config,bluetooth,boot,countrycode,cpucp,cpucp_dtb,devcfg,dsp,dtbo,featenabler,hyp,idmanager,imagefv,init_boot,keymaster,modem,multiimgqti,odm,product,pvmfw,qupfw,recovery,shrm,soccp_dcd,soccp_debug,spuservice,system,system_dlkm,system_ext,tz,uefi,uefisecapp,vbmeta,vbmeta_system,vendor,vendor_boot,vendor_dlkm,vm-bootsys,xbl,xbl_config,xbl_ramdump,mi_product,mi_ext'
+1126:[    2.568648][  T657] [06:45:11:539-E][  657][mca_strategy_buckchg]strategy_buckchg_class_probe:3509 androidboot.mode=0
+===TAIL===
+[   99.766410][    C4] x26: ffffffe82e91ae18 x25: 0000000000000001 x24: 0000000000000001
+[   99.766426][    C4] x23: 000000173a73fd3b x22: 0000001738196892 x21: 0000000000000002
+[   99.766443][    C4] x20: ffffff800ae30080 x19: ffffff8975396eb8 x18: ffffffe82e92c5c0
+[   99.766459][    C4] x17: 00000000d0c6e49b x16: 00000000d0c6e49b x15: 0000000000000000
+[   99.766475][    C4] x14: ffffffe82e4fb514 x13: 0000000000000004 x12: 00000000722b59c3
+[   99.766491][    C4] x11: 0000000000000015 x10: 0000000000009c44 x9 : ffffffe82e8ec288
+[   99.766508][    C4] x8 : 0000000000000002 x7 : 045000f2b5593519 x6 : 0000000000300000
+[   99.766524][    C4] x5 : ffffffc08015bbc0 x4 : 0000000000000000 x3 : 00000000ffffffff
+[   99.766540][    C4] x2 : ffffff8975396eb8 x1 : 0000000000000002 x0 : 0000000000000000
+[   99.766557][    C4] Call trace:
+[   99.766566][    C4]  arch_local_irq_enable+0x4/0x8
+[   99.766579][    C4]  cpuidle_enter+0x38/0x54
+[   99.766592][    C4]  do_idle+0x1d8/0x26c
+[   99.766610][    C4]  cpu_startup_entry+0x34/0x3c
+[   99.766622][    C4]  secondary_start_kernel+0x138/0x158
+[   99.766648][    C4]  __secondary_switched+0xc0/0xc4
+[   99.766672][    C2] VendorHooks: CPU2: stopping
+[   99.766702][    C2] CPU: 2 PID: 0 Comm: swapper/2 Tainted: G        WC O       6.6.118-android15-8-g0908354dac1b-ab16143355-4k #1 ec729ed83076d4b1ae9b1cc792d28da8b8cbf954
+[   99.766724][    C2] Hardware name: Qualcomm Technologies, Inc. Yupei based on SM8735 (DT)
+[   99.766737][    C2] pstate: 21400005 (nzCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[   99.766753][    C2] pc : arch_local_irq_enable+0x4/0x8
+[   99.766776][    C2] lr : cpuidle_enter_state+0x180/0x31c
+[   99.766801][    C2] sp : ffffffc08014bd70
+[   99.766810][    C2] x29: ffffffc08014bd80 x28: ffffffe82e8f8eb0 x27: ffffffe82e91a000
+[   99.766831][    C2] x26: ffffffe82e91ae18 x25: 0000000000000001 x24: 0000000000000001
+[   99.766849][    C2] x23: 000000173a74b149 x22: 000000173812054b x21: 0000000000000002
+[   99.766866][    C2] x20: ffffff800934e880 x19: ffffff8975358eb8 x18: ffffffe82e92c5c0
+[   99.766882][    C2] x17: 00000000d0c6e49b x16: 00000000d0c6e49b x15: 0000000000000000
+[   99.766898][    C2] x14: ffffffe82e4fb514 x13: 0000000000000004 x12: 00000000722b5d38
+[   99.766913][    C2] x11: 0000000000000015 x10: 0000000000009c14 x9 : ffffffe82e8ec288
+[   99.766930][    C2] x8 : 0000000000000002 x7 : 045000f2b5593519 x6 : 0000000000300000
+[   99.766947][    C2] x5 : ffffffc08014bbc0 x4 : 0000000000000000 x3 : 00000000ffffffff
+[   99.766963][    C2] x2 : ffffff8975358eb8 x1 : 0000000000000002 x0 : 0000000000000000
+[   99.766980][    C2] Call trace:
+[   99.766989][    C2]  arch_local_irq_enable+0x4/0x8
+[   99.767003][    C2]  cpuidle_enter+0x38/0x54
+[   99.767016][    C2]  do_idle+0x1d8/0x26c
+[   99.767034][    C2]  cpu_startup_entry+0x34/0x3c
+[   99.767047][    C2]  secondary_start_kernel+0x138/0x158
+[   99.767074][    C2]  __secondary_switched+0xc0/0xc4
+exit

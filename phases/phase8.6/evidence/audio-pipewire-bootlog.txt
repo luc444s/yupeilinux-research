@@ -1,0 +1,329 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <nalctl --user -b --no-pager 2>&1 | tail -n 80; exit
+===PIPEWIRE_BOOT_LOG===
+Apr 13 19:38:22 yupei pipewire[19967]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire[19967]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+Apr 13 19:38:22 yupei pipewire[19967]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire[19967]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+Apr 13 19:38:22 yupei pipewire[19967]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire[19967]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+Apr 13 19:38:22 yupei pipewire[19967]: agm_log_lvl_init: 96 agm log level 0x7
+Apr 13 19:38:22 yupei pipewire[19967]: wait_for_snd_card_to_online: 1224 Sound card is available
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:0:CODEC_DMA-LPAIF_RXTX-RX-0
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:1:CODEC_DMA-LPAIF_RXTX-RX-1
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:2:CODEC_DMA-LPAIF_RXTX-RX-2
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:3:CODEC_DMA-LPAIF_RXTX-RX-3
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:4:CODEC_DMA-LPAIF_RXTX-RX-5
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:5:PCM_RT_PROXY-TX-1
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:6:PCM_RT_PROXY-TX-2
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:7:PCM_RT_PROXY-RX-1
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:8:USB_AUDIO-RX
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:9:PCM_RT_PROXY-RX-2
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:10:USB_AUDIO-TX
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:11:PCM_DUMMY-TX-0
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:12:PCM_DUMMY-RX-0
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:13:PCM_DUMMY-TX-1
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:14:MI2S-LPAIF-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:15:MI2S-LPAIF-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:16:MI2S-LPAIF-RX-SECONDARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:17:MI2S-LPAIF-TX-SECONDARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:18:MI2S-LPAIF_AUD-RX-SECONDARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:19:MI2S-LPAIF_AUD-TX-SECONDARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:20:MI2S-LPAIF_RXTX-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:21:MI2S-LPAIF_RXTX-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:22:MI2S-LPAIF_VA-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:23:MI2S-LPAIF_VA-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:24:MI2S-LPAIF_WSA-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:25:MI2S-LPAIF_WSA-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:26:MI2S-LPAIF_AUD-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:27:MI2S-LPAIF_AUD-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:28:TDM-LPAIF-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:29:TDM-LPAIF-RX-PRIMARY-VIRT-2
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:30:TDM-LPAIF-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:31:TDM-LPAIF-RX-SECONDARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:32:TDM-LPAIF-TX-SECONDARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:33:TDM-LPAIF_AUD-RX-SECONDARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:34:TDM-LPAIF-RX-SECONDARY-VIRT-2
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:35:TDM-LPAIF_AUD-TX-SECONDARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:36:TDM-LPAIF_RXTX-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:37:TDM-LPAIF_RXTX-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:38:TDM-LPAIF_VA-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:39:TDM-LPAIF_VA-RX-PRIMARY-VIRT-2
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:40:TDM-LPAIF_VA-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:41:TDM-LPAIF_WSA-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:42:TDM-LPAIF_WSA-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:43:TDM-LPAIF_AUD-RX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:44:TDM-LPAIF_AUD-TX-PRIMARY
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:45:DISPLAY_PORT-RX-0
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:46:DISPLAY_PORT-RX-1
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:47:BTFM_PROXY-RX-0
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:48:BTFM_PROXY-TX-0
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:49:CODEC_DMA-LPAIF_RXTX-TX-3
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:50:CODEC_DMA-LPAIF_VA-TX-0
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:51:CODEC_DMA-LPAIF_RXTX-TX-4
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:52:CODEC_DMA-LPAIF_VA-TX-1
+Apr 13 19:38:22 yupei pipewire[19967]: parse_hw_snd_card: 1035 0:53:CODEC_DMA-LPAIF_VA-TX-2
+Apr 13 19:38:22 yupei pipewire[19967]: graph_init: 321 acdb file path: /etc/acdbdata/tuna_mtp
+Apr 13 19:38:22 yupei pipewire[19967]: get_acdb_files_from_directory: 138 Load file: /etc/acdbdata/tuna_mtp/Mi_workspaceFileXml.qwsp
+Apr 13 19:38:22 yupei pipewire[19967]: get_acdb_files_from_directory: 138 Load file: /etc/acdbdata/tuna_mtp/Mi_acdb_cal.acdb
+Apr 13 19:38:22 yupei pipewire[19967]: GPR INIT START
+Apr 13 19:38:22 yupei pipewire[19967]: update_gpr_ipc_table:80 num_dom 1 2
+Apr 13 19:38:22 yupei pipewire[19967]: update_gpr_ipc_table:75 driver path does not exists, err 2 for /dev/aud_pasthru_modem
+Apr 13 19:38:22 yupei pipewire[19967]: update_gpr_ipc_table:75 driver path does not exists, err 2 for /dev/gpr_channel
+Apr 13 19:38:22 yupei pipewire[19967]: gpr_dl_lx - gpr_lx.c:gpr_dl_lx_local_init:302 gpr_dl_lx_local_init:303 port setup for src domain id 3 and dst domain id 2
+Apr 13 19:38:22 yupei pipewire[19967]: GPR INIT EXIT
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_init_utility.c:AcdbLogSwVersion:90 ACDB SW Version 1.48.0.0
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_init_utility.c:AcdbLogFileInfo:161 
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_init_utility.c:AcdbLogFileInfo:174 
+                                       ACDB File Version : v1.0.0.0
+Apr 13 19:38:22 yupei pipewire[19967]: COFI - ar_osal_file_io.c:ar_fopen:110 ar_fopen fail for /etc/acdbdata/delta/Mi_acdb_cal.acdbdelta err:2 No such file or directory
+Apr 13 19:38:22 yupei pipewire[19967]: COFI - ar_osal_file_io.c:ar_fopen:110 ar_fopen fail for /etc/acdbdata/delta/Mi_acdb_cal.acdbdelta err:2 No such file or directory
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_data_proc.c:GetAcdbProperty:1631 Error[19]: Property(VMID) not found.
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_file_mgr.c:AcdbFileManAddAcdb:557 Warning[0]: Using default VM ID for /etc/acdbdata/tuna_mtp/Mi_acdb_cal.acdb
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_data_proc.c:DriverDataFindFirstOfModuleID:2500 Error[19]: Failed to get GSL Calibration Data Chunk
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetDriverData:3885 Error[19]: Unable to set database context using driver module(0x2006)
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_data_proc.c:DriverDataFindFirstOfModuleID:2500 Error[19]: Failed to get GSL Calibration Data Chunk
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetDriverData:3885 Error[19]: Unable to set database context using driver module(0x2006)
+Apr 13 19:38:22 yupei pipewire[19967]: gsl - gsl_spf_timeout.c:gsl_spf_timeouts_get_timeouts_from_acdb:56 acdb query ACDB_CMD_GET_DRIVER_DATA failed 19
+Apr 13 19:38:22 yupei pipewire[19967]: gsl - gsl_spf_timeout.c:gsl_spf_timeouts_init:108 get spf timeouts data failed rc 19, use the default value
+Apr 13 19:38:22 yupei pipewire[19967]: GPR: - gpr_drv.c:__gpr_cmd_register_v2:926 GPR Register: Source Port is 8195 heap_index: 0
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_data_proc.c:DriverDataFindFirstOfModuleID:2500 Error[19]: Failed to get GSL Calibration Data Chunk
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetDriverData:3885 Error[19]: Unable to set database context using driver module(0x2005)
+Apr 13 19:38:22 yupei pipewire[19967]: COSR - ar_osal_servreg.c:ar_osal_servreg_init:165 ar_osal_servreg_init success status(0)
+Apr 13 19:38:22 yupei pipewire[19967]: COSR - ar_osal_servreg.c:ar_osal_servreg_get_domainlist:314 ar_osal_servreg_get_domainlist service(avs/audio) status(0x12)
+Apr 13 19:38:22 yupei pipewire[19967]: COSR - ar_osal_servreg.c:ar_osal_servreg_get_domainlist:314 ar_osal_servreg_get_domainlist service(avs/audio) status(0x0)
+Apr 13 19:38:22 yupei pipewire[19967]: gsl - gsl_spf_ss_state.c:gsl_servreg_setup:243 failed to register for msm/mdsp/audio_pd : avs/audio, continue
+Apr 13 19:38:22 yupei pipewire[19967]: gsl - gsl_spf_ss_state.c:gsl_servreg_setup:243 failed to register for msm/adsp/audio_pd : avs/audio, continue
+Apr 13 19:38:22 yupei pipewire[19967]: gsl - gsl_spf_ss_state.c:gsl_servreg_setup:243 failed to register for msm/sdsp/audio_pd : avs/audio, continue
+Apr 13 19:38:22 yupei pipewire[19967]: gsl - gsl_spf_ss_state.c:gsl_servreg_setup:243 failed to register for msm/cdsp/audio_pd : avs/audio, continue
+Apr 13 19:38:22 yupei pipewire[19967]: GPR: - gpr_drv.c:__gpr_cmd_register_v2:926 GPR Register: Source Port is 8194 heap_index: 0
+Apr 13 19:38:22 yupei pipewire[19967]: %s: Using dmaheap path: system
+Apr 13 19:38:22 yupei pipewire[19967]: COSH - ar_osal_shmem_db.c:ar_shmem_dsp_init:346 ar_shmem_dsp_init armem fd open success /dev/msm_audio_ion
+Apr 13 19:38:22 yupei pipewire[19967]: COSH - ar_osal_shmem_db.c:ar_shmem_dsp_init:382 ar_shmem_dsp_init:CMA dmabuf unavailable, continuing without CMA
+Apr 13 19:38:22 yupei pipewire[19967]: GPR: - gpr_drv.c:__gpr_cmd_register_v2:926 GPR Register: Source Port is 8197 heap_index: 0
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbGetAmdbProcRegDeregData:10120 Warning[19]: Processor ID(2) does not exist in database for VM-0. Skipping..
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetAmdbRegDataV2:10549 Error[19]: Unable to get AMDB module registration info.
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbGetAmdbBootLoadModuleData:10298 Error[19]: Processor ID(2) does not exist
+Apr 13 19:38:22 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetAmdbBootupLoadModulesV2:10631 Error[19]: Unable to get AMDB bootup load/unload info.
+Apr 13 19:38:22 yupei pipewire[19967]: GPR: - gpr_drv.c:__gpr_cmd_register_v2:926 GPR Register: Source Port is 8198 heap_index: 0
+Apr 13 19:38:22 yupei pipewire[19967]: gsl - gsl_cshm_mgr.c:gsl_cshm_init:674 Client shared memory feature is disabled
+Apr 13 19:38:22 yupei pipewire[19967]: agm_init: 174 cshm not supported
+Apr 13 19:38:22 yupei pipewire[19967]: agm_init: 192 ats thread: SCHED_FIFO failed (err=1), retrying with default scheduling
+Apr 13 19:38:22 yupei pipewire[19967]: ResourceManager: 920: Enter: 0x559ed63e60
+Apr 13 19:38:22 yupei pipewire[19967]: XmlParser: 9661: XML parsing started - file name /etc/card-defs-native.xml
+Apr 13 19:38:22 yupei pipewire[19967]: XmlParser: 9665: Failed to open xml file name /etc/card-defs-native.xml ret -2
+Apr 13 19:38:22 yupei pipewire[19967]: ResourceManager: 965: native xml file /etc/card-defs-native.xml not exist
+Apr 13 19:38:22 yupei pipewire[19967]: ResourceManager: 966: retry origin xml file /etc/card-defs.xml
+Apr 13 19:38:22 yupei pipewire[19967]: XmlParser: 9661: XML parsing started - file name /etc/card-defs.xml
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats.c:ats_register_service:563 Online service registered with ATS
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats.c:ats_register_service:572 File Transfer Service registered with ATS
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats.c:ats_register_service:575 Realtime Calibration service registered with ATS
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats.c:ats_init:208 Error[3]: Failed to initialize Data Logging Service
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats_mcs.c:ats_mcs_init:903 Registering Media Control Service...
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats_mcs.c:ats_mcs_init:911 Failed to initialize Media Control Service.
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats.c:ats_init:216 Error[16]: Failed to initialize Media Control service
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats_mcs.c:ats_mcs_deinit:927 Deregistering Media Control Service...
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats_mcs.c:ats_mcs_deinit:935 Failed to deinitialize Media Control Service.
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats_mcs.c:ats_mcs_deinit:942 Failed to deregister the Media Control Service.
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats_adie_rtc.c:ats_adie_rtc_init:404 Registering ADIE Realtime Calibration Service...
+Apr 13 19:38:22 yupei pipewire[19967]: ADIE_RTC - adie_rtc.c:get_reg_path:316 13 (Permission denied) opendir /sys/kernel/debug failed
+Apr 13 19:38:22 yupei pipewire[19967]: ADIE_RTC - adie_rtc.c:find_codecs_info:471 find_codecs_info: get_reg_path failed, err -22, path /proc/asound/card0/codecs/lpass-cdc/version
+Apr 13 19:38:22 yupei pipewire[19967]: ADIE_RTC - adie_rtc.c:get_reg_path:316 13 (Permission denied) opendir /sys/kernel/debug failed
+Apr 13 19:38:22 yupei pipewire[19967]: ADIE_RTC - adie_rtc.c:find_codecs:514 find_codecs: get_reg_path failed, err -22
+Apr 13 19:38:22 yupei pipewire[19967]: ADIE_RTC - adie_rtc.c:adie_rtc_init:597 failed to get register paths
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats_adie_rtc.c:ats_adie_rtc_init:411 Error[2]: Failed to initialize ADIE RTC.
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats.c:ats_init:224 Error[2]: Failed to initialize Codec Realtime Calibration service
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats_adie_rtc.c:ats_adie_rtc_deinit:435 Error[1]: Failed to deregister the ADIE Realtime Calibration Service.
+Apr 13 19:38:22 yupei pipewire[19967]: ATS - ats.c:ats_init:257 Error[0]: Successfully initialized ATS
+Apr 13 19:38:22 yupei pipewire[19967]: ats_init_thread: 112 ATS initialized
+Apr 13 19:38:22 yupei pipewire[19967]: init_audio: 1530: mixer_open success. snd_card_num = 0, snd_card_name tuna-mtp-snd-card
+Apr 13 19:38:22 yupei pipewire[19967]: amp_open: 2406 amp_open: enter, card 100
+Apr 13 19:38:22 yupei pipewire[19967]: amp_open: 2509 amp_open: total_ctl_cnt = 650
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_AIF_VI Mixer WSA_SPKR_VI_1' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_AIF_VI Mixer WSA_SPKR_VI_2' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_AIF_CPS Mixer WSA_SPKR_CPS_1' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_AIF_CPS Mixer WSA_SPKR_CPS_2' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA RX0 MUX' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA RX1 MUX' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_RX0 INP0' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_RX1 INP0' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_AIF_VI Mixer WSA_SPKR_VI_1' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_AIF_VI Mixer WSA_SPKR_VI_2' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA PBR Enable' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'Idle Detect' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA SPKRRECV' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft COMP Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight COMP Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft VISENSE Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight VISENSE Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft CPS Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight CPS Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft SWR DAC_Port Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight SWR DAC_Port Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft PBR Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight PBR Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft WSA MODE' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight WSA MODE' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'HPHL_COMP Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'HPHR_COMP Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'EAR_RDAC Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'HPHL_RDAC Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'HPHR_RDAC Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'AUX_RDAC Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC2_BCS Disable' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC1_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC2_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC3_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC4_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC2 MUX' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC2_BCS Disable' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC3 MUX' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC4 MUX' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'VA_AMIC1_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'VA_AMIC2_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'VA_AMIC3_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'VA_AMIC4_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'VA_AMIC5_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'AMIC1_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'AMIC2_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'AMIC3_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'AMIC4_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'AMIC5_MIXER Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC1 ChMap' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC2 ChMap' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC3 ChMap' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC4 ChMap' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'HDR12 MUX' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'HDR34 MUX' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'TX0 MODE' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'TX1 MODE' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'TX2 MODE' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'TX3 MODE' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_RX0 Digital Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_RX1 Digital Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'HPHL Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'HPHR Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC1 Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC2 Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC3 Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'ADC4 Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_COMP1 Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_COMP2 Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'RX HPH Mode' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'GSM mode Enable' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_Softclip0 Enable' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_Softclip1 Enable' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_RX INT0 VBAT WSA RX0 VBAT Enable' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'WSA_RX INT1 VBAT WSA RX1 VBAT Enable' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SWR DAC_Port Switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft T Sipa Audio Scene' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft B Sipa Audio Scene' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight T Sipa Audio Scene' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight B Sipa Audio Scene' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft T Sipa Mute' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft B Sipa Mute' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight T Sipa Mute' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrRight B Sipa Mute' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'SpkrLeft sia91xx_spk_sw_gpio_switch' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'FSM_Scene' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'FSM_Stop' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'FSM_Volume' doesn't exist - skipping
+Apr 13 19:38:22 yupei pipewire[19967]: Control 'FSM_Ultrasound_Enable' doesn't exist - skipping
+===PIPEWIRE_RECENT_LOG===
+Dec 20 14:50:16 yupei pipewire[19967]: metadata_print: 99 Property Values:
+Dec 20 14:50:16 yupei pipewire[19967]: metadata_print: 101 0x1
+Dec 20 14:50:16 yupei pipewire[19967]: metadata_print: 101 0x3
+Dec 20 14:50:16 yupei pipewire[19967]: metadata_print: 101 0x2
+Dec 20 14:50:16 yupei pipewire[19967]: metadata_print: 101 0x5
+Dec 20 14:50:16 yupei pipewire[19967]: metadata_print: 103 ****************Metadata Done***************************
+Dec 20 14:50:16 yupei pipewire[19967]: print_graph_alias: 2408 GKV Alias 5002 | StreamRX_PCM_Deep_Buffer_DeviceRX_Speaker_Instance_Instance_1_DevicePP_Rx_Audio_MIPLAY
+Dec 20 14:50:16 yupei pipewire[19967]: graph_open: 606 miid 4001 mid 7001000 tag c0000002
+Dec 20 14:50:16 yupei pipewire[19967]: graph_open: 654 miid 4023 mid 700100e tag c0000004
+Dec 20 14:50:16 yupei pipewire[19967]: graph_open: 606 miid 4019 mid 7001019 tag c0000006
+Dec 20 14:50:16 yupei pipewire[19967]: graph_open: 606 miid 4003 mid 7001005 tag c000000e
+Dec 20 14:50:16 yupei pipewire[19967]: graph_open: 606 miid 4004 mid 7001003 tag c0000010
+Dec 20 14:50:16 yupei pipewire[19967]: graph_open: 606 miid 4163 mid 7001032 tag c0000013
+Dec 20 14:50:16 yupei pipewire[19967]: GPR: - gpr_drv.c:__gpr_cmd_register_v2:926 GPR Register: Source Port is 8208 heap_index: 0
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:BuildCalKeyVectorList:11912 Error[17]: CKV key table and value table offsets
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:GetUsecaseKeyVectorList:12456 Error[17]: Unable to build calibration key vector list
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetGraphCalKeyVectors:12486 Error[17]: An error occured while retrieving CKV list
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_main.c:gsl_get_graph_ckvs:835 acdb query ACDB_CMD_GET_GRAPH_CAL_KVS failed 17
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_check_ckvs:773 gsl_get_graph_ckvs failed: 17
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: graph_open: 688 graph_handle 0x47534c
+Dec 20 14:50:16 yupei pipewire[19967]: graph_open: 724 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: graph_set_config: 1098 entry graph_handle 0x47534c
+Dec 20 14:50:16 yupei pipewire[19967]: graph_set_config: 1106 exit, graph handle 0x47534c, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: agm_pcm_hw_params: 493 agm_pcm_hw_params: mode: 0
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_tag_info_get: 1543 amp_pcm_tag_info_get: enter
+Dec 20 14:50:16 yupei pipewire[19967]: session_obj_get_tag_with_module_info: 1927 : aif_id=28 , session mode=0
+Dec 20 14:50:16 yupei pipewire[19967]: updateCustomPayload: 5639: customPayloadSize = 32
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_set_param_put: 1420 amp_pcm_set_param_put: enter
+Dec 20 14:50:16 yupei pipewire[19967]: graph_set_config: 1098 entry graph_handle 0x47534c
+Dec 20 14:50:16 yupei pipewire[19967]: graph_set_config: 1106 exit, graph handle 0x47534c, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_calibration_put: 1306 amp_pcm_calibration_put: enter sesid:126 audif:28
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: graph_prepare: 788 entry graph_handle 0x47534c
+Dec 20 14:50:16 yupei pipewire[19967]: configure_pcm_shared_mem_ep: 1984 entry mod tag c0000002 miid 4001 mid 7001000
+Dec 20 14:50:16 yupei pipewire[19967]: configure_pcm_shared_mem_ep: 2060 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: configure_hw_ep_media_config: 877 entry mod tag c0000004 miid 4023 mid 700100e
+Dec 20 14:50:16 yupei pipewire[19967]: configure_hw_ep_media_config: 905 rate 48000 bw 32 ch 4, data_fmt 1
+Dec 20 14:50:16 yupei pipewire[19967]: configure_hw_ep_media_config: 939 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: configure_tdm_ep: 583 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: configure_output_media_format: 1043 entry mod tag c000000e miid 4003 mid 7001005
+Dec 20 14:50:16 yupei pipewire[19967]: configure_output_media_format: 1174 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: configure_output_media_format: 1043 entry mod tag c0000010 miid 4004 mid 7001003
+Dec 20 14:50:16 yupei pipewire[19967]: configure_output_media_format: 1174 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: configure_spr: 2223 SPR module IID 4163
+Dec 20 14:50:16 yupei pipewire[19967]: configure_spr: 2246 HW EP module IID 4023
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_apm_config_inband:436 Graph cfg cmd 0x1001006 failure:3
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_set_custom_config:1858 Graph set custom cfg failed 3
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_main.c:gsl_set_custom_config:1503 graph set custom config failed: 3
+Dec 20 14:50:16 yupei pipewire[19967]: configure_spr_session_time_reset_info: 2199 failed for PARAM_ID_SPR_SESSION_TIME_RESET_INFO: -95
+Dec 20 14:50:16 yupei pipewire[19967]: configure_buffer_params: 173 Enter
+Dec 20 14:50:16 yupei pipewire[19967]: configure_buffer_params: 234 Playback sess buf_sz 7680 num_bufs 4
+Dec 20 14:50:16 yupei pipewire[19967]: configure_buffer_params: 269 Unsupported buffer mode : 0, Default to Blocking
+Dec 20 14:50:16 yupei pipewire[19967]: configure_buffer_params: 289 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: graph_prepare: 866 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: graph_start: 880 entry graph_handle 0x47534c
+Dec 20 14:50:16 yupei pipewire[19967]: graph_start: 895 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_tag_info_get: 1543 amp_pcm_tag_info_get: enter
+Dec 20 14:50:16 yupei pipewire[19967]: session_obj_get_tag_with_module_info: 1927 : aif_id=28 , session mode=0
+Dec 20 14:50:16 yupei pipewire[19967]: setUltrasoundGain: 10353: Entered. Gain = 2
+Dec 20 14:50:16 yupei pipewire[19967]: setUltrasoundGain: 10398: Either UPD Stream not found or not active, returning
+Dec 20 14:50:16 yupei pipewire[19967]: pal_stream_start: 499: Exit. status 0 type 2 stream_handle 0x559f0febe0K
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_calibration_put: 1306 amp_pcm_calibration_put: enter sesid:126 audif:28
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbComputeDeltaCKV:5922 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:6139 Error[19]: Failed to get the delta CKV
+Dec 20 14:50:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+exit

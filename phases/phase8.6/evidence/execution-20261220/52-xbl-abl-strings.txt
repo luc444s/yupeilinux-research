@@ -1,0 +1,46 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ckdev --getsize64 /dev/block/by-name/$p; done; exit
+===xbl_a===
+/sources/tasks/threadable/inc/Threadable.h
+/sources/tasks/threadable/inc/ThreadableQueue.h
+/sources/tasks/threadable/src/ThreadableSemaphore.cpp
+/sources/tasks/threadable/src/ThreadableMessageBuffer.cpp
+MemoryConfig:bootImemXblScStart
+MemoryConfig:bootImemXblScSize
+TME_FW_BUILD_TIME_STRING=March 13 2025 at 04:56:43
+TME_FW_VERSION_STRING=ssg.tmefw.3.1-00686-release
+CDT Version:%d,Platform ID:%d,Major ID:%d,Minor ID:%d,Subtype:%d
+SBL1 BUILD @ 02:30:35 on May  6 2026
+XBL_SC_MINI_CTX
+xbl_wrpd_keys
+xbl_encr_iv
+xbl_encr_mac
+xbl_strct
+===xbl_b===
+/sources/tasks/threadable/inc/Threadable.h
+/sources/tasks/threadable/inc/ThreadableQueue.h
+/sources/tasks/threadable/src/ThreadableSemaphore.cpp
+/sources/tasks/threadable/src/ThreadableMessageBuffer.cpp
+MemoryConfig:bootImemXblScStart
+MemoryConfig:bootImemXblScSize
+TME_FW_BUILD_TIME_STRING=March 13 2025 at 04:56:43
+TME_FW_VERSION_STRING=ssg.tmefw.3.1-00686-release
+CDT Version:%d,Platform ID:%d,Major ID:%d,Minor ID:%d,Subtype:%d
+SBL1 BUILD @ 02:30:35 on May  6 2026
+XBL_SC_MINI_CTX
+xbl_wrpd_keys
+xbl_encr_iv
+xbl_encr_mac
+xbl_strct
+===abl_a===
+===abl_b===
+===NONZERO_TAIL===
+xbl_a 8388608
+xbl_b 8388608
+abl_a 8388608
+abl_b 8388608
+exit

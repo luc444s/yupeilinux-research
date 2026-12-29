@@ -1,0 +1,289 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <_soc|asoc-snd|sipa.*kn|control" | tail -n 120; exit
+===KERNEL_CARD_BOOT===
+Apr 13 19:38:12 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: [debug][sipa_91xx] sia91xx_get_rst_value: reset pin num:670, value:0 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12 yupei kernel: sipa 15-006d: set_smartpa_codec smartpa_dails name:sipa.15-006d  dai_name:sia91xx-aif-f-6d 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6d, name:sipa-spk.1, channel:1
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6e 
+Apr 13 19:38:12 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: [debug][sipa_91xx] sia91xx_get_rst_value: reset pin num:660, value:0 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12 yupei kernel: sipa 15-006e: set_smartpa_codec smartpa_dails name:sipa.15-006e  dai_name:sia91xx-aif-f-6e 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6e, name:sipa-spk.2, channel:2
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6f 
+Apr 13 19:38:12 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: [debug][sipa_91xx] sia91xx_get_rst_value: reset pin num:514, value:0 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12 yupei kernel: sipa 15-006f: set_smartpa_codec smartpa_dails name:sipa.15-006f  dai_name:sia91xx-aif-f-6f 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6f, name:sipa-spk.3, channel:3
+Apr 13 19:38:12 yupei kernel: BOOTTIME:     11601.171806:initcall: init_module [sia91xx_dlkm]    52.884427ms
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: check_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: [ info] sipa_tuning_if_init: run
+Apr 13 19:38:12 yupei kernel: [ info] sipa_tuning_if_init: success
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: [19:38:12:505-E][11386][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 0
+Apr 13 19:38:12 yupei kernel: [19:38:12:505-E][   96][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 100
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: btfmcodec_codec_probe: Registering 3 mixer controls
+Apr 13 19:38:12 yupei kernel: btfmcodec_codec_probe: name of control:BT SOC status
+Apr 13 19:38:12 yupei kernel: btfmcodec_codec_probe: name of control:BT set feedback channel
+Apr 13 19:38:12 yupei kernel: btfmcodec_codec_probe: name of control:BT codec type
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: ASoC: driver name too long 'tuna-mtp-snd-card' -> 'tuna-mtp-snd-ca'
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: num_links 54 
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: sun_ssr_enable: setting snd_card to ONLINE
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: sun_ssr_enable: upd- backend_used is NULL
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: setting snd_card to ONLINE
+Apr 13 19:38:12 yupei systemd[1]: Starting yupei-dsp.service - Start the ADSP remoteproc and wait for the ALSA sound card...
+Apr 13 19:38:14 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: enter load bin
+Apr 13 19:38:14 yupei kernel: [ info][sipa_driver] sipa_pending_actions: sipa 0 driver init done 
+Apr 13 19:38:14 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: out load
+Apr 13 19:38:14 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: enter load bin
+Apr 13 19:38:14 yupei kernel: [ info][sipa_driver] sipa_pending_actions: sipa 3 driver init done 
+Apr 13 19:38:14 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: out load
+Apr 13 19:38:14 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: enter load bin
+Apr 13 19:38:14 yupei kernel: [ info][sipa_driver] sipa_pending_actions: sipa 2 driver init done 
+Apr 13 19:38:14 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: out load
+Apr 13 19:38:14 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: enter load bin
+Apr 13 19:38:14 yupei kernel: [ info][sipa_driver] sipa_pending_actions: sipa 1 driver init done 
+Apr 13 19:38:14 yupei kernel: [debug][sipa_param ] sipa_fw_load_work_delay: out load
+Apr 13 19:38:14 yupei systemd[1]: Finished yupei-dsp.service - Start the ADSP remoteproc and wait for the ALSA sound card.
+Apr 13 19:38:21 yupei systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+Apr 13 19:38:25 yupei kernel: Bluetooth: hci0: QCA controller version 0x21000100
+Apr 13 19:38:27 yupei (udev-worker)[18366]: card0: Failed to apply ACL: Operation not supported
+Apr 13 19:38:27 yupei (udev-worker)[18366]: card0: Failed to apply ACL: Operation not supported
+Dec 20 07:16:29 yupei systemd[1]: Reached target sound.target - Sound Card.
+Dec 20 07:21:04 yupei kernel: PowerDet:Cpu usage:1% user + 0% kernel, comm:gnome-control-c, pid:21454, pcomm:gnome-control-c, ppid:21454
+Dec 20 07:29:44 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:23808, pcomm:gnome-control-c, ppid:23808
+Dec 20 07:38:34 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:23808, pcomm:gnome-control-c, ppid:23808
+Dec 20 07:48:44 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:23808, pcomm:gnome-control-c, ppid:23808
+Dec 20 07:57:54 yupei systemd[1]: Starting fstrim.service - Discard unused blocks on filesystems from /etc/fstab...
+Dec 20 07:57:54 yupei systemd[1]: Finished fstrim.service - Discard unused blocks on filesystems from /etc/fstab.
+Dec 20 10:19:24 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:23808, pcomm:gnome-control-c, ppid:23808
+===SOUND_REG===
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: [19:38:12:505-E][11386][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 0
+Apr 13 19:38:12 yupei kernel: [19:38:12:505-E][   96][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 100
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: property wcd939x-i2c-handle not detected in node sound
+Apr 13 19:38:12 yupei kernel: btfmcodec_codec_probe: Registering 3 mixer controls
+Apr 13 19:38:12 yupei kernel: btfmcodec_codec_probe: name of control:BT SOC status
+Apr 13 19:38:12 yupei kernel: btfmcodec_codec_probe: name of control:BT set feedback channel
+Apr 13 19:38:12 yupei kernel: btfmcodec_codec_probe: name of control:BT codec type
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: ASoC: driver name too long 'tuna-mtp-snd-card' -> 'tuna-mtp-snd-ca'
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: num_links 54 
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: sun_ssr_enable: setting snd_card to ONLINE
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: sun_ssr_enable: upd- backend_used is NULL
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: setting snd_card to ONLINE
+Apr 13 19:38:21 yupei systemd[1]: Started yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach).
+Apr 13 19:38:25 yupei kernel: Bluetooth: hci0: QCA controller version 0x21000100
+Apr 13 19:38:31 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to abf0000.clock-controller
+Apr 13 19:38:31 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to aaf0000.clock-controller
+Apr 13 19:38:31 yupei kernel: gpu_cc-tuna 3d90000.clock-controller: sync_state() pending due to soc:clock-controller@0
+Apr 13 19:38:31 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to soc:clock-controller@0
+Apr 13 19:38:31 yupei kernel: disp_cc-tuna af00000.clock-controller: sync_state() pending due to soc:clock-controller@0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to soc:clock-controller@0
+Apr 13 19:38:31 yupei kernel: cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to soc:clock-controller@0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ada9000.qcom,csiphy0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to adab000.qcom,csiphy1
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to adad000.qcom,csiphy2
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to adaf000.qcom,csiphy3
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to adb1000.qcom,csiphy4
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac7b000.qcom,cci0
+Apr 13 19:38:31 yupei kernel: cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7b000.qcom,cci0
+Apr 13 19:38:31 yupei kernel: cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7b000.qcom,cci0:qcom,eeprom1
+Apr 13 19:38:31 yupei kernel: cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7b000.qcom,cci0:qcom,cam-sensor1
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac7c000.qcom,cci1
+Apr 13 19:38:31 yupei kernel: cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7c000.qcom,cci1
+Apr 13 19:38:31 yupei kernel: cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7c000.qcom,cci1:qcom,eeprom0
+Apr 13 19:38:31 yupei kernel: cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7c000.qcom,cci1:qcom,cam-sensor0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac04000.qcom,cam-cpas
+Apr 13 19:38:31 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to ac04000.qcom,cam-cpas
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac7f000.qcom,rt-cdm0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac80000.qcom,rt-cdm1
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac81000.qcom,rt-cdm2
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac82000.qcom,rt-cdm3
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac83000.qcom,rt-cdm4
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad27000.qcom,csid0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac86000.qcom,ife0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad2a000.qcom,csid1
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac96000.qcom,ife1
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad2d000.qcom,csid2
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to aca6000.qcom,ife2
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad6d000.qcom,csid-lite0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad6d000.qcom,ife-lite0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad72000.qcom,csid-lite1
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad72000.qcom,ife-lite1
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad8b000.qcom,tpg13
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad8c000.qcom,tpg14
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad8d000.qcom,tpg15
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac06000.qcom,icp0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac16000.qcom,icp1
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac42000.qcom,ipe0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac2a000.qcom,ofe
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac25000.qcom,jpegenc0
+Apr 13 19:38:31 yupei kernel: cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac26000.qcom,jpegdma0
+Apr 13 19:38:31 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to ab00000.qcom,cvp
+Apr 13 19:38:31 yupei kernel: gcc-tuna 100000.clock-controller: sync_state() pending due to aa00000.qcom,vidc
+Apr 13 19:38:31 yupei kernel: qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mmcxlvl: sync_state() pending due to abf0000.clock-controller
+Apr 13 19:38:31 yupei kernel: qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mmcxlvl: sync_state() pending due to aaf0000.clock-controller
+Apr 13 19:38:31 yupei kernel: qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxclvl: sync_state() pending due to abf0000.clock-controller
+Apr 13 19:38:31 yupei kernel: qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxclvl: sync_state() pending due to aaf0000.clock-controller
+Dec 20 07:21:04 yupei kernel: PowerDet:Cpu usage:1% user + 0% kernel, comm:gnome-control-c, pid:21454, pcomm:gnome-control-c, ppid:21454
+Dec 20 07:29:44 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:23808, pcomm:gnome-control-c, ppid:23808
+Dec 20 07:38:34 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:23808, pcomm:gnome-control-c, ppid:23808
+Dec 20 07:48:44 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:23808, pcomm:gnome-control-c, ppid:23808
+Dec 20 10:19:24 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:23808, pcomm:gnome-control-c, ppid:23808
+exit

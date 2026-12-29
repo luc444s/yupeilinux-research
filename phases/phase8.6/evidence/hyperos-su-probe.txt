@@ -1,0 +1,5 @@
+Permission denied
+rc=13
+_b
+ls: /proc/1/exe: Permission denied
+ls: /system/bin/init: Permission denied

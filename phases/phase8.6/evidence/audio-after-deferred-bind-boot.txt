@@ -1,0 +1,25 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ers|Headphones|Streams:|Firefox" | head -n 20; exit
+Sun Dec 20 14:07:31 UTC 2026
+ 14:07:31 up 0 min,  0 users,  load average: 0.06, 0.02, 0.00
+===TARGET===
+inactive
+inactive
+inactive
+inactive
+===CARDS===
+--- no soundcards ---
+===CONTROLS_COUNT===
+0
+===SIPA_CONTROLS===
+===BOOT_SMART===
+===LOADLOG===
+-- No entries --
+===ZRAM===
+Filename                                Type            Size            Used            Priority
+===WP===
+exit

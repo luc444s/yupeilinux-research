@@ -1,0 +1,59 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# < "$(basename $f)=$(cat $f 2>/dev/null)"; done; exit
+charge_control_limit=0
+charge_control_limit_max=16
+===XM_POWER===
+/sys/class/qcom-battery/hall_phone_case=0
+/sys/class/qcom-battery/rx_iout=
+/sys/class/qcom-battery/otg_ui_support=1
+/sys/class/qcom-battery/tx_adapter=
+/sys/class/qcom-battery/quick_charge_type=0
+/sys/class/qcom-battery/power_max=0
+/sys/class/qcom-battery/real_type=SDP
+/sys/class/qcom-battery/reverse_chg_state=0
+/sys/class/qcom-battery/has_dp=0
+/sys/class/qcom-battery/dam_ovpgate=0
+/sys/class/qcom-battery/cid_status=1
+/sys/class/qcom-battery/slave_authentic=1
+/sys/class/qcom-battery/rx_vout=
+/sys/class/qcom-battery/rx_vrect=
+/sys/class/qcom-battery/soc_decimal=37
+/sys/class/qcom-battery/shipmode_count_reset=0
+/sys/class/qcom-battery/pmic_ibat=673
+/sys/class/qcom-battery/authentic=1
+/sys/class/qcom-battery/soh=100
+/sys/class/qcom-battery/rx_ss=
+/sys/class/qcom-battery/magnetic_case_flag=
+/sys/class/qcom-battery/reverse_chg_mode=0
+/sys/class/qcom-battery/wls_thermal_remove=0
+/sys/class/qcom-battery/wireless_type=
+/sys/class/qcom-battery/wireless_chip_fw=
+/sys/class/qcom-battery/cc_toggle=0
+/sys/class/qcom-battery/soc_decimal_rate=25
+/sys/class/qcom-battery/usb_real_type=SDP
+/sys/class/qcom-battery/pd_verifed=0
+===SMART_CHARGE===
+batt_safe_lvl=0
+batt_safe_vlim=0
+board_temp=0
+driver_override=(null)
+modalias=of:Nsmart_chargeT(null)Cxiaomi,smart_charge
+posture=0
+scene=0
+smart_batt=0
+smart_chg=0
+smart_fv=0
+smart_ichg=0
+smart_night=0
+smart_sic_mode=0
+uevent=DRIVER=smart_charge
+OF_NAME=smart_charge
+OF_FULLNAME=/soc/smart_charge
+OF_COMPATIBLE_0=xiaomi,smart_charge
+OF_COMPATIBLE_N=1
+MODALIAS=of:Nsmart_chargeT(null)Cxiaomi,smart_charge
+exit

@@ -1,0 +1,125 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <component_probe|Sound card tuna" | head -n 40; exit
+===EXACT_LOG===
+Apr 13 19:38:11.635310 yupei load-audio-modules[13226]: already loaded: qcom_q6v5_pas
+Apr 13 19:38:11.654874 yupei load-audio-modules[13226]: already loaded: pdr_interface
+Apr 13 19:38:11.654874 yupei load-audio-modules[13226]: already loaded: qmi_helpers
+Apr 13 19:38:11.654874 yupei load-audio-modules[13226]: already loaded: rproc_qcom_common
+Apr 13 19:38:11.654874 yupei load-audio-modules[13226]: already loaded: qcom_smd
+Apr 13 19:38:11.654874 yupei load-audio-modules[13226]: already loaded: qcom_glink_smem
+Apr 13 19:38:11.654874 yupei load-audio-modules[13226]: already loaded: qcom_glink
+Apr 13 19:38:11.659124 yupei load-audio-modules[13226]: loaded: q6_pdr_dlkm (/opt/yupei/mods/vendor_dlkm/q6_pdr_dlkm.ko)
+Apr 13 19:38:11.664302 yupei load-audio-modules[13226]: loaded: q6_notifier_dlkm (/opt/yupei/mods/vendor_dlkm/q6_notifier_dlkm.ko)
+Apr 13 19:38:11.703252 yupei load-audio-modules[13226]: loaded: snd_event_dlkm (/opt/yupei/mods/vendor_dlkm/snd_event_dlkm.ko)
+Apr 13 19:38:11.708914 yupei load-audio-modules[13226]: loaded: gpr_dlkm (/opt/yupei/mods/vendor_dlkm/gpr_dlkm.ko)
+Apr 13 19:38:11.722541 yupei load-audio-modules[13226]: loaded: spf_core_dlkm (/opt/yupei/mods/vendor_dlkm/spf_core_dlkm.ko)
+Apr 13 19:38:11.735990 yupei load-audio-modules[13226]: loaded: audpkt_ion_dlkm (/opt/yupei/mods/vendor_dlkm/audpkt_ion_dlkm.ko)
+Apr 13 19:38:11.758161 yupei load-audio-modules[13226]: loaded: audio_pkt_dlkm (/opt/yupei/mods/vendor_dlkm/audio_pkt_dlkm.ko)
+Apr 13 19:38:11.770045 yupei load-audio-modules[13226]: loaded: q6_dlkm (/opt/yupei/mods/vendor_dlkm/q6_dlkm.ko)
+Apr 13 19:38:11.789273 yupei load-audio-modules[13226]: loaded: adsp_loader_dlkm (/opt/yupei/mods/vendor_dlkm/adsp_loader_dlkm.ko)
+Apr 13 19:38:11.808421 yupei load-audio-modules[13226]: loaded: audio_prm_dlkm (/opt/yupei/mods/vendor_dlkm/audio_prm_dlkm.ko)
+Apr 13 19:38:11.827467 yupei load-audio-modules[13226]: loaded: pinctrl_lpi_dlkm (/opt/yupei/mods/vendor_dlkm/pinctrl_lpi_dlkm.ko)
+Apr 13 19:38:11.839458 yupei load-audio-modules[13226]: loaded: swr_dlkm (/opt/yupei/mods/vendor_dlkm/swr_dlkm.ko)
+Apr 13 19:38:11.858548 yupei load-audio-modules[13226]: loaded: swr_ctrl_dlkm (/opt/yupei/mods/vendor_dlkm/swr_ctrl_dlkm.ko)
+Apr 13 19:38:11.872172 yupei load-audio-modules[13226]: loaded: wcd_core_dlkm (/opt/yupei/mods/vendor_dlkm/wcd_core_dlkm.ko)
+Apr 13 19:38:11.890542 yupei load-audio-modules[13226]: already loaded: wcd_usbss_i2c
+Apr 13 19:38:11.934525 yupei load-audio-modules[13226]: already loaded: ucsi_qti_glink
+Apr 13 19:38:11.934525 yupei load-audio-modules[13226]: already loaded: qti_pmic_glink
+Apr 13 19:38:11.940436 yupei load-audio-modules[13226]: loaded: typec_analog_acc_dlkm (/opt/yupei/mods/vendor_dlkm/typec_analog_acc_dlkm.ko)
+Apr 13 19:38:11.945355 yupei load-audio-modules[13226]: loaded: lpass_cdc_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_dlkm.ko)
+Apr 13 19:38:11.951335 yupei load-audio-modules[13226]: loaded: lpass_cdc_tx_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_tx_macro_dlkm.ko)
+Apr 13 19:38:11.951335 yupei load-audio-modules[13226]: already loaded: fsa4480-i2c
+Apr 13 19:38:11.955192 yupei load-audio-modules[13226]: loaded: mbhc_dlkm (/opt/yupei/mods/vendor_dlkm/mbhc_dlkm.ko)
+Apr 13 19:38:11.967077 yupei load-audio-modules[13226]: loaded: sdca_registers_dlkm (/opt/yupei/mods/vendor_dlkm/sdca_registers_dlkm.ko)
+Apr 13 19:38:11.989985 yupei load-audio-modules[13226]: loaded: wcd9xxx_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9xxx_dlkm.ko)
+Apr 13 19:38:12.006604 yupei load-audio-modules[13226]: loaded: stub_dlkm (/opt/yupei/mods/vendor_dlkm/stub_dlkm.ko)
+Apr 13 19:38:12.027252 yupei load-audio-modules[13226]: loaded: cs_dsp (/opt/yupei/mods/vendor_dlkm/cs_dsp.ko)
+Apr 13 19:38:12.032088 yupei load-audio-modules[13226]: loaded: cs35l43_dlkm (/opt/yupei/mods/vendor_dlkm/cs35l43_dlkm.ko)
+Apr 13 19:38:12.081617 yupei load-audio-modules[13226]: loaded: btfmcodec (/opt/yupei/mods/vendor_dlkm/btfmcodec.ko)
+Apr 13 19:38:12.117150 yupei load-audio-modules[13226]: loaded: wsa884x_dlkm (/opt/yupei/mods/vendor_dlkm/wsa884x_dlkm.ko)
+Apr 13 19:38:12.130416 yupei load-audio-modules[13226]: loaded: wsa883x_dlkm (/opt/yupei/mods/vendor_dlkm/wsa883x_dlkm.ko)
+Apr 13 19:38:12.154165 yupei load-audio-modules[13226]: loaded: lpass_cdc_rx_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_rx_macro_dlkm.ko)
+Apr 13 19:38:12.181642 yupei load-audio-modules[13226]: loaded: wcd9378_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9378_dlkm.ko)
+Apr 13 19:38:12.215361 yupei load-audio-modules[13226]: loaded: wcd939x_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd939x_slave_dlkm.ko)
+Apr 13 19:38:12.220285 yupei load-audio-modules[13226]: loaded: wcd939x_dlkm (/opt/yupei/mods/vendor_dlkm/wcd939x_dlkm.ko)
+Apr 13 19:38:12.227362 yupei load-audio-modules[13226]: loaded: machine_dlkm (/opt/yupei/mods/vendor_dlkm/machine_dlkm.ko)
+Apr 13 19:38:12.230559 yupei load-audio-modules[13226]: loaded: aw882xx_dlkm (/opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko)
+Apr 13 19:38:12.313792 yupei load-audio-modules[13226]: loaded: sia91xx_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_dlkm.ko)
+Apr 13 19:38:12.347267 yupei load-audio-modules[13226]: loaded: fs19xx_dlkm (/opt/yupei/mods/vendor_dlkm/fs19xx_dlkm.ko)
+Apr 13 19:38:12.357546 yupei load-audio-modules[13226]: loaded: tas25xx_dlkm (/opt/yupei/mods/vendor_dlkm/tas25xx_dlkm.ko)
+Apr 13 19:38:12.390016 yupei load-audio-modules[13226]: loaded: tfa98xx_dlkm (/opt/yupei/mods/vendor_dlkm/tfa98xx_dlkm.ko)
+Apr 13 19:38:12.402952 yupei load-audio-modules[13226]: loaded: sia91xx_tuning_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_tuning_dlkm.ko)
+Apr 13 19:38:12.429617 yupei load-audio-modules[13226]: loaded: swr_dmic_dlkm (/opt/yupei/mods/vendor_dlkm/swr_dmic_dlkm.ko)
+Apr 13 19:38:12.471759 yupei load-audio-modules[13226]: already loaded: mca_protocol_qc_class
+Apr 13 19:38:12.485784 yupei load-audio-modules[13226]: already loaded: mca_protocol_pd_class
+Apr 13 19:38:12.485901 yupei load-audio-modules[13226]: already loaded: charger_partition
+Apr 13 19:38:12.485970 yupei load-audio-modules[13226]: already loaded: mca_protocol_class
+Apr 13 19:38:12.486028 yupei load-audio-modules[13226]: already loaded: mca_strategy_class
+Apr 13 19:38:12.486342 yupei load-audio-modules[13226]: already loaded: mca_parse_dts
+Apr 13 19:38:12.486342 yupei load-audio-modules[13226]: already loaded: mca_hwid
+Apr 13 19:38:12.486342 yupei load-audio-modules[13226]: already loaded: mca_qcom_smem
+Apr 13 19:38:12.486342 yupei load-audio-modules[13226]: already loaded: mca_log
+Apr 13 19:38:12.486342 yupei load-audio-modules[13226]: already loaded: mca_event
+Apr 13 19:38:12.486342 yupei load-audio-modules[13226]: already loaded: mca_sysfs
+Apr 13 19:38:12.494659 yupei load-audio-modules[13226]: loaded: mca_platform_bc12_class (/opt/yupei/mods/vendor_dlkm/mca_platform_bc12_class.ko)
+Apr 13 19:38:12.494659 yupei load-audio-modules[13226]: already loaded: mca_platform_cp_class
+Apr 13 19:38:12.494659 yupei load-audio-modules[13226]: already loaded: mca_platform_buckchg_class
+Apr 13 19:38:12.494659 yupei load-audio-modules[13226]: already loaded: mca_adsp_glink
+Apr 13 19:38:12.501679 yupei load-audio-modules[13226]: loaded: mca_qcom_subpmic_proxy (/opt/yupei/mods/vendor_dlkm/mca_qcom_subpmic_proxy.ko)
+Apr 13 19:38:12.504999 yupei load-audio-modules[13226]: loaded: swr_haptics_dlkm (/opt/yupei/mods/vendor_dlkm/swr_haptics_dlkm.ko)
+Apr 13 19:38:12.514894 yupei load-audio-modules[13226]: already loaded: msm_ext_display
+Apr 13 19:38:12.522028 yupei load-audio-modules[13226]: loaded: hdmi_dlkm (/opt/yupei/mods/vendor_dlkm/hdmi_dlkm.ko)
+Apr 13 19:38:12.549789 yupei load-audio-modules[13226]: loaded: lpass_cdc_wsa2_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa2_macro_dlkm.ko)
+Apr 13 19:38:12.574668 yupei load-audio-modules[13226]: loaded: lpass_cdc_wsa_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa_macro_dlkm.ko)
+Apr 13 19:38:12.599771 yupei load-audio-modules[13226]: loaded: lpass_cdc_va_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_va_macro_dlkm.ko)
+Apr 13 19:38:12.634519 yupei load-audio-modules[13226]: loaded: wcd938x_dlkm (/opt/yupei/mods/vendor_dlkm/wcd938x_dlkm.ko)
+Apr 13 19:38:12.648253 yupei load-audio-modules[13226]: loaded: wcd938x_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd938x_slave_dlkm.ko)
+Apr 13 19:38:12.661162 yupei load-audio-modules[13226]: loaded: wcd9378_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9378_slave_dlkm.ko)
+Apr 13 19:38:12.677516 yupei load-audio-modules[13226]: already loaded: btpower
+Apr 13 19:38:12.677516 yupei load-audio-modules[13226]: already loaded: cnss_utils
+Apr 13 19:38:12.677516 yupei load-audio-modules[13226]: already loaded: smem-mailbox
+Apr 13 19:38:12.682263 yupei load-audio-modules[13226]: loaded: bt_fm_swr (/opt/yupei/mods/vendor_dlkm/bt_fm_swr.ko)
+Apr 13 19:38:12.701076 yupei load-audio-modules[13226]: loaded: lpass_bt_swr_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_bt_swr_dlkm.ko)
+Apr 13 19:38:12.727217 yupei load-audio-modules[13226]: loaded: qmp_dlkm (/opt/yupei/mods/vendor_dlkm/qmp_dlkm.ko)
+Apr 13 19:38:12.759086 yupei load-audio-modules[13226]: loaded: snd-soc-hdmi-codec (/opt/yupei/mods/vendor_dlkm/snd-soc-hdmi-codec.ko)
+Apr 13 19:38:12.796873 yupei load-audio-modules[13226]: loaded: cl_dsp-core (/opt/yupei/mods/vendor_dlkm/cl_dsp-core.ko)
+Apr 13 19:38:12.801635 yupei load-audio-modules[13226]: loaded: cs40l26-core (/opt/yupei/mods/vendor_dlkm/cs40l26-core.ko)
+Apr 13 19:38:12.805884 yupei load-audio-modules[13226]: loaded: snd-soc-cs40l26 (/opt/yupei/mods/vendor_dlkm/snd-soc-cs40l26.ko)
+Apr 13 19:38:12.826776 yupei load-audio-modules[13226]: loaded: xhci-sideband (/opt/yupei/mods/vendor_dlkm/xhci-sideband.ko)
+Apr 13 19:38:12.831580 yupei load-audio-modules[13226]: loaded: snd-usb-audio-qmi (/opt/yupei/mods/vendor_dlkm/snd-usb-audio-qmi.ko)
+===DEP_LINES===
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/sia91xx_tuning_dlkm.ko:
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/wcd939x_dlkm.ko: /vendor/lib/modules/mbhc_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/wcd_usbss_i2c.ko /vendor/lib/modules/lpass_cdc_tx_macro_dlkm.ko /vendor/lib/modules/lpass_cdc_dlkm.ko /vendor/lib/modules/typec_analog_acc_dlkm.ko /vendor/lib/modules/wcd9xxx_dlkm.ko /vendor/lib/modules/audio_prm_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko /vendor/lib/modules/wcd939x_slave_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/fsa4480-i2c.ko /vendor/lib/modules/ucsi_qti_glink.ko /vendor/lib/modules/qti_pmic_glink.ko /vendor/lib/modules/pdr_interface.ko /vendor/lib/modules/qmi_helpers.ko /vendor/lib/modules/rproc_qcom_common.ko /vendor/lib/modules/qcom_smd.ko /vendor/lib/modules/qcom_glink_smem.ko /vendor/lib/modules/qcom_glink.ko
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/sia91xx_dlkm.ko: /vendor/lib/modules/machine_dlkm.ko /vendor/lib/modules/wsa884x_dlkm.ko /vendor/lib/modules/wsa883x_dlkm.ko /vendor/lib/modules/lpass_cdc_rx_macro_dlkm.ko /vendor/lib/modules/swr_ctrl_dlkm.ko /vendor/lib/modules/wcd9378_dlkm.ko /vendor/lib/modules/sdca_registers_dlkm.ko /vendor/lib/modules/wcd939x_dlkm.ko /vendor/lib/modules/mbhc_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/wcd_usbss_i2c.ko /vendor/lib/modules/lpass_cdc_tx_macro_dlkm.ko /vendor/lib/modules/lpass_cdc_dlkm.ko /vendor/lib/modules/typec_analog_acc_dlkm.ko /vendor/lib/modules/wcd9xxx_dlkm.ko /vendor/lib/modules/audio_prm_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko /vendor/lib/modules/wcd939x_slave_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/fsa4480-i2c.ko /vendor/lib/modules/ucsi_qti_glink.ko /vendor/lib/modules/qti_pmic_glink.ko /vendor/lib/modules/pdr_interface.ko /vendor/lib/modules/qmi_helpers.ko /vendor/lib/modules/rproc_qcom_common.ko /vendor/lib/modules/qcom_smd.ko /vendor/lib/modules/qcom_glink_smem.ko /vendor/lib/modules/qcom_glink.ko
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/aw882xx_dlkm.ko: /vendor/lib/modules/machine_dlkm.ko /vendor/lib/modules/wsa884x_dlkm.ko /vendor/lib/modules/wsa883x_dlkm.ko /vendor/lib/modules/lpass_cdc_rx_macro_dlkm.ko /vendor/lib/modules/swr_ctrl_dlkm.ko /vendor/lib/modules/wcd9378_dlkm.ko /vendor/lib/modules/sdca_registers_dlkm.ko /vendor/lib/modules/wcd939x_dlkm.ko /vendor/lib/modules/mbhc_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/wcd_usbss_i2c.ko /vendor/lib/modules/lpass_cdc_tx_macro_dlkm.ko /vendor/lib/modules/lpass_cdc_dlkm.ko /vendor/lib/modules/typec_analog_acc_dlkm.ko /vendor/lib/modules/wcd9xxx_dlkm.ko /vendor/lib/modules/audio_prm_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko /vendor/lib/modules/wcd939x_slave_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/fsa4480-i2c.ko /vendor/lib/modules/ucsi_qti_glink.ko /vendor/lib/modules/qti_pmic_glink.ko /vendor/lib/modules/pdr_interface.ko /vendor/lib/modules/qmi_helpers.ko /vendor/lib/modules/rproc_qcom_common.ko /vendor/lib/modules/qcom_smd.ko /vendor/lib/modules/qcom_glink_smem.ko /vendor/lib/modules/qcom_glink.ko
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/machine_dlkm.ko: /vendor/lib/modules/wsa884x_dlkm.ko /vendor/lib/modules/wsa883x_dlkm.ko /vendor/lib/modules/lpass_cdc_rx_macro_dlkm.ko /vendor/lib/modules/swr_ctrl_dlkm.ko /vendor/lib/modules/wcd9378_dlkm.ko /vendor/lib/modules/sdca_registers_dlkm.ko /vendor/lib/modules/wcd939x_dlkm.ko /vendor/lib/modules/mbhc_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/wcd_usbss_i2c.ko /vendor/lib/modules/lpass_cdc_tx_macro_dlkm.ko /vendor/lib/modules/lpass_cdc_dlkm.ko /vendor/lib/modules/typec_analog_acc_dlkm.ko /vendor/lib/modules/wcd9xxx_dlkm.ko /vendor/lib/modules/audio_prm_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko /vendor/lib/modules/wcd939x_slave_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/fsa4480-i2c.ko /vendor/lib/modules/ucsi_qti_glink.ko /vendor/lib/modules/qti_pmic_glink.ko /vendor/lib/modules/pdr_interface.ko /vendor/lib/modules/qmi_helpers.ko /vendor/lib/modules/rproc_qcom_common.ko /vendor/lib/modules/qcom_smd.ko /vendor/lib/modules/qcom_glink_smem.ko /vendor/lib/modules/qcom_glink.ko
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/wcd939x_slave_dlkm.ko: /vendor/lib/modules/swr_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/fs19xx_dlkm.ko: /vendor/lib/modules/machine_dlkm.ko /vendor/lib/modules/wsa884x_dlkm.ko /vendor/lib/modules/wsa883x_dlkm.ko /vendor/lib/modules/lpass_cdc_rx_macro_dlkm.ko /vendor/lib/modules/swr_ctrl_dlkm.ko /vendor/lib/modules/wcd9378_dlkm.ko /vendor/lib/modules/sdca_registers_dlkm.ko /vendor/lib/modules/wcd939x_dlkm.ko /vendor/lib/modules/mbhc_dlkm.ko /vendor/lib/modules/wcd_core_dlkm.ko /vendor/lib/modules/wcd_usbss_i2c.ko /vendor/lib/modules/lpass_cdc_tx_macro_dlkm.ko /vendor/lib/modules/lpass_cdc_dlkm.ko /vendor/lib/modules/typec_analog_acc_dlkm.ko /vendor/lib/modules/wcd9xxx_dlkm.ko /vendor/lib/modules/audio_prm_dlkm.ko /vendor/lib/modules/spf_core_dlkm.ko /vendor/lib/modules/gpr_dlkm.ko /vendor/lib/modules/snd_event_dlkm.ko /vendor/lib/modules/q6_notifier_dlkm.ko /vendor/lib/modules/q6_pdr_dlkm.ko /vendor/lib/modules/wcd939x_slave_dlkm.ko /vendor/lib/modules/swr_dlkm.ko /vendor/lib/modules/fsa4480-i2c.ko /vendor/lib/modules/ucsi_qti_glink.ko /vendor/lib/modules/qti_pmic_glink.ko /vendor/lib/modules/pdr_interface.ko /vendor/lib/modules/qmi_helpers.ko /vendor/lib/modules/rproc_qcom_common.ko /vendor/lib/modules/qcom_smd.ko /vendor/lib/modules/qcom_glink_smem.ko /vendor/lib/modules/qcom_glink.ko
+===SOFTDEP===
+/opt/yupei/mods/vendor_dlkm/modules.softdep:softdep sia91xx_dlkm pre: aw882xx_dlkm
+/opt/yupei/mods/vendor_dlkm/modules.softdep:softdep tfa98xx_dlkm pre: sia91xx_dlkm
+/opt/yupei/mods/vendor_dlkm/modules.softdep:softdep machine_dlkm pre: btfmcodec
+/opt/yupei/mods/vendor_dlkm/modules.softdep:softdep fs19xx_dlkm pre: sia91xx_dlkm
+===UNIT===
+# /etc/systemd/system/yupei-audio-modules.service
+[Unit]
+Description=Load Yupei audio vendor modules (before ADSP start)
+After=yupei-vendor-modules.service yupei-pd-mapper.service yupei-audiopd.service
+Before=yupei-dsp.service yupei-gnome-shell.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yupei/load-audio-modules
+TimeoutStartSec=45
+
+[Install]
+WantedBy=graphical.target
+===BOOT_SMART===
+Apr 13 19:38:12 yupei kernel: smartpa_dai_link_select smartpa_count:0 return 
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+exit

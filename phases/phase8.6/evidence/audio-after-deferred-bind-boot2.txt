@@ -1,0 +1,37 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <cho ===ZRAM===; zramctl 2>&1; cat /proc/swaps; exit
+Sun Dec 20 14:08:10 UTC 2026
+ 14:08:10 up 1 min,  0 users,  load average: 0.17, 0.04, 0.01
+===JOBS===
+JOB UNIT                                   TYPE  STATE
+97  dbus.service                           start waiting
+14  dev-zram0.device                       start running
+89  dpkg-db-backup.timer                   start waiting
+128 upower.service                         start waiting
+86  apt-daily-upgrade.timer                start waiting
+40  systemd-tmpfiles-setup.service         start waiting
+100 getty-static.service                   start waiting
+2   multi-user.target                      start waiting
+87  apt-daily.timer                        start waiting
+124 yupei-charger-quickchg.service         start waiting
+107 NetworkManager.service                 start waiting
+===TARGET===
+inactive
+inactive
+inactive
+inactive
+===CARDS===
+--- no soundcards ---
+===CONTROLS===
+0
+===SIPA_CONTROLS===
+===BOOT_SMART===
+===LOADLOG===
+-- No entries --
+===ZRAM===
+Filename                                Type            Size            Used            Priority
+exit

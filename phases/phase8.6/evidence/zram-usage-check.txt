@@ -1,0 +1,100 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <up@zram0.service --no-pager 2>&1 | tail -n 30; exit
+===ZRAMCTL===
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd            8G   4K   64B   20K       8 [SWAP]
+===SWAP===
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition   8G   0B  100
+Filename                                Type            Size            Used            Priority
+/dev/zram0                              partition       8388604         0               100
+===SYSFS===
+---/sys/block/zram0/disksize
+8589934592
+---/sys/block/zram0/mem_limit
+cat: /sys/block/zram0/mem_limit: Permission denied
+---/sys/block/zram0/comp_algorithm
+lzo lzo-rle lz4 [zstd] 
+---/sys/block/zram0/mm_stat
+    4096       64    20480        0    20480        0        0        0        0
+---/sys/block/zram0/stat
+      88        0     2872        0        1        0        8        0        0        0        0        0        0        0        0        0        0
+---/sys/block/zram0/reset
+cat: /sys/block/zram0/reset: Permission denied
+---/sys/block/zram0/algorithm
+cat: /sys/block/zram0/algorithm: No such file or directory
+===SYSCTL===
+vm.swappiness = 180
+vm.page-cluster = 0
+vm.min_free_kbytes = 22528
+===MEM===
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.5Gi       2.9Gi        14Mi       1.8Gi       5.9Gi
+Swap:          8.0Gi          0B       8.0Gi
+===VMSTAT===
+nr_free_pages 758480
+nr_shmem 3724
+nr_shmem_hugepages 0
+nr_shmem_pmdmapped 0
+pgpgin 1010884
+pgpgout 1456192
+pswpin 0
+pswpout 0
+pgmajfault 1936
+===TOP_MEM===
+    PID COMMAND           RSS
+  20049 gnome-shell     223516
+  22423 nautilus        64284
+  23808 gnome-control-c 62600
+  19967 pipewire        21468
+   4727 systemd-journal 21096
+  20137 gjs             18680
+  22438 localsearch-3   18392
+  20025 gjs             18244
+   7316 udisksd         16644
+  20172 goa-daemon      15444
+      1 systemd         14532
+  19816 NetworkManager  14204
+  20215 gsd-media-keys  13392
+  19970 pipewire-pulse  12320
+===GENERATOR===
+● systemd-zram-setup@zram0.service - Create swap on /dev/zram0
+     Loaded: loaded (/usr/lib/systemd/system/systemd-zram-setup@.service; static)
+    Drop-In: /run/systemd/generator/systemd-zram-setup@zram0.service.d
+             └─bindings.conf
+     Active: active (exited) since Sun 2026-12-20 07:19:38 UTC; 10min ago
+ Invocation: 30ea438b92a241e084f691443534329a
+       Docs: man:zram-generator(8)
+             man:zram-generator.conf(5)
+    Process: 21344 ExecStart=/usr/lib/systemd/system-generators/zram-generator --setup-device zram0 (code=exited, status=0/SUCCESS)
+   Main PID: 21344 (code=exited, status=0/SUCCESS)
+   Mem peak: 3.1M
+        CPU: 14ms
+
+Dec 20 07:19:38 yupei systemd-makefs[21345]: /dev/zram0 successfully formatted as swap (label "zram0", uuid 9f065dee-6a8d-462b-94d3-780b0dc38aff)
+
+● dev-zram0.swap - Compressed Swap on /dev/zram0
+     Loaded: loaded (/run/systemd/generator/dev-zram0.swap; generated)
+     Active: active since Sun 2026-12-20 07:19:38 UTC; 10min ago
+ Invocation: 7b85145be4d04914bd90817b714a96fc
+       What: /dev/zram0
+       Docs: man:zram-generator(8)
+             man:zram-generator.conf(5)
+     Memory: 4K (peak: 1.7M)
+        CPU: 72ms
+     CGroup: /system.slice/dev-zram0.swap
+===CONF===
+[zram0]
+zram-size = 8192
+compression-algorithm = zstd
+swap-priority = 100
+fs-type = swap
+vm.swappiness = 180
+vm.page-cluster = 0
+===JOURNAL===
+Dec 20 07:19:38 yupei systemd-makefs[21345]: /dev/zram0 successfully formatted as swap (label "zram0", uuid 9f065dee-6a8d-462b-94d3-780b0dc38aff)
+exit

@@ -1,0 +1,27 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <o ===STATUS===; yupei-boot status | head -n 8; exit
+AFTER_COUNT=11
+1970-09-11T06:40:26Z
+1970-09-11T06:44:46Z
+1970-09-11T06:47:01Z
+1970-09-11T06:52:41Z
+===LAST_ENTRY_INFO===
+1970-09-11T06:52:41Z boot marker=YUPEILINUX_PHASE8_4_PERSISTENT_ROOTFS_BOOT_MARKER kernel=6.6.118-4k root=/dev/sda35 cmdline=console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stackt
+===STATUS===
+yupei-boot 0.1.0
+SO en ejecución: Debian/YupeiLinux
+Slot activo (GPT): b (Android/HyperOS)
+Slot de arranque del kernel: no detectado en cmdline/bootconfig/DT
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 2 (B; lectura vía BSG)
+Partición raíz Debian (yupeilinux): sda LBA 14135296, 190.86 GiB
+boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+
+thread 'main' (9562) panicked at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/io/stdio.rs:1209:9:
+failed printing to stdout: Broken pipe (os error 32)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit

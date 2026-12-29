@@ -1,0 +1,23 @@
+#!/bin/sh
+# Load stock vendor audio modules. Keep machine_dlkm from binding the sound
+# card until all SIPA smartpa codecs are registered, then probe the card.
+set -eu
+pre_mods="q6_notifier_dlkm spf_core_dlkm audpkt_ion_dlkm gpr_dlkm audio_pkt_dlkm q6_dlkm adsp_loader_dlkm audio_prm_dlkm q6_pdr_dlkm pinctrl_lpi_dlkm swr_dlkm swr_ctrl_dlkm snd_event_dlkm wcd_core_dlkm mbhc_dlkm sdca_registers_dlkm typec_analog_acc_dlkm wcd9xxx_dlkm stub_dlkm cs35l43_dlkm swr_dmic_dlkm swr_haptics_dlkm hdmi_dlkm lpass_cdc_wsa2_macro_dlkm lpass_cdc_wsa_macro_dlkm lpass_cdc_va_macro_dlkm lpass_cdc_rx_macro_dlkm lpass_cdc_tx_macro_dlkm lpass_cdc_dlkm wsa884x_dlkm wsa883x_dlkm wcd938x_dlkm wcd938x_slave_dlkm wcd939x_dlkm wcd939x_slave_dlkm wcd9378_dlkm wcd9378_slave_dlkm lpass_bt_swr_dlkm qmp_dlkm snd-soc-hdmi-codec snd-soc-cs40l26 snd-usb-audio-qmi"
+codec_mods="fs19xx_dlkm aw882xx_dlkm tas25xx_dlkm tfa98xx_dlkm sia91xx_dlkm sia91xx_tuning_dlkm machine_dlkm"
+SND_DEV=/sys/bus/platform/devices/soc:spf_core_platform:sound
+/usr/local/sbin/yupei-modload.sh $pre_mods
+echo "yupei-audio: sound device: $SND_DEV" >&2
+ls -l "$SND_DEV/driver_override" >&2 || true
+if [ -e "$SND_DEV/driver_override" ]; then
+    echo "yupei-loading" > "$SND_DEV/driver_override"
+    echo "yupei-audio: override=$(cat "$SND_DEV/driver_override")" >&2
+fi
+/usr/local/sbin/yupei-modload.sh $codec_mods
+if [ -e "$SND_DEV/driver_override" ]; then
+    echo > "$SND_DEV/driver_override"
+    if echo "soc:spf_core_platform:sound" > /sys/bus/platform/drivers_probe; then
+        echo "yupei-audio: sound probe triggered" >&2
+    else
+        echo "yupei-audio: drivers_probe failed" >&2
+    fi
+fi

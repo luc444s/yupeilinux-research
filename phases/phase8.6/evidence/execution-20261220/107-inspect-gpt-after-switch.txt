@@ -1,0 +1,32 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ct_gpt.py /dev/sda /dev/sde /dev/sdb /dev/sdc; exit
+== /dev/sda: primary header_crc stored=0xe9048d29 calc=0xe9048d29 ok=True entries stored=0x8e014cf calc=0x8e014cf ok=True cur=1 bak=64167935 elba=2 n=64 esz=128
+   secondary header at lba 64167935: hs=92 crc stored=0xcce3f344 calc=0xcce3f344 ok=True entries stored=0xbeed2136 calc=0x38cd9535 ok=False cur=64167935 bak=1 elba=64167931 n=64 esz=128
+   tables_equal=False len=8192,8192
+   diff entry 9 countrycode_a ptype 4ea974ae stype 4ea974ae pattr54 4 sattr54 0
+   diff entry 10 countrycode_b ptype 8ce0b8a2 stype 8ce0b8a2 pattr54 0 sattr54 4
+== /dev/sde: primary header_crc stored=0x9021b70b calc=0x9021b70b ok=True entries stored=0x5263ba18 calc=0x5263ba18 ok=True cur=1 bak=378879 elba=2 n=96 esz=128
+   secondary header at lba 378879: hs=92 crc stored=0x5f7d914f calc=0x5f7d914f ok=True entries stored=0x6c12c463 calc=0x96aed7d ok=False cur=378879 bak=1 elba=378875 n=96 esz=128
+   tables_equal=False len=12288,12288
+   diff entry 1 idmanager_a ptype a26743a1 stype a26743a1 pattr54 4 sattr54 0
+   diff entry 12 boot_a ptype 867f1120 stype 867f1120 pattr54 55 sattr54 63
+   diff entry 33 idmanager_b ptype d46c0377 stype d46c0377 pattr54 0 sattr54 4
+== /dev/sdb: primary header_crc stored=0x9ecb4f43 calc=0x9ecb4f43 ok=True entries stored=0xa6396bd0 calc=0xa6396bd0 ok=True cur=1 bak=3071 elba=2 n=32 esz=128
+   secondary header at lba 3071: hs=92 crc stored=0x9878270e calc=0x9878270e ok=True entries stored=0x18fb14de calc=0xb7a9c89d ok=False cur=3071 bak=1 elba=3067 n=32 esz=128
+   tables_equal=False len=4096,4096
+   diff entry 0 xbl_a ptype 2cbaa0de stype 2cbaa0de pattr54 196 sattr54 192
+   diff entry 1 xbl_config_a ptype e45a325a stype e45a325a pattr54 196 sattr54 192
+   diff entry 2 multiimgqti_a ptype 056f6c84 stype 056f6c84 pattr54 196 sattr54 192
+   diff entry 3 multiimgoem_a ptype 36a426e1 stype 36a426e1 pattr54 196 sattr54 192
+== /dev/sdc: primary header_crc stored=0xd8077ba2 calc=0xd8077ba2 ok=True entries stored=0xe9c02b7 calc=0xe9c02b7 ok=True cur=1 bak=3071 elba=2 n=32 esz=128
+   secondary header at lba 3071: hs=92 crc stored=0x9d8f86bd calc=0x9d8f86bd ok=True entries stored=0x96bb793 calc=0x1f0ca1fa ok=False cur=3071 bak=1 elba=3067 n=32 esz=128
+   tables_equal=False len=4096,4096
+   diff entry 0 xbl_b ptype 2cbaa0de stype 2cbaa0de pattr54 192 sattr54 196
+   diff entry 1 xbl_config_b ptype e45a325a stype e45a325a pattr54 192 sattr54 196
+   diff entry 2 multiimgqti_b ptype 056f6c84 stype 056f6c84 pattr54 192 sattr54 196
+   diff entry 3 multiimgoem_b ptype 36a426e1 stype 36a426e1 pattr54 192 sattr54 196
+exit

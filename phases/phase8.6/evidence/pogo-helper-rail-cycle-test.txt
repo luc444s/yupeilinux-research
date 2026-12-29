@@ -1,0 +1,40 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <reset|8030|regulator|yupei_pogo" | tail -n 25; exit
+275 yupei_pogo_pm
+crw------- 1 root root 10, 275 Dec 20 15:12 /dev/yupei_pogo_pm
+BEFORE
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+AFTER_OFF
+pmxr2230_l22=disabled
+pmxr2230_l23=disabled
+AFTER_ON
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+reset_rc=0
+Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+[   32.695205] [  T20365] [15:12:30.246] <5> [nanodev] Nanosic_firmware_write_header 274: VERSION: 6.2
+[   32.695206] [  T20365] [15:12:30.246] <5> [nanodev] Nanosic_firmware_write_header 281: IMAGE SIZE: 0 0 0 0
+[   32.695209] [  T20365] [15:12:30.246] <5> [nanodev] Nanosic_firmware_write_header 284: RamCodeSize 50668
+[   32.695214] [  T20365] [15:12:30.246] <5> [nanodev] Nanosic_firmware_write_header 286: RamCodeSum 427631177
+[   32.695216] [  T20365] [15:12:30.246] <5> [nanodev] Nanosic_firmware_write_header 293: RAM CODE SUM: 49 22 7D 19
+[   32.695218] [  T20365] [15:12:30.246] <5> [nanodev] Nanosic_firmware_write_header 300: IMAGE SUM: 0 0 0 0
+[   32.695220] [  T20365] [15:12:30.246] <5> [nanodev] Nanosic_firmware_write_header 310: HEADER SUM: 3B
+[   32.711574] [  T20365] [15:12:30.262] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x1
+[   32.711576] [  T20365] [15:12:30.262] <5> [nanodev] Nanosic_firmware_upgrade 415: ImageSize 50668
+[   32.711578] [  T20365] [15:12:30.262] <5> [nanodev] Nanosic_firmware_write_bin 337: AppImageSize 50668 , offset 0
+[   33.923064] [  T20365] [15:12:31.473] <5> [nanodev] Nanosic_firmware_write_start 182: write Start Command
+[   33.939409] [  T20365] [15:12:31.490] <5> [nanodev] Nanosic_firmware_read_status 125: read status 0x3
+[   33.944122] [   T9186] [15:12:31.494] <5> [nanodev] Nanosic_i2c_parse 441: third_byte is null, invalid data
+[   33.947063] [  T20365] [15:12:31.497] <5> [nanodev] Nanosic_firmware_upgrade 431: upgrade fw end
+[   34.111545] [   T9186] [15:12:31.662] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[   34.359846] [   T9186] [15:12:31.910] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[281]
+[   34.359852] [   T9186] [15:12:31.910] <5> [nanodev] Nanosic_i2c_specified_packets_detect 141: Connected=[1] Power=[1] POGOPIN=[OK]
+[   34.449542] [   T9186] [15:12:32.000] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[   34.449550] [   T9186] [15:12:32.000] <5> [nanodev] Nanosic_i2c_specified_packets_detect 106: Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0]
+exit

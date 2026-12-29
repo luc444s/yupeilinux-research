@@ -1,0 +1,22 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# echo ===SCREEN_OFF===
+===SCREEN_OFF===
+root@yupei:/# /usr/local/sbin/yupei-lid-screen off; echo rc=$?
+rc=0
+root@yupei:/# sleep 1
+root@yupei:/# <at /sys/class/backlight/panel0-backlight/bl_power)"
+dpms=Off bl_power=4
+root@yupei:/# echo ===SCREEN_ON===
+===SCREEN_ON===
+root@yupei:/# /usr/local/sbin/yupei-lid-screen on; echo rc=$?
+rc=0
+root@yupei:/# sleep 1
+root@yupei:/# <at /sys/class/backlight/panel0-backlight/bl_power)"
+dpms=On bl_power=0
+root@yupei:/# exit
+exit

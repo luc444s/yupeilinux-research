@@ -1,0 +1,20 @@
+slot=_b
+boot=1
+bootreason=bootloader
+avb=orange
+uptime=89.15 539.03
+build=OS4.0.2.0.XPZMIXM
+[ro.boot.bootreason]: [bootloader]
+[ro.boot.slot_suffix]: [_b]
+[ro.boot.vbmeta.avb_version]: [1.2]
+[ro.boot.vbmeta.device]: [PARTUUID=3f266177-2727-cf1f-69f8-1038632b278a]
+[ro.boot.vbmeta.device_state]: [unlocked]
+[ro.boot.vbmeta.digest]: [43aa4240e801d9c7b11591edd9ce9542eb9b620b7775b18767a25c07ce5c0453]
+[ro.boot.vbmeta.hash_alg]: [sha256]
+[ro.boot.vbmeta.size]: [18624]
+[ro.boot.verifiedbootstate]: [orange]
+[ro.surface_flinger.clear_slots_with_set_layer_buffer]: [false]
+[ro.telephony.sim_slots.count]: [2]
+  level: 64
+  temperature: 330
+  Capacity level: 3

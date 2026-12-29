@@ -1,0 +1,1 @@
+NOT_UP_AFTER_65S adb=error: device '33449f2c' not found fastboot=33449f2c	 fastboot 

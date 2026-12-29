@@ -1,0 +1,49 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <$f=$(cat $f 2>/dev/null | head -c 100)"; done; exit
+===EVTEST_LOG===
+Input driver version is 1.0.1
+Input device ID: bus 0x19 vendor 0xefa product 0x1 version 0x100
+Input device name: "xiaomi-hall"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 5 (EV_SW)
+    Event code 0 (SW_LID) state 0
+    Event code 1 (SW_TABLET_MODE) state 0
+Properties:
+Testing ... (interrupt to exit)
+===LID_HANDLER_LOG===
+Dec 20 14:50:46 yupei yupei-lid-handler[21227]: yupei-lid: initial SW_LID=0 SW_TABLET_MODE=0
+===HOLSTER===
+[    9.123191] [   T9184] [14:32:27.586] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1016.143893] [  T20968] [14:49:14.606] [xiaomi-hall]: xiaomi_hall_probe start.
+[ 1016.143898] [  T20968] [14:49:14.606] [xiaomi-hall]: devicetree has 2 child nodes.
+[ 1016.143901] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 lable = lid_hall.
+[ 1016.143902] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 linux,code = 0.
+[ 1016.143904] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 linux,type = 5.
+[ 1016.144003] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 lid_hall_pin=646, open_irq=319, close_irq=320, is_gpio_active_low=1
+[ 1016.144005] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 lable = table_hall.
+[ 1016.144006] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 linux,code = 1.
+[ 1016.144007] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 linux,type = 5.
+[ 1016.144046] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 table_hall_pin=558, open_irq=321, close_irq=322, is_gpio_active_low=1
+[ 1016.144106] [  T20968] input: xiaomi-hall as /devices/platform/soc/soc:xiaomi_hall/input/input16
+[ 1016.144127] [  T20968] [14:49:14.606] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi-hall
+[ 1016.144133] [  T20968] [14:49:14.606] [xiaomi-hall]: register input device done.
+[ 1016.144134] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=lid_hall_open.
+[ 1016.144143] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=lid_hall_close.
+[ 1016.144146] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=table_hall_open.
+[ 1016.144150] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=table_hall_close.
+[ 1016.144153] [  T20968] [14:49:14.606] [xiaomi-hall]: register xiaomi hall irq done.
+[ 1016.155594] [   T7329] [14:49:14.618] [xiaomi-hall]: xiaomi_hall_open, lid_hall value=0
+[ 1016.155600] [   T7329] [14:49:14.618] [xiaomi-hall]: xiaomi_hall_open, table_hall value=0
+[ 1124.547697] [   T9184] [14:51:03.010] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1504.520605] [   T9184] [14:57:22.983] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+===STATE===
+Off
+4
+===HALL_CLASS===
+exit

@@ -1,0 +1,15 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <il -n 1 /var/log/yupei-boot.log | cut -c1-180; exit
+COUNT=14
+1970-09-11T06:47:01Z
+1970-09-11T06:52:41Z
+1970-09-11T06:57:55Z
+1970-09-11T07:05:04Z
+1970-09-11T07:06:52Z
+===HISTORY_TAIL===
+1970-09-11T07:06:52Z boot marker=YUPEILINUX_PHASE8_4_PERSISTENT_ROOTFS_BOOT_MARKER kernel=6.6.118-4k root=/dev/sda35 cmdline=console=ttynull stack_depot_disable=on cgroup_disable=p
+exit

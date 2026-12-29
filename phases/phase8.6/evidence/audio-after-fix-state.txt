@@ -1,0 +1,53 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <temctl list-jobs --no-pager 2>&1 | head -n 10; exit
+Sun Dec 20 14:02:35 UTC 2026
+ 14:02:35 up 2 min,  1 user,  load average: 0.96, 0.34, 0.12
+===TARGET===
+active
+active
+active
+active
+inactive
+inactive
+===ZRAM===
+Filename                                Type            Size            Used            Priority
+===CARDS===
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+===CONTROLS_COUNT===
+233
+===SIPA_CONTROLS===
+===BOOT_SMART===
+Dec 20 14:01:36 yupei kernel: smartpa_dai_link_select smartpa_count:0 return 
+Dec 20 14:01:37 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+===LOADLOG===
+Dec 20 14:01:36 yupei load-audio-modules[13154]: insmod FAILED: aw882xx_dlkm (/opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko: Unknown symbol in module
+Dec 20 14:01:36 yupei load-audio-modules[13154]: insmod FAILED: sia91xx_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_dlkm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/sia91xx_dlkm.ko: Unknown symbol in module
+Dec 20 14:01:36 yupei load-audio-modules[13154]: insmod FAILED: fs19xx_dlkm (/opt/yupei/mods/vendor_dlkm/fs19xx_dlkm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/fs19xx_dlkm.ko: Unknown symbol in module
+Dec 20 14:01:36 yupei load-audio-modules[13154]: loaded: tas25xx_dlkm (/opt/yupei/mods/vendor_dlkm/tas25xx_dlkm.ko)
+Dec 20 14:01:36 yupei load-audio-modules[13154]: insmod FAILED: tfa98xx_dlkm (/opt/yupei/mods/vendor_dlkm/tfa98xx_dlkm.ko): insmod: ERROR: could not insert module /opt/yupei/mods/vendor_dlkm/tfa98xx_dlkm.ko: Unknown symbol in module
+Dec 20 14:01:36 yupei load-audio-modules[13154]: loaded: sia91xx_tuning_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_tuning_dlkm.ko)
+Dec 20 14:01:36 yupei load-audio-modules[13154]: loaded: machine_dlkm (/opt/yupei/mods/vendor_dlkm/machine_dlkm.ko)
+===PROCS===
+  19950 yupei    pipewire        /usr/bin/pipewire
+  19951 yupei    pipewire        /usr/bin/pipewire -c filter-chain.conf
+  19952 yupei    wireplumber     /usr/bin/wireplumber
+  19953 yupei    pipewire-pulse  /usr/bin/pipewire-pulse
+  19998 root     dbus-run-sessio dbus-run-session -- sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20005 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20006 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20032 root     sh              sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  20034 root     gnome-shell     gnome-shell --wayland --mode=user
+  20122 root     gjs             /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+===JOB===
+JOB UNIT                             TYPE  STATE
+244 dev-zram0.device                 start running
+241 dev-zram0.swap                   start waiting
+242 systemd-zram-setup@zram0.service start waiting
+
+3 jobs listed.
+exit

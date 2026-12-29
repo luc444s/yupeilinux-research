@@ -1,0 +1,8 @@
+current-slot: b
+slot-successful:a: no
+slot-successful:b: yes
+slot-unbootable:a: yes
+slot-unbootable:b: no
+slot-retry-count:a: 6
+slot-retry-count:b: 7
+slot-count: 2

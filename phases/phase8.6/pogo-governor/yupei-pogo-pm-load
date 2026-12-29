@@ -1,0 +1,13 @@
+#!/bin/sh
+# Load the small kernel helper and make its misc device node available.
+set -eu
+MOD=/opt/yupei/mods/vendor_dlkm/yupei_pogo_pm.ko
+if [ ! -d /sys/module/yupei_pogo_pm ]; then
+    insmod "$MOD"
+fi
+if [ ! -e /dev/yupei_pogo_pm ]; then
+    minor=$(awk '$2 == "yupei_pogo_pm" { print $1; exit }' /proc/misc)
+    [ -n "$minor" ] || { echo "yupei_pogo_pm misc minor not found" >&2; exit 1; }
+    mknod /dev/yupei_pogo_pm c 10 "$minor"
+    chmod 600 /dev/yupei_pogo_pm
+fi

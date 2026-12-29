@@ -1,0 +1,63 @@
+stty -echo; base64 -d > /tmp/off_diag.py <<"EOF"
+> <CAgIGQ9di0oaTAuZ2V0KGssKDAsJycpKVswXSkKICAgIGlmIGQ+
+> <21zPSUuMGYnJShrZXlbMF0sa2V5WzFdLGR1LGR0LzFlNikpCg==
+> EOF
+root@yupei:/# === CPU (20s screen off) ===
+cpu busy=0.2% idle=99.8%
+cpu0 busy=0.1% idle=99.9%
+cpu1 busy=0.0% idle=100.0%
+cpu2 busy=0.0% idle=100.0%
+cpu3 busy=0.0% idle=100.0%
+cpu4 busy=0.0% idle=100.0%
+cpu5 busy=0.0% idle=100.0%
+cpu6 busy=0.0% idle=100.0%
+cpu7 busy=1.4% idle=98.6%
+=== APPROX PROCESS CPU ===
+ 0.28% pid=16 rcu_preempt
+ 0.25% pid=52 rcuog/4
+ 0.22% pid=22556 htop
+ 0.14% pid=20242 gnome-shell
+ 0.11% pid=20141 kworker/u17:3-hal_register_write_wq
+ 0.06% pid=9123 kgsl_hwsched
+ 0.06% pid=2346 kworker/u16:4-qc_ufs_qos_swq
+ 0.06% pid=22642 python3
+ 0.03% pid=74 rcuop/7
+ 0.03% pid=7390 battery-guard
+ 0.03% pid=4751 systemd-journal
+ 0.03% pid=43 kworker/3:0-events
+ 0.03% pid=38 rcuop/2
+ 0.03% pid=2349 kworker/u16:7-events_unbound
+ 0.03% pid=22543 kworker/u16:0-kgsl-lockless-work
+=== TOP IRQ DELTAS ===
+    3392 11 Level arch_timer
+     330 283 Edge WLAN_CE_7
+     165 52 Level ipcc_0
+     157 304 Edge glink-native-2
+     131 180 Edge qcom-mcq-esi
+     126 21 Level apps_rsc-drv-2
+     102 243 Level hfi
+      47 278 Edge WLAN_CE_2
+      24 173 Edge qcom-mcq-esi
+      23 279 Edge WLAN_CE_3
+      18 171 Level ufshcd
+      13 291 Edge wlan_EXT_GRP
+       9 310 Edge glink-native-13
+       4 298 Edge wlan_EXT_GRP
+       3 287 Edge wlan_EXT_GRP
+=== TOP WAKEUP DELTAS (event_count / total_time ms / active_count) ===
+charger_wakelock                 events=    0 total_ms=20012 active_delta=0
+a600000.ssusb                    events=    0 total_ms=20012 active_delta=0
+898000.qcom,qup_uart             events=    0 total_ms=20012 active_delta=0
+5-004c                           events=    0 total_ms=18855 active_delta=0
+qcom_rx_wakelock                 events=    4 total_ms=  151 active_delta=3
+=== CPUIDLE DELTAS ===
+statestate0/WFI                usage_delta=4556 time_delta_ms=9
+statestate1/gold-cluster0-c    usage_delta=1 time_delta_ms=0
+statestate1/gold-cluster1-c    usage_delta=2 time_delta_ms=0
+statestate1/gold-plus-c3       usage_delta=38 time_delta_ms=0
+statestate2/gold-cluster0-c    usage_delta=410 time_delta_ms=40
+statestate2/gold-cluster1-c    usage_delta=357 time_delta_ms=58
+statestate2/gold-cluster2-c    usage_delta=31 time_delta_ms=40
+statestate2/gold-plus-clust    usage_delta=528 time_delta_ms=14
+DIAG_DONE
+exit

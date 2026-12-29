@@ -1,0 +1,19 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <11y.applications screen-keyboard-enabled 2>&1; exit
+===ZRAM_OPTS===
+compression-algorithm
+fs-type
+swap-priority
+zram-resident-limit
+zram-size
+===GNO_ENV===
+GP=20049
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-GMRbv2t0gj,guid=45739985263efafa37de302b69dd4632
+XDG_RUNTIME_DIR=/run/yupei-desktop
+===SKB_BEFORE===
+true
+exit

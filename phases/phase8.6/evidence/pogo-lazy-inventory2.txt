@@ -1,0 +1,84 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <module/xiaomi_keyboard_driver/parameters 2>&1; exit
+===BIND_FILES===
+total 0
+lrwxrwxrwx 1 root root    0 Dec 20 14:31 5-004c -> ../../../../devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a94000.i2c/i2c-5/5-004c
+--w------- 1 root root 4096 Dec 20 14:31 bind
+lrwxrwxrwx 1 root root    0 Dec 20 14:31 module -> ../../../../module/nanosic_driver
+--w------- 1 root root 4096 Dec 20 14:31 uevent
+--w------- 1 root root 4096 Dec 20 14:31 unbind
+===SCREEN_POWER===
+# Sourced by power-short/power-long (run as root by yupei-powerkey.service).
+# Resolve the active GNOME Shell session and its private session bus, then run
+# display/power actions as the session user without touching suspend or PMIC.
+find_session() {
+    GPID=$(pgrep -x gnome-shell 2>/dev/null | head -1)
+    [ -n "$GPID" ] || return 1
+    SUID=$(stat -c %u "/proc/$GPID" 2>/dev/null) || return 1
+    SNAME=$(id -nu "$SUID" 2>/dev/null) || return 1
+    SHOME=$(getent passwd "$SUID" 2>/dev/null | cut -d: -f6)
+    [ -n "$SHOME" ] || SHOME=/
+    GBUS=$(tr '\0' '\n' < "/proc/$GPID/environ" 2>/dev/null | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+    [ -n "$GBUS" ] || return 1
+    return 0
+}
+
+as_session() {
+    find_session || return 1
+    setpriv --reuid="$SUID" --regid="$(id -g "$SUID")" --init-groups \
+        env HOME="$SHOME" USER="$SNAME" LOGNAME="$SNAME" \
+            XDG_RUNTIME_DIR=/run/yupei-desktop \
+            XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME \
+            DBUS_SESSION_BUS_ADDRESS="$GBUS" \
+            "$@"
+}
+
+# Panel power via Mutter's DisplayConfig D-Bus API (0 = on, 3 = power-save/off).
+# This is the same path validated in Phase 5.4/5.8; it does not call suspend.
+panel_power() {
+    case "$1" in
+        on)  mode=0 ;;
+        *)   mode=3 ;;
+    esac
+    as_session gdbus call --session \
+        --dest org.gnome.Mutter.DisplayConfig \
+        --object-path /org/gnome/Mutter/DisplayConfig \
+        --method org.freedesktop.DBus.Properties.Set \
+        org.gnome.Mutter.DisplayConfig PowerSaveMode "<int32 $mode>" >/dev/null
+}
+
+panel_is_on() {
+    [ "$(cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null || echo On)" != "Off" ]
+}
+===DISPLAY_QUIRKS===
+#!/bin/sh
+# Qualcomm SDE exposes connected writeback connectors which must not be used as
+# physical outputs. The real dual-DSI panel remains untouched.
+for connector in /sys/class/drm/card*-Virtual-*; do
+    [ -w "$connector/status" ] && echo off > "$connector/status"
+done
+exit 0
+===DISPLAY_SERVICES===
+● display-manager.service                                                                                                                         not-found inactive dead      display-manager.service
+  systemd-backlight@backlight:panel0-backlight.service                                                                                            loaded    active   exited    Load/Save Screen Backlight Brightness of backlight:panel0-backlight
+  systemd-bsod.service                                                                                                                            loaded    inactive dead      Display Boot-Time Emergency Messages In Full Screen
+  yupei-display-prime.service                                                                                                                     loaded    inactive dead      Prime the WCN panel with a two-plane modeset before GNOME
+  yupei-display-quirks.service                                                                                                                    loaded    active   exited    Hide SDE writeback connectors from the compositor
+  yupei-gnome-shell.service                                                                                                                       loaded    active   running   Yupei GNOME Shell desktop on native Wayland
+  yupei-vendor-modules.service                                                                                                                    loaded    active   exited    Load Yupei display, GPU and touch modules in stock order
+===DRM_POWER===
+-r--r--r-- 1 root root 4096 Dec 20 14:31 /sys/class/drm/card0/card0-DSI-1/dpms
+-r--r--r-- 1 root root 4096 Dec 20 14:31 /sys/class/drm/card0/card0-DSI-1/enabled
+-rw-r--r-- 1 root root 4096 Dec 20 14:31 /sys/class/drm/card0/card0-DSI-1/status
+On
+===WAKEUP_DEV===
+enabled
+===MODPARAM===
+ls: cannot access '/sys/module/nanosic_driver/parameters': No such file or directory
+ls: cannot access '/sys/module/xiaomi_keyboard_driver/parameters': No such file or directory
+exit

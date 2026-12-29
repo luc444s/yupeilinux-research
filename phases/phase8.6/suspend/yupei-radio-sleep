@@ -1,0 +1,116 @@
+#!/bin/sh
+# systemd-sleep hook: release the Bluetooth UART wakelock and restore prior state.
+set -u
+
+STATE=/run/yupei-radio-sleep.state
+POGO_WAKE=/sys/bus/i2c/devices/5-004c/power/wakeup
+LOG=/var/tmp/yupei-radio-sleep.log
+
+log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" >>"$LOG" 2>/dev/null || true; }
+
+snapshot_battery() {
+    out=$1
+    [ -n "$out" ] || return 0
+    mkdir -p "$(dirname "$out")" 2>/dev/null || return 0
+    {
+        printf 'date_utc=%s\n' "$(date -u +%FT%TZ)"
+        for f in status capacity voltage_now current_now charge_counter; do
+            printf '%s=' "$f"
+            cat "/sys/class/power_supply/battery/$f" 2>/dev/null || echo NA
+        done
+        printf 'rm='
+        cat /sys/class/xm_power/fg_master/rm 2>/dev/null || echo NA
+        printf 'fg_ibatt='
+        cat /sys/class/xm_power/fg_master/ibatt 2>/dev/null || echo NA
+        printf 'fg_vbatt='
+        cat /sys/class/xm_power/fg_master/vbatt 2>/dev/null || echo NA
+        printf 'fg_rsoc='
+        cat /sys/class/xm_power/fg_master/rsoc 2>/dev/null || echo NA
+        printf 'uptime='
+        cat /proc/uptime
+        printf 'dpms='
+        cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null || echo NA
+        printf 'l22='
+        cat /sys/class/regulator/regulator.26/state 2>/dev/null || echo NA
+        printf 'l23='
+        cat /sys/class/regulator/regulator.27/state 2>/dev/null || echo NA
+    } >"$out"
+}
+
+case "${1:-}" in
+    pre)
+        : >"$STATE"
+        log "PRE begin $(cat /proc/uptime)"
+        if [ -w "$POGO_WAKE" ] && [ "$(cat "$POGO_WAKE" 2>/dev/null)" = enabled ]; then
+            echo pogo-wakeup >>"$STATE"
+            echo disabled >"$POGO_WAKE"
+        fi
+        if systemctl is-active --quiet bluetooth.service; then
+            echo bluetooth >>"$STATE"
+            systemctl stop bluetooth.service || true
+        fi
+        if systemctl is-active --quiet yupei-bluetooth.service; then
+            echo yupei-bluetooth >>"$STATE"
+            # bluetooth-up normally releases the UART only after bt_power is
+            # blocked. A direct SIGTERM skips that cleanup and leaves the GENI
+            # driver's userspace vote active, making system suspend fail -EBUSY.
+            rfkill block bluetooth 2>/dev/null || true
+            sleep 4
+            systemctl stop yupei-bluetooth.service || true
+        fi
+        UART=$(readlink -f /sys/class/tty/ttyHS0/device 2>/dev/null || true)
+        if [ -n "$UART" ] && [ -w "$UART/power/control" ]; then
+            echo auto >"$UART/power/control" || true
+        fi
+        # Wait until GENI runtime PM really reports suspended (or timeout).
+        if [ -n "$UART" ]; then
+            n=0
+            while [ "$n" -lt 30 ]; do
+                rs=$(cat "$UART/power/runtime_status" 2>/dev/null || echo unknown)
+                [ "$rs" = suspended ] && break
+                sleep 0.5
+                n=$((n + 1))
+            done
+            log "UART=$UART control=$(cat "$UART/power/control" 2>/dev/null) runtime=$(cat "$UART/power/runtime_status" 2>/dev/null) waited=$n"
+        fi
+        # Extra settle for the line discipline/WLAN suspend path.
+        sleep 3
+        log "PRE done $(cat /proc/uptime)"
+        if [ -r /run/yupei-suspend-measure-dir ]; then
+            measure_dir=$(cat /run/yupei-suspend-measure-dir 2>/dev/null || true)
+            [ -n "$measure_dir" ] && snapshot_battery "$measure_dir/hook-before.txt"
+        fi
+        # Optional smoke-test escape hatch. Normal automatic suspend never
+        # creates this marker and therefore has no forced RTC wake.
+        if [ -r /run/yupei-suspend-rtc-seconds ]; then
+            SECS=$(cat /run/yupei-suspend-rtc-seconds 2>/dev/null || true)
+            rm -f /run/yupei-suspend-rtc-seconds
+            case "$SECS" in
+                ''|*[!0-9]*) ;;
+                *)
+                    echo 0 >/sys/class/rtc/rtc0/wakealarm
+                    echo "+$SECS" >/sys/class/rtc/rtc0/wakealarm
+                    ;;
+            esac
+        fi
+        ;;
+    post)
+        log "POST begin $(cat /proc/uptime)"
+        if [ -r /run/yupei-suspend-measure-dir ]; then
+            measure_dir=$(cat /run/yupei-suspend-measure-dir 2>/dev/null || true)
+            [ -n "$measure_dir" ] && snapshot_battery "$measure_dir/hook-after.txt"
+        fi
+        [ -f "$STATE" ] || exit 0
+        if grep -qx pogo-wakeup "$STATE" && [ -w "$POGO_WAKE" ]; then
+            echo enabled >"$POGO_WAKE" || true
+        fi
+        if grep -qx yupei-bluetooth "$STATE"; then
+            systemctl start yupei-bluetooth.service || true
+        fi
+        if grep -qx bluetooth "$STATE"; then
+            systemctl start bluetooth.service || true
+        fi
+        rm -f "$STATE"
+        log "POST done"
+        ;;
+esac

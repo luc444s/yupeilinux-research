@@ -1,0 +1,49 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ireplumber|gnome-shell" | grep -v grep | head; exit
+Sun Dec 20 14:00:42 UTC 2026
+ 14:00:42 up 0 min,  0 users,  load average: 0.08, 0.03, 0.01
+===FAILED===
+  UNIT                      LOAD   ACTIVE SUB    DESCRIPTION
+● systemd-timesyncd.service loaded failed failed Network Time Synchronization
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+===AUDIO_UNIT===
+○ yupei-audio-modules.service - Load Yupei audio vendor modules (before ADSP start)
+     Loaded: loaded (/etc/systemd/system/yupei-audio-modules.service; enabled; preset: enabled)
+     Active: inactive (dead)
+        Job: 116
+
+○ yupei-dsp.service - Start the ADSP remoteproc and wait for the ALSA sound card
+     Loaded: loaded (/etc/systemd/system/yupei-dsp.service; enabled; preset: enabled)
+     Active: inactive (dead)
+        Job: 115
+
+○ yupei-gnome-shell.service - Yupei GNOME Shell desktop on native Wayland
+     Loaded: loaded (/etc/systemd/system/yupei-gnome-shell.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/yupei-gnome-shell.service.d
+             └─10-root-session.conf
+     Active: inactive (dead)
+        Job: 123
+===LOADLOG===
+-- No entries --
+===MODULES===
+===DMESG===
+[    0.000000] [      T0] Machine model: Qualcomm Technologies, Inc. Yupei based on SM8735
+[    0.119303] [      T1] Advanced Linux Sound Architecture Driver Initialized.
+[    0.169256] [      T1]   No soundcards found.
+[    2.001938] [   T2395] node_cache module insmod success
+[    5.014649] [      T1] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+===TARGET===
+inactive
+inactive
+inactive
+inactive
+exit

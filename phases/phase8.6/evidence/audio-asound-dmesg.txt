@@ -1,0 +1,321 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <kernel/debug/remoteproc/remoteproc0/name 2>&1; exit
+===ASOUND_TREE===
+/proc/asound/card0/codecs/lpass-cdc/version
+/proc/asound/card0/id
+/proc/asound/cards
+/proc/asound/devices
+/proc/asound/hwdep
+/proc/asound/pcm
+/proc/asound/timers
+/proc/asound/version
+===CARD0_FILES===
+---/proc/asound/card0/id
+tunamtpsndcard
+---/proc/asound/card0/pcm0p/info
+cat: /proc/asound/card0/pcm0p/info: No such file or directory
+---/proc/asound/card0/pcm0p/sub0/info
+cat: /proc/asound/card0/pcm0p/sub0/info: No such file or directory
+---/proc/asound/card0/pcm0p/sub0/status
+cat: /proc/asound/card0/pcm0p/sub0/status: No such file or directory
+===DMESG_AUDIO_LATE===
+[   31.200144] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to adb1000.qcom,csiphy4
+[   31.200148] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac7b000.qcom,cci0
+[   31.200149] [     T96] cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7b000.qcom,cci0
+[   31.200153] [     T96] cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7b000.qcom,cci0:qcom,eeprom1
+[   31.200157] [     T96] cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7b000.qcom,cci0:qcom,cam-sensor1
+[   31.200161] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac7c000.qcom,cci1
+[   31.200162] [     T96] cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7c000.qcom,cci1
+[   31.200168] [     T96] cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7c000.qcom,cci1:qcom,eeprom0
+[   31.200172] [     T96] cam_bist_mclk_cc-tuna 1760000.clock-controller: sync_state() pending due to ac7c000.qcom,cci1:qcom,cam-sensor0
+[   31.200176] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac04000.qcom,cam-cpas
+[   31.200178] [     T96] gcc-tuna 100000.clock-controller: sync_state() pending due to ac04000.qcom,cam-cpas
+[   31.200179] [     T96] qnoc-tuna soc:interconnect@1: sync_state() pending due to ac04000.qcom,cam-cpas
+[   31.200181] [     T96] qnoc-tuna 1780000.interconnect: sync_state() pending due to ac04000.qcom,cam-cpas
+[   31.200183] [     T96] qnoc-tuna 1600000.interconnect: sync_state() pending due to ac04000.qcom,cam-cpas
+[   31.200185] [     T96] qnoc-tuna 24100000.interconnect: sync_state() pending due to ac04000.qcom,cam-cpas
+[   31.200189] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac7f000.qcom,rt-cdm0
+[   31.200192] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac80000.qcom,rt-cdm1
+[   31.200196] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac81000.qcom,rt-cdm2
+[   31.200200] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac82000.qcom,rt-cdm3
+[   31.200203] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac83000.qcom,rt-cdm4
+[   31.200207] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad27000.qcom,csid0
+[   31.200213] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac86000.qcom,ife0
+[   31.200216] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad2a000.qcom,csid1
+[   31.200222] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac96000.qcom,ife1
+[   31.200225] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad2d000.qcom,csid2
+[   31.200231] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to aca6000.qcom,ife2
+[   31.200235] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad6d000.qcom,csid-lite0
+[   31.200238] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad6d000.qcom,ife-lite0
+[   31.200242] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad72000.qcom,csid-lite1
+[   31.200245] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad72000.qcom,ife-lite1
+[   31.200249] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad8b000.qcom,tpg13
+[   31.200253] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad8c000.qcom,tpg14
+[   31.200256] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ad8d000.qcom,tpg15
+[   31.200260] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac06000.qcom,icp0
+[   31.200263] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac16000.qcom,icp1
+[   31.200267] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac42000.qcom,ipe0
+[   31.200271] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac2a000.qcom,ofe
+[   31.200275] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac25000.qcom,jpegenc0
+[   31.200278] [     T96] cam_cc-tuna ade0000.clock-controller: sync_state() pending due to ac26000.qcom,jpegdma0
+[   31.200284] [     T96] gcc-tuna 100000.clock-controller: sync_state() pending due to ab00000.qcom,cvp
+[   31.200286] [     T96] qnoc-tuna 1600000.interconnect: sync_state() pending due to ab00000.qcom,cvp
+[   31.200288] [     T96] qnoc-tuna 24100000.interconnect: sync_state() pending due to ab00000.qcom,cvp
+[   31.200289] [     T96] qnoc-tuna soc:interconnect@1: sync_state() pending due to ab00000.qcom,cvp
+[   31.200291] [     T96] qnoc-tuna 1780000.interconnect: sync_state() pending due to ab00000.qcom,cvp
+[   31.200293] [     T96] qnoc-tuna 1780000.interconnect: sync_state() pending due to aa00000.qcom,vidc
+[   31.200295] [     T96] qnoc-tuna soc:interconnect@1: sync_state() pending due to aa00000.qcom,vidc
+[   31.200297] [     T96] qnoc-tuna 1600000.interconnect: sync_state() pending due to aa00000.qcom,vidc
+[   31.200298] [     T96] qnoc-tuna 24100000.interconnect: sync_state() pending due to aa00000.qcom,vidc
+[   31.200300] [     T96] gcc-tuna 100000.clock-controller: sync_state() pending due to aa00000.qcom,vidc
+[   31.906573] [      C0] [soft_i][0x2cf32954][19:38:32.616637] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[   31.906602] [      C0] [soft_i][0x2cf32b92][19:38:32.616667] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[   32.414742] [  T18342] [schedu][0x2d880a09][19:38:33.124807] wcn7750: [18342:I:WMA] wma_wlan_bt_activity_evt_handler: Received BT activity event 7
+[   57.913290] [      C0] [soft_i][0x4ab6512a][19:38:58.623355] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[   57.913319] [      C0] [soft_i][0x4ab65360][19:38:58.623385] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[   73.684688] [      C0] [soft_i][0x5cc2d7f3][19:39:14.394752] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[   73.684731] [      C0] [soft_i][0x5cc2dad6][19:39:14.394791] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[   75.793937] [      T1] systemd[1]: Starting dpkg-db-backup.service - Daily dpkg database backup service...
+[   75.813443] [      T1] systemd[1]: Finished dpkg-db-backup.service - Daily dpkg database backup service.
+[   86.084738] [      C0] [soft_i][0x6af3abb9][07:16:18.292205] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[   86.084780] [      C0] [soft_i][0x6af3aef1][07:16:18.292248] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[   88.440036] [      C0] [soft_i][0x6da5b30e][07:16:20.647503] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[   88.440066] [      C0] [soft_i][0x6da5b55c][07:16:20.647534] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[   95.915334] [      C0] [soft_i][0x7633b9b5][07:16:28.122792] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[   95.915381] [      C0] [soft_i][0x7633be04][07:16:28.122849] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[   97.687155] [      T1] systemd[1]: Reached target sound.target - Sound Card.
+[  103.185497] [      C0] [soft_i][0x7e85a8a4][07:16:36.140328] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  103.185526] [      C0] [soft_i][0x7e85aadf][07:16:36.140357] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  118.852799] [      C0] [soft_i][0x9073b04a][07:16:51.807630] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  118.852828] [      C0] [soft_i][0x9073b282][07:16:51.807659] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  154.385875] [      C0] [soft_i][0xb91dc4f7][07:17:27.347563] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  154.385923] [      C0] [soft_i][0xb91dc896][07:17:27.347612] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  155.921820] [      C0] [soft_i][0xbadfc0d5][07:17:28.883727] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  155.921869] [      C0] [soft_i][0xbadfc432][07:17:28.883772] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  163.090005] [      C0] [soft_i][0xc313ceb4][07:17:36.052689] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  163.090049] [      C0] [soft_i][0xc313d20c][07:17:36.052733] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  177.835215] [      C0] [soft_i][0xd3f3b17c][07:17:50.798709] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  177.835245] [      C0] [soft_i][0xd3f3b3be][07:17:50.798739] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  193.502171] [      C0] [soft_i][0xe5e19f25][07:18:06.465989] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  193.502218] [      C0] [soft_i][0xe5e1a2c2][07:18:06.466037] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  215.109676] [      C0] [soft_i][0xfe9bf20a][07:18:28.074395] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  215.109725] [      C0] [soft_i][0xfe9bf5c0][07:18:28.074444] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  222.993184] [      C0] [soft_i][0x107a19126][07:18:35.958167] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  222.993224] [      C0] [soft_i][0x107a19433][07:18:35.958207] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  239.582279] [      C0] [soft_i][0x11a9da73f][07:18:52.547676] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  239.582326] [      C0] [soft_i][0x11a9daacc][07:18:52.547723] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  253.406828] [      C0] [soft_i][0x12a6fd071][07:19:06.372473] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  253.406867] [      C0] [soft_i][0x12a6fd36b][07:19:06.372512] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  269.074109] [      C0] [soft_i][0x13c5dd684][07:19:22.039969] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  269.074175] [      C0] [soft_i][0x13c5ddb85][07:19:22.040035] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  274.398877] [      C0] [soft_i][0x14275d411][07:19:27.364798] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  274.398934] [      C0] [soft_i][0x14275d872][07:19:27.364856] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  275.832581] [      C0] [soft_i][0x14419dbe7][07:19:28.798519] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  275.832629] [      C0] [soft_i][0x14419df82][07:19:28.798567] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  298.564880] [      C0] [soft_i][0x15e1db64b][07:19:51.531039] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  298.564919] [      C0] [soft_i][0x15e1db94f][07:19:51.531079] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  306.761473] [      C0] [soft_i][0x1677f0eba][07:19:59.727701] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  306.761521] [      C0] [soft_i][0x1677f126a][07:19:59.727751] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  311.674576] [      C0] [soft_i][0x16d1e7182][07:20:04.640845] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  311.674614] [      C0] [soft_i][0x16d1e746a][07:20:04.640884] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  316.690123] [      C0] [soft_i][0x172dbd787][07:20:09.656432] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  316.690152] [      C0] [soft_i][0x172dbd9bc][07:20:09.656461] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  328.261236] [      C0] [soft_i][0x18019d109][07:20:21.227539] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  328.261275] [      C0] [soft_i][0x18019d400][07:20:21.227578] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  335.122281] [      C0] [soft_i][0x187f3e36c][07:20:28.088447] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  335.122321] [      C0] [soft_i][0x187f3e673][07:20:28.088488] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  373.317049] [      C0] [soft_i][0x1b3a9c2f3][07:21:06.282711] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  373.317077] [      C0] [soft_i][0x1b3a9c527][07:21:06.282741] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  385.810213] [      C0] [soft_i][0x1c1f5de48][07:21:18.775781] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  385.810252] [      C0] [soft_i][0x1c1f5e13a][07:21:18.775820] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  387.960982] [      C0] [soft_i][0x1c46bf9f1][07:21:20.926536] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  387.961022] [      C0] [soft_i][0x1c46bfd03][07:21:20.926577] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  395.845764] [      C0] [soft_i][0x1cd71f74e][07:21:28.811257] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  395.845807] [      C0] [soft_i][0x1cd71fbe5][07:21:28.811318] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  404.344662] [      C0] [soft_i][0x1d72be1f6][07:21:37.310134] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  404.344699] [      C0] [soft_i][0x1d72be4c7][07:21:37.310171] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  406.985622] [      T1] systemd[1]: Starting apt-daily-upgrade.service - Daily apt upgrade and clean activities...
+[  407.286594] [      T1] systemd[1]: apt-daily-upgrade.service: Deactivated successfully.
+[  407.286780] [      T1] systemd[1]: Finished apt-daily-upgrade.service - Daily apt upgrade and clean activities.
+[  419.090890] [      C0] [soft_i][0x1e80c110b][07:21:52.056314] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  419.090934] [      C0] [soft_i][0x1e80c1469][07:21:52.056359] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  432.915210] [      C0] [soft_i][0x1f7de290e][07:22:05.880609] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  432.915247] [      C0] [soft_i][0x1f7de2bdc][07:22:05.880646] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  465.170139] [      C0] [soft_i][0x21cc7d8b9][07:22:38.135528] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  465.170170] [      C0] [soft_i][0x21cc7db12][07:22:38.135559] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  483.602377] [      C0] [soft_i][0x231dfea98][07:22:56.567784] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  483.602414] [      C0] [soft_i][0x231dfed5f][07:22:56.567821] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  528.761933] [      C0] [soft_i][0x2658e4146][07:23:41.727425] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  528.761972] [      C0] [soft_i][0x2658e4430][07:23:41.727464] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  540.334002] [      C0] [soft_i][0x272cc8262][07:23:53.299522] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  540.334067] [      C0] [soft_i][0x272cc8683][07:23:53.299576] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  555.180746] [      C0] [soft_i][0x283ca2433][07:24:08.146305] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  555.180784] [      C0] [soft_i][0x283ca2716][07:24:08.146343] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  573.102776] [      C0] [soft_i][0x2984cbc7d][07:24:26.068386] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  573.102806] [      C0] [soft_i][0x2984cbeb7][07:24:26.068415] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  574.329859] [      C0] [soft_i][0x299b43ba4][07:24:27.295471] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  574.329922] [      C0] [soft_i][0x299b44070][07:24:27.295535] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  575.866700] [      C0] [soft_i][0x29b767ab5][07:24:28.832317] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  575.866748] [      C0] [soft_i][0x29b767e5c][07:24:28.832365] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  604.333290] [      C0] [soft_i][0x2bc0a4d01][07:24:57.298875] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  604.333337] [      C0] [soft_i][0x2bc0a508c][07:24:57.298922] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  619.078635] [      C0] [soft_i][0x2ccea39de][07:25:12.044196] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  619.078670] [      C0] [soft_i][0x2ccea3c7f][07:25:12.044231] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  629.114602] [      C0] [soft_i][0x2d866736e][07:25:22.080152] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  629.114631] [      C0] [soft_i][0x2d86675a2][07:25:22.080181] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  632.698662] [      C0] [soft_i][0x2dc8077de][07:25:25.664208] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  632.698700] [      C0] [soft_i][0x2dc807abf][07:25:25.664246] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  635.873628] [      C0] [soft_i][0x2e022a249][07:25:28.839171] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  635.873695] [      C0] [soft_i][0x2e022a760][07:25:28.839238] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  641.811311] [      C0] [soft_i][0x2e6ee3097][07:25:34.776850] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  641.811357] [      C0] [soft_i][0x2e6ee3407][07:25:34.776896] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  653.177884] [      C0] [soft_i][0x2f3f03d80][07:25:46.143417] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  653.177922] [      C0] [soft_i][0x2f3f0406f][07:25:46.143456] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  667.923733] [      C0] [soft_i][0x304d0502d][07:26:00.889263] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  667.923769] [      C0] [soft_i][0x304d052ea][07:26:00.889299] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  695.879819] [      C0] [soft_i][0x324ce929e][07:26:28.845356] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  695.879871] [      C0] [soft_i][0x324ce969c][07:26:28.845409] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  706.836114] [      C0] [soft_i][0x331586cbe][07:26:39.801657] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  706.836165] [      C0] [soft_i][0x3315870a4][07:26:39.801709] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[  713.082026] [      C0] [soft_i][0x3387e4838][07:26:46.047575] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[  713.082064] [      C0] [soft_i][0x3387e4b17][07:26:46.047613] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+===YUPEI_GNO_LOGS===
+@resource:///org/gnome/shell/ui/init.js:21:20
+
+
+** (process:22371): WARNING **: 07:23:33.527: Failed to spawn the wsdd daemon: Failed to execute child process “wsdd” (No such file or directory)
+
+** (process:22358): WARNING **: 07:23:33.528: Couldn't create directory monitor on wsdd:///. Error: Automount failed: Failed to spawn the underlying wsdd daemon.
+dbus-daemon[20021]: [session uid=0 pid=20021 pidfd=5] Activating service name='org.freedesktop.FileManager1' requested by ':1.25' (uid=0 pid=21649 comm="/usr/lib/firefox-esr/firefox-esr" label="kernel")
+
+** (org.gnome.Nautilus:22423): WARNING **: 07:23:45.289: 
+========================================================
+This app cannot work correctly if run as root (not even
+with sudo). Consider running `nautilus admin:/` instead.
+========================================================
+** Message: 07:23:52.321: Connecting to org.freedesktop.Tracker3.Miner.Files
+dbus-daemon[20021]: [session uid=0 pid=20021 pidfd=5] Successfully activated service 'org.freedesktop.FileManager1'
+dbus-daemon[20021]: [session uid=0 pid=20021 pidfd=5] Activating service name='org.freedesktop.Tracker3.Miner.Files' requested by ':1.36' (uid=0 pid=22423 comm="/usr/bin/nautilus --gapplication-service" label="kernel")
+
+(org.gnome.Nautilus:22423): Gtk-WARNING **: 07:23:52.407: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.443: Unable to get XDG user directory path for special directory &DOCUMENTS. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.444: Unable to get XDG user directory path for special directory &MUSIC. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.444: Unable to get XDG user directory path for special directory &PICTURES. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.444: Unable to get XDG user directory path for special directory &VIDEOS. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.444: Unable to get XDG user directory path for special directory &DOWNLOAD. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.444: Unable to get XDG user directory path for special directory &DOCUMENTS. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.444: Unable to get XDG user directory path for special directory &MUSIC. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.444: Unable to get XDG user directory path for special directory &PICTURES. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.444: Unable to get XDG user directory path for special directory &VIDEOS. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &DOCUMENTS. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &MUSIC. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &PICTURES. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &VIDEOS. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &DOWNLOAD. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &DOCUMENTS. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &MUSIC. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &PICTURES. Ignoring this location.
+
+(localsearch-3:22438): Tracker-WARNING **: 07:23:52.496: Unable to get XDG user directory path for special directory &VIDEOS. Ignoring this location.
+dbus-daemon[20021]: [session uid=0 pid=20021 pidfd=5] Successfully activated service 'org.freedesktop.Tracker3.Miner.Files'
+Error: no DISPLAY environment variable specified
+
+(localsearch-3:22504): Tracker-CRITICAL **: 07:24:07.400: Could not get landlock supported ABI: Function not implemented
+
+(localsearch-3:22504): Tracker-CRITICAL **: 07:24:07.400: Refusing to extract file data since Landlock could not be enabled. Update your kernel to fix this warning.
+
+(org.gnome.Nautilus:22423): nautilus-view-WARNING **: 07:24:13.365: Failed to set wallpaper via portal: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.portal.Desktop was not provided by any .service files
+Error: no DISPLAY environment variable specified
+Error: no DISPLAY environment variable specified
+libinput error: event14 - yupei-thp-touch: kernel bug: driver sent multiple touch down for the same slotlibinput error: event14 - yupei-thp-touch: kernel bug: driver sent multiple touch down for the same slot
+(gnome-shell:20049): libmutter-WARNING **: 07:26:57.381: Failed to inhibit: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ScreenSaver was not provided by any .service files
+
+(gnome-shell:20049): libmutter-WARNING **: 07:26:57.381: Failed to inhibit: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ScreenSaver was not provided by any .service files
+
+(gsd-media-keys:20215): Gvc-CRITICAL **: 07:27:05.770: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+
+(gsd-media-keys:20215): Gvc-CRITICAL **: 07:27:06.270: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+
+(gsd-media-keys:20215): Gvc-CRITICAL **: 07:27:06.300: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+
+(gsd-media-keys:20215): Gvc-CRITICAL **: 07:27:06.330: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+
+(gsd-media-keys:20215): Gvc-CRITICAL **: 07:27:06.361: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+
+(gsd-media-keys:20215): Gvc-CRITICAL **: 07:27:06.602: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+===PIPEWIRE_LOGS===
+Dec 20 07:27:17 yupei pipewire[19967]: amp_pcm_calibration_put: 1306 amp_pcm_calibration_put: enter sesid:126 audif:28
+Dec 20 07:27:17 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 07:27:17 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 07:27:17 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 07:27:17 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 07:27:17 yupei pipewire[19967]: graph_prepare: 788 entry graph_handle 0x47534c
+Dec 20 07:27:17 yupei pipewire[19967]: configure_pcm_shared_mem_ep: 1984 entry mod tag c0000002 miid 4001 mid 7001000
+Dec 20 07:27:17 yupei pipewire[19967]: configure_pcm_shared_mem_ep: 2060 exit, ret 0
+Dec 20 07:27:17 yupei pipewire[19967]: configure_hw_ep_media_config: 877 entry mod tag c0000004 miid 4023 mid 700100e
+Dec 20 07:27:17 yupei pipewire[19967]: configure_hw_ep_media_config: 905 rate 48000 bw 32 ch 4, data_fmt 1
+Dec 20 07:27:17 yupei pipewire[19967]: configure_hw_ep_media_config: 939 exit, ret 0
+Dec 20 07:27:17 yupei pipewire[19967]: configure_tdm_ep: 583 exit, ret 0
+Dec 20 07:27:17 yupei pipewire[19967]: configure_output_media_format: 1043 entry mod tag c000000e miid 4003 mid 7001005
+Dec 20 07:27:17 yupei pipewire[19967]: configure_output_media_format: 1174 exit, ret 0
+Dec 20 07:27:17 yupei pipewire[19967]: configure_output_media_format: 1043 entry mod tag c0000010 miid 4004 mid 7001003
+Dec 20 07:27:17 yupei pipewire[19967]: configure_output_media_format: 1174 exit, ret 0
+Dec 20 07:27:17 yupei pipewire[19967]: configure_spr: 2223 SPR module IID 4163
+Dec 20 07:27:17 yupei pipewire[19967]: configure_spr: 2246 HW EP module IID 4023
+Dec 20 07:27:17 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_apm_config_inband:436 Graph cfg cmd 0x1001006 failure:3
+Dec 20 07:27:17 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_set_custom_config:1858 Graph set custom cfg failed 3
+Dec 20 07:27:17 yupei pipewire[19967]: gsl - gsl_main.c:gsl_set_custom_config:1503 graph set custom config failed: 3
+Dec 20 07:27:17 yupei pipewire[19967]: configure_spr_session_time_reset_info: 2199 failed for PARAM_ID_SPR_SESSION_TIME_RESET_INFO: -95
+Dec 20 07:27:17 yupei pipewire[19967]: configure_buffer_params: 173 Enter
+Dec 20 07:27:17 yupei pipewire[19967]: configure_buffer_params: 234 Playback sess buf_sz 7680 num_bufs 4
+Dec 20 07:27:17 yupei pipewire[19967]: configure_buffer_params: 269 Unsupported buffer mode : 0, Default to Blocking
+Dec 20 07:27:17 yupei pipewire[19967]: configure_buffer_params: 289 exit, ret 0
+Dec 20 07:27:18 yupei pipewire[19967]: graph_prepare: 866 exit, ret 0
+Dec 20 07:27:18 yupei pipewire[19967]: graph_start: 880 entry graph_handle 0x47534c
+Dec 20 07:27:18 yupei pipewire[19967]: graph_start: 895 exit, ret 0
+Dec 20 07:27:18 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 07:27:18 yupei pipewire[19967]: amp_pcm_tag_info_get: 1543 amp_pcm_tag_info_get: enter
+Dec 20 07:27:18 yupei pipewire[19967]: session_obj_get_tag_with_module_info: 1927 : aif_id=28 , session mode=0
+Dec 20 07:27:18 yupei pipewire[19967]: setUltrasoundGain: 10353: Entered. Gain = 2
+Dec 20 07:27:18 yupei pipewire[19967]: setUltrasoundGain: 10398: Either UPD Stream not found or not active, returning
+Dec 20 07:27:18 yupei pipewire[19967]: pal_stream_start: 499: Exit. status 0 type 2 stream_handle 0x559f43e300K
+Dec 20 07:27:18 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 07:27:18 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 07:27:18 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 07:27:18 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 07:27:18 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 07:27:18 yupei pipewire[19967]: amp_pcm_calibration_put: 1306 amp_pcm_calibration_put: enter sesid:126 audif:28
+Dec 20 07:27:18 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbComputeDeltaCKV:5922 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+Dec 20 07:27:18 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:6139 Error[19]: Failed to get the delta CKV
+Dec 20 07:27:44 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 07:28:14 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 07:28:16 yupei (sd-pam)[23857]: pam_unix(login:session): session closed for user yupei
+Dec 20 07:28:44 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 07:29:13 yupei (sd-pam)[24047]: pam_unix(login:session): session closed for user yupei
+Dec 20 07:29:14 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 07:29:44 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+===DMESG_DSP_STATE===
+running
+3000000.remoteproc-adsp
+exit

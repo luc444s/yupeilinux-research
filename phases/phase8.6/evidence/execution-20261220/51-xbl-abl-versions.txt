@@ -1,0 +1,39 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <,40}|XBL[^[:cntrl:]]{0,40}" | head -n 8; done; exit
+===HASH===
+7fccb3aec59096c6094d59bca88beca641f66c931e205270655c62cbc304a3ed  /dev/block/by-name/xbl_a
+c52b51b07115ee9d748019b108ecf08b4e866e7921f407166ed66350860ae48c  /dev/block/by-name/xbl_b
+b6c1844a12c13a94dc8b477c73c69aed92848d00e6d3c0fe45364e03a0894d66  /dev/block/by-name/abl_a
+19f3d99e1b8a3a5353f13073c65c401051359e633f3bec0cf956c28215934c11  /dev/block/by-name/abl_b
+8343042ed49159cd89ae1531df438f47d323717668c50a163ba9c6be69d0aba9  /dev/block/by-name/xbl_config_a
+a23be2bd19c6c9aaed08753d36508211e6053372d2d2c3ec8c0bc7f3a963ee4d  /dev/block/by-name/xbl_config_b
+e23f557b4a8729cf40e5aa5218659b7c1e5f1224c36d95e4a43f3b7ca01716e2  /dev/block/by-name/uefi_a
+a591127e39e78b609b0541a9095444b2afad2c6f49cf4626a13e2f692d74a971  /dev/block/by-name/uefi_b
+===STRINGS===
+sha256sum
+strings
+---xbl_a---
+XBL_SC_MINI_CTX
+XBL Config
+XBL_LOG
+XBL-CHG: Q82 pre-charge current set to %dmA
+XBL-CHG: Failed to program Q82 pre-charge c
+XBL-CHG: ChipId=%d not SM8735, skip Q82 che
+XBL-CHG: GPIO3 ADC read failed, eStatus=%d
+XBL-CHG: GPIO3 ADC ucode=%d resistance=%dOh
+---xbl_b---
+XBL_SC_MINI_CTX
+XBL Config
+XBL_LOG
+XBL-CHG: Q82 pre-charge current set to %dmA
+XBL-CHG: Failed to program Q82 pre-charge c
+XBL-CHG: ChipId=%d not SM8735, skip Q82 che
+XBL-CHG: GPIO3 ADC read failed, eStatus=%d
+XBL-CHG: GPIO3 ADC ucode=%d resistance=%dOh
+---abl_a---
+---abl_b---
+exit

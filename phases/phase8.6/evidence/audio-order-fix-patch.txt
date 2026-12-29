@@ -1,0 +1,37 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <pei-modload.sh /root/yupei-modload.sh.orig-20261220
+root@yupei:/# python3 - <<"PY"
+> p="/usr/local/sbin/yupei-modload.sh"
+> s=open(p).read()
+> old="    for dep in $(deps_of \"$name\"); do load_one \"$dep\"; done\n"
+> new="""    for dep in $(deps_of \"$name\"); do
+> <dlkm\" ] && [ \"$name\" != \"machine_dlkm\" ]; then
+>             continue
+>         fi
+>         load_one \"$dep\"
+>     done
+> """
+> assert old in s, "pattern not found"
+> open(p,"w").write(s.replace(old,new,1))
+> PY
+root@yupei:/# chmod 755 /usr/local/sbin/yupei-modload.sh
+root@yupei:/# sed -n "55,80p" /usr/local/sbin/yupei-modload.sh
+            "$n2".*=*) args="$args ${t#"$n2".}" ;;
+        esac
+    done
+    out=$(/sbin/insmod "$path" $args 2>&1); rc=$?
+    if [ $rc -eq 0 ]; then
+        echo "loaded: $name ($path)"
+    else
+        echo "insmod FAILED: $name ($path): $(echo "$out" | tr '\n' ' ' | cut -c1-300)"
+    fi
+    return 0
+}
+[ $# -gt 0 ] || { echo "usage: $0 module [module...]"; exit 2; }
+for m in "$@"; do load_one "${m%.ko}"; done
+root@yupei:/# exit
+exit

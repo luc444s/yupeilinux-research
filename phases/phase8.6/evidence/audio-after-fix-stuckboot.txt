@@ -1,0 +1,250 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ctl list-units --state=failed --no-pager 2>&1; exit
+===TIME===
+Sun Dec 20 14:01:29 UTC 2026
+ 14:01:29 up 1 min,  0 users,  load average: 0.10, 0.04, 0.01
+===BLOCK===
+brw-rw---- 1 root disk 253, 0 Dec 20 14:00 /dev/zram0
+lrwxrwxrwx 1 root root      0 Dec 20 14:01 /sys/block/zram0 -> ../devices/virtual/block/zram0
+Filename                                Type            Size            Used            Priority
+===ZRAM_UNIT===
+○ dev-zram0.device - /dev/zram0
+     Loaded: loaded
+     Active: inactive (dead)
+        Job: 63
+
+○ systemd-zram-setup@zram0.service - Create swap on /dev/zram0
+     Loaded: loaded (/usr/lib/systemd/system/systemd-zram-setup@.service; static)
+    Drop-In: /run/systemd/generator/systemd-zram-setup@zram0.service.d
+             └─bindings.conf
+     Active: inactive (dead)
+        Job: 61
+       Docs: man:zram-generator(8)
+             man:zram-generator.conf(5)
+
+○ dev-zram0.swap - Compressed Swap on /dev/zram0
+     Loaded: loaded (/run/systemd/generator/dev-zram0.swap; generated)
+     Active: inactive (dead)
+        Job: 60
+       What: /dev/zram0
+       Docs: man:zram-generator(8)
+             man:zram-generator.conf(5)
+===SYSTEMD_UNITS_TAIL===
+Dec 20 14:00:01 yupei systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/6.6.118-4k/modules.devname
+Dec 20 14:00:01 yupei systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+Dec 20 14:00:01 yupei systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+Dec 20 14:00:01 yupei systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+Dec 20 14:00:01 yupei systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+Dec 20 14:00:01 yupei systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+Dec 20 14:00:01 yupei systemd[1]: /dev/null is not a device.
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-journald.service - Journal Service...
+Dec 20 14:00:01 yupei systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+Dec 20 14:00:01 yupei systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+Dec 20 14:00:01 yupei systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+Dec 20 14:00:01 yupei systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+Dec 20 14:00:01 yupei systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+Dec 20 14:00:01 yupei systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+Dec 20 14:00:01 yupei systemd[1]: modprobe@configfs.service: Deactivated successfully.
+Dec 20 14:00:01 yupei systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+Dec 20 14:00:01 yupei systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+Dec 20 14:00:01 yupei systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+Dec 20 14:00:01 yupei systemd[1]: modprobe@drm.service: Deactivated successfully.
+Dec 20 14:00:01 yupei systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+Dec 20 14:00:01 yupei systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+Dec 20 14:00:01 yupei systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+Dec 20 14:00:01 yupei systemd[1]: modprobe@fuse.service: Deactivated successfully.
+Dec 20 14:00:01 yupei systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+Dec 20 14:00:01 yupei systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+Dec 20 14:00:01 yupei systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-pstore.service - Platform Persistent Storage Archival...
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+Dec 20 14:00:01 yupei systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+Dec 20 14:00:01 yupei systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-pstore.service - Platform Persistent Storage Archival.
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+Dec 20 14:00:01 yupei systemd[1]: systemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+Dec 20 14:00:01 yupei systemd[1]: /dev/null is not a device.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: No devices matched by device filter.
+Dec 20 14:00:01 yupei systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+Dec 20 14:00:01 yupei systemd[1]: Unit systemd-timesyncd.service configures device ACL, but the local system doesn't seem to support the BPF-based device controller.
+Dec 20 14:00:01 yupei systemd[1]: Proceeding WITHOUT applying ACL (all devices will be accessible)!
+Dec 20 14:00:01 yupei systemd[1]: (This warning is only shown for the first loaded unit using device ACL.)
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+Dec 20 14:00:01 yupei systemd-journald[4700]: Collecting audit messages is disabled.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Main process exited, code=exited, status=226/NAMESPACE
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Failed with result 'exit-code'.
+Dec 20 14:00:01 yupei systemd[1]: Failed to start systemd-timesyncd.service - Network Time Synchronization.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Scheduled restart job, restart counter is at 1.
+Dec 20 14:00:01 yupei systemd[1]: /dev/null is not a device.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: No devices matched by device filter.
+Dec 20 14:00:01 yupei systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+Dec 20 14:00:01 yupei systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+Dec 20 14:00:01 yupei systemd[1]: Starting yupei-firmware.service - Mount Yupei firmware and persist partitions read-only...
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Main process exited, code=exited, status=226/NAMESPACE
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Failed with result 'exit-code'.
+Dec 20 14:00:01 yupei systemd[1]: Failed to start systemd-timesyncd.service - Network Time Synchronization.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Scheduled restart job, restart counter is at 2.
+Dec 20 14:00:01 yupei systemd[1]: /dev/null is not a device.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: No devices matched by device filter.
+Dec 20 14:00:01 yupei systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Main process exited, code=exited, status=226/NAMESPACE
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Failed with result 'exit-code'.
+Dec 20 14:00:01 yupei systemd[1]: Failed to start systemd-timesyncd.service - Network Time Synchronization.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Scheduled restart job, restart counter is at 3.
+Dec 20 14:00:01 yupei systemd[1]: /dev/null is not a device.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: No devices matched by device filter.
+Dec 20 14:00:01 yupei systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Main process exited, code=exited, status=226/NAMESPACE
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Failed with result 'exit-code'.
+Dec 20 14:00:01 yupei systemd[1]: Failed to start systemd-timesyncd.service - Network Time Synchronization.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Scheduled restart job, restart counter is at 4.
+Dec 20 14:00:01 yupei systemd[1]: /dev/null is not a device.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: No devices matched by device filter.
+Dec 20 14:00:01 yupei systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Dec 20 14:00:01 yupei systemd-journald[4700]: Journal started
+Dec 20 14:00:01 yupei systemd-journald[4700]: Runtime Journal (/run/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52) is 8M, max 375.7M, 367.7M free.
+Dec 20 14:00:01 yupei systemd[1]: Started systemd-journald.service - Journal Service.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Main process exited, code=exited, status=226/NAMESPACE
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Failed with result 'exit-code'.
+Dec 20 14:00:01 yupei systemd[1]: Failed to start systemd-timesyncd.service - Network Time Synchronization.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Scheduled restart job, restart counter is at 5.
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Start request repeated too quickly.
+Dec 20 14:00:01 yupei systemd[1]: systemd-timesyncd.service: Failed with result 'exit-code'.
+Dec 20 14:00:01 yupei systemd[1]: Failed to start systemd-timesyncd.service - Network Time Synchronization.
+Dec 20 14:00:01 yupei systemd[1]: Reached target time-set.target - System Time Set.
+Dec 20 14:00:01 yupei systemd-journald[4700]: Time spent on flushing to /var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52 is 17.883ms for 1969 entries.
+Dec 20 14:00:01 yupei systemd-journald[4700]: System Journal (/var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52) is 676.6M, max 4G, 3.3G free.
+Dec 20 14:00:01 yupei systemd-journald[4700]: Received client request to flush runtime journal.
+Dec 20 14:00:01 yupei systemd-journald[4700]: File /var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/system.journal corrupted or uncleanly shut down, renaming and replacing.
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+Dec 20 14:00:01 yupei systemd[1]: Finished yupei-firmware.service - Mount Yupei firmware and persist partitions read-only.
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+Dec 20 14:00:01 yupei systemd-modules-load[5503]: Failed to find module 'zram'
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+Dec 20 14:00:01 yupei systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+Dec 20 14:00:01 yupei systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+Dec 20 14:00:01 yupei systemd-udevd[5504]: Using default interface naming scheme 'v257'.
+Dec 20 14:00:01 yupei systemd-udevd[5504]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 20 14:00:01 yupei systemd-udevd[5504]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 The line has no effect any more, dropping.
+Dec 20 14:00:01 yupei systemd-udevd[5504]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 20 14:00:01 yupei systemd-udevd[5504]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 The line has no effect any more, dropping.
+Dec 20 14:00:01 yupei systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+Dec 20 14:00:01 yupei systemd[1]: Starting yupei-devnodes.service - Create Yupei device nodes from sysfs...
+Dec 20 14:00:01 yupei systemd[1]: Starting yupei-recovery.service - yupei USB NCM recovery telnet shell...
+Dec 20 14:00:02 yupei systemd[1]: Finished yupei-devnodes.service - Create Yupei device nodes from sysfs.
+Dec 20 14:00:03 yupei systemd[1]: Finished yupei-recovery.service - yupei USB NCM recovery telnet shell.
+Dec 20 14:00:47 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:systemd-udevd, pid:5504, pcomm:systemd-udevd, ppid:5504
+===PIDS===
+   1029       2 I    kworker/u16:4-e [kworker/u16:4-events_unbound]
+   1420       2 I    kworker/1:2-eve [kworker/1:2-events]
+   1466       2 S    dump_thread     [dump_thread]
+   1542       2 S    mem_buf_trusted [mem_buf_trusted_vm_rcvr]
+   1543       2 S    mem_buf_oem_vm_ [mem_buf_oem_vm_rcvr]
+   1589       2 I    kworker/5:2-rcu [kworker/5:2-rcu_gp]
+   1590       2 I    kworker/5:3     [kworker/5:3]
+   1616       2 I    kworker/0:2     [kworker/0:2]
+   1682       2 SN   xswapd0         [xswapd0]
+   1713       2 S    g_reclaim_threa [g_reclaim_thread]
+   1789       2 I    kworker/7:2-mm_ [kworker/7:2-mm_percpu_wq]
+   1790       2 I    kworker/7:3-pm  [kworker/7:3-pm]
+   1881       2 S    irq/37-c228000. [irq/37-c228000.tsens0]
+   1882       2 S    irq/38-c228000. [irq/38-c228000.tsens0]
+   1883       2 S    irq/39-c229000. [irq/39-c229000.tsens1]
+   1884       2 S    irq/40-c229000. [irq/40-c229000.tsens1]
+   1885       2 S    irq/41-c22a000. [irq/41-c22a000.tsens2]
+   1886       2 S    irq/42-c22a000. [irq/42-c22a000.tsens2]
+   1887       2 S    irq/43-c22b000. [irq/43-c22b000.tsens3]
+   1888       2 S    irq/44-c22b000. [irq/44-c22b000.tsens3]
+   1904       2 S    irq/45-bcl-lvl0 [irq/45-bcl-lvl0]
+   1905       2 S    irq/46-bcl-lvl1 [irq/46-bcl-lvl1]
+   1906       2 S    irq/47-bcl-lvl2 [irq/47-bcl-lvl2]
+   1937       2 I<   kworker/6:2H    [kworker/6:2H]
+   1938       2 I<   kworker/7:2H    [kworker/7:2H]
+   1939       2 I<   kworker/4:2H    [kworker/4:2H]
+   1940       2 I<   kworker/3:2H    [kworker/3:2H]
+   1941       2 I<   kworker/5:2H    [kworker/5:2H]
+   1942       2 I<   kworker/2:2H    [kworker/2:2H]
+   1958       2 S    irq/48-dcvsh-ir [irq/48-dcvsh-irq-0]
+   1959       2 S    irq/49-dcvsh-ir [irq/49-dcvsh-irq-2]
+   1960       2 S    irq/50-dcvsh-ir [irq/50-dcvsh-irq-5]
+   1961       2 S    irq/51-dcvsh-ir [irq/51-dcvsh-irq-7]
+   1962       2 S    halt_drain_rqs  [halt_drain_rqs]
+   1963       2 S    core_ctl        [core_ctl]
+   2036       2 I<   kworker/R-miev_ [kworker/R-miev_]
+   2100       2 S    irq/55-qcom,qmp [irq/55-qcom,qmp-tme]
+   2116       2 S    gh-watchdog     [gh-watchdog]
+   2162       2 S    irq/57-bcl-lvl0 [irq/57-bcl-lvl0]
+   2167       2 S    irq/58-bcl-lvl1 [irq/58-bcl-lvl1]
+   2172       2 S    irq/59-bcl-lvl2 [irq/59-bcl-lvl2]
+   2270       2 I    kworker/7:4-pm  [kworker/7:4-pm]
+   2271       2 S    irq/87-arm-smmu [irq/87-arm-smmu-context-fault]
+   2273       2 S    irq/88-arm-smmu [irq/88-arm-smmu-context-fault]
+   2274       2 I    kworker/7:5-eve [kworker/7:5-events]
+   2275       2 I    kworker/7:6-eve [kworker/7:6-events]
+   2276       2 I    kworker/7:7-dev [kworker/7:7-device_link_wq]
+   2278       2 I    kworker/7:8-dev [kworker/7:8-device_link_wq]
+   2279       2 I    kworker/7:9-dev [kworker/7:9-device_link_wq]
+   2281       2 I    kworker/7:10-rc [kworker/7:10-rcu_gp]
+   2283       2 I    kworker/7:11    [kworker/7:11]
+   2288       2 S    irq/90-arm-smmu [irq/90-arm-smmu-context-fault]
+   2289       2 S    scsi_eh_0       [scsi_eh_0]
+   2290       2 I<   kworker/R-scsi_ [kworker/R-scsi_]
+   2300       2 I<   kworker/R-qc_uf [kworker/R-qc_uf]
+   2303       2 I<   kworker/R-ufs_e [kworker/R-ufs_e]
+   2304       2 I<   kworker/R-ufs_c [kworker/R-ufs_c]
+   2331       2 I    kworker/u16:5-e [kworker/u16:5-events_unbound]
+   2332       2 I    kworker/u16:6   [kworker/u16:6]
+   2348       2 S    kshrink_slabd   [kshrink_slabd]
+   2364       2 I<   kworker/u18:0   [kworker/u18:0]
+   2365       2 I<   kworker/R-mikbl [kworker/R-mikbl]
+   2456       2 I<   kworker/u17:1   [kworker/u17:1]
+   2532       2 S    qrtr_ns         [qrtr_ns]
+   3274       2 I<   kworker/R-pmic_ [kworker/R-pmic_]
+   3275       2 I<   kworker/R-pdr_n [kworker/R-pdr_n]
+   3276       2 I<   kworker/R-pmic_ [kworker/R-pmic_]
+   3451       2 S    irq/206-pwr_eve [irq/206-pwr_event_irq]
+   3455       2 S    irq/207-dp_hs_p [irq/207-dp_hs_phy_irq]
+   3456       2 S    irq/208-dm_hs_p [irq/208-dm_hs_phy_irq]
+   3457       2 S    irq/209-ss_phy_ [irq/209-ss_phy_irq]
+   4045       2 S    irq/91-arm-smmu [irq/91-arm-smmu-context-fault]
+   4052       2 S<   irq/210-dwc3    [irq/210-dwc3]
+   4257       2 S    jbd2/sda35-8    [jbd2/sda35-8]
+   4258       2 I<   kworker/R-ext4- [kworker/R-ext4-]
+   4689       2 S    psimon          [psimon]
+   4700       1 Ss   systemd-journal /usr/lib/systemd/systemd-journald
+   4728       2 I    kworker/6:2-cgr [kworker/6:2-cgroup_release]
+   5141       2 S    jbd2/sde42-8    [jbd2/sde42-8]
+   5142       2 I<   kworker/R-ext4- [kworker/R-ext4-]
+===UDEV_QUEUE===
+settle_rc=0
+===MISC===
+total 0
+  UNIT                      LOAD   ACTIVE SUB    DESCRIPTION
+● systemd-timesyncd.service loaded failed failed Network Time Synchronization
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+exit

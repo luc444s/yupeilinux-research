@@ -1,0 +1,46 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# cat > /tmp/lidmon.py <<"EOF"
+> import time
+> last = {}
+> while True:
+>     vals = {}
+>     try:
+> <tual/nanodev/nanodev0/_version176x").read().strip()
+>     except Exception as e:
+>         vals["status"] = "ERR " + str(e)
+>     try:
+> <n("/sys/class/drm/card0-DSI-1/dpms").read().strip()
+>     except Exception as e:
+>         vals["dpms"] = "ERR " + str(e)
+>     for k, v in vals.items():
+>         if last.get(k) != v:
+>             print(time.time(), k, v, flush=True)
+>             last[k] = v
+>     time.sleep(0.2)
+> EOF
+root@yupei:/# pkill -f "evtest /dev/input/event16" 2>/dev/null || true
+root@yupei:/# pkill -f "/tmp/lidmon.py" 2>/dev/null || true
+root@yupei:/# rm -f /tmp/lid-event16.log /tmp/lid-monitor.log
+root@yupei:/# <ython3 /tmp/lidmon.py > /tmp/lid-monitor.log 2>&1 &
+[1] 21627
+root@yupei:/# <nt16 > /tmp/lid-event16.log 2>&1" >/dev/null 2>&1 &
+[2] 21628
+root@yupei:/# sleep 1
+root@yupei:/# echo ===MONITOR===; head -n 10 /tmp/lid-monitor.log
+===MONITOR===
+nohup: ignoring input
+1797778813.5130916 status Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+1797778813.5131557 dpms Off
+root@yupei:/# <test /dev/input/event16" | grep -v grep | head -n 6
+  21627 timeout 900 python3 /tmp/lidmon.py
+  21628 timeout 900 sh -c evtest /dev/input/event16 > /tmp/lid-event16.log 2>&1
+  21629 python3 /tmp/lidmon.py
+  21631 sh -c evtest /dev/input/event16 > /tmp/lid-event16.log 2>&1
+  21632 evtest /dev/input/event16
+root@yupei:/# exit
+exit

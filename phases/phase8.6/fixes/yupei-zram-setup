@@ -1,0 +1,21 @@
+#!/bin/sh
+# Setup /dev/zram0 as 8 GiB zstd swap without depending on dev-zram0.device.
+set -eu
+Z=/dev/zram0
+if [ ! -e "$Z" ]; then
+    dev=$(cat /sys/class/block/zram0/dev 2>/dev/null || true)
+    if [ -n "$dev" ]; then
+        mknod "$Z" b "${dev%%:*}" "${dev#*:}" 2>/dev/null || true
+        chmod 660 "$Z" 2>/dev/null || true
+    fi
+fi
+[ -e "$Z" ] || { echo "yupei-zram: $Z missing" >&2; exit 1; }
+if grep -q "^$Z " /proc/swaps; then
+    echo "yupei-zram: already active"
+    exit 0
+fi
+echo zstd > /sys/block/zram0/comp_algorithm 2>/dev/null || true
+echo 8589934592 > /sys/block/zram0/disksize
+mkswap "$Z" >/dev/null
+swapon -p 100 "$Z"
+echo "yupei-zram: active"

@@ -1,0 +1,27 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <generator /usr/lib/systemd/system/*zram* 2>&1; exit
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  systemd-zram-generator
+0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+Need to get 293 kB of archives.
+After this operation, 759 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main arm64 systemd-zram-generator arm64 1.2.1-2 [293 kB]
+Fetched 293 kB in 0s (674 kB/s)
+Selecting previously unselected package systemd-zram-generator.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35841 files and directories currently installed.)
+Preparing to unpack .../systemd-zram-generator_1.2.1-2_arm64.deb ...
+Unpacking systemd-zram-generator (1.2.1-2) ...
+Setting up systemd-zram-generator (1.2.1-2) ...
+===DOC===
+bash: col: command not found
+===UNIT===
+-rwxr-xr-x 1 root root 723280 May 15  2025 /usr/lib/systemd/system-generators/zram-generator
+-rw-r--r-- 1 root root    480 May 15  2025 /usr/lib/systemd/system/systemd-zram-setup@.service
+exit

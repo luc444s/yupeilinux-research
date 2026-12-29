@@ -1,0 +1,50 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# < ls /usr/share/applications | grep -i firefox; exit
+===VIDEO_DEV===
+ls: cannot access '/dev/video*': No such file or directory
+ls: cannot access '/dev/media*': No such file or directory
+===FFMPEG_PKGS===
+===LD_MOZAV===
+        linux-vdso.so.1 (0x0000007fb4a87000)
+        libgkcodecs.so => not found
+        libmozavutil.so => not found
+        libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000007fb48e0000)
+        libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000007fb4720000)
+        /lib/ld-linux-aarch64.so.1 (0x0000007fb4a40000)
+===STR_V4L2===
+/usr/lib/firefox-esr/libxul.so:VAAPI
+/usr/lib/firefox-esr/libxul.so:h264_v4l2m2m
+/usr/lib/firefox-esr/libxul.so:hevc_v4l2m2m
+/usr/lib/firefox-esr/libxul.so:vaapi
+===DESKTOP===
+Name=Firefox ESR
+Name[bg]=Firefox ESR
+Name[ca]=Firefox ESR
+Name[cs]=Firefox ESR
+Name[el]=Firefox ESR
+Name[es]=Firefox ESR
+Name[fa]=Firefox ESR
+Name[fi]=Firefox ESR
+Name[fr]=Firefox ESR
+Name[hu]=Firefox ESR
+Name[it]=Firefox ESR
+Name[ja]=Firefox ESR
+Name[ko]=Firefox ESR
+Name[nb]=Firefox ESR
+Name[nl]=Firefox ESR
+Name[nn]=Firefox ESR
+Name[no]=Firefox ESR
+Name[pl]=Firefox ESR
+Name[pt]=Firefox ESR
+Name[pt_BR]=Firefox ESR
+Name[ru]=Firefox ESR
+Name[sk]=Firefox ESR
+Name[sv]=Firefox ESR
+Exec=/usr/lib/firefox-esr/firefox-esr %u
+===APPS===
+firefox-esr.desktop
+exit

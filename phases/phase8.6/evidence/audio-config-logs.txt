@@ -1,0 +1,186 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <|msm_ext_disp_update_audio_ops" | head -n 120; exit
+===CMD===
+/usr/bin/pw-play
+/usr/bin/pw-record
+/usr/bin/wpctl
+/usr/bin/wireplumber
+===PW_CONF===
+/etc/pipewire:
+total 12
+drwxrwxr-x 2 root root 4096 Dec 19 03:13 client.conf.d
+drwxrwxr-x 2 root root 4096 Dec 19 03:13 pipewire-pulse.conf.d
+drwxrwxr-x 2 root root 4096 Dec 19 03:13 pipewire.conf.d
+
+/etc/pipewire/pipewire.conf.d:
+total 4
+-rw-r--r-- 1 root root 1998 Dec 19 03:13 50-yupei-pal.conf
+
+/etc/wireplumber:
+total 4
+drwxrwxr-x 2 root root 4096 Dec 19 03:13 wireplumber.conf.d
+
+/etc/wireplumber/wireplumber.conf.d:
+total 4
+-rw-r--r-- 1 root root 336 Dec 19 03:13 50-yupei.conf
+===FILTER===
+===USER_SVC===
+● pipewire.service - PipeWire Multimedia Service
+     Loaded: loaded (/usr/lib/systemd/user/pipewire.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:22 UTC; 8 months 6 days ago
+ Invocation: bc6194db0a4042da871858097649b53e
+TriggeredBy: ● pipewire.socket
+   Main PID: 19967
+     Memory: 21.6M (peak: 21.8M)
+        CPU: 509ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/pipewire.service
+             └─19967 /usr/bin/pipewire
+
+● pipewire-pulse.service - PipeWire PulseAudio
+     Loaded: loaded (/usr/lib/systemd/user/pipewire-pulse.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:22 UTC; 8 months 6 days ago
+ Invocation: 05174d8409e4454ab473165d20dbd965
+TriggeredBy: ● pipewire-pulse.socket
+   Main PID: 19970
+     Memory: 9M (peak: 9.8M)
+        CPU: 310ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/pipewire-pulse.service
+             └─19970 /usr/bin/pipewire-pulse
+
+● wireplumber.service - Multimedia Service Session Manager
+     Loaded: loaded (/usr/lib/systemd/user/wireplumber.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:22 UTC; 8 months 6 days ago
+ Invocation: 16a41945f9034e9db2e1c4b2184d2988
+   Main PID: 19969
+     Memory: 5.8M (peak: 6.2M)
+        CPU: 147ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/wireplumber.service
+             └─19969 /usr/bin/wireplumber
+===PW_LOG===
+-- No entries --
+===DMESG_ADSP===
+[    0.000000] [      T0] OF: reserved mem: initialized node adsp_heap_region, compatible id shared-dma-pool
+[    0.000000] [      T0] OF: reserved mem: 0x00000000f0000000..0x00000000f0bfffff (12288 KiB) map reusable adsp_heap_region
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082380000..0x000000008239ffff (128 KiB) nomap non-reusable adsp_mhi_region@82380000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000094e00000..0x0000000094e7ffff (512 KiB) nomap non-reusable q6_mpss_dtb_region@94e00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000099d00000..0x0000000099d7ffff (512 KiB) nomap non-reusable q6_cdsp_dtb_region@99d00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000099d80000..0x0000000099dfffff (512 KiB) nomap non-reusable q6_adsp_dtb_region@99d80000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009a300000..0x000000009f67ffff (85504 KiB) nomap non-reusable adspslpi_region@99e00000
+[    0.000000] [      T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 \
+[    0.000000] [      T0]       Trampoline variant of Tasks RCU enabled.
+[    0.000000] [      T0]       Tracing variant of Tasks RCU enabled.
+[    0.002916] [      T1] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1.
+[    0.002947] [      T1] RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1.
+[    0.080063] [      T1] /soc/tpdm@10b34000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.080754] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.080992] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/funnel@10b44000
+[    0.081230] [      T1] /soc/tpdm@10b46000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.081823] [      T1] /soc/tpdm@10b52000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.082468] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.083602] [      T1] /soc/funnel@10b44000: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.086001] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b34000
+[    0.086062] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b52000
+[    0.086125] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b46000
+[    0.086185] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.086246] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.099122] [      T1] /soc/tpdm@10b34000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.100446] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.100706] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/funnel@10b44000
+[    0.100976] [      T1] /soc/tpdm@10b46000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.101633] [      T1] /soc/tpdm@10b52000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.102375] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.104865] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/funnel@10b44000
+[    0.105205] [      T1] /soc/funnel@10b44000: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.111589] [      T1] /soc/lpass-stm: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.111848] [      T1] /soc/tpdm@10b52000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112107] [      T1] /soc/tpdm@10b46000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112366] [      T1] /soc/audio_etm0: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112624] [      T1] /soc/tpdm@10b34000: Fixed dependency cycle(s) with /soc/audio-qmi
+[    0.112695] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b34000
+[    0.112765] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b52000
+[    0.112835] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/tpdm@10b46000
+[    0.112905] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/lpass-stm
+[    0.112977] [      T1] /soc/audio-qmi: Fixed dependency cycle(s) with /soc/audio_etm0
+[    0.118977] [      T1] VFS: Disk quotas dquot_6.6.0
+[    0.146323] [      T1] usbcore: registered new interface driver snd-usb-audio
+[    0.157833] [      T1] registered taskstats version 1
+[    0.336187] [    T304] plat_hook: plat_task_struct size: 120/1024 bytes
+[    2.347571] [      T1] yupei-init: loaded wcd_usbss_i2c
+[    2.390650] [   T3404] msm-dwc3 a600000.ssusb: setting wcd_equ is 0, wcd_equ_host is 0
+[    2.390652] [   T3404] platform_id = 10,wcd disbale
+[    2.409794] [     T84] msm-dwc3 a600000.ssusb: setting wcd_equ is 0, wcd_equ_host is 0
+[    2.409796] [     T84] platform_id = 10,wcd disbale
+[    2.411259] [     T84] msm-dwc3 a600000.ssusb: setting wcd_equ is 0, wcd_equ_host is 0
+[    2.411262] [     T84] platform_id = 10,wcd disbale
+[    5.179770] [      T1] systemd[1]: Started yupei-battery-telemetry.timer - Delayed Yupei battery gauge telemetry (after boot/audio bring-up).
+[    6.518747] [   T2309] fsa4480_update_reg_defaults: audioswitch type is default
+[    9.142395] [   T2309] qcom_q6v5_pas 3000000.remoteproc-adsp: Low SVS vote for ICC is not set.
+[    9.144231] [   T2309] remoteproc remoteproc0: 3000000.remoteproc-adsp is available
+[    9.144804] [   T2309] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[    9.145735] [     T65] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[    9.145739] [     T65] remoteproc remoteproc0: Booting fw image adsp.mdt, size 8044
+[    9.146091] [   T2309] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[    9.628485] [     T65] remoteproc remoteproc0: remote processor 3000000.remoteproc-adsp is now up
+[    9.767923] [   T3466] qcom_q6v5_pas 3000000.remoteproc-adsp: subsystem event accepted
+[    9.881054] [   T3466] qcom_q6v5_pas 3000000.remoteproc-adsp: subsystem event accepted
+[    9.881266] [   T3466] qcom_q6v5_pas 97000000.remoteproc-wpss: subsystem event accepted
+[   10.410143] [  T12547] [19:38:11:120-E][12547][qcom_adsp_pd]adsp_pd_protocol_probe:593 probe ok
+[   10.736066] [   T1420] [19:38:11:446-E][ 1420][mca_adsp_glink]mca_adsp_glink_probe:437 probe ok
+[   10.879658] [      T1] systemd[1]: Starting yupei-audiopd.service - ADSP audio PD listener (adsprpcd audiopd adsp)...
+[   10.902371] [  T13207] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_rpmsg_probe started
+[   10.902384] [  T13207] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp_heap_region
+[   10.902389] [  T13207] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Lowest capacity core count: 2
+[   10.902677] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1: Adding to iommu group 13
+[   10.903023] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1
+[   10.903760] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2: Adding to iommu group 14
+[   10.904014] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2
+[   10.904341] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3: Adding to iommu group 15
+[   10.904609] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3
+[   10.904905] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4: Adding to iommu group 16
+[   10.905165] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4
+[   10.905398] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5: Adding to iommu group 17
+[   10.905649] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5
+[   10.908698] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6: Adding to iommu group 18
+[   10.908929] [  T13207] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6
+[   10.909079] [  T13207] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for avs/audio (audio_pdr_adsp, msm/adsp/audio_pd)
+[   10.909196] [  T13207] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for tms/servreg (sensors_pdr_adsp, msm/adsp/sensor_pd)
+[   10.909489] [  T13207] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for tms/servreg (ois_pdr_adsprpc, msm/adsp/ois_pd)
+[   10.909639] [   T1604] PDR: service lookup for msm/adsp/ois_pd:tms/servreg failed: -6
+[   10.909735] [  T13207] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Opened rpmsg channel for adsp
+[   10.909873] [     T83] fastrpc: fastrpc_pdr_cb: msm/adsp/sensor_pd (sensors_pdr_adsp) is up for PDR on adsp
+[   10.910133] [   T2309] fastrpc: fastrpc_pdr_cb: msm/adsp/audio_pd (audio_pdr_adsp) is up for PDR on adsp
+[   10.912308] [      T1] systemd[1]: Started yupei-audiopd.service - ADSP audio PD listener (adsprpcd audiopd adsp).
+[   10.913248] [      T1] systemd[1]: Starting yupei-audio-modules.service - Load Yupei audio vendor modules (before ADSP start)...
+[   10.920528] [  T13223] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[   10.920561] [  T13223] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[   10.923896] [  T13223] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[   10.923984] [  T13223] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[   10.996979] [  T13353] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:spf_core:2:3
+[   10.997010] [  T13353] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:audio-pkt:2:17
+[   10.997023] [  T13353] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:q6prm:2:7
+[   10.997124] [   T2303] audio_notifier_reg_service: service PDR_ADSP is in use
+[   10.997126] [   T2303] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: gpr_notifier_register: registered via subsys_notif_register for domain id(2)
+[   10.997674] [   T2309] audio_notifier_service_cb: service PDR_ADSP, opcode 0x1
+[   10.997678] [   T2309] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: gpr_adsp_up: Q6 is Up
+[   10.997928] [  T13353] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: gpr_probe: gpr-lite probe success
+[   11.024417] [  T13377] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion: Adding to iommu group 19
+[   11.024937] [  T13377] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion: msm_audio_ion_probe: msm_audio_ion_probe
+[   11.025096] [  T13377] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion-cma: msm_audio_ion_probe: msm_audio_ion_probe
+[   11.096689] [  T13503] audio_prm_service_cb: Service opcode 0x1
+[   11.096692] [  T13503] audio_prm_probe: prm probe success, Sleep API supported :1
+[   11.514317] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[   11.514321] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[   11.514322] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): WCN BT support present
+[   11.514323] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): swr haptics support not present
+[   11.514600] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514603] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514606] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514608] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514609] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514611] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+[   11.514613] [  T14161] sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+exit

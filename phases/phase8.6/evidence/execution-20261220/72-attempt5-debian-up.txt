@@ -1,0 +1,2 @@
+ANDROID_FALLBACK_AFTER=30s
+NOT_DEBIAN UP=2 adb=device fastboot=

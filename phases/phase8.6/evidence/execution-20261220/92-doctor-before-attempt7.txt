@@ -1,0 +1,22 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ctor | grep -E "GPT A/B|boot_a|Resumen|ERROR"; exit
+[OK] GPT A/B coherente: slot activo b (Android/HyperOS), 2 parejas
+[ERROR] boot_a: partición boot_a no encontrada
+[ERROR] boot_b: partición boot_b no encontrada
+[ERROR] falta partición vendor_boot_a
+[ERROR] falta partición vendor_boot_b
+[ERROR] falta partición init_boot_a
+[ERROR] falta partición init_boot_b
+[ERROR] falta partición dtbo_a
+[ERROR] falta partición dtbo_b
+[ERROR] falta partición vbmeta_a
+[ERROR] falta partición vbmeta_b
+[ERROR] falta partición recovery_a
+[ERROR] falta partición recovery_b
+yupei-boot: doctor detectó errores
+Resumen doctor: 12 error(es), 3 aviso(s)
+exit

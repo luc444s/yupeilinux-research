@@ -1,0 +1,52 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# < | head -n 5; tail -n 10 /tmp/lid-monitor.log; exit
+===BEFORE===
+hall algo is enable.
+write_rc=0
+===AFTER===
+hall algo is disable.
+===DMESG===
+[ 1016.143893] [  T20968] [14:49:14.606] [xiaomi-hall]: xiaomi_hall_probe start.
+[ 1016.143898] [  T20968] [14:49:14.606] [xiaomi-hall]: devicetree has 2 child nodes.
+[ 1016.143901] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 lable = lid_hall.
+[ 1016.143902] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 linux,code = 0.
+[ 1016.143904] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 linux,type = 5.
+[ 1016.144003] [  T20968] [14:49:14.606] [xiaomi-hall]: node1 lid_hall_pin=646, open_irq=319, close_irq=320, is_gpio_active_low=1
+[ 1016.144005] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 lable = table_hall.
+[ 1016.144006] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 linux,code = 1.
+[ 1016.144007] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 linux,type = 5.
+[ 1016.144046] [  T20968] [14:49:14.606] [xiaomi-hall]: node2 table_hall_pin=558, open_irq=321, close_irq=322, is_gpio_active_low=1
+[ 1016.144106] [  T20968] input: xiaomi-hall as /devices/platform/soc/soc:xiaomi_hall/input/input16
+[ 1016.144127] [  T20968] [14:49:14.606] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi-hall
+[ 1016.144133] [  T20968] [14:49:14.606] [xiaomi-hall]: register input device done.
+[ 1016.144134] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=lid_hall_open.
+[ 1016.144143] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=lid_hall_close.
+[ 1016.144146] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=table_hall_open.
+[ 1016.144150] [  T20968] [14:49:14.606] [xiaomi-hall]: irq name=table_hall_close.
+[ 1016.144153] [  T20968] [14:49:14.606] [xiaomi-hall]: register xiaomi hall irq done.
+[ 1016.155594] [   T7329] [14:49:14.618] [xiaomi-hall]: xiaomi_hall_open, lid_hall value=0
+[ 1016.155600] [   T7329] [14:49:14.618] [xiaomi-hall]: xiaomi_hall_open, table_hall value=0
+[ 1880.199229] [  T21860] [15:03:38.662] [xiaomi-hall]: disable_algo_store, xiaomi_hall changes to gpio mode.
+===IRQS===
+319:          0          0          0          0          0          0          0          0     smp2p   0 Edge      lid_hall_open
+320:          0          0          0          0          0          0          0          0     smp2p   1 Edge      lid_hall_close
+321:          0          0          0          0          0          0          0          0     smp2p   0 Edge      table_hall_open
+322:          0          0          0          0          0          0          0          0     smp2p   1 Edge      table_hall_close
+323:          0          0          0          0          0          0          0          0   msmgpio 134 Edge      lid_hall_gpio_irq
+===MONITOR_STILL===
+  21627 timeout 900 python3 /tmp/lidmon.py
+  21628 timeout 900 sh -c evtest /dev/input/event16 > /tmp/lid-event16.log 2>&1
+  21629 python3 /tmp/lidmon.py
+  21631 sh -c evtest /dev/input/event16 > /tmp/lid-event16.log 2>&1
+  21632 evtest /dev/input/event16
+nohup: ignoring input
+1797778813.5130916 status Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+1797778813.5131557 dpms Off
+1797778975.2227032 dpms On
+1797778976.4241345 dpms Off
+exit

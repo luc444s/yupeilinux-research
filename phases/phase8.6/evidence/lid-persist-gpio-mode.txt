@@ -1,0 +1,30 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# </root/yupei-vendor-modules.service.before-hall-gpio
+root@yupei:/# python3 - <<"PY"
+> p="/etc/systemd/system/yupei-vendor-modules.service"
+> s=open(p).read()
+> </devices/virtual/hall/xiaomi_hall/disable_algo\x27"
+> if line not in s:
+> </usr/local/sbin/yupei-devnode scan\n"+line+"\n", 1)
+>     open(p,"w").write(s)
+> PY
+root@yupei:/# systemctl daemon-reload
+root@yupei:/# grep ExecStart /etc/systemd/system/yupei-vendor-modules.service
+ExecStart=/usr/local/sbin/yupei-modload.sh qcom_dma_heaps i2c-msm-geni bam_dma msm_gpi msm_geni_serial spi-msm-geni nt36532_touch xiaomi_touch msm_drm sync_fence msm_hw_fence msm_kgsl xiaomi_keyboard_driver nanosic_driver xiaomi_hall pinctrl-spmi-gpio pinctrl-spmi-mpp smp2p smp2p_sleepstate rfkill qcom_q6v5_pas qrtr-smd btpower xiaomi_wifi_gpio icnss2
+ExecStartPost=/usr/local/sbin/yupei-devnode scan
+ExecStartPost=/bin/sh -c 'echo 1 > /sys/devices/virtual/hall/xiaomi_hall/disable_algo'
+root@yupei:/# pkill -f "evtest /dev/input/event16" 2>/dev/null || true
+root@yupei:/# pkill -f "/tmp/lidmon.py" 2>/dev/null || true
+root@yupei:/# rm -f /tmp/lid-event16.log /tmp/lid-monitor.log /tmp/lidmon.py
+root@yupei:/# systemctl is-enabled yupei-lid-handler.service
+enabled
+root@yupei:/# < /sys/devices/virtual/hall/xiaomi_hall/disable_algo
+===HALL_MODE===
+hall algo is disable.
+root@yupei:/# exit
+exit

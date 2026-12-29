@@ -1,0 +1,112 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <ys/kernel/debug/gpio 2>/dev/null | head -n 80; exit
+===I2C_KEYBOARD===
+total 0
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 driver -> ../../../../../../../bus/i2c/drivers/nanosic,803
+-r--r--r-- 1 root root 4096 Dec 20 14:29 modalias
+-r--r--r-- 1 root root 4096 Dec 20 14:29 name
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a94000/nanosic@4c
+drwxr-xr-x 2 root root    0 Dec 20 14:29 power
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 subsystem -> ../../../../../../../bus/i2c
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 supplier:platform:17a00000.rsc:drv@2:rpmh-regulator-ldob22 -> ../../../../../../virtual/devlink/platform:17a00000.rsc:drv@2:rpmh-regulator-ldob22--i2c:5-004c
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 supplier:platform:17a00000.rsc:drv@2:rpmh-regulator-ldob23 -> ../../../../../../virtual/devlink/platform:17a00000.rsc:drv@2:rpmh-regulator-ldob23--i2c:5-004c
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 supplier:platform:ae00000.qcom,mdss_mdp -> ../../../../../../virtual/devlink/platform:ae00000.qcom,mdss_mdp--i2c:5-004c
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 supplier:platform:f000000.pinctrl -> ../../../../../../virtual/devlink/platform:f000000.pinctrl--i2c:5-004c
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 supplier:regulator:regulator.26 -> ../../../../../../virtual/devlink/regulator:regulator.26--i2c:5-004c
+lrwxrwxrwx 1 root root    0 Dec 20 14:29 supplier:regulator:regulator.27 -> ../../../../../../virtual/devlink/regulator:regulator.27--i2c:5-004c
+-rw-r--r-- 1 root root 4096 Dec 20 14:29 uevent
+drwxr-xr-x 3 root root    0 Dec 20 14:29 wakeup
+/sys/bus/i2c/drivers/nanosic,803
+===KEYBOARD_POWER===
+/sys/bus/i2c/devices/5-004c/power/control=auto
+/sys/devices/virtual/nanodev/nanodev0/power/control=auto
+/sys/devices/platform/soc/soc:gpio_key/power/control=auto
+/sys/bus/i2c/devices/5-004c/power/runtime_status=unsupported
+/sys/bus/i2c/devices/i2c-5/power/runtime_status=suspended
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_status=unsupported
+/sys/devices/platform/soc/soc:gpio_key/power/runtime_status=unsupported
+/sys/bus/i2c/devices/5-004c/power/runtime_usage=0
+/sys/bus/i2c/devices/i2c-5/power/runtime_usage=0
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_usage=0
+/sys/devices/platform/soc/soc:gpio_key/power/runtime_usage=0
+/sys/bus/i2c/devices/5-004c/power/runtime_active_time=0
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_active_time=0
+/sys/devices/platform/soc/soc:gpio_key/power/runtime_active_time=0
+/sys/bus/i2c/devices/5-004c/power/runtime_suspended_time=0
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_suspended_time=0
+/sys/devices/platform/soc/soc:gpio_key/power/runtime_suspended_time=0
+/sys/bus/i2c/devices/5-004c/power/autosuspend_delay_ms=
+/sys/devices/virtual/nanodev/nanodev0/power/autosuspend_delay_ms=
+/sys/devices/platform/soc/soc:gpio_key/power/autosuspend_delay_ms=
+/sys/bus/i2c/devices/5-004c/power/wakeup=enabled
+/sys/devices/platform/soc/soc:gpio_key/power/wakeup=enabled
+/sys/bus/i2c/devices/5-004c/power/wakeup_active_count=8
+/sys/devices/platform/soc/soc:gpio_key/power/wakeup_active_count=4
+/sys/bus/i2c/devices/5-004c/power/wakeup_count=0
+/sys/devices/platform/soc/soc:gpio_key/power/wakeup_count=0
+===NANODEV===
+/sys/devices/virtual/nanodev/nanodev0/_debuglevel
+/sys/devices/virtual/nanodev/nanodev0/_factory_auto_test_keyboard
+/sys/devices/virtual/nanodev/nanodev0/_factory_auto_test_mcu
+/sys/devices/virtual/nanodev/nanodev0/_gpioset
+/sys/devices/virtual/nanodev/nanodev0/_keycode
+/sys/devices/virtual/nanodev/nanodev0/_reset8030
+/sys/devices/virtual/nanodev/nanodev0/_schedule
+/sys/devices/virtual/nanodev/nanodev0/_sleep803x
+/sys/devices/virtual/nanodev/nanodev0/_version176x
+/sys/devices/virtual/nanodev/nanodev0/_version803x
+/sys/devices/virtual/nanodev/nanodev0/_versionSDK
+/sys/devices/virtual/nanodev/nanodev0/dev
+/sys/devices/virtual/nanodev/nanodev0/power/async
+/sys/devices/virtual/nanodev/nanodev0/power/autosuspend_delay_ms
+/sys/devices/virtual/nanodev/nanodev0/power/control
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_active_kids
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_active_time
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_enabled
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_status
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_suspended_time
+/sys/devices/virtual/nanodev/nanodev0/power/runtime_usage
+/sys/devices/virtual/nanodev/nanodev0/uevent
+_debuglevel=debuglevel=5
+_factory_auto_test_keyboard=Keyboard Test = < PASS >
+_factory_auto_test_mcu=MCU Test = < PASS > 10
+_gpioset=usage echo pin level > _gpioset
+_keycode=dispatch_keycode_show
+_reset8030=
+_schedule=
+_sleep803x=sleep 803x
+_version176x=Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] H
+_version803x=version803x=XM_P81_V206-0828
+_versionSDK=SDK 1.4.2
+dev=486:0
+uevent=MAJOR=486
+MINOR=0
+DEVNAME=nanodev0
+DEVMODE=0666
+===CLASS_KEYBOARD===
+/sys/class/keyboard
+/sys/class/keyboard/keypad
+/sys/class/keyboard/touchpad
+===INPUT_POWER===
+---input4
+/sys/devices/0006:15D9:00A3.0001
+power/control=auto
+power/runtime_status=unsupported
+power/autosuspend_delay_ms=
+---input6
+/sys/devices/0006:15D9:00A1.0003
+power/control=auto
+power/runtime_status=unsupported
+power/autosuspend_delay_ms=
+---input8
+/sys/devices/virtual/input/input8/device
+===REGULATORS===
+regulator.34 name=yupei_camera_wide_avdd_ldo state=disabled type=voltage
+regulator.39 name=yupei_camera_front_avdd_ldo state=disabled type=voltage
+===GPIO_DEBUG===
+exit

@@ -1,0 +1,31 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# < -b -u yupei-zram --no-pager 2>&1 | tail -n 8; exit
+Sun Dec 20 14:32:42 UTC 2026
+ 14:32:42 up 0 min,  1 user,  load average: 1.12, 0.26, 0.09
+===ACTIVE===
+inactive
+active
+active
+===ZRAM===
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition   8G   0B  100
+===CONTROLS===
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+265
+===KEYBOARD===
+input4: Xiaomi Keyboard
+input5: Xiaomi Mouse
+input6: Xiaomi Touch
+input7: Xiaomi Consumer
+input8: xiaomi keyboard WakeUp
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+===JOURNAL===
+Dec 20 14:32:24 yupei yupei-zram-setup[7340]: yupei-zram: active
+exit

@@ -1,0 +1,62 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <set|8030|switch_regulator|probe" | tail -n 30; exit
+===FIND_BOTH===
+/sys/kernel/debug/regulator/17a00000.rsc:drv@2:rpmh-regulator-ldob22-pmxr2230_l22
+/sys/kernel/debug/regulator/17a00000.rsc:drv@2:rpmh-regulator-ldob23-pmxr2230_l23
+===L22_REENABLE===
+D=/sys/kernel/debug/regulator/17a00000.rsc:drv@2:rpmh-regulator-ldob22-pmxr2230_l22
+disabled
+before use=2 en=0
+after0 use=1 en=0 state=disabled
+bash: echo: write error: Input/output error
+after00 use=1 en=0 state=disabled
+after1 use=2 en=0 state=disabled
+===CYCLE_BOTH===
+pmxr2230_l22=disabled
+pmxr2230_l23=disabled
+bash: echo: write error: Input/output error
+bash: echo: write error: Input/output error
+bash: echo: write error: Input/output error
+pmxr2230_l22=disabled
+pmxr2230_l23=disabled
+17a00000.rsc:drv@2:rpmh-regulator-ldob22-pmxr2230_l22 use=2 en=0 force=0
+17a00000.rsc:drv@2:rpmh-regulator-ldob23-pmxr2230_l23 use=2 en=0 force=0
+===RESET_AFTER_CYCLE===
+rc=0
+Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+[  103.233398] [  T20571] [15:04:34.664] <5> [nanodev] Nanosic_GPIO_reset 303: reset 8030 done!
+[  103.233404] [  T20571] [15:04:34.664] <5> [nanodev] firmware_request_complete 455: Firmware data 00000000b14fa0d8 size 83436
+[  103.233409] [  T20571] [15:04:34.664] <5> [nanodev] rawdata_show 329: Firmware data head -> [[[4E414E4F2049433080ECC3FF1FA00100208C0000004400FF1F941206320602584D5F5038315F5632]]]
+[  103.233412] [  T20571] [15:04:34.664] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 000000002bea743c -> 50732
+[  103.233703] [  T20571] [15:04:34.664] <3> [nanodev] Nanosic_firmware_write 161: [DIS-TF-KEYBOARD] i2c_transfer write error,ret =-107
+[  103.238998] [  T20571] [15:04:34.670] <3> [nanodev] Nanosic_firmware_read 87: [DIS-TF-KEYBOARD] i2c_transfer read error,ret =-107
+[  103.239001] [  T20571] [15:04:34.670] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID 0
+[  103.239003] [  T20571] [15:04:34.670] <3> [nanodev] Nanosic_firmware_upgrade 397: [DIS-TF-KEYBOARD] bootID 0x not match
+[  103.239006] [  T20571] [15:04:34.670] <5> [nanodev] firmware_request_complete 455: Firmware data 00000000b14fa0d8 size 83436
+[  103.239009] [  T20571] [15:04:34.670] <5> [nanodev] rawdata_show 329: Firmware data head -> [[[4E414E4F2049433080ECC3FF1FA00100208C0000004400FF1F941206320602584D5F5038315F5632]]]
+[  103.239011] [  T20571] [15:04:34.670] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 000000002bea743c -> 50732
+[  103.239074] [  T20571] [15:04:34.670] <3> [nanodev] Nanosic_firmware_write 161: [DIS-TF-KEYBOARD] i2c_transfer write error,ret =-107
+[  103.247153] [  T20571] [15:04:34.678] <3> [nanodev] Nanosic_firmware_read 87: [DIS-TF-KEYBOARD] i2c_transfer read error,ret =-107
+[  103.247161] [  T20571] [15:04:34.678] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID 0
+[  103.247163] [  T20571] [15:04:34.678] <3> [nanodev] Nanosic_firmware_upgrade 397: [DIS-TF-KEYBOARD] bootID 0x not match
+[  103.247168] [  T20571] [15:04:34.678] <5> [nanodev] firmware_request_complete 455: Firmware data 00000000b14fa0d8 size 83436
+[  103.247173] [  T20571] [15:04:34.678] <5> [nanodev] rawdata_show 329: Firmware data head -> [[[4E414E4F2049433080ECC3FF1FA00100208C0000004400FF1F941206320602584D5F5038315F5632]]]
+[  103.247175] [  T20571] [15:04:34.678] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 000000002bea743c -> 50732
+[  103.247241] [  T20571] [15:04:34.678] <3> [nanodev] Nanosic_firmware_write 161: [DIS-TF-KEYBOARD] i2c_transfer write error,ret =-107
+[  103.254999] [  T20571] [15:04:34.686] <3> [nanodev] Nanosic_firmware_read 87: [DIS-TF-KEYBOARD] i2c_transfer read error,ret =-107
+[  103.255001] [  T20571] [15:04:34.686] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID 0
+[  103.255002] [  T20571] [15:04:34.686] <3> [nanodev] Nanosic_firmware_upgrade 397: [DIS-TF-KEYBOARD] bootID 0x not match
+[  103.255005] [  T20571] [15:04:34.686] <5> [nanodev] firmware_request_complete 455: Firmware data 00000000b14fa0d8 size 83436
+[  103.255008] [  T20571] [15:04:34.686] <5> [nanodev] rawdata_show 329: Firmware data head -> [[[4E414E4F2049433080ECC3FF1FA00100208C0000004400FF1F941206320602584D5F5038315F5632]]]
+[  103.255010] [  T20571] [15:04:34.686] <5> [nanodev] Nanosic_firmware_upgrade 392: upgrade fw start 000000002bea743c -> 50732
+[  103.255072] [  T20571] [15:04:34.686] <3> [nanodev] Nanosic_firmware_write 161: [DIS-TF-KEYBOARD] i2c_transfer write error,ret =-107
+[  103.264084] [  T20571] [15:04:34.695] <3> [nanodev] Nanosic_firmware_read 87: [DIS-TF-KEYBOARD] i2c_transfer read error,ret =-107
+[  103.264093] [  T20571] [15:04:34.695] <5> [nanodev] Nanosic_firmware_read_bootID 108: read bootID 0
+[  103.264095] [  T20571] [15:04:34.695] <3> [nanodev] Nanosic_firmware_upgrade 397: [DIS-TF-KEYBOARD] bootID 0x not match
+[  103.264097] [  T20571] [15:04:34.695] <3> [nanodev] Nanosic_firmware_init 508: [DIS-TF-KEYBOARD] error, retry=4
+exit

@@ -1,0 +1,24 @@
+stty -echo
+root@yupei:/# START 15:16:08
+root@yupei:/# > > > > > > cycle=1 off=disabled,disabled on=enabled,enabled
+cycle=2 off=disabled,disabled on=enabled,enabled
+cycle=3 off=disabled,disabled on=enabled,enabled
+cycle=4 off=disabled,disabled on=enabled,enabled
+cycle=5 off=disabled,disabled on=enabled,enabled
+root@yupei:/# END 15:16:50
+root@yupei:/# Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+root@yupei:/# Dec 20 15:13:10 yupei yupei-pogo-governor[20434]: yupei-pogo-governor: panel Off -> pogo rails cut
+Dec 20 15:13:14 yupei yupei-pogo-governor[20434]: yupei-pogo-governor: panel On -> pogo rails restored and keyboard reset
+-- Boot b4c07c522e6f4b62a2638aea84491712 --
+Dec 20 15:16:09 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel Off -> pogo rails cut
+Dec 20 15:16:15 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel On -> pogo rails restored and keyboard reset
+Dec 20 15:16:17 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel Off -> pogo rails cut
+Dec 20 15:16:22 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel On -> pogo rails restored and keyboard reset
+Dec 20 15:16:25 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel Off -> pogo rails cut
+Dec 20 15:16:30 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel On -> pogo rails restored and keyboard reset
+Dec 20 15:16:34 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel Off -> pogo rails cut
+Dec 20 15:16:39 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel On -> pogo rails restored and keyboard reset
+Dec 20 15:16:42 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel Off -> pogo rails cut
+Dec 20 15:16:48 yupei yupei-pogo-governor[20494]: yupei-pogo-governor: panel On -> pogo rails restored and keyboard reset
+root@yupei:/# CYCLE_DONE
+root@yupei:/# exit

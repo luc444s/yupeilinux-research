@@ -1,0 +1,79 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# < -cd "\11\12\15\40-\176" | tail -c 4000; echo; exit
+===PSTORE_ARCHIVE===
+find: warning: you have specified the global option -maxdepth after the argument -type, but global options are not positional, i.e., -maxdepth affects tests specified before it as well as those specified after it.  Please specify global options before other arguments.
+    43548      4 -rw-------   1 root     root          128 Jan  1  1970 /var/lib/systemd/pstore/pmsg-ramoops-0
+    43503    372 -rw-------   1 root     root       378815 Jan  1  1970 /var/lib/systemd/pstore/console-ramoops-0
+===PSTORE_NOW===
+total 0
+drwxr-x---  2 root root 0 Apr 13 19:38 .
+drwxr-xr-x 11 root root 0 Apr 13 19:38 ..
+===LOGFS===
+00004928] Unable to get SecDisplayCellId Config, Not Found
+[00004928] Unable to get DisplayCellId Config, Not Found
+[00004929] Unable to get MsmDrmCellId Config, Not Found
+[00004929] Unable to get SecMsmDrmCellId Config, Not Found
+[00004929] OledPanelWpCmdLine=  msm_drm.oled_wp=777e7d
+[00004929] BootPanelBuildIdCmdLine=  androidboot.panel_build_id=ff
+[00004930] PanelBuildIdCmdLine=  msm_drm.panel_build_id=Pff
+[00004930] Unable to get hw fence Config, Not Found
+[00004930] Unable to get GPU Preempt Config, Not Found
+VB: RWDeviceState: read_req err ! status: 0 read status: -15 
+[00004932] VBRwDevice failed with: 00000050
+[00004932] Unable to read audio framework: 00000050
+[00004942] Offlining Memory Not Supported
+[00004943] BootIndex is 46
+[00004943] GetBootTimeParam: GetXblBootTime error
+[00004943]  PartitionName - b 
+[00004943]  Bootmode - normal 
+[00004943] CompareBlackboxPartitonSize : PartitionSize is A400
+[00004943] blackbox size is 164Mb
+[00004943]  MNTParam -  bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001  
+[00004943] pureason = 80001
+[00004943] pdreason = 2
+[00004943] Cmdline: video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS3.0.1.0.WPZMIXM:user mtdoops.fingerprint=yupei:15/OS3.0.1.0.WPZMIXM:user bootmonitor.fingerprint=yupei:15/OS3.0.1.0.WPZMIXM:user bootconfig  debug_ext.[00004961] Final RAM Partitions
+[00004961] Add Base: 0x0000000081300000 Available Length: 0x0000000000100000 
+[00004961] Add Base: 0x0000000081960000 Available Length: 0x00000000000A0000 
+[00004961] Add Base: 0x0000000081A40000 Available Length: 0x00000000001C0000 
+[00004962] Add Base: 0x0000000081CF5000 Available Length: 0x000000000000B000 
+[00004962] Add Base: 0x0000000081F00000 Available Length: 0x0000000000300000 
+[00004962] Add Base: 0x0000000082460000 Available Length: 0x0000000000040000 
+[00004962] Add Base: 0x00000000D8600000 Available Length: 0x0000000000000000 
+[00004962] Add Base: 0x00000000DB720000 Available Length: 0x000000001FCE0000 
+[00004962] Add Base: 0x00000000FB800000 Available Length: 0x0000000004000000 
+[00004962] Add Base: 0x00000000FFE00000 Available Length: 0x0000000000200000 
+[00004963] Add Base: 0x0000000880000000 Available Length: 0x000000002FAFE000 
+[00004963] Add Base: 0x00000008B0000000 Available Length: 0x0000000009F00000 
+[00004963] Add Base: 0x00000008C0000000 Available Length: 0x0000000140000000 
+[00004963] Add Base: 0x00000008BA100000 Available Length: 0x0000000001E00000 
+[00004963] Add Base: 0x0000000082800000 Available Length: 0x0000000002200000 
+[00004963] Add Base: 0x0000000088100000 Available Length: 0x000000000CD00000 
+[00004964] Add Base: 0x0000000094E9C000 Available Length: 0x0000000000064000 
+[00004964] Add Base: 0x0000000096F80000 Available Length: 0x0000000000080000 
+[00004964] Add Base: 0x0000000099E00000 Available Length: 0x0000000000500000 
+[00004964] Add Base: 0x000000009F680000 Available Length: 0x0000000006D80000 
+[00004964] Add Base: 0x00000000A7000000 Available Length: 0x0000000011000000 
+[00004964] Add Base: 0x00000000B81C0000 Available Length: 0x000000001FE40000 
+[00004965] Loading Image mem Done : 0 ms, Image size : 4096 Bytes
+[00004965] ERROR: venco3
+[00004965] E-BUFF:Error update argument
+[00004971] Loading Image mem Done : 1 ms, Image size : 4096 Bytes
+[00004971] E-BUFF:Error adding ebuff: -2
+[00004971] [UFS-SuperInfo]Not Support In This Proj
+[00004971] Loading Image mem Done : 0 ms, Image size : 4096 Bytes
+[00004971] There ddr freq info in partition
+[00004973] dis_ddr_freq is added to memory node
+[00005000] PartialGoods for Multimedia: 0x1040
+[00005010] Subnode: qcom,mss is not present, ignore
+[00005011] Partial goods (remoteproc-mss) status property disabled
+[00005011] PartialGoods Value: 0x0
+[00005015] Update Device Tree total time: 54 ms 
+[00005015] 
+Shutting Down UEFI Boot Services: 5015 ms
+[00005015] Start EBS        [ 5015] 
+
+exit

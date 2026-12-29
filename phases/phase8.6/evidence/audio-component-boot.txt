@@ -1,0 +1,77 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ONLINE|num_links)|machine_probe" | tail -n 80; exit
+===COMPONENT_PROBE===
+Apr 13 19:38:12 yupei kernel: smartpa_dai_link_select smartpa_count:0 return 
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_populate_dai_link_component_of_node: codec is disabled: wcd9378-codec
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6c 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6c, name:sipa-spk.0, channel:0
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6d 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6d, name:sipa-spk.1, channel:1
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6e 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6e, name:sipa-spk.2, channel:2
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6f 
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Apr 13 19:38:12 yupei kernel: set_smartpa_type find: sia91xx 
+Apr 13 19:38:12 yupei kernel: set_smartpa_type smartpa_type: sia91xx 
+Apr 13 19:38:12 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Apr 13 19:38:12 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6f, name:sipa-spk.3, channel:3
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: num_links 54 
+===SOUND_CARD_LINES===
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2803 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe:2878 err:-517
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: num_links 54 
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: sun_ssr_enable: setting snd_card to ONLINE
+Apr 13 19:38:12 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: setting snd_card to ONLINE
+exit

@@ -1,0 +1,20 @@
+  AC powered: false
+  USB powered: true
+  Max charging voltage: 5000000
+  status: 2
+  health: 2
+  level: 64
+  voltage: 4017
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +1m33s435ms
+ The last voltage value sent via the battery changed broadcast: 4004
+  temperature: 340
+  Capacity level: 3
+===THERMAL===
+cpu-1-0-0 40000
+cpu-0-0-0 39800
+cpuss-0-0 39400
+cpu-0-1-0 39400
+pmxr2230_tz 38709
+cpu-1-1-0 38400
+cpu-1-0-1 38400
+aoss-3 38400

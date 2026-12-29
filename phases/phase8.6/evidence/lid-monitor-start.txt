@@ -1,0 +1,42 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# python3 - <<"PY"
+> import fcntl, struct, glob, os
+> for p in sorted(glob.glob("/dev/input/event*")):
+>     try:
+>         fd=os.open(p, os.O_RDONLY|os.O_NONBLOCK)
+> <b"\0"*128).split(b"\0")[0].decode(errors="replace")
+>         if "hall" in name.lower():
+> <, fcntl.ioctl(fd,0x8008451b,struct.pack("Q",0)))[0]
+> < sw, "LID=", sw & 1, "TABLET_MODE=", (sw >> 1) & 1)
+>         os.close(fd)
+>     except Exception as e:
+>         pass
+> PY
+rm -f /tmp/lid-event16.log
+nohup timeout 120 sh -c "evtest /dev/input/event16 > /tmp/lid-event16.log 2>&1" >/dev/null 2>&1 &
+echo monitor_started
+exit
+/dev/input/event16 xiaomi-hall sw= 0 LID= 0 TABLET_MODE= 0
+root@yupei:/# <ST===; dmesg | grep -iE "HALL_HOLSTER" | tail -n 12
+===HOLSTER_LAST===
+[    9.123191] [   T9184] [14:32:27.586] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[ 1124.547697] [   T9184] [14:51:03.010] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[1] Power=[1] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+root@yupei:/# <maxdepth 2 -iname "*hall*" 2>/dev/null | head -n 30
+===HALL_SYSFS===
+/sys/bus/platform/devices/soc:xiaomi_hall
+/sys/class/hall
+/sys/class/hall/xiaomi_hall
+/sys/class/qcom-battery/hall_phone_case
+root@yupei:/# <k "{print \$1}" | xargs -r kill 2>/dev/null || true
+root@yupei:/# rm -f /tmp/lid-event16.log
+root@yupei:/# <nt16 > /tmp/lid-event16.log 2>&1" >/dev/null 2>&1 &
+[1] 21374
+root@yupei:/# echo monitor_started
+monitor_started
+root@yupei:/# exit
+exit

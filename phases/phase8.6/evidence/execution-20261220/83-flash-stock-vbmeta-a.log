@@ -1,0 +1,6 @@
+Sending 'vbmeta_a' (12 KB)                         OKAY [  0.001s]
+Writing 'vbmeta_a'                                 OKAY [  0.044s]
+Finished. Total time: 0.076s
+Setting current slot to 'b'                        OKAY [  0.006s]
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.261s

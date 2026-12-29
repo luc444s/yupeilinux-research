@@ -1,0 +1,10 @@
+[Unit]
+Description=Setup zram0 8G zstd swap (YupeiLinux)
+After=local-fs.target yupei-devnodes.service
+Before=multi-user.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/yupei-zram-setup
+[Install]
+WantedBy=multi-user.target

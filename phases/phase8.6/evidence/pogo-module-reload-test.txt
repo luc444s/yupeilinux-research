@@ -1,0 +1,15 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <rmware_upgrade|switch_regulator" | tail -n 60; exit
+===UNLOAD===
+rm_nanosic=0
+rm_kbd=0
+===AFTER_UNLOAD===
+gone
+pmxr2230_l22=disabled
+pmxr2230_l23=disabled
+input16: xiaomi-hall

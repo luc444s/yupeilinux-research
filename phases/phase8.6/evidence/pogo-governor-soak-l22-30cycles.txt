@@ -1,0 +1,42 @@
+stty -echo
+root@yupei:/# active
+root@yupei:/# START 15:12:26
+root@yupei:/# root@yupei:/# > > > > > > > > cycle=1 off=disabled,enabled on=enabled,enabled
+cycle=2 off=disabled,enabled on=enabled,enabled
+cycle=3 off=disabled,enabled on=enabled,enabled
+cycle=4 off=disabled,enabled on=enabled,enabled
+cycle=5 off=disabled,enabled on=enabled,enabled
+cycle=6 off=disabled,enabled on=enabled,enabled
+cycle=7 off=disabled,enabled on=enabled,enabled
+cycle=8 off=disabled,enabled on=enabled,enabled
+cycle=9 off=disabled,enabled on=enabled,enabled
+cycle=10 off=disabled,enabled on=enabled,enabled
+cycle=11 off=disabled,enabled on=enabled,enabled
+cycle=12 off=disabled,enabled on=enabled,enabled
+cycle=13 off=disabled,enabled on=enabled,enabled
+cycle=14 off=disabled,enabled on=enabled,enabled
+cycle=15 off=disabled,enabled on=enabled,enabled
+cycle=16 off=disabled,enabled on=enabled,enabled
+cycle=17 off=disabled,enabled on=enabled,enabled
+cycle=18 off=disabled,enabled on=enabled,enabled
+cycle=19 off=disabled,enabled on=enabled,enabled
+cycle=20 off=disabled,enabled on=enabled,enabled
+cycle=21 off=disabled,enabled on=enabled,enabled
+cycle=22 off=disabled,enabled on=enabled,enabled
+cycle=23 off=disabled,enabled on=enabled,enabled
+cycle=24 off=disabled,enabled on=enabled,enabled
+cycle=25 off=disabled,enabled on=enabled,enabled
+cycle=26 off=disabled,enabled on=enabled,enabled
+cycle=27 off=disabled,enabled on=enabled,enabled
+cycle=28 off=disabled,enabled on=enabled,enabled
+cycle=29 off=disabled,enabled on=enabled,enabled
+cycle=30 off=disabled,enabled on=enabled,enabled
+root@yupei:/# END 15:14:46 fail=0
+root@yupei:/# Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+root@yupei:/# active
+root@yupei:/# Dec 20 15:14:38 yupei yupei-pogo-governor[20130]: yupei-pogo-governor: panel Off -> pogo vdd rail cut after grace
+Dec 20 15:14:39 yupei yupei-pogo-governor[20130]: yupei-pogo-governor: panel On -> pogo already restored before unblank
+Dec 20 15:14:43 yupei yupei-pogo-governor[20130]: yupei-pogo-governor: panel Off -> pogo vdd rail cut after grace
+Dec 20 15:14:44 yupei yupei-pogo-governor[20130]: yupei-pogo-governor: panel On -> pogo already restored before unblank
+root@yupei:/# SOAK_DONE
+root@yupei:/# exit

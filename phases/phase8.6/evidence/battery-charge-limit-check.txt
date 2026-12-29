@@ -1,0 +1,216 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <spend|charging_enabled|fake_soc" | tail -n 40; exit
+===POWER_SUPPLY===
+total 0
+lrwxrwxrwx 1 root root 0 Dec 20 14:13 battery -> ../../devices/platform/soc/soc:mca_business_battery/power_supply/battery
+lrwxrwxrwx 1 root root 0 Dec 20 14:13 ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1 -> ../../devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+lrwxrwxrwx 1 root root 0 Dec 20 14:13 usb -> ../../devices/platform/soc/soc:mca_business_charger/power_supply/usb
+lrwxrwxrwx 1 root root 0 Dec 20 14:13 wireless -> ../../devices/platform/soc/soc:mca_business_charger/power_supply/wireless
+---/sys/class/power_supply/battery
+type=Battery
+status=Charging
+capacity=85
+voltage_now=4233000
+current_now=1025000
+charge_full=9075000
+charge_full_design=9200000
+constant_charge_current=0
+input_current_limit=0
+---/sys/class/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+type=USB
+voltage_now=5000000
+current_now=0
+---/sys/class/power_supply/usb
+type=USB
+voltage_now=4875000
+current_now=456000
+input_current_limit=0
+---/sys/class/power_supply/wireless
+type=Wireless
+voltage_now=4233
+current_now=1025000
+input_current_limit=0
+===SEARCH_SYS===
+/sys/class/devlink/platform:c42d000.qcom,spmi--platform:c42d000.qcom,spmi:qcom,pm7550ba@7:bcl@4700
+/sys/class/devlink/platform:c42d000.qcom,spmi--platform:c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700
+/sys/class/devlink/platform:c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7000--platform:c42d000.qcom,spmi:qcom,pm7550ba@7:bcl@4700
+/sys/class/battery_auth
+/sys/class/power_supply/battery
+/sys/class/qcom-battery
+/sys/class/xm_power/battery
+/sys/devices/platform/soc/soc:mca_business_battery
+/sys/devices/platform/soc/soc:mca_business_battery/power_supply/battery
+/sys/devices/platform/soc/soc:mca_business_battery/power_supply/battery/charge_control_limit_max
+/sys/devices/platform/soc/soc:mca_business_battery/power_supply/battery/charge_control_limit
+/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700
+/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7000/consumer:platform:c42d000.qcom,spmi:qcom,pm7550ba@7:bcl@4700
+/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:bcl@4700
+/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:bcl-soc
+/sys/devices/platform/soc/c42d000.qcom,spmi/consumer:platform:c42d000.qcom,spmi:qcom,pm7550ba@7:bcl@4700
+/sys/devices/platform/soc/c42d000.qcom,spmi/consumer:platform:c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700
+/sys/devices/platform/soc/soc:mca_business_charger/revchg_bcl
+/sys/devices/platform/soc/soc:mca_business_charger/power_supply/wireless/charge_control_limit_max
+/sys/devices/platform/soc/soc:smart_charge/batt_safe_lvl
+/sys/devices/platform/soc/soc:smart_charge/smart_batt
+/sys/devices/platform/soc/soc:smart_charge/batt_safe_vlim
+/sys/devices/platform/soc/soc:mca_qcom_battery_gauge
+/sys/devices/platform/soc/soc:strategy-fg/batt_power_match
+/sys/devices/platform/soc/soc:strategy-fg/batt_emerg
+/sys/devices/platform/soc/soc:strategy-fg/battery_num
+/sys/devices/platform/soc/soc:qcom,pmic_glink_log/soc:qcom,pmic_glink_log:qcom,battery_debug
+/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/bcl
+===BATTERY_GUARD===
+#!/bin/bash
+# Battery reporting fixes and over-discharge protection for the Xiaomi MCA
+# charger/fuel-gauge drivers (percentage and voltage every 5 s):
+#  - Percentage: MCA's displayed SOC (UISOC) is re-estimated from voltage at
+#    boot, which reads high while charging (37% shown at a real 5%). Mirror the
+#    fuel gauge's raw_soc (0.01 %) into strategy_fg/fake_soc, which MCA then
+#    reports as the battery capacity.
+#  - Charging sign: MCA reports a negative current_now while charging; UPower
+#    then shows "discharging". Write a value whose sign follows the charger
+#    status to $CUR, which upower.service sees in place of current_now (bind
+#    mount, see its drop-in). Checked every second; when the status changes
+#    (charger plugged/unplugged) UPower re-reads only on a uevent, which the
+#    kernel sent before $CUR was right, so send it a fresh one.
+#  - Over-discharge: nothing on Linux acted on MCA's critical level and the
+#    battery once ran down to 2.5 V (Android stops at 3.25 V). Power off when
+#    it stays below CUTOFF_MV for a minute.
+# Battery life: this runs all the time, so it reads files with the shell's
+# read builtin and sleeps on a FIFO read timeout: no process starts per tick.
+FG=/sys/class/xm_power/fg_master
+SFG=/sys/class/xm_power/fuelgauge/strategy_fg
+BAT=/sys/class/power_supply/battery
+CUR=/run/yupei/battery/current_now
+CUTOFF_MV=${CUTOFF_MV:-3300}
+WARN_MV=${WARN_MV:-3450}
+mkdir -p "${CUR%/*}"
+[ -e $CUR ] || echo 0 > $CUR
+get() { [ -r "$2" ] || return 1; read -r "$1" < "$2" 2>/dev/null; }      # get VAR FILE
+rm -f /run/yupei/battery/tick; mkfifo /run/yupei/battery/tick
+exec 9<> /run/yupei/battery/tick
+nap() { read -r -t "$1" -u 9 _; }                 # sleep without a fork
+low=0 warned=0 tick=0 last_status=
+while :; do
+    st= c=0
+    get st $BAT/status || st=
+    get c $BAT/current_now || c=0
+    [ -n "$c" ] || c=0
+    c=${c#-}
+    case $st in Charging) ;; *) c=-$c ;; esac
+    echo $c > $CUR   # in place: the file is bind-mounted
+    if [ "$st" != "$last_status" ]; then
+        [ -n "$last_status" ] && udevadm trigger --action=change "$(readlink -f $BAT)" 2>/dev/null
+        last_status=$st
+    fi
+    tick=$((tick + 1))
+    [ $tick -lt 3 ] && { nap 2; continue; }
+    tick=0
+
+    raw= fake= mv= rsoc=
+    get raw $SFG/raw_soc
+    if [ -n "$raw" ] && [ "$raw" -ge 0 ] 2>/dev/null; then
+        soc=$(( (raw + 50) / 100 ))
+        [ $soc -gt 100 ] && soc=100
+        [ "$st" = Full ] && soc=100
+        get fake $SFG/fake_soc
+        [ "$fake" = $soc ] || echo $soc > $SFG/fake_soc
+    fi
+
+    get mv $FG/vbatt || { nap 2; continue; }
+    get rsoc $FG/rsoc
+    if [ "$mv" -lt "$CUTOFF_MV" ] || { [ "$rsoc" = 0 ] && [ "$mv" -lt 3400 ]; }; then
+        low=$((low + 1))
+    else
+        low=0
+    fi
+    if [ "$mv" -lt "$WARN_MV" ] && [ $warned = 0 ]; then
+        warned=1
+        echo "battery-guard: battery low (${mv} mV, ${rsoc}%), charge now"
+        command -v wall >/dev/null 2>&1 && wall "Battery almost empty (${rsoc}%): connect a charger. The tablet will power off below ${CUTOFF_MV} mV." 2>/dev/null || true
+    elif [ "$mv" -gt $((WARN_MV + 100)) ]; then
+        warned=0
+    fi
+    if [ $low -ge 10 ]; then
+        echo "battery-guard: ${mv} mV, ${rsoc}%: powering off to protect the battery"
+        systemctl poweroff
+        exit 0
+    fi
+    nap 2
+done
+===SERVICES===
+● yupei-battery-guard.service - Battery: real percentage, charging sign for UPower, over-discharge power-off
+     Loaded: loaded (/etc/systemd/system/yupei-battery-guard.service; enabled; preset: enabled)
+    Process: 7830 ExecStartPre=/bin/sh -c mkdir -p /run/yupei/battery && echo 0 > /run/yupei/battery/current_now (code=exited, status=0/SUCCESS)
+   Main PID: 7836 (battery-guard)
+     CGroup: /system.slice/yupei-battery-guard.service
+             └─7836 /bin/bash /usr/lib/yupei/battery-guard
+● yupei-battery-telemetry.timer - Delayed Yupei battery gauge telemetry (after boot/audio bring-up)
+     Loaded: loaded (/etc/systemd/system/yupei-battery-telemetry.timer; enabled; preset: enabled)
+   Triggers: ● yupei-battery-telemetry.service
+● yupei-charger-modules.service - Early Yupei stock MCA charger/battery/CP/auth module closure
+     Loaded: loaded (/etc/systemd/system/yupei-charger-modules.service; enabled; preset: enabled)
+    Process: 10643 ExecStart=/usr/local/sbin/yupei-charger-modules (code=exited, status=0/SUCCESS)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: hl7603 (/opt/yupei/mods/vendor_dlkm/hl7603.ko)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: qcom-spmi-temp-alarm (/opt/yupei/mods/vendor_dlkm/qcom-spmi-temp-alarm.ko)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: thermal_config (/opt/yupei/mods/vendor_dlkm/thermal_config.ko)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: already loaded: panel_event_notifier
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: mi_thermal_interface (/opt/yupei/mods/vendor_dlkm/mi_thermal_interface.ko)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: bcl_soc (/opt/yupei/mods/vendor_dlkm/bcl_soc.ko)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: qti_qmi_sensor_v2 (/opt/yupei/mods/vendor_dlkm/qti_qmi_sensor_v2.ko)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: qti_qmi_cdev (/opt/yupei/mods/vendor_dlkm/qti_qmi_cdev.ko)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: qti_userspace_cdev (/opt/yupei/mods/vendor_dlkm/qti_userspace_cdev.ko)
+Dec 20 14:13:07 yupei yupei-charger-modules[10659]: loaded: ddr_cdev (/opt/yupei/mods/vendor_dlkm/ddr_cdev.ko)
+● yupei-charger-quickchg.service - Late Yupei quick-charge closure after ADSP/gauge bring-up
+     Loaded: loaded (/etc/systemd/system/yupei-charger-quickchg.service; enabled; preset: enabled)
+    Process: 18251 ExecStart=/usr/local/sbin/yupei-charger-quickchg (code=exited, status=0/SUCCESS)
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: already loaded: mca_platform_loadsw_class
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: already loaded: mca_charge_interface
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: already loaded: mca_protocol_pd_class
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: already loaded: mca_workqueue
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: already loaded: mca_wireless_revchg
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: already loaded: mca_platform_cp_class
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: already loaded: mca_platform_buckchg_class
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: already loaded: mca_platform_wireless_class
+Dec 20 14:13:11 yupei yupei-charger-quickchg[18294]: loaded: mca_qcom_sysfs (/opt/yupei/mods/vendor_dlkm/mca_qcom_sysfs.ko)
+Dec 20 14:13:12 yupei yupei-charger-quickchg[18251]: yupei-charger-quickchg: auth=1 quick_type=0 iin=buck eff_client:volt_limit 500 thermal_fail=0
+===DMESG_CHARGE===
+[   90.032459] [  T12722] [14:13:07:638-E][12722][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 2000
+[   90.943694] [  T11410] [14:13:08:549-E][11410][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 2000
+[   90.944534] [  T11410] [14:13:08:550-E][11410][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 0
+[   90.944570] [  T13384] [14:13:08:550-E][13384][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 100
+[   90.953927] [    T830] [14:13:08:560-E][  830][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 500
+[   90.963328] [    T830] [14:13:08:569-E][  830][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[   90.973153] [    T830] [14:13:08:579-E][  830][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[   92.106818] [    T830] [14:13:09:712-E][  830][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[   93.378106] [  T18292] [14:13:10:984-E][18292][mca_quick_charge]mca_quick_charge_parse_dt:5322 parse ocp_threshold failed, use default value
+[   94.691956] [   T1801] [14:13:12:298-E][ 1801][charger_partition]charger_partition_get_info_1:667 ret: 0, mishow: 0x0, zero_speed_mode: 2, power_off_mode: 2, double85: 0, remove_temp_limit: 0, memory_test: 0, soc_limit: 0
+[   94.692408] [   T1801] [14:13:12:298-E][ 1801][charger_partition]charger_partition_get_info_1:667 ret: 0, mishow: 0x0, zero_speed_mode: 2, power_off_mode: 2, double85: 0, remove_temp_limit: 0, memory_test: 0, soc_limit: 0
+[   94.692614] [   T1801] [14:13:12:298-E][ 1801][charger_partition]charger_partition_get_info_1:667 ret: 0, mishow: 0x0, zero_speed_mode: 2, power_off_mode: 2, double85: 0, remove_temp_limit: 0, memory_test: 0, soc_limit: 0
+[   95.482007] [   T7836] [14:13:13:088-E][ 7836][mca_strategy_fg]strategy_fg_set_fake_soc:434 set fake_soc: 85
+[  102.125210] [    T830] [14:13:19:731-E][  830][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  112.364794] [    T830] [14:13:29:970-E][  830][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  122.598946] [    T830] [14:13:40:205-E][  830][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  132.838809] [    T830] [14:13:50:444-E][  830][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  143.078593] [    T828] [14:14:00:684-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  153.321517] [    T828] [14:14:10:927-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  163.559306] [    T828] [14:14:21:165-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  173.798661] [    T828] [14:14:31:404-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  184.039391] [    T828] [14:14:41:645-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  194.278845] [    T828] [14:14:51:885-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  204.518982] [    T828] [14:15:02:125-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  214.758478] [    T828] [14:15:12:364-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  224.998710] [    T828] [14:15:22:604-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  235.239296] [    T828] [14:15:32:845-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  245.480280] [    T828] [14:15:43:086-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  255.718767] [    T828] [14:15:53:324-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  265.958545] [    T828] [14:16:03:564-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  276.203028] [    T828] [14:16:13:809-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  286.444281] [    T828] [14:16:24:050-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  296.684876] [    T828] [14:16:34:291-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  306.923359] [    T828] [14:16:44:529-E][  828][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+exit

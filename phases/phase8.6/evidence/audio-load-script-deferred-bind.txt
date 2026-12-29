@@ -1,0 +1,31 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <udio-modules /root/load-audio-modules.orig-20261220
+root@yupei:/# cat > /usr/lib/yupei/load-audio-modules <<"EOF"
+> #!/bin/sh
+> # Load the stock vendor audio modules in Android's order. yupei-modload.sh
+> <ursively; conditional/board-specific drivers simply
+> # stay unbound if their DT nodes are absent.
+> set -eu
+> <d-soc-hdmi-codec snd-soc-cs40l26 snd-usb-audio-qmi"
+> SND_DEV=/sys/bus/platform/devices/soc:spf_core_platform:sound
+> <probing the sound card before SIPA codecs register.
+> if [ -e "$SND_DEV/driver_override" ]; then
+>     echo "yupei-loading" > "$SND_DEV/driver_override"
+> fi
+> /usr/local/sbin/yupei-modload.sh $mods
+> < registered; release the sound device and probe it.
+> if [ -e "$SND_DEV/driver_override" ]; then
+>     echo > "$SND_DEV/driver_override"
+> <obe || echo "yupei-audio: drivers_probe failed" >&2
+> fi
+> EOF
+root@yupei:/# chmod 755 /usr/lib/yupei/load-audio-modules
+root@yupei:/# <ase8.6/fixes/load-audio-modules 2>/dev/null || true
+root@yupei:/# sha256sum /usr/lib/yupei/load-audio-modules
+844a16e959d50d9c94dc37456f29f1c6802010c7d461b8cf48b462e9e123a6f8  /usr/lib/yupei/load-audio-modules
+root@yupei:/# exit
+exit

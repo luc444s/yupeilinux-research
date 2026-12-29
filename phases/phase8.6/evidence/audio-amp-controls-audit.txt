@@ -1,0 +1,336 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <pa|sia91|aw882|machine|wsa|audio|adsp|spf|q6"; exit
+===DMESG_SIPA===
+===ALL_CONTROLS_NAMES===
+'AUX_HPF Enable'
+'BCS CH_SEL'
+'BCS Channel'
+'BT SOC status'
+'BT codec type'
+'BT set feedback channel'
+'CODEC_DMA-LPAIF_RXTX-RX-0 Channel Map'
+'CODEC_DMA-LPAIF_RXTX-RX-1 Channel Map'
+'CODEC_DMA-LPAIF_RXTX-RX-2 Channel Map'
+'CODEC_DMA-LPAIF_RXTX-RX-3 Channel Map'
+'CODEC_DMA-LPAIF_RXTX-RX-5 Channel Map'
+'CODEC_DMA-LPAIF_RXTX-TX-3 Channel Map'
+'CODEC_DMA-LPAIF_RXTX-TX-4 Channel Map'
+'CODEC_DMA-LPAIF_VA-TX-0 Channel Map'
+'CODEC_DMA-LPAIF_VA-TX-1 Channel Map'
+'CODEC_DMA-LPAIF_VA-TX-2 Channel Map'
+'DEC0 MODE'
+'DEC0_BCS Switch'
+'DEC1 MODE'
+'DEC2 MODE'
+'DEC3 MODE'
+'DEC4 MODE'
+'DEC5 MODE'
+'DEC6 MODE'
+'DEC7 MODE'
+'DEC_GAIN_BYPASS Enable'
+'External Display Audio Ack'
+'External Display Audio Device'
+'External Display Type'
+'External Display1 Audio Ack'
+'External Display1 Audio Device'
+'External Display1 Type'
+'External HDMI Audio Ack'
+'External HDMI Device'
+'External HDMI Type'
+'HPH Idle Detect'
+'IIR0 Band1'
+'IIR0 Band2'
+'IIR0 Band3'
+'IIR0 Band4'
+'IIR0 Band5'
+'IIR0 Enable Band1'
+'IIR0 Enable Band2'
+'IIR0 Enable Band3'
+'IIR0 Enable Band4'
+'IIR0 Enable Band5'
+'IIR0 INP0 MUX'
+'IIR0 INP0 Volume'
+'IIR0 INP1 MUX'
+'IIR0 INP1 Volume'
+'IIR0 INP2 MUX'
+'IIR0 INP2 Volume'
+'IIR0 INP3 MUX'
+'IIR0 INP3 Volume'
+'IIR1 Band1'
+'IIR1 Band2'
+'IIR1 Band3'
+'IIR1 Band4'
+'IIR1 Band5'
+'IIR1 Enable Band1'
+'IIR1 Enable Band2'
+'IIR1 Enable Band3'
+'IIR1 Enable Band4'
+'IIR1 Enable Band5'
+'IIR1 INP0 MUX'
+'IIR1 INP0 Volume'
+'IIR1 INP1 MUX'
+'IIR1 INP1 Volume'
+'IIR1 INP2 MUX'
+'IIR1 INP2 Volume'
+'IIR1 INP3 MUX'
+'IIR1 INP3 Volume'
+'LPI Enable'
+'LPI PCM Logging Enable'
+'PM_QOS Vote'
+'RX INT0 DEM MUX'
+'RX INT0 MIX2 INP'
+'RX INT0_1 INTERP'
+'RX INT0_1 MIX1 INP0'
+'RX INT0_1 MIX1 INP1'
+'RX INT0_1 MIX1 INP2'
+'RX INT0_2 INTERP'
+'RX INT0_2 MUX'
+'RX INT1 DEM MUX'
+'RX INT1 MIX2 INP'
+'RX INT1_1 INTERP'
+'RX INT1_1 MIX1 INP0'
+'RX INT1_1 MIX1 INP1'
+'RX INT1_1 MIX1 INP2'
+'RX INT1_2 INTERP'
+'RX INT1_2 MUX'
+'RX INT2 MIX2 INP'
+'RX INT2_1 INTERP'
+'RX INT2_1 MIX1 INP0'
+'RX INT2_1 MIX1 INP1'
+'RX INT2_1 MIX1 INP2'
+'RX INT2_1 VBAT RX AUX VBAT Enable'
+'RX INT2_2 INTERP'
+'RX INT2_2 MUX'
+'RX MIX TX0 MUX'
+'RX MIX TX1 MUX'
+'RX MIX TX2 MUX'
+'RX0 FIR Coeff Group0'
+'RX0 FIR Coeff Group1'
+'RX0 FIR Coeff Num'
+'RX1 FIR Coeff Group0'
+'RX1 FIR Coeff Group1'
+'RX1 FIR Coeff Num'
+'RX_COMP1 Switch'
+'RX_COMP2 Switch'
+'RX_EAR Mode'
+'RX_FIR Filter'
+'RX_GSM mode Enable'
+'RX_HPH HD2 Mode'
+'RX_HPH PCM'
+'RX_HPH_PWR_MODE'
+'RX_MACRO RX0 MUX'
+'RX_MACRO RX1 MUX'
+'RX_MACRO RX2 MUX'
+'RX_MACRO RX3 MUX'
+'RX_MACRO RX4 MUX'
+'RX_MACRO RX5 MUX'
+'RX_RX0 Digital Volume'
+'RX_RX0 Mix Digital Volume'
+'RX_RX1 Digital Volume'
+'RX_RX1 Mix Digital Volume'
+'RX_RX2 Digital Volume'
+'RX_RX2 Mix Digital Volume'
+'RX_Softclip Enable'
+'TX DEC0 MUX'
+'TX DEC1 MUX'
+'TX DEC2 MUX'
+'TX DEC3 MUX'
+'TX DEC4 MUX'
+'TX DEC5 MUX'
+'TX DEC6 MUX'
+'TX DEC7 MUX'
+'TX DMIC MUX0'
+'TX DMIC MUX1'
+'TX DMIC MUX2'
+'TX DMIC MUX3'
+'TX DMIC MUX4'
+'TX DMIC MUX5'
+'TX DMIC MUX6'
+'TX DMIC MUX7'
+'TX SMIC MUX0'
+'TX SMIC MUX1'
+'TX SMIC MUX2'
+'TX SMIC MUX3'
+'TX SMIC MUX4'
+'TX SMIC MUX5'
+'TX SMIC MUX6'
+'TX SMIC MUX7'
+'TX0 HPF cut off'
+'TX1 HPF cut off'
+'TX2 HPF cut off'
+'TX3 HPF cut off'
+'TX4 HPF cut off'
+'TX5 HPF cut off'
+'TX6 HPF cut off'
+'TX7 HPF cut off'
+'TX_AIF1_CAP Mixer DEC0'
+'TX_AIF1_CAP Mixer DEC1'
+'TX_AIF1_CAP Mixer DEC2'
+'TX_AIF1_CAP Mixer DEC3'
+'TX_AIF1_CAP Mixer DEC4'
+'TX_AIF1_CAP Mixer DEC5'
+'TX_AIF1_CAP Mixer DEC6'
+'TX_AIF1_CAP Mixer DEC7'
+'TX_AIF2_CAP Mixer DEC0'
+'TX_AIF2_CAP Mixer DEC1'
+'TX_AIF2_CAP Mixer DEC2'
+'TX_AIF2_CAP Mixer DEC3'
+'TX_AIF2_CAP Mixer DEC4'
+'TX_AIF2_CAP Mixer DEC5'
+'TX_AIF2_CAP Mixer DEC6'
+'TX_AIF2_CAP Mixer DEC7'
+'TX_AIF3_CAP Mixer DEC0'
+'TX_AIF3_CAP Mixer DEC1'
+'TX_AIF3_CAP Mixer DEC2'
+'TX_AIF3_CAP Mixer DEC3'
+'TX_AIF3_CAP Mixer DEC4'
+'TX_AIF3_CAP Mixer DEC5'
+'TX_AIF3_CAP Mixer DEC6'
+'TX_AIF3_CAP Mixer DEC7'
+'TX_DEC0 Volume'
+'TX_DEC1 Volume'
+'TX_DEC2 Volume'
+'TX_DEC3 Volume'
+'TX_DEC4 Volume'
+'TX_DEC5 Volume'
+'TX_DEC6 Volume'
+'TX_DEC7 Volume'
+'TX_SWR_DMIC Enable'
+'USB Headset Direction'
+'VA DEC0 MUX'
+'VA DEC1 MUX'
+'VA DEC2 MUX'
+'VA DEC3 MUX'
+'VA DMIC MUX0'
+'VA DMIC MUX1'
+'VA DMIC MUX2'
+'VA DMIC MUX3'
+'VA SMIC MUX0'
+'VA SMIC MUX1'
+'VA SMIC MUX2'
+'VA SMIC MUX3'
+'VA_AIF1_CAP Mixer DEC0'
+'VA_AIF1_CAP Mixer DEC1'
+'VA_AIF1_CAP Mixer DEC2'
+'VA_AIF1_CAP Mixer DEC3'
+'VA_AIF2_CAP Mixer DEC0'
+'VA_AIF2_CAP Mixer DEC1'
+'VA_AIF2_CAP Mixer DEC2'
+'VA_AIF2_CAP Mixer DEC3'
+'VA_AIF3_CAP Mixer DEC0'
+'VA_AIF3_CAP Mixer DEC1'
+'VA_AIF3_CAP Mixer DEC2'
+'VA_AIF3_CAP Mixer DEC3'
+'VA_DEC0 MODE'
+'VA_DEC0 Volume'
+'VA_DEC1 MODE'
+'VA_DEC1 Volume'
+'VA_DEC2 MODE'
+'VA_DEC2 Volume'
+'VA_DEC3 MODE'
+'VA_DEC3 Volume'
+'VA_SWR_DMIC Enable'
+'VOTE Against Sleep'
+numid=206,iface=PCM,name='Display Port EDID'
+numid=207,iface=PCM,name='Display Port1 EDID'
+numid=204,iface=PCM,name='HDMI EDID'
+numid=205,iface=PCM,name='HDMI MS EDID'
+===CONTROLS_COUNT===
+233
+===SYSFS_AMPS===
+===/sys/bus/i2c/devices/15-006c===
+driver
+modalias
+name
+of_node
+power
+subsystem
+uevent
+sia91xx-i2c
+===/sys/bus/i2c/devices/15-006d===
+driver
+modalias
+name
+of_node
+power
+subsystem
+uevent
+sia91xx-i2c
+===/sys/bus/i2c/devices/15-006e===
+driver
+modalias
+name
+of_node
+power
+subsystem
+uevent
+sia91xx-i2c
+===/sys/bus/i2c/devices/15-006f===
+driver
+modalias
+name
+of_node
+power
+subsystem
+uevent
+sia91xx-i2c
+===MODULES===
+snd_usb_audio_qmi      49152  0
+xhci_sideband          20480  1 snd_usb_audio_qmi
+lpass_cdc_wsa_macro_dlkm   135168  0
+lpass_cdc_wsa2_macro_dlkm   135168  0
+sia91xx_tuning_dlkm    20480  0
+sia91xx_dlkm           94208  0
+aw882xx_dlkm          176128  0
+machine_dlkm          135168  4 fs19xx_dlkm,sia91xx_dlkm,aw882xx_dlkm,tfa98xx_dlkm
+wcd939x_dlkm          188416  2 machine_dlkm,swr_dmic_dlkm
+wcd9378_dlkm          405504  1 machine_dlkm
+lpass_cdc_rx_macro_dlkm   143360  1 machine_dlkm
+wsa883x_dlkm           65536  1 machine_dlkm
+wsa884x_dlkm          106496  1 machine_dlkm
+lpass_cdc_dlkm         77824  7 lpass_cdc_wsa_macro_dlkm,lpass_cdc_wsa2_macro_dlkm,machine_dlkm,lpass_cdc_tx_macro_dlkm,lpass_cdc_rx_macro_dlkm,lpass_cdc_va_macro_dlkm
+wcd_core_dlkm          40960  12 wcd939x_dlkm,lpass_cdc_wsa_macro_dlkm,lpass_bt_swr_dlkm,lpass_cdc_wsa2_macro_dlkm,machine_dlkm,mbhc_dlkm,wsa883x_dlkm,lpass_cdc_rx_macro_dlkm,lpass_cdc_va_macro_dlkm,wcd938x_dlkm,wcd9378_dlkm,wsa884x_dlkm
+swr_ctrl_dlkm          77824  5 lpass_cdc_wsa_macro_dlkm,lpass_bt_swr_dlkm,lpass_cdc_wsa2_macro_dlkm,lpass_cdc_rx_macro_dlkm,lpass_cdc_va_macro_dlkm
+swr_dlkm               40960  13 wcd939x_dlkm,swr_haptics_dlkm,wcd9378_slave_dlkm,qmp_dlkm,wcd939x_slave_dlkm,swr_dmic_dlkm,wsa883x_dlkm,bt_fm_swr,wcd938x_dlkm,wcd9378_dlkm,wsa884x_dlkm,swr_ctrl_dlkm,wcd938x_slave_dlkm
+audio_prm_dlkm         20480  2 machine_dlkm,wcd9xxx_dlkm
+adsp_loader_dlkm       16384  0
+q6_dlkm                20480  0
+audio_pkt_dlkm         24576  2
+audpkt_ion_dlkm        24576  2 audio_pkt_dlkm
+spf_core_dlkm          24576  8 lpass_cdc_dlkm,lpass_bt_swr_dlkm,audio_prm_dlkm,machine_dlkm,audio_pkt_dlkm,pinctrl_lpi_dlkm,adsp_loader_dlkm,swr_ctrl_dlkm
+gpr_dlkm               28672  3 audio_prm_dlkm,audio_pkt_dlkm,spf_core_dlkm
+snd_event_dlkm         20480  5 lpass_cdc_dlkm,lpass_bt_swr_dlkm,machine_dlkm,pinctrl_lpi_dlkm,gpr_dlkm
+q6_notifier_dlkm       28672  3 audio_prm_dlkm,pinctrl_lpi_dlkm,gpr_dlkm
+q6_pdr_dlkm            16384  1 q6_notifier_dlkm
+frpc_adsprpc          180224  0
+qcom_adsp_pd_protocol    24576  0
+mca_adsp_glink         20480  3 mca_qcom_battery_gauge,mca_qcom_subpmic_proxy,qcom_adsp_pd_protocol
+mca_protocol_pd_class    57344  11 mca_basic_wireless,mca_pd_auth,mca_strategy_fg_comp,mca_qcom_sysfs,mca_connector_antiburn,mca_business_charger_comp,mca_qcom_subpmic_proxy,qcom_adsp_pd_protocol,mca_strategy_buckchg,mca_strategy_quickchg,mca_platform_bc12_class
+mca_log                24576  49 mca_business_battery_comp,mca_hwid,bq27z561,mca_basic_wireless,mca_path_control,mca_wireless_revchg,mca_pd_auth,charger_partition,mca_bmd,mca_platform_cp_class,mca_strategy_fg_comp,bq25960,mca_onewire_auth_core,mca_lpd_detect,mca_common,mca_qcom_sysfs,mca_workqueue,mca_smart_charge,mca_buckchg_jeita,hl7603,mca_soc_limit,mca_pwm_fan,mca_connector_antiburn,mca_qcom_smem,sc8541,mca_quick_wireless,maxim_ds28e30,mca_adsp_glink,mca_parse_dts,mca_platform_wireless_class,mca_qcom_battery_gauge,sc7601,mca_platform_loadsw_class,bq25960h,mca_vbat_ovp_monitor,mca_charge_mievent,mca_business_charger_comp,mca_qcom_subpmic_proxy,mca_ibat_ocp_monitor,mca_business_misc_comp,qcom_adsp_pd_protocol,mca_charger_thermal,mca_protocol_pd_class,sc8581_sy6541,mca_strategy_buckchg,mca_strategy_quickchg,mca_platform_bc12_class,acl16_slg2,mca_charge_interface
+mca_event              20480  26 mca_business_battery_comp,mca_basic_wireless,mca_wireless_revchg,mca_pd_auth,mca_bmd,mca_strategy_fg_comp,bq25960,mca_smart_charge,hl7603,mca_soc_limit,mca_log,mca_pwm_fan,mca_connector_antiburn,sc8541,mca_vbat_ovp_monitor,mca_charge_mievent,mca_business_charger_comp,mca_qcom_subpmic_proxy,mca_ibat_ocp_monitor,qcom_adsp_pd_protocol,mi_thermal_interface,mca_protocol_pd_class,sc8581_sy6541,mca_strategy_buckchg,mca_strategy_quickchg,mca_charge_interface
+fsa4480_i2c            20480  4 machine_dlkm,mbhc_dlkm,mca_business_charger_comp,msm_drm
+qcom_q6v5_pas          65536  5 msm_kgsl,msm_hw_fence
+qcom_q6v5              98304  1 qcom_q6v5_pas
+qcom_sysmon            32768  2 qcom_q6v5_pas,qcom_q6v5
+qcom_ramdump           20480  2 qcom_q6v5_pas,icnss2
+qcom_pil_info          16384  1 qcom_q6v5_pas
+wcd_usbss_i2c          53248  5 wcd939x_dlkm,dwc3_msm,machine_dlkm,mbhc_dlkm,msm_drm
+qti_pmic_glink         24576  4 ucsi_qti_glink,altmode_glink,pmic_glink_debug,mca_adsp_glink
+pdr_interface          24576  4 frpc_adsprpc,qti_pmic_glink,icnss2,q6_pdr_dlkm
+rproc_qcom_common      45056  12 swr_haptics_dlkm,qcom_sysmon,qca_cld3_wcn7750,msm_hw_fence,qti_pmic_glink,qcom_q6v5_pas,qcom_q6v5,q6_notifier_dlkm,icnss2,pdr_interface,btfmcodec,synx_driver
+qmi_helpers            32768  8 qti_qmi_sensor_v2,qcom_sysmon,qca_cld3_wcn7750,icnss2,pdr_interface,qti_qmi_cdev,snd_usb_audio_qmi,wlan_firmware_service
+miev                   24576  14 ufs_qcom,cs35l43_dlkm,audpkt_ion_dlkm,machine_dlkm,xiaomi_touch,fs19xx_dlkm,mbhc_dlkm,sia91xx_dlkm,msm_kgsl,mca_charge_mievent,aw882xx_dlkm,msm_drm,tfa98xx_dlkm,wcd_usbss_i2c
+hwid                   20480  13 ufs_qcom,repeater_qti_pmic_eusb2,mca_hwid,charger_partition,dwc3_msm,machine_dlkm,qca_cld3_wcn7750,xiaomi_wifi_gpio,icnss2,msm_drm,snd_usb_audio_qmi,phy_msm_ssusb_qmp,wcd_usbss_i2c
+qti_regmap_debugfs     24576  10 wcd939x_dlkm,lpass_cdc_dlkm,qmp_dlkm,qcom_spmi_pmic,wsa883x_dlkm,wcd938x_dlkm,wcd9378_dlkm,fsa4480_i2c,wsa884x_dlkm,wcd_usbss_i2c
+mdt_loader             16384  3 msm_kgsl,qcom_q6v5_pas,gunyah_loader
+qcom_aoss              24576  5 msm_qmp,btpower,msm_kgsl,qcom_q6v5,icnss2
+socinfo                53248  6 machine_dlkm,msm_kgsl,sched_walt,icnss2,icc_rpmh,hwid
+qcom_ipc_logging       36864  28 qcom_aoss,ufs_qcom,smp2p,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,audio_pkt_dlkm,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm,snd_usb_audio_qmi
+mem_buf_dev           114688  8 frpc_adsprpc,mem_buf,smmu_proxy_dlkm,msm_kgsl,mem_buf_msgq,msm_drm,mem_object,qcom_dma_heaps
+smem                   24576  12 smp2p,msm_qmp,rproc_qcom_common,qcom_glink_smem,socinfo,qcom_q6v5,mca_qcom_smem,qcom_smd,mi_power,msm_drm,smem_mailbox,minidump
+qcom_scm               98304  28 frpc_adsprpc,si_core_module,smcinvoke_dlkm,qrtr_gunyah,hdcp_qseecom_dlkm,audpkt_ion_dlkm,qcom_iommu_util,mdt_loader,qcom_pdc,msm_kgsl,msm_hw_fence,qcom_q6v5_pas,qcom_dload_mode,eud,governor_msm_adreno_tz,gunyah_loader,phy_msm_m31_eusb2,secure_buffer,qcom_ice,qcom_wdt_core,memory_dump_v2,mi_power,msm_drm,mem_object,qcom_dma_heaps,pinctrl_msm,arm_smmu,phy_msm_snps_eusb2
+exit

@@ -1,0 +1,21 @@
+Sending 'boot_a' (37032 KB)                        OKAY [  0.777s]
+Writing 'boot_a'                                   OKAY [  0.060s]
+Finished. Total time: 0.914s
+Sending 'vendor_boot_a' (98304 KB)                 OKAY [  2.066s]
+Writing 'vendor_boot_a'                            OKAY [  0.081s]
+Finished. Total time: 2.177s
+Sending 'init_boot_a' (8192 KB)                    OKAY [  0.172s]
+Writing 'init_boot_a'                              OKAY [  0.051s]
+Finished. Total time: 0.255s
+Sending 'dtbo_a' (24576 KB)                        OKAY [  0.515s]
+Writing 'dtbo_a'                                   OKAY [  0.058s]
+Finished. Total time: 0.645s
+Sending 'vbmeta_a' (12 KB)                         OKAY [  0.001s]
+Writing 'vbmeta_a'                                 OKAY [  0.052s]
+Finished. Total time: 0.083s
+Sending 'vbmeta_system_a' (4 KB)                   OKAY [  0.001s]
+Writing 'vbmeta_system_a'                          OKAY [  0.051s]
+Finished. Total time: 0.087s
+Sending 'recovery_a' (102400 KB)                   OKAY [  2.144s]
+Writing 'recovery_a'                               OKAY [  0.076s]
+Finished. Total time: 2.250s

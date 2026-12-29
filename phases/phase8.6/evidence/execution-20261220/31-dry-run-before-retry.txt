@@ -1,0 +1,9 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# yupei-boot linux --dry-run; echo DRY_RC=$?; exit
+yupei-boot [dry-run]: cambiaría slot b→a (32 parejas), type GUID activo, byte attr 0x3F, UFS boot LUN 1 (1=A,2=B), BCB GVMQ=false; luego reiniciaría
+DRY_RC=0
+exit

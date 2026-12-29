@@ -1,0 +1,46 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <temctl list-jobs --no-pager 2>&1 | head -n 15; exit
+===PID1===
+    PID STAT     TIME WCHAN                    COMMAND
+      1 Ss   00:00:00 do_epoll_wait            /sbin/init
+===JOBS_RUN===
+JOB UNIT                             TYPE  STATE
+244 dev-zram0.device                 start running
+241 dev-zram0.swap                   start waiting
+242 systemd-zram-setup@zram0.service start waiting
+
+3 jobs listed.
+===UDEV_ZRAM===
+DEVPATH=/devices/virtual/block/zram0
+DEVNAME=/dev/zram0
+DEVTYPE=disk
+DISKSEQ=33
+MAJOR=253
+MINOR=0
+SUBSYSTEM=block
+USEC_INITIALIZED=5857869
+UDISKS_IGNORE=1
+DEVLINKS=/dev/disk/by-diskseq/33
+TAGS=:systemd:
+CURRENT_TAGS=:systemd:
+-rw-r--r-- 1 root root 73 Dec 20 14:00 /run/udev/data/b253:0
+S:disk/by-diskseq/33
+I:5857869
+E:UDISKS_IGNORE=1
+G:systemd
+Q:systemd
+V:1
+===TRIGGER_ZRAM===
+trigger_rc=0
+inactive
+JOB UNIT                             TYPE  STATE
+244 dev-zram0.device                 start running
+241 dev-zram0.swap                   start waiting
+242 systemd-zram-setup@zram0.service start waiting
+
+3 jobs listed.
+exit

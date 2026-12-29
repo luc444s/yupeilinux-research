@@ -1,0 +1,69 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <m /dev/urandom /dev/tty /dev/console /dev/full 2>&1
+crw-rw---- 1 root root 5, 1 Dec 20 14:01 /dev/console
+crw-rw-rw- 1 root root 1, 7 Dec 20 14:00 /dev/full
+crw-rw-rw- 1 root root 1, 3 Dec 20 14:00 /dev/null
+crw-rw-rw- 1 root root 1, 8 Dec 20 14:00 /dev/random
+crw-rw-rw- 1 root tty  5, 0 Dec 20 14:00 /dev/tty
+crw-rw-rw- 1 root root 1, 9 Dec 20 14:00 /dev/urandom
+crw-rw-rw- 1 root root 1, 5 Dec 20 14:00 /dev/zero
+root@yupei:/# file /dev/null /dev/zero /dev/console 2>&1
+/dev/null:    character special (1/3)
+/dev/zero:    character special (1/5)
+/dev/console: character special (5/1)
+root@yupei:/# echo ===MOUNT_DEV===
+===MOUNT_DEV===
+root@yupei:/# mount | grep -E " /dev|devtmpfs" | head -n 10
+tmpfs on /dev type tmpfs (rw,nosuid,relatime,size=3847844k,nr_inodes=961961,mode=755)
+devpts on /dev/pts type devpts (rw,relatime,mode=600,ptmxmode=000)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,size=3851228k,nr_inodes=962807)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+root@yupei:/# echo ===DEV_HEAD===
+===DEV_HEAD===
+root@yupei:/# ls -la /dev | head -n 40
+total 4
+drwxr-xr-x 16 root root        5140 Dec 20 14:01 .
+drwxr-xr-x 20 root root        4096 Dec 19 21:06 ..
+crw-rw----  1 root root     10, 259 Dec 20 14:00 ashmem
+crw-rw----  1 root audio   478,   0 Dec 20 14:01 aud_pasthru_adsp
+drwxr-xr-x  3 root root        3440 Dec 20 14:00 block
+drwxr-xr-x  2 root root         240 Sep 11  1970 bsg
+drwxr-xr-x  2 root root        4220 Dec 20 14:01 char
+crw-rw----  1 root root      5,   1 Dec 20 14:01 console
+crw-rw----  1 root root     10, 262 Dec 20 14:00 cpu_dma_latency
+crw-rw----  1 root root    502,   0 Dec 20 14:00 dcc_sram
+drwxr-xr-x  9 root root         180 Dec 20 14:00 disk
+drwxr-xr-x  2 root root         200 Sep 11  1970 dma_heap
+drwxr-xr-x  3 root root         100 Dec 20 14:01 dri
+crw-rw----  1 root audio    10, 272 Dec 20 14:01 fastrpc-adsp-secure
+lrwxrwxrwx  1 root root          13 Dec 20  2026 fd -> /proc/self/fd
+crw-rw-rw-  1 root root      1,   7 Dec 20 14:00 full
+crw-rw-rw-  1 root root     10, 229 Dec 20 14:00 fuse
+crw-rw----  1 root root    254,   0 Dec 20 14:00 gpiochip0
+crw-rw----  1 root root     10, 260 Dec 20 14:00 gunyah
+crw-rw----  1 root input   508,   0 Dec 20 14:01 hidraw0
+crw-rw----  1 root input   508,   1 Dec 20 14:01 hidraw1
+crw-rw----  1 root input   508,   2 Dec 20 14:01 hidraw2
+crw-rw----  1 root input   508,   3 Dec 20 14:01 hidraw3
+crw-rw----  1 root root     10, 183 Dec 20 14:00 hwrng
+lrwxrwxrwx  1 root root          12 Dec 20  2026 initctl -> /run/initctl
+drwxr-xr-x  3 root root         360 Dec 20 14:01 input
+crw-rw-rw-  1 root root     10, 269 Dec 20 14:00 io_monitor
+crw-rw----  1 root render  488,   0 Dec 20 14:01 kgsl-3d0
+crw-r--r--  1 root root      1,  11 Dec 20 14:00 kmsg
+lrwxrwxrwx  1 root root          28 Dec 20  2026 log -> /run/systemd/journal/dev-log
+crw-rw----  1 root disk     10, 237 Dec 20 14:00 loop-control
+brw-rw----  1 root disk      7,   0 Dec 20 14:00 loop0
+brw-rw----  1 root disk      7,   8 Dec 20 14:00 loop1
+brw-rw----  1 root disk      7,  80 Dec 20 14:00 loop10
+brw-rw----  1 root disk      7,  88 Dec 20 14:00 loop11
+brw-rw----  1 root disk      7,  96 Dec 20 14:00 loop12
+brw-rw----  1 root disk      7, 104 Dec 20 14:00 loop13
+brw-rw----  1 root disk      7, 112 Dec 20 14:00 loop14
+brw-rw----  1 root disk      7, 120 Dec 20 14:00 loop15
+root@yupei:/# exit
+exit

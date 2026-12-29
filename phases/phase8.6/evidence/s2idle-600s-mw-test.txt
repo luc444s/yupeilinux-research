@@ -1,0 +1,29 @@
+# Yupei s2idle 600 s consumption test (2026-12-20)
+
+Device: Xiaomi Pad 8 `yupei`, Debian kernel 6.6.118-4k, Nanosic patch Phase 8.9.
+Initiated via `yupei-measure-s2idle 600` (systemctl suspend; USB physically disconnected).
+
+- USB detached: 2026-12-20T16:18:26Z
+- Pre-snapshot: 16:18:31Z, Discharging, capacity 81%, V=4194 mV,
+  charge_counter=7,324,000 uAh, current=701 mA
+- Suspend entry: s2idle; BT teardown hook logged UART `control=auto runtime=suspended` before suspend
+- WiFi: NetworkManager/logind disconnected before sleep (no WLAN deauth wake abort)
+- Wake: `Resume caused by IRQ 36, pm8xxx_rtc_alarm`
+- `suspend for 600341 ms` (600.341 s)
+- Post-snapshot: 16:28:40Z, Discharging, capacity 81%, V=4193 mV,
+  charge_counter=7,314,000 uAh, current=682 mA
+- suspend_stats: success 5 -> 6, fail stayed 2 (old pre-fix failures)
+
+Raw energy calculation:
+- Δcharge = 10,000 uAh = 10.0 mAh (gauge step 1000 uAh = 1 mAh)
+- Energy = 10.0 mAh × 4.194 V = 41.94 mWh
+- Time = 600.341 s = 0.166761 h
+- Power = 41.94 / 0.166761 = **251.5 mW**
+- One-tick resolution: 25.15 mW
+- Comparison: 724 mW screen-off-awake baseline → −472.5 mW (−65.3%)
+
+Caveat: snapshots were taken in userspace around the suspend cycle; ~9.4 s of
+screen-on/awake overhead (hook teardown ~7.6 s before entry + ~1.9 s after
+resume, at ~0.7 A / ~2.9 W) is included in the 10 mAh delta. Edge snapshots
+inside the sleep hook are required to isolate pure suspend power; rough
+overhead-corrected estimate is ~205–215 mW.

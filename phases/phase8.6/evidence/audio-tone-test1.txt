@@ -1,0 +1,29 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# python3 - <<"PY"
+> import wave, math, struct
+> rate=48000
+> with wave.open("/tmp/yupei-tone.wav","wb") as w:
+>     w.setnchannels(2); w.setsampwidth(2); w.setframerate(rate)
+>     for i in range(int(rate*1.2)):
+>         t=i/rate
+>         env=min(1.0,t/0.03,(1.2-t)/0.06)
+>         s=int(0.18*32767*env*math.sin(2*math.pi*349.23*t))
+>         w.writeframesraw(struct.pack("<hh",s,s))
+> PY
+root@yupei:/# chown yupei:yupei /tmp/yupei-tone.wav
+root@yupei:/# < XDG_RUNTIME_DIR=/run/user/1000 wpctl get-volume 45
+Volume: 1.00
+root@yupei:/# < --target 45 /tmp/yupei-tone.wav; echo pwplay_rc=$?
+pwplay_rc=0
+root@yupei:/# sleep 1
+root@yupei:/# <1|smartpa|aw882|spkr|speaker|mute_set" | tail -n 80
+===DMESG_AFTER_TONE===
+root@yupei:/# <p|error|fail|Volume|start|close|open" | tail -n 120
+===PW_LOG_AFTER_TONE===
+Dec 20 14:51:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+root@yupei:/# exit
+exit

@@ -1,0 +1,14 @@
+[Unit]
+Description=Enter s2idle after the Yupei panel remains off
+After=graphical.target yupei-pogo-governor.service
+Wants=yupei-pogo-governor.service
+
+[Service]
+Type=simple
+Environment=YUPEI_SUSPEND_DELAY=10
+ExecStart=/usr/local/sbin/yupei-auto-suspend
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

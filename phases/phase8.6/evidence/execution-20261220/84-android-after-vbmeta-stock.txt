@@ -1,0 +1,6 @@
+ANDROID_UP_AFTER_VBMETA_STOCK 22s
+slot=_b
+uptime=15.01 53.42
+  level: 62
+  temperature: 350
+  Capacity level: 3

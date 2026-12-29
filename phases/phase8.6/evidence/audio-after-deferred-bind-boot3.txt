@@ -1,0 +1,90 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <ei-audio-modules --no-pager 2>&1 | tail -n 50; exit
+Sun Dec 20 14:09:15 UTC 2026
+ 14:09:15 up 2 min,  1 user,  load average: 1.73, 0.43, 0.14
+===TARGET===
+active
+active
+active
+active
+===CARDS===
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+===CONTROLS===
+233
+===SIPA_CONTROLS===
+===BOOT_SMART===
+Dec 20 14:08:49 yupei kernel: smartpa_dai_link_select smartpa_count:0 return 
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6c 
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Dec 20 14:08:49 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6c, name:sipa-spk.0, channel:0
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6d 
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Dec 20 14:08:49 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6d, name:sipa-spk.1, channel:1
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6e 
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Dec 20 14:08:49 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6e, name:sipa-spk.2, channel:2
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: i2c addr = 0x6f 
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: addr_offset default value!!!
+Dec 20 14:08:49 yupei kernel: [info][sipa_i2c_probe] snd_soc_register_codec ret = 0 !
+Dec 20 14:08:49 yupei kernel: [ info][sipa_driver] sipa_i2c_probe: finish i2c addr = 0x6f, name:sipa-spk.3, channel:3
+Dec 20 14:08:50 yupei kernel: sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+===LOADLOG===
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: wsa883x_dlkm (/opt/yupei/mods/vendor_dlkm/wsa883x_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: lpass_cdc_rx_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_rx_macro_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: wcd9378_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9378_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: wcd939x_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd939x_slave_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: wcd939x_dlkm (/opt/yupei/mods/vendor_dlkm/wcd939x_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: machine_dlkm (/opt/yupei/mods/vendor_dlkm/machine_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: aw882xx_dlkm (/opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: sia91xx_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: fs19xx_dlkm (/opt/yupei/mods/vendor_dlkm/fs19xx_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: tas25xx_dlkm (/opt/yupei/mods/vendor_dlkm/tas25xx_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: tfa98xx_dlkm (/opt/yupei/mods/vendor_dlkm/tfa98xx_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: sia91xx_tuning_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_tuning_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: swr_dmic_dlkm (/opt/yupei/mods/vendor_dlkm/swr_dmic_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_protocol_qc_class
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_protocol_pd_class
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: charger_partition
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_protocol_class
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_strategy_class
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_parse_dts
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_hwid
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_qcom_smem
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_log
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_event
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_sysfs
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: mca_platform_bc12_class (/opt/yupei/mods/vendor_dlkm/mca_platform_bc12_class.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_platform_cp_class
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_platform_buckchg_class
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: mca_adsp_glink
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: mca_qcom_subpmic_proxy (/opt/yupei/mods/vendor_dlkm/mca_qcom_subpmic_proxy.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: swr_haptics_dlkm (/opt/yupei/mods/vendor_dlkm/swr_haptics_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: already loaded: msm_ext_display
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: hdmi_dlkm (/opt/yupei/mods/vendor_dlkm/hdmi_dlkm.ko)
+Dec 20 14:08:49 yupei load-audio-modules[13142]: loaded: lpass_cdc_wsa2_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa2_macro_dlkm.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: lpass_cdc_wsa_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa_macro_dlkm.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: lpass_cdc_va_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_va_macro_dlkm.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: wcd938x_dlkm (/opt/yupei/mods/vendor_dlkm/wcd938x_dlkm.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: wcd938x_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd938x_slave_dlkm.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: wcd9378_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9378_slave_dlkm.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: already loaded: btpower
+Dec 20 14:08:50 yupei load-audio-modules[13142]: already loaded: cnss_utils
+Dec 20 14:08:50 yupei load-audio-modules[13142]: already loaded: smem-mailbox
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: bt_fm_swr (/opt/yupei/mods/vendor_dlkm/bt_fm_swr.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: lpass_bt_swr_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_bt_swr_dlkm.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: qmp_dlkm (/opt/yupei/mods/vendor_dlkm/qmp_dlkm.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: snd-soc-hdmi-codec (/opt/yupei/mods/vendor_dlkm/snd-soc-hdmi-codec.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: cl_dsp-core (/opt/yupei/mods/vendor_dlkm/cl_dsp-core.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: cs40l26-core (/opt/yupei/mods/vendor_dlkm/cs40l26-core.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: snd-soc-cs40l26 (/opt/yupei/mods/vendor_dlkm/snd-soc-cs40l26.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: xhci-sideband (/opt/yupei/mods/vendor_dlkm/xhci-sideband.ko)
+Dec 20 14:08:50 yupei load-audio-modules[13142]: loaded: snd-usb-audio-qmi (/opt/yupei/mods/vendor_dlkm/snd-usb-audio-qmi.ko)
+exit

@@ -1,0 +1,21 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <o ===DOCTOR===; yupei-boot doctor | tail -n 3; exit
+UPTIME=8.47 56.45
+SO en ejecución: Debian/YupeiLinux
+Slot activo (GPT): a (Debian/YupeiLinux)
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 1 (A; lectura vía BSG)
+boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+===SERVICE===
+     Active: inactive (dead) since Mon 2026-04-13 19:38:06 UTC; 2s ago
+    Process: 7311 ExecStart=/usr/local/sbin/yupei-boot mark-boot-successful (code=exited, status=0/SUCCESS)
+Apr 13 19:38:06 yupei yupei-boot[7311]: yupei-boot: slot a marcado como exitoso (32 particiones, 4 GPT secundarias reparadas)
+===DOCTOR===
+[INFO] ro.vendor.bootctrl.enable (GVMQ/BCB): false
+[INFO] uid efectivo actual: 0
+Resumen doctor: 0 error(es), 1 aviso(s)
+exit

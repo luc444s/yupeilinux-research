@@ -1,0 +1,8 @@
+<devices/virtual/nanodev/nanodev0/_version176x; exit
+active
+yupei_pogo_pm          16384  0
+pmxr2230_l22=enabled
+pmxr2230_l23=enabled
+On
+Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0] HALL_HOLSTER=[FAR]
+exit

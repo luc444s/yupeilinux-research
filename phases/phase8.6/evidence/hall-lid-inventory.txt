@@ -1,0 +1,354 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# <ins.power lid-close-battery-action 2>&1" 2>&1; exit
+===LDMOD_HALL===
+qti_qmi_sensor_v2      28672  0
+qcom_pon               16384  0
+reboot_mode            16384  1 qcom_pon
+nanosic_driver        159744  0
+xiaomi_keyboard_driver    40960  1 nanosic_driver
+panel_event_notifier    16384  4 nanosic_driver,xiaomi_touch,msm_drm,mi_thermal_interface
+qmi_helpers            32768  8 qti_qmi_sensor_v2,qcom_sysmon,qca_cld3_wcn7750,icnss2,pdr_interface,qti_qmi_cdev,snd_usb_audio_qmi,wlan_firmware_service
+pmic_pon_log           24576  0
+qcom_ipc_logging       36864  28 qcom_aoss,ufs_qcom,smp2p,msm_qmp,msm_gpi,ucsi_qti_glink,crm_v2,altmode_glink,spi_msm_geni,dwc3_msm,qcom_glink_smem,pmic_pon_log,qcom_tsens,i2c_msm_geni,qcom_glink,qcom_pdc,audio_pkt_dlkm,qti_pmic_glink,rpmh_regulator,icnss2,bam_dma,bcl_pmic5,msm_geni_serial,msm_drm,qcom_rpmh,qrtr,sdhci_msm,snd_usb_audio_qmi
+===INPUT_ALL===
+input0 name=NVTCapacitiveTouchScreen ev=b key=420 0 0 8000 10000000000000 0 sw=0
+input1 name=NVTCapacitivePenM80p ev=b key=401 0 0 8000 0 0 sw=0
+input10 name=pmic_pwrkey ev=3 key=10000000000000 0 sw=0
+input11 name=pmic_resin ev=3 key=4000000000000 0 sw=0
+input12 name=pmic_pwrkey_bark ev=3 key=10000000000000 0 sw=0
+input13 name=pmic_pwrkey_resin_bark ev=3 key=10000000000000 0 sw=0
+input14 name=yupei-thp-touch ev=b key=420 0 0 0 0 0 sw=0
+input15 name=Logi M196 Mouse ev=17 key=70000 0 0 0 0 sw=0
+input2 name=NVTCapacitivePenP81c ev=b key=401 100000000 0 8000 0 0 sw=0
+input3 name=NVTCapacitivePenQ83c ev=b key=401 0 0 8000 0 0 sw=0
+input4 name=Xiaomi Keyboard ev=120013 key=1000000000007 ff800000000007ff febeffdfffefffff fffffffffffffffe sw=0
+input5 name=Xiaomi Mouse ev=17 key=1f0000 0 0 0 0 sw=0
+input6 name=Xiaomi Touch ev=b key=e520 10000 0 0 0 0 sw=0
+input7 name=Xiaomi Consumer ev=1f key=3f00033fff 0 0 483ffff17aff32d bfd4444600000000 1 130ff38b17d000 677bfad9415fed  sw=0
+input8 name=xiaomi keyboard WakeUp ev=3 key=8000 0 0 sw=0
+input9 name=gpio-keys ev=3 key=8000000000000 0 sw=0
+===INPUT_DEVICES_HALL===
+S: Sysfs=/devices/virtual/input/input0
+U: Uniq=
+H: Handlers=event0 cpufreq xiaomitouch kgsl 
+B: PROP=2
+B: EV=b
+B: KEY=420 0 0 8000 10000000000000 0
+B: ABS=661800000000000
+
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="NVTCapacitivePenM80p"
+P: Phys=input/pen
+S: Sysfs=/devices/virtual/input/input1
+U: Uniq=
+H: Handlers=event1 cpufreq xiaomitouch 
+B: PROP=2
+B: EV=b
+B: KEY=401 0 0 8000 0 0
+B: ABS=f000003
+
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="NVTCapacitivePenP81c"
+P: Phys=input/pen_p81c
+S: Sysfs=/devices/virtual/input/input2
+U: Uniq=
+H: Handlers=event2 cpufreq xiaomitouch 
+B: PROP=2
+B: EV=b
+B: KEY=401 100000000 0 8000 0 0
+B: ABS=f000403
+
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="NVTCapacitivePenQ83c"
+P: Phys=input/pen_q83c
+S: Sysfs=/devices/virtual/input/input3
+U: Uniq=
+H: Handlers=event3 cpufreq xiaomitouch 
+B: PROP=2
+B: EV=b
+B: KEY=401 0 0 8000 0 0
+B: ABS=f000003
+
+I: Bus=0006 Vendor=15d9 Product=00a3 Version=0000
+N: Name="Xiaomi Keyboard"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A3.0001/input/input4
+U: Uniq=
+H: Handlers=sysrq leds event4 cpufreq xiaomitouch xiaomi_keyboard 
+B: PROP=0
+B: EV=120013
+B: KEY=1000000000007 ff800000000007ff febeffdfffefffff fffffffffffffffe
+B: MSC=10
+B: LED=1f
+
+I: Bus=0006 Vendor=15d9 Product=00a2 Version=0000
+N: Name="Xiaomi Mouse"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A2.0002/input/input5
+U: Uniq=
+H: Handlers=event5 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=17
+B: KEY=1f0000 0 0 0 0
+B: REL=903
+B: MSC=10
+
+I: Bus=0006 Vendor=15d9 Product=00a1 Version=0000
+N: Name="Xiaomi Touch"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A1.0003/input/input6
+U: Uniq=
+H: Handlers=event6 cpufreq xiaomitouch kgsl xiaomi_keyboard 
+B: PROP=1
+B: EV=b
+B: KEY=e520 10000 0 0 0 0
+B: ABS=ee0800001000003
+
+I: Bus=0006 Vendor=15d9 Product=00a4 Version=0000
+N: Name="Xiaomi Consumer"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A4.0004/input/input7
+U: Uniq=
+H: Handlers=event7 cpufreq xiaomitouch xiaomi_keyboard 
+B: PROP=0
+B: EV=1f
+B: KEY=3f00033fff 0 0 483ffff17aff32d bfd4444600000000 1 130ff38b17d000 677bfad9415fed 19ed68000004400 10000002
+B: REL=1040
+B: ABS=100000000
+B: MSC=10
+
+I: Bus=0000 Vendor=0827 Product=0094 Version=0000
+N: Name="xiaomi keyboard WakeUp"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input8
+U: Uniq=
+H: Handlers=event8 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=8000 0 0
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="gpio-keys"
+P: Phys=gpio-keys/input0
+S: Sysfs=/devices/platform/soc/soc:gpio_key/input/input9
+U: Uniq=
+H: Handlers=event9 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=8000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_pwrkey"
+P: Phys=pmic_pwrkey/input0
+S: Sysfs=/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey/input/input10
+U: Uniq=
+H: Handlers=event10 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_resin"
+P: Phys=pmic_resin/input0
+S: Sysfs=/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin/input/input11
+U: Uniq=
+H: Handlers=event11 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=4000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_pwrkey_bark"
+P: Phys=pmic_pwrkey_bark/input0
+S: Sysfs=/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark/input/input12
+U: Uniq=
+H: Handlers=event12 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_pwrkey_resin_bark"
+P: Phys=pmic_pwrkey_resin_bark/input0
+S: Sysfs=/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark/input/input13
+U: Uniq=
+H: Handlers=event13 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0006 Vendor=2717 Product=8820 Version=0000
+N: Name="yupei-thp-touch"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input14
+U: Uniq=
+H: Handlers=event14 cpufreq xiaomitouch kgsl 
+B: PROP=2
+B: EV=b
+B: KEY=420 0 0 0 0 0
+B: ABS=261800000000003
+
+===DT_HALL===
+/sys/firmware/devicetree/base/soc/mca_strategy_quick_wireless_class/support-hall
+/sys/firmware/devicetree/base/soc/qcom,smp2p-adsp/qcom,hall-in-table
+/sys/firmware/devicetree/base/soc/qcom,smp2p-adsp/qcom,hall-in-lid
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000/sc96231@38/hall-ppe-int
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000/sc96231@38/hall4-int
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000/sc96231@38/hall-ppe-s-int
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000/sc96231@38/hall3-s-int
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000/sc96231@38/hall3-int
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000/sc96231@38/hall4-s-int
+/sys/firmware/devicetree/base/soc/mca_strategy_buckchg_class/rev_vadp_valid_l
+/sys/firmware/devicetree/base/soc/mca_strategy_buckchg_class/rev_vadp_valid_h
+/sys/firmware/devicetree/base/soc/mca_strategy_basic_wireless_class/support-hall
+/sys/firmware/devicetree/base/soc/xiaomi_hall
+/sys/firmware/devicetree/base/soc/xiaomi_hall/table_hall
+/sys/firmware/devicetree/base/soc/xiaomi_hall/lid_hall
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/hall3_s_int_default
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/hall4_int_default
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/hall_ppe_int_default
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/hall_ppe_s_int_default
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/hall4_s_int_default
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/hall3_int_default
+===DMESG_HALL===
+[    1.872797] [     T83] qsmmuv500-tbu 17b7000.sf_qtb: of_icc_get_by_index: invalid path=-517
+[    1.872819] [     T83] qsmmuv500-tbu 17f6000.mdp_hf_qtb: of_icc_get_by_index: invalid path=-517
+[    1.986312] [   T2356] BPF: [141976] Invalid name_offset:2548690
+[    2.006505] [   T2404] BPF: [141976] Invalid name_offset:2548690
+[    2.018516] [   T2434] BPF: [141976] Invalid name_offset:2548690
+[    2.032187] [   T2465] BPF: [141976] Invalid name_offset:2548690
+[    2.294832] [   T3177] BPF: [141977] Invalid name_offset:2548690
+[    2.301743] [   T3192] BPF: [141978] Invalid name_offset:2548690
+[    2.322583] [   T3237] BPF: [141977] Invalid name_offset:2548690
+[    2.335970] [   T3267] BPF: [141978] Invalid name_offset:2548690
+[    2.361685] [   T3330] BPF: [141977] Invalid name_offset:2548690
+[    2.397108] [   T3405] BPF: [141977] Invalid name_offset:2548690
+[    2.405166] [   T3424] BPF: [141977] Invalid name_offset:2548690
+[    4.543956] [      T1] systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+[    4.556164] [      T1] systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+[    4.567241] [      T1] systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+[    4.579145] [      T1] systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+[    4.591635] [      T1] systemd[1]: Attaching device control BPF program to cgroup /system.slice/systemd-timesyncd.service failed: Invalid argument
+[    5.333630] [      T1] systemd[1]: Starting yupei-recovery.service - yupei USB NCM recovery telnet shell...
+[    6.230853] [   T8097] BPF: [141976] Invalid name_offset:2548690
+[    6.271209] [   T8162] BPF: [141977] Invalid name_offset:2548690
+[    6.280934] [   T8168] BPF: [141978] Invalid name_offset:2548690
+[    6.307406] [   T8194] BPF: [141976] Invalid name_offset:2548690
+[    6.363743] [   T8287] BPF: [141976] Invalid name_offset:2548690
+[    6.368216] [   T8290] BPF: [141976] Invalid name_offset:2548690
+[    6.372903] [   T8294] BPF: [141976] Invalid name_offset:2548690
+[    6.433190] [   T8367] BPF:  Invalid name_offset:2548690
+[    6.464541] [   T8409] BPF: [141976] Invalid name_offset:2548690
+[    6.477683] [   T8428] BPF: [141977] Invalid name_offset:2548690
+[    6.504700] [   T8466] BPF: [141977] Invalid name_offset:2548690
+[    6.665213] [   T8643] BPF: [141977] Invalid name_offset:2548690
+[    6.698093] [   T8700] BPF: [141977] Invalid name_offset:2548690
+[    6.720602] [   T8725] BPF: [141977] Invalid name_offset:2548690
+[    6.736853] [   T8747] BPF: [141977] Invalid name_offset:2548690
+[    6.768172] [   T8792] BPF: [141977] Invalid name_offset:2548690
+[    6.782932] [   T8811] BPF: [141976] Invalid name_offset:2548690
+[    6.797299] [   T8830] BPF: [141977] Invalid name_offset:2548690
+[    6.814228] [   T8853] BPF: [141977] Invalid name_offset:2548690
+[    6.821034] [   T8856] BPF: [141977] Invalid name_offset:2548690
+[    6.966154] [   T9041] BPF: [141977] Invalid name_offset:2548690
+[    7.235957] [      T1] systemd[1]: Finished yupei-recovery.service - yupei USB NCM recovery telnet shell.
+[    9.123191] [   T9184] [14:32:27.586] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[    9.374494] [   T9484] icnss2: Recursive recovery allowed for WLAN
+[    9.822924] [   T8533] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-12-20 14:32:28.285766] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->120) - 0.10(ms)
+[    9.849467] [  T10691] BPF: [141977] Invalid name_offset:2548690
+[    9.871092] [   T8533] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+[    9.871158] [   T8533] [14:32:28.333] <5> [nanodev] keyboard_drm_notifier_callback 209: keyboard resume
+[    9.871895] [     T83] [14:32:28.334] <5> [nanodev] keyboard_resume_work 610: send screen on:66
+[    9.906772] [  T10873] BPF: [141977] Invalid name_offset:2548690
+[    9.996372] [  T11140] BPF: [141977] Invalid name_offset:2548690
+[   10.001125] [  T11150] BPF: [141977] Invalid name_offset:2548690
+[   10.005899] [  T11163] BPF: [141977] Invalid name_offset:2548690
+[   10.012657] [  T11173] BPF: [141976] Invalid name_offset:2548690
+[   10.039157] [  T11244] BPF: [141977] Invalid name_offset:2548690
+[   10.046652] [  T11260] BPF: [141977] Invalid name_offset:2548690
+[   10.113364] [  T11458] BPF: [141977] Invalid name_offset:2548690
+[   10.138559] [  T11532] BPF: [141977] Invalid name_offset:2548690
+[   10.160619] [  T11595] BPF: [141977] Invalid name_offset:2548690
+[   10.166801] [  T11609] BPF: [141977] Invalid name_offset:2548690
+[   10.213495] [  T11757] BPF: [141977] Invalid name_offset:2548690
+[   10.240763] [  T11841] BPF: [141977] Invalid name_offset:2548690
+[   10.330283] [  T12108] BPF: [141978] Invalid name_offset:2548690
+[   10.339621] [  T12136] BPF: [141977] Invalid name_offset:2548690
+[   10.400097] [  T12374] BPF: [141976] Invalid name_offset:2548690
+[   10.435885] [  T12431] BPF: [141976] Invalid name_offset:2548690
+[   10.451801] [  T12459] BPF: [141977] Invalid name_offset:2548690
+[   10.501327] [  T12512] BPF: [141977] Invalid name_offset:2548690
+[   10.518563] [  T12538] BPF: [141977] Invalid name_offset:2548690
+[   10.537372] [  T12565] BPF: [141979] Invalid name_offset:2548690
+[   10.563808] [  T12606] BPF: [141977] Invalid name_offset:2548690
+[   10.581036] [  T12629] BPF: [141977] Invalid name_offset:2548690
+[   10.622348] [  T12688] BPF: [141977] Invalid name_offset:2548690
+[   10.644441] [  T12720] BPF: [141977] Invalid name_offset:2548690
+[   10.664237] [  T12748] BPF: [141977] Invalid name_offset:2548690
+[   10.684406] [  T12777] BPF: [141977] Invalid name_offset:2548690
+[   10.687335] [     T50] [14:32:29:150-E][   50][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 1
+[   10.701285] [  T12802] BPF: [141977] Invalid name_offset:2548690
+[   10.717455] [  T12826] BPF: [141977] Invalid name_offset:2548690
+[   10.735159] [  T12850] BPF: [141976] Invalid name_offset:2548690
+[   10.752293] [  T12874] BPF: [141977] Invalid name_offset:2548690
+[   10.767062] [  T12897] BPF: [141977] Invalid name_offset:2548690
+[   10.848646] [  T13011] BPF: [141977] Invalid name_offset:2548690
+[   10.863356] [  T13031] BPF: [141977] Invalid name_offset:2548690
+[   10.939877] [  T13111] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[   10.939909] [  T13111] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[   10.942376] [  T13111] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[   10.942605] [  T13111] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[   11.467557] [  T13950] BPF: [141977] Invalid name_offset:2548690
+[   11.474712] [  T13953] BPF: [141976] Invalid name_offset:2548690
+[   11.495687] [  T13954] [14:32:29:958-E][13954][mca_strategy_buckchg]strategy_buckchg_monitor_workfunc:2554 recover buck charging
+[   11.505097] [  T13954] [14:32:29:967-E][13954][mca_strategy_buckchg]strategy_buckchg_monitor_workfunc:2554 recover buck charging
+[   11.813764] [  T14476] BPF: [141976] Invalid name_offset:2548690
+[   11.847579] [  T14522] BPF: [141977] Invalid name_offset:2548690
+[   11.879822] [   T8533] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:1, early_trigger:1
+[   11.943350] [   T8533] [14:32:30.406] <5> [nanodev] keyboard_drm_notifier_callback 217: early_trigger keyboard suspend
+[   11.943354] [   T8533] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-12-20 14:32:30.406195] [I]conn68 early_trigger:1 (power mode 2->1, fps 120->0) - 63.532(ms)
+[   11.945663] [   T2324] [14:32:30.408] <5> [nanodev] keyboard_early_suspend_work 629: send screen off:66
+[   12.040202] [  T14735] tuna-pinctrl f000000.pinctrl: invalid function gpio127 in map table
+[   12.040214] [  T14735] tuna-pinctrl f000000.pinctrl: invalid function gpio127 in map table
+[   12.040291] [  T14735] tuna-pinctrl f000000.pinctrl: invalid function gpio149 in map table
+[   12.040296] [  T14735] tuna-pinctrl f000000.pinctrl: invalid function gpio149 in map table
+[   12.040334] [  T14735] tuna-pinctrl f000000.pinctrl: invalid function gpio100 in map table
+[   12.040338] [  T14735] tuna-pinctrl f000000.pinctrl: invalid function gpio100 in map table
+[   12.040368] [  T14735] tuna-pinctrl f000000.pinctrl: invalid function gpio3 in map table
+[   12.040372] [  T14735] tuna-pinctrl f000000.pinctrl: invalid function gpio3 in map table
+[   13.926929] [  T18187] BPF: [141977] Invalid name_offset:2548690
+[   20.359104] [   T2324] [kworke][0x1ed59049][14:32:38.821946] wcn7750: [2324:E:HDD] __wlan_hdd_validate_mac_address: MAC is all zero (via hdd_update_tgt_cfg)
+[   20.360585] [   T2326] [kworke][0x1ed5ff14][14:32:38.823423] wcn7750: [2326:E:WMI] send_action_oui_cmd_tlv: Invalid action id
+[   20.360594] [   T2326] [kworke][0x1ed5fff9][14:32:38.823435] wcn7750: [2326:E:WMI] send_action_oui_cmd_tlv: Invalid action id
+[   21.221623] [  T19716] [Networ][0x1fd24129][14:32:39.684464] wcn7750: [19716:E:HDD] wlan_hdd_is_mlo_connection: invalid vdev
+[   21.926985] [  T19910] invalid GPIO -2
+[   21.927002] [  T19910] invalid GPIO -2
+[   21.927016] [  T19910] invalid GPIO -2
+[   21.927030] [  T19910] invalid GPIO -2
+[   21.927058] [  T19910] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: msm_ext_disp_audio_device_get: invalid dai id: 4
+[   25.014600] [  T19716] [Networ][0x24297a6c][14:32:43.477441] wcn7750: [19716:E:HDD] wlan_hdd_is_mlo_connection: invalid vdev
+[   27.632509] [   T8533] [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-12-20 14:32:46.095350] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->60) - 0.6(ms)
+[   27.944003] [   T8533] [MI_TP_I][xiaomi_drm_panel_notifier_callback:795]: Notification type:2, early_trigger:0
+[   27.944022] [   T8533] [14:32:46.406] <5> [nanodev] keyboard_drm_notifier_callback 209: keyboard resume
+[   27.946293] [   T2324] [14:32:46.409] <5> [nanodev] keyboard_resume_work 610: send screen on:66
+===LOGIND===
+[Login]
+[Login]
+HandlePowerKey=ignore
+HandlePowerKeyLongPress=ignore
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+RemoveIPC=no
+===GNOME_POWER===
+sh: 1: cannot open /proc/20150/environ: Permission denied
+
+(process:20893): dconf-[1;35mCRITICAL[0m **: [34m14:48:32.005[0m: unable to create directory '/run/yupei-desktop/dconf': Permission denied.  dconf will not work properly.
+No such key “lid-close-ac-action”
+No such key “lid-close-battery-action”
+exit

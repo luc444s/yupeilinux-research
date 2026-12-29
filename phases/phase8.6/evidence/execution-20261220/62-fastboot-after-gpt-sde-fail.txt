@@ -1,0 +1,5 @@
+current-slot: b
+slot-successful:a: no
+slot-successful:b: yes
+slot-unbootable:a: no
+slot-unbootable:b: no

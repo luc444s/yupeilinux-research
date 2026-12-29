@@ -1,0 +1,9 @@
+bootctrl=
+slot=_b
+ver=OS4.0.2.0.XPZMIXM
+ls: /system/bin/su: No such file or directory
+ls: /data/adb/magisk/su: Permission denied
+ls: /system/bin/yupei-boot: No such file or directory
+lrwxrwxrwx 1 root root 8 1970-09-11 02:11 /debug_ramdisk/su -> ./magisk
+ls: /data/adb: Permission denied
+package:com.topjohnwu.magisk

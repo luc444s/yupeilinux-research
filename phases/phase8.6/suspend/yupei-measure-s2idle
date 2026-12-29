@@ -1,0 +1,96 @@
+#!/bin/sh
+# Yupei s2idle power measurement (run on device as root).
+# Usage: yupei-measure-s2idle [duration_seconds]
+#
+# Requires USB physically disconnected (the USB controller blocks s2idle).
+# Uses systemctl suspend so logind/NetworkManager disconnect WiFi before
+# suspend; the RTC marker is armed inside yupei-radio-sleep after BT teardown.
+set -u
+
+DUR=${1:-600}
+case "$DUR" in *[!0-9]*|'') echo "bad duration" >&2; exit 2;; esac
+[ "$DUR" -ge 60 ] || { echo "duration <60s refused for power resolution" >&2; exit 2; }
+
+D="/var/tmp/yupei-s2idle-mw-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$D"
+ln -sfn "$D" /var/tmp/yupei-s2idle-mw-latest
+exec >"$D/run.log" 2>&1
+
+# Stop auto-suspend daemon during the controlled measurement.
+systemctl stop yupei-auto-suspend.service 2>/dev/null || true
+
+echo "WAIT_USB_DISCONNECT $(date -u +%FT%TZ)"
+while :; do
+    st=$(cat /sys/class/udc/*/state 2>/dev/null | head -n1 || true)
+    car=$(cat /sys/class/net/usb0/carrier 2>/dev/null || echo 0)
+    [ "$st" = "not attached" ] && [ "$car" = 0 ] && break
+    sleep 1
+done
+echo "USB_DISCONNECTED $(date -u +%FT%TZ)"
+# Let the USB/WiFi link settle after physical disconnect.
+sleep 5
+
+snapshot() {
+    prefix=$1
+    for f in status capacity voltage_now current_now charge_counter; do
+        printf '%s_%s=' "$prefix" "$f"
+        cat "/sys/class/power_supply/battery/$f" 2>/dev/null || echo NA
+    done
+    printf '%s_rm=' "$prefix"
+    cat /sys/class/xm_power/fg_master/rm 2>/dev/null || echo NA
+    printf '%s_fg_ibatt=' "$prefix"
+    cat /sys/class/xm_power/fg_master/ibatt 2>/dev/null || echo NA
+    printf '%s_fg_vbatt=' "$prefix"
+    cat /sys/class/xm_power/fg_master/vbatt 2>/dev/null || echo NA
+    printf '%s_uptime=' "$prefix"
+    cat /proc/uptime
+    grep -H . /sys/power/suspend_stats/{success,fail,last_failed_dev} 2>/dev/null || true
+}
+
+echo "SNAPSHOT_BEFORE $(date -u +%FT%TZ)"
+snapshot b
+exits_before=$(dmesg | grep -c 'PM: suspend exit' 2>/dev/null || echo 0)
+success_before=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
+
+echo "$DUR" >/run/yupei-suspend-rtc-seconds
+echo "CALL_SYSTEMCTL_SUSPEND $(date -u +%FT%TZ) rtc_seconds=$DUR"
+systemctl suspend || true
+
+# systemctl can return before the actual suspend entry; wait for resume.
+n=0
+while [ "$n" -lt 2000 ]; do
+    exits_now=$(dmesg | grep -c 'PM: suspend exit' 2>/dev/null || echo 0)
+    success_now=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
+    if [ "$exits_now" -gt "$exits_before" ] || [ "$success_now" -gt "$success_before" ]; then
+        break
+    fi
+    sleep 0.5
+    n=$((n + 1))
+done
+echo "RESUMED $(date -u +%FT%TZ) waited=$n"
+sleep 1
+
+echo "SNAPSHOT_AFTER $(date -u +%FT%TZ)"
+snapshot a
+echo "DMESG_LAST"
+dmesg | grep -E 'PM: suspend (entry|exit)|Resume caused|suspend for|AP total resume|pm_system_irq' | tail -12
+
+b_cc=$(sed -n 's/^b_charge_counter=//p' "$D/run.log" | tail -1)
+a_cc=$(sed -n 's/^a_charge_counter=//p' "$D/run.log" | tail -1)
+vb=$(sed -n 's/^b_voltage_now=//p' "$D/run.log" | tail -1)
+suspend_ms=$(dmesg | sed -n 's/.*suspend exit.*suspend for \([0-9][0-9]*\) ms.*/\1/p' | tail -1)
+echo "CALC charge_counter_before=$b_cc after=$a_cc voltage_before_uV=$vb suspend_ms=$suspend_ms"
+if [ -n "$b_cc" ] && [ -n "$a_cc" ] && [ -n "$suspend_ms" ] && [ "$suspend_ms" -gt 0 ] 2>/dev/null; then
+    awk -v b="$b_cc" -v a="$a_cc" -v v="$vb" -v ms="$suspend_ms" 'BEGIN {
+        du = b - a;                 # uAh discharged
+        mah = du / 1000.0;
+        volts = v / 1000000.0;
+        mwh = mah * volts;
+        mw = mwh * 3600000.0 / ms;
+        tick_mw = (1.0 * volts) * 3600000.0 / ms;
+        printf "RESULT delta_uAh=%.0f discharge_mAh=%.4f V=%.4f suspend_ms=%d power_mW=%.2f one_tick_mW=%.2f\n", du, mah, volts, ms, mw, tick_mw
+    }'
+else
+    echo "RESULT incomplete"
+fi
+touch "$D/DONE"

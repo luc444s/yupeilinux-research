@@ -1,0 +1,326 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <n|sias|sipa|spkr|fsm|enh|smart" | head -n 120; exit
+===PIPEWIRE_LOG_START_ERRORS===
+Dec 20 13:57:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 13:57:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 13:58:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 13:58:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 13:59:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 13:59:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:00:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:00:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:01:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:01:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:02:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:02:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:03:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:03:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:04:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:04:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:05:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:05:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:06:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:06:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:07:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:07:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:08:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:08:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:09:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:09:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:10:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:10:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:11:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:11:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:12:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:12:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:13:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:13:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:14:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:14:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:15:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:15:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:16:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:16:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:17:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:17:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:18:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:18:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:19:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:19:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:20:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:20:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:21:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:21:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:22:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:22:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:23:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:23:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:24:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:24:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:25:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:25:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:26:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:26:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:27:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:27:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:28:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:28:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:29:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:29:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:30:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:30:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:31:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:31:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:32:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:32:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:33:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:33:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:34:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:34:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:35:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:35:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:36:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:36:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:37:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:37:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:38:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:38:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:39:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:39:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:40:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:40:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:41:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:41:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:42:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:42:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:43:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:43:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:44:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:44:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:45:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:45:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:46:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:46:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:47:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:47:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:48:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:48:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:49:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:49:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:50:00 yupei pipewire[19967]: spkrProtSetSpkrStatus: 219: Speaker used last time 27307
+Dec 20 14:50:00 yupei pipewire[19967]: close: 355: Enter. deviceCount 1 for device id 3 (PAL_DEVICE_OUT_SPEAKER)
+Dec 20 14:50:00 yupei pipewire[19967]: Reset path: speaker-prot
+Dec 20 14:50:00 yupei pipewire[19967]: close: 375: Exit. deviceCount 0 for device id 3 (PAL_DEVICE_OUT_SPEAKER), exit status 0
+Dec 20 14:50:15 yupei pipewire[19967]: isSpeakerInUse: 199: Speaker not in use
+Dec 20 14:50:15 yupei pipewire[19967]: open: 301: Enter. deviceCount 0 for device id 3 (PAL_DEVICE_OUT_SPEAKER)
+Dec 20 14:50:15 yupei pipewire[19967]: Apply path: speaker-prot
+Dec 20 14:50:15 yupei pipewire[19967]: open: 345: Exit. deviceCount 1 for device id 3 (PAL_DEVICE_OUT_SPEAKER), exit status: 0
+Dec 20 14:50:15 yupei pipewire[19967]: populateDevicePPCkv: 3669: SpeakerProt Status[1], RAS Status[0]
+Dec 20 14:50:15 yupei pipewire[19967]: spkrProtProcessingMode: 1463: Normal mode being used
+Dec 20 14:50:15 yupei pipewire[19967]: getModuleInstanceId: 1108: No matching MIID found for tag: 0xc0000028, error:-22
+Dec 20 14:50:15 yupei pipewire[19967]: viTxSetupThreadLoop: 1020: Failed to get tag info c0000028, status = -22
+Dec 20 14:50:15 yupei pipewire[19967]: print_graph_alias: 2408 GKV Alias 5002 | StreamRX_PCM_Deep_Buffer_DeviceRX_Speaker_Instance_Instance_1_DevicePP_Rx_Audio_MIPLAY
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:BuildCalKeyVectorList:11912 Error[17]: CKV key table and value table offsets
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:GetUsecaseKeyVectorList:12456 Error[17]: Unable to build calibration key vector list
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetGraphCalKeyVectors:12486 Error[17]: An error occured while retrieving CKV list
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_main.c:gsl_get_graph_ckvs:835 acdb query ACDB_CMD_GET_GRAPH_CAL_KVS failed 17
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_check_ckvs:773 gsl_get_graph_ckvs failed: 17
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: configure_spr: 2223 SPR module IID 4163
+Dec 20 14:50:15 yupei pipewire[19967]: configure_spr: 2246 HW EP module IID 4023
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_apm_config_inband:436 Graph cfg cmd 0x1001006 failure:3
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_set_custom_config:1858 Graph set custom cfg failed 3
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_main.c:gsl_set_custom_config:1503 graph set custom config failed: 3
+Dec 20 14:50:15 yupei pipewire[19967]: configure_spr_session_time_reset_info: 2199 failed for PARAM_ID_SPR_SESSION_TIME_RESET_INFO: -95
+Dec 20 14:50:15 yupei pipewire[19967]: graph_start: 880 entry graph_handle 0x47534c
+Dec 20 14:50:15 yupei pipewire[19967]: graph_start: 895 exit, ret 0
+Dec 20 14:50:15 yupei pipewire[19967]: spkrProtSetSpkrStatus: 219: Speaker used last time 27322
+Dec 20 14:50:15 yupei pipewire[19967]: close: 355: Enter. deviceCount 1 for device id 3 (PAL_DEVICE_OUT_SPEAKER)
+Dec 20 14:50:15 yupei pipewire[19967]: Reset path: speaker-prot
+Dec 20 14:50:15 yupei pipewire[19967]: close: 375: Exit. deviceCount 0 for device id 3 (PAL_DEVICE_OUT_SPEAKER), exit status 0
+Dec 20 14:50:15 yupei pipewire[19967]: open: 301: Enter. deviceCount 0 for device id 3 (PAL_DEVICE_OUT_SPEAKER)
+Dec 20 14:50:15 yupei pipewire[19967]: Apply path: speaker-prot
+Dec 20 14:50:15 yupei pipewire[19967]: open: 345: Exit. deviceCount 1 for device id 3 (PAL_DEVICE_OUT_SPEAKER), exit status: 0
+Dec 20 14:50:15 yupei pipewire[19967]: populateDevicePPCkv: 3669: SpeakerProt Status[1], RAS Status[0]
+Dec 20 14:50:15 yupei pipewire[19967]: spkrProtProcessingMode: 1463: Normal mode being used
+Dec 20 14:50:15 yupei pipewire[19967]: getModuleInstanceId: 1108: No matching MIID found for tag: 0xc0000028, error:-22
+Dec 20 14:50:15 yupei pipewire[19967]: viTxSetupThreadLoop: 1020: Failed to get tag info c0000028, status = -22
+Dec 20 14:50:15 yupei pipewire[19967]: print_graph_alias: 2408 GKV Alias 5002 | StreamRX_PCM_Deep_Buffer_DeviceRX_Speaker_Instance_Instance_1_DevicePP_Rx_Audio_MIPLAY
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:BuildCalKeyVectorList:11912 Error[17]: CKV key table and value table offsets
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:GetUsecaseKeyVectorList:12456 Error[17]: Unable to build calibration key vector list
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetGraphCalKeyVectors:12486 Error[17]: An error occured while retrieving CKV list
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_main.c:gsl_get_graph_ckvs:835 acdb query ACDB_CMD_GET_GRAPH_CAL_KVS failed 17
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_check_ckvs:773 gsl_get_graph_ckvs failed: 17
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:15 yupei pipewire[19967]: configure_spr: 2223 SPR module IID 4163
+Dec 20 14:50:15 yupei pipewire[19967]: configure_spr: 2246 HW EP module IID 4023
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_apm_config_inband:436 Graph cfg cmd 0x1001006 failure:3
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_set_custom_config:1858 Graph set custom cfg failed 3
+Dec 20 14:50:15 yupei pipewire[19967]: gsl - gsl_main.c:gsl_set_custom_config:1503 graph set custom config failed: 3
+Dec 20 14:50:15 yupei pipewire[19967]: configure_spr_session_time_reset_info: 2199 failed for PARAM_ID_SPR_SESSION_TIME_RESET_INFO: -95
+Dec 20 14:50:15 yupei pipewire[19967]: graph_start: 880 entry graph_handle 0x47534c
+Dec 20 14:50:15 yupei pipewire[19967]: graph_start: 895 exit, ret 0
+Dec 20 14:50:15 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:15 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:15 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:15 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbComputeDeltaCKV:5922 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+Dec 20 14:50:15 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:6139 Error[19]: Failed to get the delta CKV
+Dec 20 14:50:16 yupei pipewire[19967]: spkrProtSetSpkrStatus: 219: Speaker used last time 27323
+Dec 20 14:50:16 yupei pipewire[19967]: close: 355: Enter. deviceCount 1 for device id 3 (PAL_DEVICE_OUT_SPEAKER)
+Dec 20 14:50:16 yupei pipewire[19967]: Reset path: speaker-prot
+Dec 20 14:50:16 yupei pipewire[19967]: close: 375: Exit. deviceCount 0 for device id 3 (PAL_DEVICE_OUT_SPEAKER), exit status 0
+Dec 20 14:50:16 yupei pipewire[19967]: open: 301: Enter. deviceCount 0 for device id 3 (PAL_DEVICE_OUT_SPEAKER)
+Dec 20 14:50:16 yupei pipewire[19967]: Apply path: speaker-prot
+Dec 20 14:50:16 yupei pipewire[19967]: open: 345: Exit. deviceCount 1 for device id 3 (PAL_DEVICE_OUT_SPEAKER), exit status: 0
+Dec 20 14:50:16 yupei pipewire[19967]: populateDevicePPCkv: 3669: SpeakerProt Status[1], RAS Status[0]
+Dec 20 14:50:16 yupei pipewire[19967]: spkrProtProcessingMode: 1463: Normal mode being used
+Dec 20 14:50:16 yupei pipewire[19967]: getModuleInstanceId: 1108: No matching MIID found for tag: 0xc0000028, error:-22
+Dec 20 14:50:16 yupei pipewire[19967]: viTxSetupThreadLoop: 1020: Failed to get tag info c0000028, status = -22
+Dec 20 14:50:16 yupei pipewire[19967]: print_graph_alias: 2408 GKV Alias 5002 | StreamRX_PCM_Deep_Buffer_DeviceRX_Speaker_Instance_Instance_1_DevicePP_Rx_Audio_MIPLAY
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:BuildCalKeyVectorList:11912 Error[17]: CKV key table and value table offsets
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:GetUsecaseKeyVectorList:12456 Error[17]: Unable to build calibration key vector list
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetGraphCalKeyVectors:12486 Error[17]: An error occured while retrieving CKV list
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_main.c:gsl_get_graph_ckvs:835 acdb query ACDB_CMD_GET_GRAPH_CAL_KVS failed 17
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_check_ckvs:773 gsl_get_graph_ckvs failed: 17
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Dec 20 14:50:16 yupei pipewire[19967]: configure_spr: 2223 SPR module IID 4163
+Dec 20 14:50:16 yupei pipewire[19967]: configure_spr: 2246 HW EP module IID 4023
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_apm_config_inband:436 Graph cfg cmd 0x1001006 failure:3
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_graph.c:gsl_graph_set_custom_config:1858 Graph set custom cfg failed 3
+Dec 20 14:50:16 yupei pipewire[19967]: gsl - gsl_main.c:gsl_set_custom_config:1503 graph set custom config failed: 3
+Dec 20 14:50:16 yupei pipewire[19967]: configure_spr_session_time_reset_info: 2199 failed for PARAM_ID_SPR_SESSION_TIME_RESET_INFO: -95
+Dec 20 14:50:16 yupei pipewire[19967]: graph_start: 880 entry graph_handle 0x47534c
+Dec 20 14:50:16 yupei pipewire[19967]: graph_start: 895 exit, ret 0
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbComputeDeltaCKV:5922 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:6139 Error[19]: Failed to get the delta CKV
+Dec 20 14:50:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:51:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+===PIPEWIRE_UNIT===
+● pipewire.service - PipeWire Multimedia Service
+     Loaded: loaded (/usr/lib/systemd/user/pipewire.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:22 UTC; 8 months 7 days ago
+ Invocation: bc6194db0a4042da871858097649b53e
+TriggeredBy: ● pipewire.socket
+   Main PID: 19967 (pipewire)
+     Memory: 19.6M (peak: 21.8M)
+        CPU: 2min 2.829s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/pipewire.service
+             └─19967 /usr/bin/pipewire
+
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_mtd_control_put: 1115 amp_pcm_mtd_control_put: value = 17
+Dec 20 14:50:16 yupei pipewire[19967]: amp_pcm_calibration_put: 1306 amp_pcm_calibration_put: enter sesid:126 audif:28
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbComputeDeltaCKV:5922 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+Dec 20 14:50:16 yupei pipewire[19967]: ACDB - acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:6139 Error[19]: Failed to get the delta CKV
+Dec 20 14:50:45 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+Dec 20 14:51:15 yupei pipewire[19967]: isSpeakerInUse: 195: Speaker in use
+
+● wireplumber.service - Multimedia Service Session Manager
+     Loaded: loaded (/usr/lib/systemd/user/wireplumber.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:22 UTC; 8 months 7 days ago
+ Invocation: 16a41945f9034e9db2e1c4b2184d2988
+   Main PID: 19969 (wireplumber)
+     Memory: 5.8M (peak: 6.2M)
+        CPU: 170ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/wireplumber.service
+             └─19969 /usr/bin/wireplumber
+
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei wireplumber[19969]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+Apr 13 19:38:22 yupei wireplumber[19969]: wp-internal-comp-loader: Loading profile 'main'
+Apr 13 19:38:22 yupei wireplumber[19969]: s-monitors: ALSA card/device alsa_card.platform-soc_spf_core_platform_sound disabled
+Warning: journal has been rotated since unit was started and some journal files were not opened due to insufficient permissions, output may be incomplete.
+
+● pipewire-pulse.service - PipeWire PulseAudio
+     Loaded: loaded (/usr/lib/systemd/user/pipewire-pulse.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:22 UTC; 8 months 7 days ago
+ Invocation: 05174d8409e4454ab473165d20dbd965
+TriggeredBy: ● pipewire-pulse.socket
+   Main PID: 19970 (pipewire-pulse)
+     Memory: 8.2M (peak: 11.4M)
+        CPU: 44.085s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/session.slice/pipewire-pulse.service
+             └─19970 /usr/bin/pipewire-pulse
+
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Apr 13 19:38:22 yupei pipewire-pulse[19970]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+Warning: journal has been rotated since unit was started and some journal files were not opened due to insufficient permissions, output may be incomplete.
+===AUDIO_IDLE===
+Unit yupei-audio-idle.timer could not be found.
+Unit yupei-audio-idle.service could not be found.
+ls: cannot access '/etc/systemd/system/yupei-audio-idle*': No such file or directory
+-rwxr-xr-x 1 root root 3807 Dec 19 16:39  /usr/local/sbin/yupei-audio-idle
+===AMIX_CONTROLS_SPK===
+numid=73,iface=MIXER,name='DEC0_BCS Switch'
+numid=77,iface=MIXER,name='DEC_GAIN_BYPASS Enable'
+numid=138,iface=MIXER,name='IIR0 INP0 Volume'
+numid=139,iface=MIXER,name='IIR0 INP1 Volume'
+numid=140,iface=MIXER,name='IIR0 INP2 Volume'
+numid=141,iface=MIXER,name='IIR0 INP3 Volume'
+numid=142,iface=MIXER,name='IIR1 INP0 Volume'
+numid=143,iface=MIXER,name='IIR1 INP1 Volume'
+numid=144,iface=MIXER,name='IIR1 INP2 Volume'
+numid=145,iface=MIXER,name='IIR1 INP3 Volume'
+numid=125,iface=MIXER,name='RX_COMP1 Switch'
+numid=126,iface=MIXER,name='RX_COMP2 Switch'
+numid=119,iface=MIXER,name='RX_RX0 Digital Volume'
+numid=122,iface=MIXER,name='RX_RX0 Mix Digital Volume'
+numid=120,iface=MIXER,name='RX_RX1 Digital Volume'
+numid=123,iface=MIXER,name='RX_RX1 Mix Digital Volume'
+numid=121,iface=MIXER,name='RX_RX2 Digital Volume'
+numid=124,iface=MIXER,name='RX_RX2 Mix Digital Volume'
+numid=49,iface=MIXER,name='TX_DEC0 Volume'
+numid=50,iface=MIXER,name='TX_DEC1 Volume'
+numid=51,iface=MIXER,name='TX_DEC2 Volume'
+numid=52,iface=MIXER,name='TX_DEC3 Volume'
+numid=53,iface=MIXER,name='TX_DEC4 Volume'
+numid=54,iface=MIXER,name='TX_DEC5 Volume'
+numid=55,iface=MIXER,name='TX_DEC6 Volume'
+numid=56,iface=MIXER,name='TX_DEC7 Volume'
+numid=194,iface=MIXER,name='VA_DEC0 Volume'
+numid=195,iface=MIXER,name='VA_DEC1 Volume'
+numid=196,iface=MIXER,name='VA_DEC2 Volume'
+numid=197,iface=MIXER,name='VA_DEC3 Volume'
+numid=224,iface=MIXER,name='VOTE Against Sleep'
+exit

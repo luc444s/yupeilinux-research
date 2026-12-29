@@ -1,0 +1,72 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <v/block/by-name/misc 2>/dev/null | head -n 40; exit
+===DT_RESERVED===
+'#address-cells'                    oem_vm_region@f7c00000
+'#size-cells'                       phandle
+ adsp_heap_region                   pmic_minii_dump_region@823e0000
+ adsp_mhi_region@82380000           pvm_fw_region@824a0000
+ adspslpi_region@99e00000           q6_adsp_dtb_region@99d80000
+ aop_cmd_db_region@81c60000         q6_cdsp_dtb_region@99d00000
+ aop_config_region@81c80000         q6_mpss_dtb_region@94e00000
+ aop_image_region@81c00000          qdss_apps_region@82800000
+ camera_2_region@95700000           qseecom_region
+ camera_region@94f00000             qseecom_ta_region
+ cdsp_eva_region                    ramoops_region
+ cdsp_region@98900000               ranges
+ chipinfo_region@81cf4000           secure_cdsp_region
+ cpucp_region@81200000              shm@fb400000
+ cpucp_scandump_region@82200000     smem_region@81d00000
+ cpusys_vm_region@80e00000          soccp_region@96e00000
+ cvp_region@96700000                soccp_sdi_region@823a0000
+ debug_kinfo_region                 splash_region
+ dsm_partition_1_region@84a00000    tme_crash_dump_region@81ca0000
+ global_sync_region@82600000        tme_log_region@81ce0000
+ gpu_microcode_region@94e9a000      trust_ui_vm_region@f3800000
+ gunyah_hyp_region@80000000         tz_merged_region@d8000000
+ hyp_mem_database_region@825a0000   tz_stat_region@82700000
+ ipa_fw_region@94e80000             uefi_log_region@81ce4000
+ ipa_gsi_region@94e90000            va_md_mem_region
+ linux,cma                          video_region@95f00000
+ llcc_lpi_region@ff800000           vm_comm_mem_region
+ mem_dump_region                    wlan_msa_region@a6400000
+ mpss_region@88100000               wpss_region@97000000
+ name                               xbl_dtlog_region@81a00000
+ non_secure_display_region          xbl_ramdump_region@b8000000
+#address-cells:    
+#size-cells:    
+name: reserved-memory 
+phandle:   ð
+ranges: 
+===DMESG_PSTORE===
+[    0.000000] [      T0] OF: reserved mem: 0x00000000a3500000..0x00000000a38fffff (4096 KiB) map non-reusable ramoops_region
+[    0.048251] [      T1] printk: console [ramoops-1] enabled
+[    0.048366] [      T1] pstore: Registered ramoops as persistent store backend
+[    0.048368] [      T1] ramoops: using 0x400000@0xa3500000, ecc: 0
+[    0.227486] [      T1] yupei-init: mounts before modules: rootfs / rootfs rw 0 0;tmpfs /dev tmpfs rw,nosuid,relatime,mode=755 0 0;tmpfs /run tmpfs rw,relatime,mode=755 0 0;proc /proc proc rw,relatime 0 0;sysfs /sys sysfs rw,relatime 0 0;devpts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0;configfs /sys/kernel/config configfs rw,relatime 0 0;pstore /sys/fs/pstore pstore rw,relatime 0 0;none /sys/fs/cgroup cgroup2 rw,relatime 0 0;
+[    4.512754] [      T1] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    4.523418] [      T1] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    4.523501] [      T1] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    4.529934] [      T1] systemd[1]: Starting systemd-pstore.service - Platform Persistent Storage Archival...
+[    4.543744] [      T1] systemd[1]: Finished systemd-pstore.service - Platform Persistent Storage Archival.
+[    5.908397] [      T1] systemd[1]: Starting yupei-boot-mark-successful.service - Marca el slot activo de YupeiLinux como arranque exitoso (one-shot)...
+[    5.921406] [      T1] systemd[1]: Finished yupei-boot-mark-successful.service - Marca el slot activo de YupeiLinux como arranque exitoso (one-shot).
+[    6.823888] [   T8826] [19:38:07.409] [NVT-ts] nvt_bootloader_reset 1610: end
+[    9.959414] [     T84] [19:38:10.544] [NVT-ts] nvt_bootloader_reset 1610: end
+[   28.347856] [  T18233] [19:38:28.933] [NVT-ts] nvt_bootloader_reset 1610: end
+===PSTORE_MOD===
+bootinfo
+boottime
+efi_pstore
+pstore
+qcom_ipc_logging
+qcom_logbuf_boot_log
+qcom_logbuf_vendor_hooks
+qcom_reboot_reason
+ramoops
+reboot_mode
+===MISC===
+exit

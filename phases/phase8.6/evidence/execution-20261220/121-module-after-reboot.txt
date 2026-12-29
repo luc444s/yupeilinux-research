@@ -1,0 +1,4 @@
+-rwxr-xr-x 1 root root 371536 2026-11-18 11:27 /system/bin/yupei-boot
+yupei-boot 0.1.0
+17ac51b86cee57f4d195878af7846e9e482aff85e0b2f2576017015878aed198  /system/bin/yupei-boot
+ls: /data/adb/modules/yupei-boot: Permission denied

@@ -1,0 +1,5 @@
+stty -echo
+root@yupei:/# START err0=24
+root@yupei:/# > > > > > > cycle=1 off=disabled,disabled on=enabled,enabled err=24
+cycle=2 off=disabled,disabled on=enabled,enabled err=24
+cycle=3 off=disabled,disabled on=enabled,enabled err=24

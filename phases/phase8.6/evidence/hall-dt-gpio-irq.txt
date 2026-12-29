@@ -1,0 +1,56 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+bash: /.cargo/env: No such file or directory
+root@yupei:/# </class/input/input16/device/power/wakeup 2>&1; exit
+===DT_HALL_CHILD===
+---/sys/firmware/devicetree/base/soc/xiaomi_hall/lid_hall
+gpios            interrupts-extended  linux,code        name
+interrupt-names  label                linux,input-type
+gpios= 00 00 00 37 00 00 00 86 00 00 00 01
+interrupt-names= 6f 70 65 6e 5f 69 72 71 00 63 6c 6f 73 65 5f 69
+ 72 71 00
+interrupts-extended= 00 00 05 da 00 00 00 00 00 00 00 00 00 00 05 da
+ 00 00 00 01 00 00 00 00
+label= 6c 69 64 5f 68 61 6c 6c 00
+linux,code= 00 00 00 00
+linux,input-type= 00 00 00 05
+name= 6c 69 64 5f 68 61 6c 6c 00
+---/sys/firmware/devicetree/base/soc/xiaomi_hall/table_hall
+gpios            interrupts-extended  linux,code        name
+interrupt-names  label                linux,input-type
+gpios= 00 00 00 37 00 00 00 2e 00 00 00 01
+interrupt-names= 6f 70 65 6e 5f 69 72 71 00 63 6c 6f 73 65 5f 69
+ 72 71 00
+interrupts-extended= 00 00 05 db 00 00 00 00 00 00 00 00 00 00 05 db
+ 00 00 00 01 00 00 00 00
+label= 74 61 62 6c 65 5f 68 61 6c 6c 00
+linux,code= 00 00 00 01
+linux,input-type= 00 00 00 05
+name= 74 61 62 6c 65 5f 68 61 6c 6c 00
+===GPIOCHIPS===
+/sys/bus/gpio/devices/gpiochip0:  base= ngpio=/sys/bus/gpio/devices/gpiochip1:  base= ngpio=/sys/bus/gpio/devices/gpiochip2:  base= ngpio=/sys/bus/gpio/devices/gpiochip3:  base= ngpio=/sys/bus/gpio/devices/gpiochip4:  base= ngpio=/sys/bus/gpio/devices/gpiochip5:  base= ngpio=/sys/bus/gpio/devices/gpiochip6:  base= ngpio=/sys/bus/gpio/devices/gpiochip7:  base= ngpio====PROC_IRQ_HEAD===
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+ 11:     143348       1442     143124      10900      13529       1724       2657     269044     GICv3  27 Level     arch_timer
+ 13:          0          0          0          0          0          0          0          0     GICv3  38 Level     arch_mem_timer
+ 15:          0          0          0          0          0          0          0          0     GICv3 960 Edge      gunyah_rm_tx
+ 16:          6          0          0          0          0          0          0          0     GICv3 961 Edge      gunyah_rm_rx
+===IRQ_NEAR===
+119:230:          0          0          0          0          0          0          0          0   msmgpio  43 Edge      hs_uart_wakeup
+123:234:          0          0          0          0          0          0          0          0   msmgpio  47 Level     esd_err_irq
+124:235:          0          0          0          0          0          0          0          0   msmgpio 116 Level     esd_err_irq_second
+128:240:     134167          0          0          0          0          0          0          0   msmgpio  78 Edge      xiaomi_tp
+132:245:         37          0          0          0          0          0          0          0   msmgpio 169 Edge      8030_io_wakeup
+133:246:        244          0          0          0          0          0          0          0   msmgpio 170 Edge      8030_io_irq
+193:309:          0          0          0          0          0          0          0          0   msmgpio 190 Edge      11-0065
+198:319:          0          0          0          0          0          0          0          0     smp2p   0 Edge      lid_hall_open
+199:320:          0          0          0          0          0          0          0          0     smp2p   1 Edge      lid_hall_close
+200:321:          0          0          0          0          0          0          0          0     smp2p   0 Edge      table_hall_open
+201:322:          0          0          0          0          0          0          0          0     smp2p   1 Edge      table_hall_close
+===HALL_DRIVER===
+ls: cannot access '/sys/bus/platform/drivers/xiaomi_hall/': No such file or directory
+===INPUT16_WAKEUP===
+cat: /sys/class/input/input16/device/power/wakeup: No such file or directory
+exit

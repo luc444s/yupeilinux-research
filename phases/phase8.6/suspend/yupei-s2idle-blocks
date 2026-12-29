@@ -1,0 +1,281 @@
+#!/bin/sh
+# Yupei s2idle block-isolation suite (run on device as root, USB detached).
+# Cycles through blocks with the panel already off and pogo L22 cut (matching
+# real automatic screen-off suspend), measuring battery at the sleep-hook edges.
+set -u
+
+DUR=${1:-600}
+shift 2>/dev/null || true
+if [ "$#" -gt 0 ]; then
+    CASES="$*"
+else
+    CASES="baseline audio_idle wifi_rfkill adsp_off pogo_dvdd sensors_off"
+fi
+case "$DUR" in *[!0-9]*|'') echo "bad duration" >&2; exit 2;; esac
+[ "$DUR" -ge 60 ] || { echo "duration <60s refused" >&2; exit 2; }
+
+ROOT="/var/tmp/yupei-s2idle-blocks-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$ROOT"
+ln -sfn "$ROOT" /var/tmp/yupei-s2idle-blocks-latest
+exec >"$ROOT/run.log" 2>&1
+SUMMARY="$ROOT/SUMMARY.txt"
+printf 'case\tstatus\tdelta_uAh\tsuspend_ms\tmW\n' >"$SUMMARY"
+
+log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
+
+snap() {
+    out=$1
+    mkdir -p "$(dirname "$out")"
+    {
+        printf 'date_utc=%s\n' "$(date -u +%FT%TZ)"
+        for f in status capacity voltage_now current_now charge_counter; do
+            printf '%s=' "$f"
+            cat "/sys/class/power_supply/battery/$f" 2>/dev/null || echo NA
+        done
+        printf 'rm='
+        cat /sys/class/xm_power/fg_master/rm 2>/dev/null || echo NA
+        printf 'fg_ibatt='
+        cat /sys/class/xm_power/fg_master/ibatt 2>/dev/null || echo NA
+        printf 'fg_vbatt='
+        cat /sys/class/xm_power/fg_master/vbatt 2>/dev/null || echo NA
+        printf 'fg_rsoc='
+        cat /sys/class/xm_power/fg_master/rsoc 2>/dev/null || echo NA
+        printf 'uptime='
+        cat /proc/uptime
+        printf 'dpms='
+        cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null || echo NA
+        printf 'l22='
+        cat /sys/class/regulator/regulator.26/state 2>/dev/null || echo NA
+        printf 'l23='
+        cat /sys/class/regulator/regulator.27/state 2>/dev/null || echo NA
+        for d in /sys/class/remoteproc/remoteproc*; do
+            [ -e "$d/name" ] && printf 'remoteproc_%s=%s\n' "$(cat "$d/name" 2>/dev/null)" "$(cat "$d/state" 2>/dev/null)"
+        done
+        printf 'hall_input='; grep -c 'Name="xiaomi-hall"' /proc/bus/input/devices 2>/dev/null || true
+        printf 'touchd_active='; systemctl is-active yupei-touchd.service 2>/dev/null || true
+        printf 'wlan_rfkill='; rfkill list wlan 2>/dev/null | grep -m1 'Soft blocked' || true
+        printf 'audio='; /usr/local/sbin/yupei-audio-idle status 2>/dev/null || true
+        printf 'wlan_operstate='; cat /sys/class/net/wlan0/operstate 2>/dev/null || echo NA
+    } >"$out"
+}
+
+restore_all() {
+    # Best-effort restoration of every block (idempotent).
+    rfkill unblock wlan 2>/dev/null || true
+    command -v nmcli >/dev/null 2>&1 && nmcli radio wifi on >/dev/null 2>&1 || true
+    /usr/local/sbin/yupei-audio-idle resume >/dev/null 2>&1 || true
+    if [ -e /sys/class/regulator/regulator.27/state ] &&
+       [ "$(cat /sys/class/regulator/regulator.27/state 2>/dev/null)" != enabled ]; then
+        printf 'dvdd_on\n' >/dev/yupei_pogo_pm 2>/dev/null || true
+    fi
+    if [ -d /sys/class/remoteproc/remoteproc0 ]; then
+        st=$(cat /sys/class/remoteproc/remoteproc0/state 2>/dev/null || true)
+        [ "$st" = offline ] && /usr/lib/yupei/start-adsp >/dev/null 2>&1 || true
+    fi
+    systemctl start yupei-audiopd.service >/dev/null 2>&1 || true
+    if [ ! -e /sys/bus/platform/drivers/xiaomi-hall/soc:xiaomi_hall ]; then
+        echo soc:xiaomi_hall >/sys/bus/platform/drivers/xiaomi-hall/bind 2>/dev/null || true
+    fi
+    systemctl start yupei-touchd.service >/dev/null 2>&1 || true
+    rm -f /run/yupei-suspend-case /run/yupei-suspend-measure-dir /run/yupei-suspend-rtc-seconds
+}
+
+wait_panel_on() {
+    i=0
+    while [ "$i" -lt 12 ]; do
+        [ "$(cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null)" = On ] && return 0
+        sleep 0.5; i=$((i + 1))
+    done
+    return 1
+}
+
+wait_rail() {
+    reg=$1; want=$2; max=$3; i=0
+    while [ "$i" -lt "$max" ]; do
+        [ "$(cat /sys/class/regulator/regulator.$reg/state 2>/dev/null)" = "$want" ] && return 0
+        sleep 0.5; i=$((i + 1))
+    done
+    return 1
+}
+
+compute_case() {
+    cdir=$1; cname=$2
+    b=$(sed -n 's/^charge_counter=//p' "$cdir/hook-before.txt" 2>/dev/null | tail -1)
+    a=$(sed -n 's/^charge_counter=//p' "$cdir/hook-after.txt" 2>/dev/null | tail -1)
+    v=$(sed -n 's/^voltage_now=//p' "$cdir/hook-before.txt" 2>/dev/null | tail -1)
+    ms=$(sed -n 's/^suspend_ms=//p' "$cdir/result.txt" 2>/dev/null | tail -1)
+    st=$(sed -n 's/^status=//p' "$cdir/result.txt" 2>/dev/null | tail -1)
+    if [ -n "$b" ] && [ -n "$a" ] && [ -n "$v" ] && [ -n "$ms" ] && [ "$ms" -gt 0 ] 2>/dev/null; then
+        awk -v c="$cname" -v st="$st" -v b="$b" -v a="$a" -v v="$v" -v ms="$ms" 'BEGIN {
+            du = b - a; mah = du / 1000.0; volts = v / 1000000.0;
+            mw = mah * volts * 3600000.0 / ms;
+            printf "%s\t%s\t%.0f\t%d\t%.2f\n", c, st, du, ms, mw;
+        }' >>"$SUMMARY"
+    else
+        printf '%s\t%s\tNA\t%s\tNA\n' "$cname" "$st" "$ms" >>"$SUMMARY"
+    fi
+}
+
+# Stop the auto-suspend daemon while running controlled cycles.
+systemctl stop yupei-auto-suspend.service 2>/dev/null || true
+restore_all
+
+log "WAIT_USB_DISCONNECT cases=[$CASES] dur=${DUR}s"
+while :; do
+    st=$(cat /sys/class/udc/*/state 2>/dev/null | head -n1 || true)
+    car=$(cat /sys/class/net/usb0/carrier 2>/dev/null || echo 0)
+    [ "$st" = "not attached" ] && [ "$car" = 0 ] && break
+    sleep 1
+done
+log "USB_DISCONNECTED"
+sleep 5
+
+for cname in $CASES; do
+    cdir="$ROOT/$cname"
+    mkdir -p "$cdir"
+    log "CASE $cname SETUP_START"
+    restore_all
+    /usr/local/sbin/yupei-lid-screen on >/dev/null 2>&1 || true
+    wait_panel_on || log "WARN panel_on timeout before $cname"
+    sleep 2
+
+    # Block-specific pre-suspend setup (with panel on).
+    case "$cname" in
+        baseline) : ;;
+        audio_idle)
+            /usr/local/sbin/yupei-audio-idle release || log "WARN audio release failed" ;;
+        wifi_rfkill)
+            rfkill block wlan || log "WARN rfkill block wlan failed"
+            sleep 1 ;;
+        adsp_off)
+            echo stop >/sys/class/remoteproc/remoteproc0/state || log "WARN ADSP stop failed"
+            i=0
+            while [ "$i" -lt 10 ]; do
+                [ "$(cat /sys/class/remoteproc/remoteproc0/state 2>/dev/null)" = offline ] && break
+                sleep 0.5; i=$((i + 1))
+            done ;;
+        pogo_dvdd) : ;;
+        sensors_off)
+            # Do not unbind xiaomi-touch: it loses touch-id registration until
+            # reboot. Only hall is isolated; touchd is frozen during suspend.
+            echo soc:xiaomi_hall >/sys/bus/platform/drivers/xiaomi-hall/unbind || log "WARN hall unbind failed"
+            sleep 1 ;;
+    esac
+
+    # Blank panel and let the pogo governor cut L22 (real auto-suspend base).
+    /usr/local/sbin/yupei-lid-screen off || log "WARN lid-screen off failed"
+    i=0
+    while [ "$i" -lt 24 ]; do
+        [ "$(cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null)" = Off ] && break
+        sleep 0.5; i=$((i + 1))
+    done
+    wait_rail 26 disabled 24 || log "WARN L22 not disabled before $cname"
+    if [ "$cname" = pogo_dvdd ]; then
+        printf 'dvdd_off\n' >/dev/yupei_pogo_pm || log "WARN dvdd_off failed"
+        wait_rail 27 disabled 10 || log "WARN L23 not disabled before pogo_dvdd"
+    fi
+    sleep 1
+    snap "$cdir/pre.txt"
+
+    exits_before=$(dmesg | grep -c 'PM: suspend exit' 2>/dev/null || echo 0)
+    success_before=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
+    echo "$cdir" >/run/yupei-suspend-measure-dir
+    echo "$DUR" >/run/yupei-suspend-rtc-seconds
+    t0=$(date +%s)
+    log "CASE $cname SUSPEND_CALL dir=$cdir dur=$DUR"
+    systemctl suspend || true
+
+    timeout=$((DUR + 180))
+    exited=0
+    while :; do
+        exits_now=$(dmesg | grep -c 'PM: suspend exit' 2>/dev/null || echo 0)
+        success_now=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
+        if [ "$exits_now" -gt "$exits_before" ] || [ "$success_now" -gt "$success_before" ]; then
+            exited=1
+            break
+        fi
+        if [ $(( $(date +%s) - t0 )) -ge "$timeout" ]; then
+            break
+        fi
+        sleep 0.5
+    done
+
+    # Wait for the system-sleep post hook snapshot.
+    i=0
+    while [ "$i" -lt 20 ]; do
+        [ -s "$cdir/hook-after.txt" ] && break
+        sleep 0.25; i=$((i + 1))
+    done
+    sleep 1
+
+    success_after=$(cat /sys/power/suspend_stats/success 2>/dev/null || echo 0)
+    fail_after=$(cat /sys/power/suspend_stats/fail 2>/dev/null || echo 0)
+    last_dev=$(cat /sys/power/suspend_stats/last_failed_dev 2>/dev/null || true)
+    dmesg | grep -E 'PM: suspend (entry|exit)|Resume caused|suspend for|AP total resume|pm_system_irq' | tail -10 >"$cdir/dmesg.txt"
+    suspend_ms=$(dmesg | sed -n 's/.*suspend exit.*suspend for \([0-9][0-9]*\) ms.*/\1/p' | tail -1)
+    [ -n "$suspend_ms" ] || suspend_ms=0
+    if [ "$exited" -ne 1 ]; then
+        status=TIMEOUT
+    elif [ "$success_after" -gt "$success_before" ] && [ "$suspend_ms" -gt 0 ] 2>/dev/null; then
+        status=OK
+    else
+        status=FAILED
+    fi
+    {
+        printf 'status=%s\n' "$status"
+        printf 'suspend_ms=%s\n' "$suspend_ms"
+        printf 'success_before=%s\n' "$success_before"
+        printf 'success_after=%s\n' "$success_after"
+        printf 'fail_after=%s\n' "$fail_after"
+        printf 'last_failed_dev=%s\n' "$last_dev"
+    } >"$cdir/result.txt"
+    snap "$cdir/post-resume.txt"
+    log "CASE $cname RESUME status=$status suspend_ms=$suspend_ms success=$success_after fail=$fail_after"
+
+    # Restore case-specific blocks.
+    case "$cname" in
+        baseline) : ;;
+        audio_idle)
+            /usr/local/sbin/yupei-audio-idle resume || log "WARN audio resume failed" ;;
+        wifi_rfkill)
+            rfkill unblock wlan || log "WARN rfkill unblock failed"
+            command -v nmcli >/dev/null 2>&1 && nmcli radio wifi on >/dev/null 2>&1 || true ;;
+        adsp_off)
+            /usr/lib/yupei/start-adsp || log "WARN ADSP start failed"
+            i=0
+            while [ "$i" -lt 20 ]; do
+                [ "$(cat /sys/class/remoteproc/remoteproc0/state 2>/dev/null)" = running ] && break
+                sleep 0.5; i=$((i + 1))
+            done
+            systemctl start yupei-audiopd.service >/dev/null 2>&1 || true ;;
+        pogo_dvdd)
+            printf 'dvdd_on\n' >/dev/yupei_pogo_pm || log "WARN dvdd_on failed"
+            wait_rail 27 enabled 10 || log "WARN L23 not enabled after $cname" ;;
+        sensors_off)
+            [ -e /sys/bus/platform/drivers/xiaomi-hall/soc:xiaomi_hall ] || \
+                echo soc:xiaomi_hall >/sys/bus/platform/drivers/xiaomi-hall/bind 2>/dev/null || log "WARN hall rebind failed" ;;
+    esac
+
+    /usr/local/sbin/yupei-lid-screen on >/dev/null 2>&1 || true
+    if [ "$cname" = pogo_dvdd ]; then
+        # Let the pogo governor restore L22 on panel On.
+        i=0
+        while [ "$i" -lt 16 ]; do
+            [ "$(cat /sys/class/regulator/regulator.26/state 2>/dev/null)" = enabled ] && break
+            sleep 0.5; i=$((i + 1))
+        done
+    fi
+    sleep 2
+    snap "$cdir/post-restore.txt"
+    compute_case "$cdir" "$cname"
+    rm -f /run/yupei-suspend-measure-dir /run/yupei-suspend-rtc-seconds
+    log "CASE $cname DONE"
+    sleep 3
+done
+
+restore_all
+/usr/local/sbin/yupei-lid-screen on >/dev/null 2>&1 || true
+log "ALL_CASES_DONE"
+echo "=== SUMMARY ==="
+cat "$SUMMARY"
+touch "$ROOT/DONE"

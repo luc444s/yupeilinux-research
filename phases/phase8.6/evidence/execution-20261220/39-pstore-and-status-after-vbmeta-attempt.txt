@@ -1,0 +1,32 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <list-boots --no-pager 2>/dev/null | tail -n 8; exit
+===PSTORE===
+total 0
+drwxr-x---  2 root root 0 Apr 13 19:38 .
+drwxr-xr-x 11 root root 0 Jan  1  1970 ..
+===STATUS===
+yupei-boot 0.1.0
+SO en ejecución: Debian/YupeiLinux
+Slot activo (GPT): b (Android/HyperOS)
+Slot de arranque del kernel: no detectado en cmdline/bootconfig/DT
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 2 (B; lectura vía BSG)
+Partición raíz Debian (yupeilinux): sda LBA 14135296, 190.86 GiB
+boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+boot_b: Android (boot v4)
+Virtual A/B: merge_status=0 (NONE), source_slot=b
+BCB (misc): comando pendiente 'bootonce-bootloader'
+===DMESG_PREV===
+ -7 1e8daaeb5e184593b7a99a01a36fea4f Mon 2026-04-13 19:38:05 UTC Mon 2026-04-13 19:44:43 UTC
+ -6 c75076f2c0eb438b8b6e57daf95e3739 Mon 2026-04-13 19:38:05 UTC Mon 2026-04-13 19:48:15 UTC
+ -5 6c1935df03c84f46a626ad2f2549364a Mon 2026-04-13 19:38:05 UTC Mon 2026-04-13 19:54:29 UTC
+ -4 f286a79ef2c9449282891b1ba2f509f6 Mon 2026-04-13 19:38:05 UTC Mon 2026-04-13 19:48:04 UTC
+ -3 5d93c0cfb33e4845855b7c000154949f Mon 2026-04-13 19:38:05 UTC Mon 2026-04-13 19:38:20 UTC
+ -2 b922fb2a5d924bafaac7e37103f47196 Mon 2026-04-13 19:38:05 UTC Mon 2026-04-13 19:41:03 UTC
+ -1 0b8e98aa919a4a3c989c380cc86641a7 Mon 2026-04-13 19:38:05 UTC Mon 2026-04-13 19:38:12 UTC
+  0 ae4f0be931de4343b67165ba5ba49535 Mon 2026-04-13 19:38:05 UTC Mon 2026-04-13 19:38:09 UTC
+exit
