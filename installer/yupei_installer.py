@@ -500,6 +500,34 @@ class ExtentServer(threading.Thread):
             srv.close()
 
 
+
+def remote_downloader(sh: "TelnetShell") -> str:
+    """Return a shell command prefix usable in busybox initramfs AND Debian."""
+    rc, out = sh.run(
+        "if [ -x /yupei/bin/busybox ]; then echo BB:/yupei/bin/busybox; "
+        "elif command -v busybox >/dev/null 2>&1; then echo BB:$(command -v busybox); "
+        "elif command -v wget >/dev/null 2>&1; then echo WGET; "
+        "elif command -v curl >/dev/null 2>&1; then echo CURL; "
+        "elif command -v python3 >/dev/null 2>&1; then echo PY; "
+        "else echo NONE; fi", timeout=20)
+    line = out.strip().splitlines()[-1].strip() if out.strip() else "NONE"
+    return line
+
+
+def dl_command(tool: str, url: str, dest: str) -> str:
+    if tool == "WGET":
+        return f"wget -q -O {dest} {url}"
+    if tool == "CURL":
+        return f"curl -fsSL -o {dest} {url}"
+    if tool == "PY":
+        return ("python3 -c 'import sys,urllib.request; "
+                "open(sys.argv[2],\"wb\").write(urllib.request.urlopen(sys.argv[1]).read())' "
+                f"{url} {dest}")
+    if tool.startswith("BB:"):
+        return f"{tool[3:]} wget -q -O {dest} {url}"
+    die("tablet has no usable downloader (wget/curl/busybox/python3)")
+
+
 class TelnetShell:
     """Small command runner for the tablet's busybox/root telnet shell."""
 
@@ -1013,8 +1041,10 @@ def main():
         "".join(f"{off} {cnt}\n" for off, cnt in extents))
     (http_dir / "write-rootfs.sh").write_text(
         "#!/bin/sh\nset -e\n"
-        "if [ -x /yupei/bin/busybox ]; then NC='/yupei/bin/busybox nc'; DD='/yupei/bin/busybox dd'; "
-        "else NC='nc'; DD='dd'; fi\n"
+        "if [ -x /yupei/bin/busybox ]; then BB=/yupei/bin/busybox; "
+        "elif command -v busybox >/dev/null 2>&1; then BB=$(command -v busybox); "
+        "else BB=''; fi\n"
+        "if [ -n \"$BB\" ]; then NC=\"$BB nc\"; DD=\"$BB dd\"; else NC='nc'; DD='dd'; fi\n"
         "n=0\n"
         "while read off cnt; do\n"
         f"  $NC 172.16.42.2 {EXTENT_PORT} | "
@@ -1026,11 +1056,17 @@ def main():
         "echo ROOTFS_WRITE_DONE\n")
     (http_dir / "install-boot.sh").write_text(
         "#!/bin/sh\nset -eu\n"
-        "wget -q -O /usr/local/sbin/yupei-boot http://172.16.42.2:8767/yupei-boot\n"
+        "dl() {\n"
+        "  if command -v wget >/dev/null 2>&1; then wget -q -O \"$2\" \"$1\";\n"
+        "  elif command -v curl >/dev/null 2>&1; then curl -fsSL -o \"$2\" \"$1\";\n"
+        "  elif command -v busybox >/dev/null 2>&1; then busybox wget -q -O \"$2\" \"$1\";\n"
+        "  else python3 -c 'import sys,urllib.request; open(sys.argv[2],\"wb\").write(urllib.request.urlopen(sys.argv[1]).read())' \"$1\" \"$2\"; fi\n"
+        "}\n"
+        "dl http://172.16.42.2:8767/yupei-boot /usr/local/sbin/yupei-boot\n"
         "chmod 0755 /usr/local/sbin/yupei-boot\n"
         "ln -sfn ../sbin/yupei-boot /usr/local/bin/yupei-boot\n"
-        "wget -q -O /etc/systemd/system/yupei-boot-mark-successful.service "
-        "http://172.16.42.2:8767/yupei-boot-mark-successful.service\n"
+        "dl http://172.16.42.2:8767/yupei-boot-mark-successful.service "
+        "/etc/systemd/system/yupei-boot-mark-successful.service\n"
         "systemctl daemon-reload\n"
         "systemctl enable yupei-boot-mark-successful.service\n"
         "echo BOOT_INSTALLED\n")
@@ -1058,20 +1094,17 @@ def main():
         dev.fastboot("flash", part, str(image))
 
     # Boot temporary Debian recovery shell and write GPT + rootfs
-    log("booting temporary YupeiLinux recovery shell")
-    rc = subprocess.run(["fastboot", "-s", dev.serial, "boot", "--cmdline",
-                         "yupei.root=shell", str(boot_temp)]).returncode
-    if rc != 0:
-        log("fastboot boot --cmdline not supported; retrying with image default cmdline")
-        dev.fastboot("boot", str(boot_temp))
+    log("booting temporary YupeiLinux image (recovery shell, or existing Debian if preserved)")
+    dev.fastboot("boot", str(boot_temp))
     configure_usb_network(before_ifaces)
-    sh = wait_telnet(90)
-    log("recovery shell connected; writing GPT...")
+    sh = wait_telnet(120)
+    dl = remote_downloader(sh)
+    log(f"tablet root shell connected (downloader: {dl}); writing GPT...")
     writes = meta["writes"]
     cmds = [
-        "wget -q -O /tmp/gpt-primary.bin http://172.16.42.2:8767/primary-header-and-array.bin",
-        "wget -q -O /tmp/gpt-secarray.bin http://172.16.42.2:8767/secondary-array.bin",
-        "wget -q -O /tmp/gpt-sechdr.bin http://172.16.42.2:8767/secondary-header.bin",
+        dl_command(dl, "http://172.16.42.2:8767/primary-header-and-array.bin", "/tmp/gpt-primary.bin"),
+        dl_command(dl, "http://172.16.42.2:8767/secondary-array.bin", "/tmp/gpt-secarray.bin"),
+        dl_command(dl, "http://172.16.42.2:8767/secondary-header.bin", "/tmp/gpt-sechdr.bin"),
         "dd if=/tmp/gpt-primary.bin of=/dev/sda bs=4096 seek=1 conv=notrunc",
         f"dd if=/tmp/gpt-secarray.bin of=/dev/sda bs=4096 "
         f"seek={writes['secondary_array']['lba']} conv=notrunc",
@@ -1079,7 +1112,7 @@ def main():
         f"seek={writes['secondary_header']['lba']} conv=notrunc",
         "sync",
         "blockdev --rereadpt /dev/sda || partprobe /dev/sda || true",
-        "mdev -s",
+        "mdev -s 2>/dev/null || true",
         "cat /sys/class/block/sda35/size",
     ]
     gpt_ok = False
@@ -1101,7 +1134,7 @@ def main():
     if not gpt_ok:
         # One retry of partition rescan after a short wait.
         for c in ("sleep 1", "blockdev --rereadpt /dev/sda || partprobe /dev/sda || true",
-                  "mdev -s", "cat /sys/class/block/sda35/size"):
+                  "mdev -s 2>/dev/null || true", "cat /sys/class/block/sda35/size"):
             rc, out = sh.run(c, timeout=60)
         try:
             got512 = int(out.strip().splitlines()[-1])
@@ -1118,8 +1151,8 @@ def main():
         ext_srv.start()
         time.sleep(0.5)
         for c in (
-            "wget -q -O /tmp/rootfs-extents.txt http://172.16.42.2:8767/rootfs-extents.txt",
-            "wget -q -O /tmp/write-rootfs.sh http://172.16.42.2:8767/write-rootfs.sh",
+            dl_command(dl, "http://172.16.42.2:8767/rootfs-extents.txt", "/tmp/rootfs-extents.txt"),
+            dl_command(dl, "http://172.16.42.2:8767/write-rootfs.sh", "/tmp/write-rootfs.sh"),
             "chmod +x /tmp/write-rootfs.sh",
         ):
             rc, out = sh.run(c, timeout=30)
@@ -1180,7 +1213,8 @@ def main():
         configure_usb_network(set(), timeout=30)
     sh = wait_telnet(120)
     log("new Debian booted; installing yupei-boot and selecting slot A permanently")
-    sh.run("wget -q -O /tmp/install-boot.sh http://172.16.42.2:8767/install-boot.sh", timeout=30)
+    dl2 = remote_downloader(sh)
+    sh.run(dl_command(dl2, "http://172.16.42.2:8767/install-boot.sh", "/tmp/install-boot.sh"), timeout=30)
     rc, out = sh.run("sh /tmp/install-boot.sh", timeout=120)
     if rc != 0 or "BOOT_INSTALLED" not in out:
         die(f"yupei-boot installation failed: {out[-1000:]}")
