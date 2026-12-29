@@ -1,0 +1,20 @@
+[1;35m> [0mecho __B_now_state__; date -u; cat /proc/uptime; ps -o pid,lstart,etime,stat,comm -p 79889,80317 2>&1; echo ===kdamons===; cat /sys/kernel/mm/damon/admin/kdamonds/nr_kdamonds; for k in /sys/kernel/mm/damon/admin/kdamonds/[0-9]*; do echo "## $k"; cat $k/state $k/pid 2>&1; ls $k/contexts 2>/dev/null; done; echo ===filter types===; S=/sys/kernel/mm/damon/admin/kdamonds/0/contexts/0/schemes/0; echo 1 > $S/filters/nr_filters; for t in anon memcg addr target foo; do printf "%s " "$t"; printf "%s\n" "$t" > $S/filters/0/type 2>&1; echo "rc=$?"; done; echo 0 > $S/filters/nr_filters; echo ===kallsyms===; grep -c "damon_pa_" /proc/kallsyms 2>&1; grep -c "damon_va_" /proc/kallsyms 2>&1; echo ===misc===; sysctl vm.swappiness vm.page-cluster 2>&1; cat /sys/block/zram0/comp_algorithm; cat /sys/block/zram0/disksize; cat /proc/swaps; echo __E_now_state__; exit
+[?2004l__B_now_state__
+Mon Dec 21 14:25:39 UTC 2026
+7264.68 53577.93
+    PID                  STARTED     ELAPSED STAT COMMAND
+===kdamons===
+1
+## /sys/kernel/mm/damon/admin/kdamonds/0
+off
+-1
+[0m[01;34m0[0m  nr_contexts
+===filter types===
+anon rc=0
+memcg rc=0
+addr rc=0
+target rc=0
+foo rc=1
+===kallsyms===
+0
+Connection closed by foreign host.

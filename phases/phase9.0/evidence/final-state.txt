@@ -1,0 +1,10 @@
+Estado final en la tablet (2026-12-21, aprobación explícita del usuario):
+systemctl is-enabled yupei-zramd.service -> enabled
+systemctl is-active yupei-zramd.service  -> active (MainPID 99832)
+systemd unit file state -> enabled (symlink en multi-user.target.wants)
+/etc/yupei-zramd/active-profile -> balanced
+sha256 /usr/local/sbin/yupei-zramd -> 9d0ea486e986a507d49051db738344fc61ede8bc8096c08009417279428c943c
+DAMON: nr_kdamonds=1; kdamond 0 state=on, propiedad de yupei-zramd (boot actual)
+Targets dinámicos activos (p. ej. Firefox real del usuario y containerd);
+throttle 100%, sin errores; doctor: 0 fallos, 1 warning esperado (PADDR/anon-only).
+ZRAM no se reseteó ni se hizo swapoff; zram0 sigue activo con zstd 8GiB prioridad 100.

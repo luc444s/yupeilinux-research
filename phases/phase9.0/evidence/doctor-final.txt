@@ -1,0 +1,40 @@
+== yupei-zramd doctor ==
+[PASS] configuration loaded from /etc/yupei-zramd/config.toml
+[PASS] running as root (required for DAMON sysfs writes)
+[PASS] profile balanced: sample=5ms aggr=100ms update=1000ms age=60s (600 intervals) quota=20ms/s budget=32MiB/s
+[PASS] profile aggressive: sample=5ms aggr=100ms update=1000ms age=30s (300 intervals) quota=40ms/s budget=64MiB/s
+[PASS] profile battery: sample=10ms aggr=200ms update=2000ms age=120s (600 intervals) quota=8ms/s budget=8MiB/s
+[PASS] protected process list includes GNOME Shell/Mutter/PipeWire/WirePlumber/systemd
+[PASS] DAMON sysfs admin interface present
+[INFO] DAMON symbols: symbols: damon_va=true damon_pa=false
+[WARN] CONFIG_DAMON_PADDR appears absent (damon_pa symbols not found): vaddr/fvaddr only; anon/memcg filters are not implemented for vaddr/fvaddr, so anon-only filtering is unavailable
+[INFO] kdamonds: nr=1 classify=Ours
+[PASS] existing DAMON kdamond is owned by yupei-zramd (current boot)
+[INFO] kdamond[0] state=on pid=98717 avail_operations=vaddr,fvaddr
+[PASS] zram0 compression algorithm zstd selected (lzo lzo-rle lz4 [zstd])
+[PASS] zram0 disksize=8.00 GiB (8589934592 bytes)
+[PASS] zram swap active: 1 entries priority=Some(100)
+[PASS] no disk/swapfile swap entries
+[PASS] zswap disabled/absent
+[PASS] zram0 writeback/backing_dev sysfs absent (no UFS writeback path)
+[INFO] vm.swappiness=200
+[INFO] MemTotal=7746492 KiB MemAvailable=4914584 KiB (4.69 GiB)
+[PASS] systemd unit installed at /etc/systemd/system/yupei-zramd.service
+[PASS] yupei-zramd.service is not enabled permanently
+[PASS] systemd sleep hook installed for suspend/resume coordination
+[PASS] daemon running pid=98586
+[PASS] runtime snapshot fresh (0.3s old), state=active profile=balanced
+[INFO] power: ac_online=true battery_status=Charging capacity=Some(89)% power=Some(477.12)mW
+
+result: 0 fail(s), 1 warning(s)
+doctor_rc=0
+===profile===
+configured active profile: balanced
+daemon profile: balanced (state=active)
+===rebuild/error===
+state=active
+profile=balanced
+kdamond_state=on
+targets_desired=1
+rebuild_count=1
+last_error=

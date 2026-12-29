@@ -1,0 +1,12 @@
+#!/bin/sh
+# systemd-sleep hook: stop DAMON monitoring before s2idle and restore after wake.
+# Only invoked on suspend/resume events by systemd-sleep (no polling/daemon).
+case "${1:-}" in
+    pre)
+        /usr/local/sbin/yupei-zramd suspend-pre
+        ;;
+    post)
+        /usr/local/sbin/yupei-zramd suspend-post
+        ;;
+esac
+exit 0

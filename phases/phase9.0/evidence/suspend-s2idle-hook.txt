@@ -1,0 +1,9 @@
+Prueba real de s2idle con alarma RTC (2026-12-21):
+- Comando: echo 0 > wakealarm; echo +20 > wakealarm; systemctl suspend
+- radio hook log: PRE begin 14:36:49Z, PRE done 14:36:56Z (uptime 7941.92)
+- POST begin 14:36:56Z, POST done 14:36:56Z
+- Retorno al host telnet tras ~28s; fecha 14:37:22Z
+- Daemon tras despertar: state=active, kdamond index=0 state=on pid=94223 owned=1,
+  targets desired/applied/alive=17, sin flag /run/yupei-zramd/suspended.
+- El hook systemd-sleep yupei-zramd llamó suspend-pre/suspend-post;
+  kdamond quedó off antes de dormir y fue reconstruido al despertar.

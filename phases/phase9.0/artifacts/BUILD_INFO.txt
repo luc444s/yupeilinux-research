@@ -1,0 +1,9 @@
+Artifact: yupei-zramd-aarch64 (ELF 64-bit LSB pie executable, ARM aarch64, stripped)
+Built on: Xiaomi Pad 8 (Yupei), Debian 13 ARM64, native aarch64-unknown-linux-gnu
+Toolchain on tablet: rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1 (3acc79c0c 2026-11-05)
+Build cwd on tablet: /root/Proyectos/yupei-zramd-build/yupei-zramd
+Command: HOME=/root CARGO_HOME=/root/.cargo RUSTUP_HOME=/root/.rustup PATH=/root/.cargo/bin:$PATH cargo build --release --locked
+Profile: opt-level="s", lto=true, codegen-units=1, strip=true, panic="abort"
+Dependencies: none (std + direct FFI to libc signal/kill/flock/nanosleep/geteuid)
+Size: 463584 bytes
+SHA-256: 9d0ea486e986a507d49051db738344fc61ede8bc8096c08009417279428c943c

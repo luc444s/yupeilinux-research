@@ -1,0 +1,17 @@
+stamp=2026-12-21T14:44:20Z
+power.status=Charging
+power.current_now=522000
+power.voltage_now=4270000
+daemon.utime_ticks=16
+daemon.stime_ticks=50
+daemon.voluntary_ctxt_switches=1241
+daemon.nonvoluntary_ctxt_switches=816
+---
+stamp=2026-12-21T14:44:41Z
+power.status=Charging
+power.current_now=101000
+power.voltage_now=4277000
+daemon.utime_ticks=16
+daemon.stime_ticks=50
+daemon.voluntary_ctxt_switches=1253
+daemon.nonvoluntary_ctxt_switches=821

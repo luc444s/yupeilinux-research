@@ -1,0 +1,86 @@
+# yupei-zramd configuration — Xiaomi Pad 8 (Yupei), Debian 13 ARM64, Linux 6.6.118
+# This file is parsed by yupei-zramd's dependency-free TOML subset parser.
+# Only the keys below are accepted; arrays must stay on one line.
+
+[general]
+# Default profile if /etc/yupei-zramd/active-profile does not exist.
+profile = "balanced"
+# Force observe-only mode regardless of CLI flags.
+dry_run = false
+
+[daemon]
+# Control-loop cadence. sysfs/DAMON work happens in the kernel at the profile's
+# sample/aggregation/update intervals; this only bounds userspace policy work.
+poll_charging_ms = 1500
+poll_battery_ms = 2500
+poll_battery_profile_ms = 4000
+poll_paused_ms = 5000
+# Only target processes that have been alive at least this long (PID-reuse guard).
+target_min_age_ms = 10000
+# Rebuild kdamond (fresh targets) when this many applied targets have exited.
+dead_targets_rebuild = 4
+# Retry interval while a foreign DAMON instance blocks claiming.
+foreign_retry_s = 15
+
+[adaptive]
+# Reduce pageout when swap-in or memory PSI indicates thrashing.
+thrash_swapin_mib_s = 4
+thrash_psi_mem_avg60 = 3.0
+# Hold a lower throttle level for this long while thrash persists.
+hold_s = 15
+# Raise throttle level one step at a time after this healthy interval.
+recover_s = 30
+
+[protected]
+# Protected by comm or executable basename. Interactive terminals/editors and
+# the agent/daemon itself are included as latency-sensitive processes.
+comms = ["gnome-shell", "mutter", "Xwayland", "Xorg", "pipewire", "pipewire-pulse", "wireplumber", "pulseaudio", "systemd", "systemd-journal", "systemd-logind", "systemd-udevd", "systemd-sleep", "dbus-daemon", "dbus-broker", "upowerd", "colord", "udisksd", "gjs", "gnome-session-binary", "gnome-session", "yupei-zramd", "yupei-touchd", "yupei-lid-handler", "yupei-pogo-governor", "yupei-powerkey", "yupei-auto-suspend", "foot", "footclient", "zellij", "opencode", "opencode-pty", "nvim", "vim", "gnome-terminal", "gnome-terminal-server"]
+prefixes = ["systemd-", "gsd-", "yupei-", "kdamond", "kworker", "ksoftirqd", "migration", "rcu_", "irq/", "cpuhp", "idle_inject", "watchdog", "kswapd", "kcompactd", "oom_reaper", "writeback", "kdevtmpfs", "netns", "kauditd", "khungtaskd", "kintegrityd", "kblockd", "kthreadd", "devfreq_wq"]
+
+[profiles.balanced]
+# Conservative proactive compression for everyday use.
+sample_ms = 5
+aggregation_ms = 100
+update_ms = 1000
+min_age_s = 60
+max_nr_accesses = 0
+min_region_bytes = 4096
+quota_ms = 20
+budget_mib_s = 32
+reset_interval_ms = 1000
+min_target_anon_mib = 8
+max_targets = 32
+target_refresh_s = 5
+battery_scale_permil = 500
+
+[profiles.aggressive]
+# More frequent proactive compression; still quota-limited.
+sample_ms = 5
+aggregation_ms = 100
+update_ms = 1000
+min_age_s = 30
+max_nr_accesses = 0
+min_region_bytes = 4096
+quota_ms = 40
+budget_mib_s = 64
+reset_interval_ms = 1000
+min_target_anon_mib = 4
+max_targets = 48
+target_refresh_s = 3
+battery_scale_permil = 750
+
+[profiles.battery]
+# Maximum autonomy: coarser sampling, higher cold-age threshold, low quota.
+sample_ms = 10
+aggregation_ms = 200
+update_ms = 2000
+min_age_s = 120
+max_nr_accesses = 0
+min_region_bytes = 4096
+quota_ms = 8
+budget_mib_s = 8
+reset_interval_ms = 1000
+min_target_anon_mib = 12
+max_targets = 24
+target_refresh_s = 10
+battery_scale_permil = 1000

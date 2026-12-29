@@ -1,0 +1,9 @@
+Perfiles verificados en sysfs real (2026-12-21):
+aggressive: sample_us=5000 aggr_us=100000 update_us=1000000 age_min=300 quota_ms=40 budget_bytes=67108864; state=on; targets=19
+battery:    sample_us=10000 aggr_us=200000 update_us=2000000 age_min=600 quota_ms=8 budget_bytes=8388608; state=on; targets=11
+balanced:   revertido y activo; quotas 20ms/33554432 bytes; age_min=600
+pause:      state=paused, kdamond state=off, pid=-1
+resume:     state=active, kdamond state=on, targets=17
+suspend-pre manual: state=suspended, kdamond off
+suspend-post: state=active, kdamond on (pid 94223)
+cierre limpio (systemctl stop): nr_kdamonds=0, kdamonds dir vacío, ownership eliminado, snapshot state=stopped

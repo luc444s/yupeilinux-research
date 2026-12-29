@@ -1,0 +1,5 @@
+real_s=3.632 user_s=3.441 sys_s=0.167
+wall_ms=3633
+
+real_s=3.613 user_s=3.452 sys_s=0.142
+wall_ms=3613

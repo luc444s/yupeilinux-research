@@ -1,0 +1,21 @@
+[Unit]
+Description=YupeiLinux proactive ZRAM compression via DAMON (yupei-zramd)
+Documentation=file:///home/lucas/yupeilinux_research/phases/phase9.0/README.md
+After=local-fs.target yupei-zram.service
+Wants=yupei-zram.service
+ConditionPathExists=/sys/kernel/mm/damon/admin/kdamonds/nr_kdamonds
+ConditionPathExists=/sys/block/zram0
+Before=multi-user.target graphical.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/yupei-zramd run
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=yupei-zramd
+RuntimeDirectoryPreserve=yes
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
