@@ -99,7 +99,9 @@ installer/          Planificador GPT y orquestador Python del instalador host-si
 ./install.sh --mode linux-only
 
 # 4) Aplicar en la tablet (requiere root en el host y root adb/Magisk en Android)
-sudo ./install.sh --mode dual --android-gib 40 --apply \
+#    --preserve-linux conserva intacta la partición ext4 yupeilinux existente
+#    (solo si el plan mantiene exactamente sus LBA de inicio/fin)
+sudo ./install.sh --mode dual --android-gib 40 --preserve-linux --apply \
   --rom /ruta/al/ROM/images \
   --rootfs /ruta/rootfs-phase7.2-charger-fast-v1.tar.gz
 ```

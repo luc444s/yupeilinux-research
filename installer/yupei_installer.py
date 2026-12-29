@@ -844,6 +844,8 @@ def main():
     ap.add_argument("--temp-boot-image", type=Path, default=DEFAULT_TEMP_BOOT)
     ap.add_argument("--yupei-boot", type=Path, default=DEFAULT_YUPEI_BOOT)
     ap.add_argument("--confirm", help="must be INSTALAR to proceed with --apply in non-interactive mode")
+    ap.add_argument("--preserve-linux", action="store_true",
+                    help="keep the existing yupeilinux ext4 filesystem/data; only allowed when the new GPT layout keeps its exact start/end LBAs")
     ap.add_argument("--non-interactive", action="store_true")
     args = ap.parse_args()
     apply = args.apply and not args.dry_run
@@ -900,6 +902,7 @@ def main():
     userdata = gpt_layout.find_entry(ptable, "userdata")
     if userdata is None:
         die("current GPT has no userdata partition")
+    existing_linux = gpt_layout.find_entry(ptable, "yupeilinux")
     last_usable = ph["last"]
     plan_ctx = (primary, secondary, ph, sh, userdata, last_usable)
     mode, android_gib, linux_gib = interactive_settings(plan_ctx, args)
@@ -922,6 +925,17 @@ def main():
     if meta["source"]["table_resynced"]:
         log("WARNING: primary/secondary GPT entry tables differed; both will be synchronized")
     rootfs_size = yl["bytes"]
+    preserve_linux = bool(args.preserve_linux)
+    if preserve_linux:
+        if existing_linux is None:
+            die("--preserve-linux requested but current GPT has no yupeilinux partition")
+        if existing_linux["first"] != yl["first"] or existing_linux["last"] != yl["last"]:
+            die(f"--preserve-linux requires identical yupeilinux geometry; current "
+                f"LBA {existing_linux['first']}..{existing_linux['last']}, planned "
+                f"LBA {yl['first']}..{yl['last']}. Choose sizes that preserve the existing "
+                f"Linux partition or omit --preserve-linux to recreate it.")
+        log(f"PRESERVE LINUX: existing ext4 partition LBA {existing_linux['first']}..{existing_linux['last']} "
+            f"({(existing_linux['last']-existing_linux['first']+1)*4096/1024**3:.2f} GiB) will be kept untouched")
     if mode == "dual":
         log("NOTICE: dual boot recreates Android userdata from scratch; Android data will be erased.")
     else:
@@ -942,7 +956,16 @@ def main():
             die("cancelled")
 
     # Validate/download required artifacts before any write.
-    rootfs_tar, boot_slot_a, boot_temp, rom = resolve_install_assets(args, release_url, workdir)
+    if preserve_linux:
+        destdir = workdir / "downloads"
+        rootfs_tar = None
+        boot_slot_a = ensure_asset(args.boot_image, DEFAULT_SLOT_A_BOOT.name, SLOT_A_BOOT_SHA,
+                                   release_url, destdir)
+        boot_temp = ensure_asset(args.temp_boot_image, DEFAULT_TEMP_BOOT.name, TEMP_BOOT_SHA,
+                                 release_url, destdir)
+        rom = resolve_rom(args, release_url, destdir)
+    else:
+        rootfs_tar, boot_slot_a, boot_temp, rom = resolve_install_assets(args, release_url, workdir)
     if not args.yupei_boot.is_file():
         die(f"missing yupei-boot binary: {args.yupei_boot}")
     for tool in ("adb", "fastboot", "tar", "mkfs.ext4", "e2fsck", "ip"):
@@ -965,12 +988,17 @@ def main():
     backup_critical(dev, backup_dir / "critical")
     log(f"backups complete: {backup_dir}")
 
-    # Build rootfs image on host
-    rootfs_image = workdir / "rootfs-yupeilinux.img"
-    build_rootfs_image(rootfs_tar, rootfs_image, rootfs_size)
-    extents = sparse_extents(rootfs_image)
-    log(f"rootfs sparse extents: {len(extents)}, data bytes: "
-        f"{sum(c for _, c in extents) * 4096 // (1024*1024)} MiB")
+    # Build rootfs image on host (unless preserving the existing Linux ext4)
+    rootfs_image = None
+    extents = []
+    if not preserve_linux:
+        rootfs_image = workdir / "rootfs-yupeilinux.img"
+        build_rootfs_image(rootfs_tar, rootfs_image, rootfs_size)
+        extents = sparse_extents(rootfs_image)
+        log(f"rootfs sparse extents: {len(extents)}, data bytes: "
+            f"{sum(c for _, c in extents) * 4096 // (1024 * 1024)} MiB")
+    else:
+        log("skipping rootfs image build and write (preserving existing yupeilinux)")
 
     # Prepare HTTP dir for tablet downloads
     http_dir = workdir / "http"
@@ -1080,29 +1108,34 @@ def main():
             die("new partition /dev/sda35 did not appear after GPT write; aborting (GPT was written; "
                 "recovery image can be rebooted to retry)")
     log("GPT written and /dev/sda35 visible")
-
-    log("writing rootfs extents into /dev/sda35...")
-    ext_srv = ExtentServer(rootfs_image, extents, EXTENT_PORT)
-    ext_srv.start()
-    time.sleep(0.5)
-    for c in (
-        "wget -q -O /tmp/rootfs-extents.txt http://172.16.42.2:8767/rootfs-extents.txt",
-        "wget -q -O /tmp/write-rootfs.sh http://172.16.42.2:8767/write-rootfs.sh",
-        "chmod +x /tmp/write-rootfs.sh",
-    ):
-        rc, out = sh.run(c, timeout=30)
-        if rc != 0:
-            die(f"failed to upload rootfs helper: {out}")
-    rc, out = sh.run("sh /tmp/write-rootfs.sh", timeout=6 * 3600)
-    if rc != 0 or "ROOTFS_WRITE_DONE" not in out:
-        die(f"rootfs write failed (rc={rc}): {out[-1000:]}")
-    if ext_srv.error:
-        die(f"extent server error: {ext_srv.error}")
-    ext_srv.join(timeout=10)
-    rc, out = sh.run("dd if=/dev/sda35 bs=4096 count=1 2>/dev/null | od -An -tx1 -j1080 -N2", timeout=30)
-    if "53 ef" not in out.lower():
-        die(f"ext4 superblock magic not found after rootfs write: {out!r}")
-    log("rootfs written and ext4 superblock verified")
+    if not preserve_linux:
+        log("writing rootfs extents into /dev/sda35...")
+        ext_srv = ExtentServer(rootfs_image, extents, EXTENT_PORT)
+        ext_srv.start()
+        time.sleep(0.5)
+        for c in (
+            "wget -q -O /tmp/rootfs-extents.txt http://172.16.42.2:8767/rootfs-extents.txt",
+            "wget -q -O /tmp/write-rootfs.sh http://172.16.42.2:8767/write-rootfs.sh",
+            "chmod +x /tmp/write-rootfs.sh",
+        ):
+            rc, out = sh.run(c, timeout=30)
+            if rc != 0:
+                die(f"failed to upload rootfs helper: {out}")
+        rc, out = sh.run("sh /tmp/write-rootfs.sh", timeout=6 * 3600)
+        if rc != 0 or "ROOTFS_WRITE_DONE" not in out:
+            die(f"rootfs write failed (rc={rc}): {out[-1000:]}")
+        if ext_srv.error:
+            die(f"extent server error: {ext_srv.error}")
+        ext_srv.join(timeout=10)
+        rc, out = sh.run("dd if=/dev/sda35 bs=4096 count=1 2>/dev/null | od -An -tx1 -j1080 -N2", timeout=30)
+        if "53 ef" not in out.lower():
+            die(f"ext4 superblock magic not found after rootfs write: {out!r}")
+        log("rootfs written and ext4 superblock verified")
+    else:
+        rc, out = sh.run("dd if=/dev/sda35 bs=4096 count=1 2>/dev/null | od -An -tx1 -j1080 -N2", timeout=30)
+        if "53 ef" not in out.lower():
+            die(f"ext4 superblock magic not found on preserved partition: {out!r}")
+        log("existing ext4 filesystem on /dev/sda35 preserved and verified")
 
     # Reboot to fastboot; format userdata only in dual mode and clear BCB.
     sh.reboot("printf 'bootonce-bootloader' | dd of=/dev/block/by-name/misc bs=1 conv=notrunc 2>/dev/null; sync; reboot")
