@@ -6,7 +6,7 @@
 
 *English: YupeiLinux is a research and bring-up project that runs native Debian 13 ARM64 with GNOME Wayland on the Xiaomi Pad 8, while keeping HyperOS bootable through an Android A/B slot setup. Every phase is documented with scripts, raw device evidence and safety notes.*
 
-> **Estado:** proyecto de investigación/bring-up para un dispositivo concreto, documentado fase a fase. No es una imagen instalable "todo en uno": requiere bootloader desbloqueado, backups verificados y seguir las notas de cada fase. Las imágenes grandes (`*.img`, `*.tar.gz`, `*.cpio*`) no se versionan; sí se incluyen scripts, parches, artefactos pequeños y toda la evidencia de validación.
+> **Estado:** proyecto de investigación/bring-up para un dispositivo concreto, documentado fase a fase. Incluye un instalador automático desde el PC (`install.sh`) validado en hardware; requiere bootloader desbloqueado, ROM global, Android con root `adb` para el backup inicial y aceptar el borrado de `userdata` Android en modo dual. Las imágenes grandes (`*.img`, `*.tar.gz`, `*.cpio*`) no se versionan: se descargan y verifican automáticamente desde la release de GitHub. Cada fase conserva scripts, parches y evidencia de validación.
 
 ## Lo que ya funciona
 
@@ -79,85 +79,79 @@ installer/          Planificador GPT y orquestador Python del instalador host-si
 
 ## Instalación
 
-### Instalador automatizado desde el PC (`install.sh`)
+### One-click: `install.sh`
 
-`install.sh` es el instalador/planificador **host-side** para una Xiaomi Pad 8 (`yupei`) conectada por USB. Por defecto solo planifica (`--dry-run`):
-
-1. Detecta el dispositivo vía `adb`/`fastboot` y comprueba `product=yupei` y que el bootloader esté **desbloqueado** (`unlocked=yes` / `verifiedbootstate=orange`). Si está bloqueado, aborta.
-2. Verifica que sea la **ROM global** (`yupei_global`, `ro.boot.hwc=GL`, `ro.boot.ptcountrycode=global`, build terminada en `MIXM` como `OS4.0.2.0.XPZMIXM`). Si detecta **ROM china** (`ro.boot.hwc=CN`, `XPZCNXM`, fingerprint `yupei`) o no puede confirmar que sea global, **bloquea la instalación**.
-3. Pregunta si quieres **dual boot Android + YupeiLinux** o **solo Linux**, y el espacio en GiB para Android y Linux (si no indicas tamaño de Linux, usa todo el espacio restante).
-4. Calcula una GPT nueva a partir de la GPT real del dispositivo (LBA 4096, conserva las 32 parejas A/B de Qualcomm) y muestra el plan.
-5. Con `--apply` y confirmación explícita (`INSTALAR`): hace backup de bordes GPT y particiones críticas en el host, construye el rootfs ext4, flashea la cadena de arranque del slot A, escribe GPT y rootfs, recrea `userdata` Android (solo dual boot), instala `yupei-boot` y deja el slot A activo para arrancar YupeiLinux.
+Requisitos: Linux en el PC con `adb`, `fastboot`, `python3`, `tar`, `mkfs.ext4`, `e2fsck`, `ip` y `sudo`; Xiaomi Pad 8 (`yupei`) con bootloader desbloqueado, ROM global (`OS4.0.2.0.XPZMIXM`) y Android arrancado con depuración USB y root Magisk autorizado (`adb shell su -c id` → `uid=0`).
 
 ```bash
-# 1) Planificación (no escribe nada en la tablet)
+git clone https://github.com/luc444s/yupeilinux-research.git
+cd yupeilinux-research
+
+# 1) Planificar sin tocar la tablet (opcional; pide modo dual/solo Linux y tamaños)
 ./install.sh
 
-# 2) Igual con parámetros explícitos: dual boot 40 GiB Android / resto Linux
-./install.sh --mode dual --android-gib 40
-
-# 3) Solo Linux (usa todo el espacio de userdata; Android deja de arrancar)
-./install.sh --mode linux-only
-
-# 4) Aplicar en la tablet (requiere root en el host y root adb/Magisk en Android)
-#    --preserve-linux conserva intacta la partición ext4 yupeilinux existente
-#    (solo si el plan mantiene exactamente sus LBA de inicio/fin)
-sudo ./install.sh --mode dual --android-gib 40 --preserve-linux --apply \
-  --rom /ruta/al/ROM/images \
-  --rootfs /ruta/rootfs-phase7.2-charger-fast-v1.tar.gz
+# 2) Instalar de verdad: detecta desbloqueo/ROM global, pregunta dual boot y
+#    espacio, descarga y verifica los assets de la release, hace backups,
+#    flashea, escribe GPT/rootfs y deja YupeiLinux en el slot A.
+sudo ./install.sh --apply
 ```
 
-#### Descarga automática de imágenes y kernel
+`sudo ./install.sh --apply` es interactivo: pregunta **dual boot** o **solo Linux**, los GiB para Android y Linux, muestra el plan y exige escribir `INSTALAR`.
 
-El rootfs Debian no es una ISO oficial de Debian: es un rootfs **Debian 13
-trixie ARM64** con los perfiles, drivers, firmware y servicios de este proyecto
-(`rootfs-phase7.2-charger-fast-v1.tar.gz`, 635 MB, SHA-256 `97b6dfbe…`). Por
-tamaño no vive en git; se publica como *asset* de una GitHub Release junto con
-las imágenes de arranque y un paquete con las 8 imágenes necesarias de la ROM
-Xiaomi. El kernel (`Image-p84`, configuración, `System.map`, `Module.symvers`,
-log) sí está en el repo (`phases/phase8.4/kernel-build/`).
-
-El instalador resuelve cada asset así: si existe en la ruta local lo verifica
-por SHA-256; si falta, lo descarga de la release (`--release-url`, variable
-`YUPEI_RELEASE_URL`, o automáticamente `releases/latest/download` del remoto
-`origin` de GitHub) y verifica su SHA-256 antes de usarlo.
+Para una ejecución no interactiva determinista (mismos parámetros y assets siempre desde la release):
 
 ```bash
-# Descargar y verificar todo lo necesario sin tocar la tablet
-./install.sh --download-only --work-dir ./yupei-downloads
+# Dual boot: 40 GiB Android + resto Linux, rootfs reconstruido desde la release
+sudo ./install.sh --mode dual --android-gib 40 --apply --confirm INSTALAR
 
-# O indicar una release concreta
-./install.sh --download-only --release-url https://github.com/USUARIO/REPO/releases/download/TAG
+# Reinstalar encima de un YupeiLinux existente conservando su ext4/datos
+# (solo permitido si el plan mantiene exactamente los LBA de yupeilinux)
+sudo ./install.sh --mode dual --android-gib 40 --preserve-linux --apply --confirm INSTALAR
+
+# Solo Linux (usa todo el espacio de userdata; Android deja de arrancar)
+sudo ./install.sh --mode linux-only --apply --confirm INSTALAR
 ```
 
-Assets que espera la release:
+Por defecto los archivos se descargan de:
+
+`https://github.com/luc444s/yupeilinux-research/releases/latest/download`
+
+y se verifican por SHA-256 antes de usarlos. Si el repo tiene `origin` de GitHub, esa URL se deriva automáticamente; para apuntar a otra release usa `--release-url https://github.com/luc444s/yupeilinux-research/releases/download/TAG` o la variable `YUPEI_RELEASE_URL`.
+
+Para pre-descargar y verificar todo en una carpeta local del propio repo, sin tocar la tablet:
+
+```bash
+./install.sh --download-only --work-dir ./yupei-downloads
+```
+
+Assets de la release (`v0.1.0`):
 
 | Asset | Contenido | SHA-256 |
 |---|---|---|
 | `rootfs-phase7.2-charger-fast-v1.tar.gz` | Rootfs Debian 13 ARM64 del perfil 7.2 | `97b6dfbe…` |
 | `boot-p84-persist-v2.img` | Kernel `Image-p84` + initramfs persistente (arranque temporal/recuperación) | `96526aac…` |
 | `boot-a-p84-avb-v2.img` | Boot v4 del slot A con kernel 4K y footer AVB | `f9abbd79…` |
-| `yupei-rom-slot-a-OS4.0.2.0.XPZMIXM.tar.gz` | Solo `vendor_boot`, `init_boot`, `dtbo`, `vbmeta`, `vbmeta_system`, `recovery`, `metadata` y `misc` de la ROM | `9f8dd50c…` |
+| `yupei-rom-slot-a-OS4.0.2.0.XPZMIXM.tar.gz` | Solo `vendor_boot`, `init_boot`, `dtbo`, `vbmeta`, `vbmeta_system`, `recovery`, `metadata` y `misc` de la ROM Xiaomi | `9f8dd50c…` |
 
-Para preparar esos assets localmente antes de subirlos a la release:
+El kernel (`Image-p84`, config, `System.map`, `Module.symvers`, log) está en `phases/phase8.4/kernel-build/`; el código fuente completo y `out-p84` están en https://github.com/luc444s/yupei-kernel-gki.
+
+Si prefieres usar tus propios archivos locales en lugar de la release, colócalos en rutas relativas al repo y pásalos por argumento:
+
+```bash
+./install.sh --download-only \
+  --rootfs ./assets/rootfs-phase7.2-charger-fast-v1.tar.gz \
+  --boot-image ./assets/boot-a-p84-avb-v2.img \
+  --temp-boot-image ./assets/boot-p84-persist-v2.img \
+  --rom ./assets/images
+```
+
+Para regenerar los assets de release localmente:
 
 ```bash
 python3 release/build-release-assets.py --out dist
-# opcional: solo el archivo de ROM necesario
-python3 release/build-release-assets.py --out dist --skip-copy-big
 ```
 
-También puedes usar tu propia ROM Xiaomi extraída (`--rom /ruta/images`) o el
-`.tar.gz` completo; el instalador extrae/verifica solo las imágenes necesarias.
-
-Requisitos para `--apply`:
-- Host Linux con `adb`, `fastboot`, `python3`, `tar`, `mkfs.ext4`, `e2fsck` y `ip`; ejecutarse como root (configura la interfaz USB NCM del host y escribe los artefactos).
-- Tablet con bootloader desbloqueado, Android con rooteo Magisk autorizado para `adb shell su` (para leer la GPT y hacer el backup de particiones críticas) y depuración USB.
-- ROM global (`OS4.0.2.0.XPZMIXM`) extraída o su `.tar.gz`, o el asset de ROM de la release.
-- Rootfs pineado e imágenes de arranque: locales o descargados automáticamente de la release con `--release-url`/`YUPEI_RELEASE_URL`.
-- Kernel: `phases/phase8.4/kernel-build/Image-p84` está en git; las imágenes de arranque que lo incorporan están en la release o en las rutas locales de `phases/phase8.4/boot` y `phases/phase8.6/work`.
-
-> **Aviso:** el modo dual boot **recrea `userdata` Android desde cero** (se pierden los datos de Android; haz backup lógico antes). Solo Linux elimina `userdata` de la GPT. El planificador GPT está probado contra backups reales y `--dry-run` funciona sin dispositivo; el flujo `--apply` completo requiere validación en hardware. Para operaciones manuales paso a paso, sigue `phases/phase8.1`–`8.7`.
+> **Aviso:** el modo dual boot **recrea `userdata` Android desde cero** (se pierden los datos de Android; haz backup antes). Solo Linux elimina `userdata` de la GPT. `--apply` fue validado de extremo a extremo en la Xiaomi Pad 8 en modo dual con `--preserve-linux` (ver [`phases/phase10.0-installer/README.md`](phases/phase10.0-installer/README.md)); las rutas fresh-install y solo-Linux comparten el mismo código pero conviene probarlas con backup. Para operaciones manuales paso a paso, sigue `phases/phase8.1`–`8.7`.
 
 ### Mejoras de usuario en una tablet ya instalada (`install-userland.sh`)
 
