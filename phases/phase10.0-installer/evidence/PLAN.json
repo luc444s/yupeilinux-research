@@ -1,0 +1,44 @@
+{
+  "sector_size": 4096,
+  "source": {
+    "primary_entries_crc": "43f94cb7",
+    "secondary_entries_crc": "43f94cb7",
+    "table_resynced": false,
+    "last_usable_lba": 64167930,
+    "total_sectors": 64167936
+  },
+  "layout": {
+    "mode": "dual",
+    "userdata": {
+      "index": 33,
+      "first": 3649024,
+      "last": 14134783,
+      "bytes": 42949672960
+    },
+    "yupeilinux": {
+      "index": 34,
+      "first": 14135296,
+      "last": 64167930,
+      "bytes": 204933672960,
+      "uuid": "6bc33c29-f46b-4907-a02c-b2f598331a4a"
+    }
+  },
+  "unallocated_bytes": 0,
+  "entries_crc32": "43f94cb7",
+  "warnings": [],
+  "writes": {
+    "primary": {
+      "lba": 1,
+      "sectors": 3,
+      "bytes": 12288
+    },
+    "secondary_array": {
+      "lba": 64167931,
+      "sectors": 2
+    },
+    "secondary_header": {
+      "lba": 64167935,
+      "sectors": 1
+    }
+  }
+}

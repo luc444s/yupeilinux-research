@@ -1,0 +1,268 @@
+Deslice su dedo índice derecho por el lector de huellas dactilares
+Se ha agotado el tiempo de la verificación
+[sudo] contraseña para lucas: [yupei-installer] work directory: /mnt/no-tocar/yupei-install-test/work2
+[yupei-installer] release asset URL: https://github.com/luc444s/yupeilinux-research/releases/latest/download
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.product.device
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.product.name
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.product.model
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.build.version.incremental
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.build.fingerprint
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.boot.hwc
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.boot.ptcountrycode
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.boot.flash.locked
+[yupei-installer] $ adb -s 33449f2c shell getprop ro.boot.verifiedbootstate
+[yupei-installer] $ adb -s 33449f2c shell su -c id
+[yupei-installer] device serial=33449f2c mode=adb product=yupei unlocked=True
+[yupei-installer] ROM region: global (Global ROM signals: ro.boot.hwc=GL, ro.boot.ptcountrycode=global, product=yupei_global, incremental=OS4.0.2.0.XPZMIXM)
+[yupei-installer] Android build: OS4.0.2.0.XPZMIXM model=25097RP43G
+[yupei-installer] $ adb -s 33449f2c shell su -c id
+[yupei-installer] $ adb -s 33449f2c shell su -c 'cat /sys/class/block/sda/size'
+[yupei-installer] reading sda GPT edges (total 64167936 x 4KiB sectors)...
+[yupei-installer] $ adb -s 33449f2c exec-out su -c 'dd if=/dev/block/sda bs=4096 count=256 2>/dev/null'
+[yupei-installer] $ adb -s 33449f2c exec-out su -c 'dd if=/dev/block/sda bs=4096 skip=64167680 count=256 2>/dev/null'
+[yupei-installer] mode=dual
+[yupei-installer] Android userdata: 40.00 GiB (LBA 3649024..14134783)
+[yupei-installer] YupeiLinux ext4: 190.86 GiB (LBA 14135296..64167930), GPT/ext4 UUID 6bc33c29-f46b-4907-a02c-b2f598331a4a
+[yupei-installer] PRESERVE LINUX: existing ext4 partition LBA 14135296..64167930 (190.86 GiB) will be kept untouched
+[yupei-installer] NOTICE: dual boot recreates Android userdata from scratch; Android data will be erased.
+[yupei-installer] sha256 OK: boot-a-p84-avb-v2.img f9abbd79842e95ef...
+[yupei-installer] sha256 OK: boot-p84-persist-v2.img 96526aac64afc282...
+[yupei-installer] sha256 OK: vendor_boot.img 5cfc1d847391f245...
+[yupei-installer] sha256 OK: init_boot.img e2191663313aecbb...
+[yupei-installer] sha256 OK: dtbo.img b6431941a9f40106...
+[yupei-installer] sha256 OK: vbmeta.img 11f59c5b06f86fe9...
+[yupei-installer] sha256 OK: vbmeta_system.img 583269d014d02407...
+[yupei-installer] sha256 OK: recovery.img acb130964c0e3fc1...
+[yupei-installer] sha256 OK: metadata.img e3203ec421d68dd1...
+[yupei-installer] sha256 OK: misc.img 9f1dcbc35c350d60...
+[yupei-installer] ROM images verified: /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images
+[yupei-installer] $ adb -s 33449f2c shell su -c id
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/boot_a); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup boot_a: 100663296 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/boot_b); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup boot_b: 100663296 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/init_boot_a); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup init_boot_a: 8388608 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/init_boot_b); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup init_boot_b: 8388608 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/vendor_boot_a); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup vendor_boot_a: 100663296 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/vendor_boot_b); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup vendor_boot_b: 100663296 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/dtbo_a); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup dtbo_a: 25165824 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/dtbo_b); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup dtbo_b: 25165824 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/vbmeta_a); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup vbmeta_a: 131072 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/vbmeta_b); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup vbmeta_b: 131072 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/vbmeta_system_a); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup vbmeta_system_a: 131072 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/vbmeta_system_b); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup vbmeta_system_b: 131072 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/recovery_a); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup recovery_a: 104857600 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/recovery_b); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup recovery_b: 104857600 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/misc); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup misc: 4194304 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/metadata); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup metadata: 67108864 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/devinfo); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup devinfo: 8192 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/secinfo); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup secinfo: 131072 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/keystore); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup keystore: 524288 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/modemst1); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup modemst1: 8388608 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/modemst2); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup modemst2: 8388608 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/fsg); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup fsg: 8388608 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/fsc); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup fsc: 1048576 bytes
+[yupei-installer] $ adb -s 33449f2c shell su -c 'd=$(readlink -f /dev/block/by-name/persist); cat /sys/class/block/${d##*/}/size'
+[yupei-installer] backup persist: 33554432 bytes
+[yupei-installer] critical backups saved in /mnt/no-tocar/yupei-install-test/apply-backup/critical
+[yupei-installer] backups complete: /mnt/no-tocar/yupei-install-test/apply-backup
+[yupei-installer] skipping rootfs image build and write (preserving existing yupeilinux)
+[yupei-installer] rebooting to bootloader...
+[yupei-installer] $ adb -s 33449f2c reboot bootloader
+[yupei-installer] device is in fastboot
+[yupei-installer] flashing slot A boot chain (slot B/Android data untouched)
+[yupei-installer] $ fastboot -s 33449f2c flash boot_a /home/lucas/yupeilinux_research/phases/phase8.6/work/boot-a-p84-avb-v2.img
+Sending 'boot_a' (98304 KB)                        OKAY [  2.082s]
+Writing 'boot_a'                                   OKAY [  0.072s]
+Finished. Total time: 2.184s
+[yupei-installer] $ fastboot -s 33449f2c flash vendor_boot_a /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/vendor_boot.img
+Sending 'vendor_boot_a' (98304 KB)                 OKAY [  2.649s]
+Writing 'vendor_boot_a'                            OKAY [  0.071s]
+Finished. Total time: 2.840s
+[yupei-installer] $ fastboot -s 33449f2c flash init_boot_a /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/init_boot.img
+Sending 'init_boot_a' (8192 KB)                    OKAY [  0.221s]
+Writing 'init_boot_a'                              OKAY [  0.051s]
+Finished. Total time: 0.364s
+[yupei-installer] $ fastboot -s 33449f2c flash dtbo_a /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/dtbo.img
+Sending 'dtbo_a' (24576 KB)                        OKAY [  0.604s]
+Writing 'dtbo_a'                                   OKAY [  0.060s]
+Finished. Total time: 1.282s
+[yupei-installer] $ fastboot -s 33449f2c flash vbmeta_a /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/vbmeta.img
+Sending 'vbmeta_a' (12 KB)                         OKAY [  0.003s]
+Writing 'vbmeta_a'                                 OKAY [  0.053s]
+Finished. Total time: 0.132s
+[yupei-installer] $ fastboot -s 33449f2c flash vbmeta_system_a /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/vbmeta_system.img
+Sending 'vbmeta_system_a' (4 KB)                   OKAY [  0.001s]
+Writing 'vbmeta_system_a'                          OKAY [  0.051s]
+Finished. Total time: 0.127s
+[yupei-installer] $ fastboot -s 33449f2c flash recovery_a /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/recovery.img
+Sending 'recovery_a' (102400 KB)                   OKAY [  2.577s]
+Writing 'recovery_a'                               OKAY [  0.074s]
+Finished. Total time: 2.705s
+[yupei-installer] booting temporary YupeiLinux image (recovery shell, or existing Debian if preserved)
+[yupei-installer] $ fastboot -s 33449f2c boot /home/lucas/yupeilinux_research/phases/phase8.4/boot/boot-p84-persist-v2.img
+Sending 'boot.img' (37032 KB)                      OKAY [  0.831s]
+Booting                                            OKAY [  0.253s]
+Finished. Total time: 1.337s
+[yupei-installer] configuring host USB NCM interface usb0 -> 172.16.42.2/24
+[yupei-installer] $ ip link set usb0 up
+[yupei-installer] $ ip addr replace 172.16.42.2/24 dev usb0
+[yupei-installer] tablet root shell connected (downloader: BB:/usr/bin/busybox); writing GPT...
+[yupei-installer] sda35 size: 204933672960 bytes (expected 204933672960)
+[yupei-installer] GPT written and /dev/sda35 visible
+[yupei-installer] existing ext4 filesystem on /dev/sda35 preserved and verified
+[yupei-installer] switching to Android slot B via yupei-boot to reach fastboot reliably
+[yupei-installer] device is in adb
+[yupei-installer] Android is up; rebooting to bootloader
+[yupei-installer] $ adb -s 33449f2c reboot bootloader
+[yupei-installer] device is in fastboot
+[yupei-installer] $ fastboot -s 33449f2c getvar unlocked
+[yupei-installer] clearing BCB / restoring stock misc
+[yupei-installer] $ fastboot -s 33449f2c flash misc /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/misc.img
+Sending 'misc' (8 KB)                              OKAY [  0.001s]
+Writing 'misc'                                     OKAY [  0.047s]
+Finished. Total time: 0.126s
+[yupei-installer] recreating Android userdata (42949672960 bytes, casefold+projid)
+[yupei-installer] $ fastboot -s 33449f2c erase metadata
+Erasing 'metadata'                                 OKAY [  0.006s]
+Finished. Total time: 0.016s
+[yupei-installer] $ fastboot -s 33449f2c flash metadata /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/metadata.img
+Warning: skip copying metadata image avb footer due to sparse image.
+Sending 'metadata' (2184 KB)                       OKAY [  0.066s]
+Writing 'metadata'                                 OKAY [  0.334s]
+Finished. Total time: 0.450s
+[yupei-installer] $ fastboot -s 33449f2c --fs-options=casefold,projid format:f2fs:0xa00000000 userdata
+< waiting for 33449f2c>
+Warning: userdata size is 800000000, but 0xa00000000 was requested for formatting.
+
+    F2FS-tools: mkfs.f2fs Ver: 1.16.0 (2023-04-11)
+
+Info: Debug level = 1
+Info: Trim is disabled
+Info: Set conf for android
+Info: Enable utf8 with casefolding
+Info: Enable Project quota
+Info: not exist /proc/version!
+Info: Segments per section = 1
+Info: Sections per zone = 1
+Info: sector size = 512
+Info: total sectors = 83886080 (40960 MB)
+Info: block size = 4096
+Info: zone aligned segment0 blkaddr: 512
+Info: add quota type = 0 => 4
+Info: add quota type = 1 => 5
+Info: add quota type = 2 => 6
+Info: format version with
+  "7.0.0-28-generic"
+Info: set default linear_lookup option: disable
+[f2fs_init_sit_area: 752] 	Filling sit area at offset 0x00600000
+[f2fs_init_nat_area: 786] 	Filling nat area at offset 0x00a00000
+[f2fs_add_default_dentry_root:1402] 	Writing default dentry root, at offset 0x11400
+[f2fs_write_root_inode:1448] 	Writing root inode (hot node), offset 0x10e00
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011401 (1/2)
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011402 (2/2)
+[f2fs_write_qf_inode:1591] 	Writing quota inode (hot node), offset 0x10e01
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011403 (1/2)
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011404 (2/2)
+[f2fs_write_qf_inode:1591] 	Writing quota inode (hot node), offset 0x10e02
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011405 (1/2)
+[f2fs_write_default_quota:1540] 	Writing quota data, at offset 00011406 (2/2)
+[f2fs_write_qf_inode:1591] 	Writing quota inode (hot node), offset 0x10e03
+[f2fs_update_nat_default:1629] 	Writing nat root, at offset 0x00000a00
+Info: Overprovision ratio = 0.720%
+Info: Overprovision segments = 151 (GC reserved = 145)
+[f2fs_write_check_point_pack: 978] 	Writing main segments, cp at offset 0x00000200
+[f2fs_write_check_point_pack:1065] 	Writing Segment summary for HOT/WARM/COLD_DATA, at offset 0x00000201
+[f2fs_write_check_point_pack:1079] 	Writing Segment summary for HOT_NODE, at offset 0x00000202
+[f2fs_write_check_point_pack:1091] 	Writing Segment summary for WARM_NODE, at offset 0x00000203
+[f2fs_write_check_point_pack:1105] 	Writing Segment summary for COLD_NODE, at offset 0x00000204
+[f2fs_write_check_point_pack:1113] 	Writing cp page2, at offset 0x00000205
+[f2fs_write_check_point_pack:1155] 	Writing cp page 1 of checkpoint pack 2, at offset 0x00000400
+[f2fs_write_check_point_pack:1174] 	Writing cp page 2 of checkpoint pack 2, at offset 0x00000405
+[f2fs_write_super_block:1207] 	Writing super block, at offset 0x00000000
+Info: format successful
+Warning: skip copying userdata image avb footer due to sparse image.
+Sending 'userdata' (89 KB)                         OKAY [  0.003s]
+Writing 'userdata'                                 OKAY [  0.097s]
+Finished. Total time: 0.281s
+[yupei-installer] $ fastboot -s 33449f2c flash misc /mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_17.0/images/misc.img
+Sending 'misc' (8 KB)                              OKAY [  0.001s]
+Writing 'misc'                                     OKAY [  0.052s]
+Finished. Total time: 3.272s
+[yupei-installer] slot A boot chain ready; booting new YupeiLinux temporarily
+[yupei-installer] $ fastboot -s 33449f2c boot /home/lucas/yupeilinux_research/phases/phase8.4/boot/boot-p84-persist-v2.img
+Sending 'boot.img' (37032 KB)                      OKAY [  0.775s]
+Booting                                            OKAY [  0.244s]
+Finished. Total time: 1.162s
+[yupei-installer] configuring host USB NCM interface usb0 -> 172.16.42.2/24
+[yupei-installer] $ ip link set usb0 up
+[yupei-installer] $ ip addr replace 172.16.42.2/24 dev usb0
+[yupei-installer] new Debian booted; installing yupei-boot and selecting slot A permanently
+[yupei-installer] root@yupei /
+> yupei-boot 0.1.0 — doctor (solo lectura)
+[OK] GPT A/B coherente: slot activo b (Android/HyperOS), 32 parejas
+[INFO] kernel boot slot no expuesto en cmdline/bootconfig/DT
+[AVISO] Debian está arrancado temporalmente (probablemente fastboot boot) mientras GPT sigue activo en B/Android
+[INFO] boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+[OK] boot_a contiene kernel YupeiLinux
+[INFO] boot_b: Android (boot v4)
+[OK] raíz Debian yupeilinux en sda LBA 14135296, 190.86 GiB
+[INFO] Virtual A/B: version=2, merge_status=0 (NONE), source_slot=b
+[OK] sin merge Virtual A/B pendiente
+[OK] BCB de misc sin comando pendiente
+[INFO] misc.reserved[0..2]=0x00,0x00,0x00
+[INFO] UFS boot LUN actual (lectura BSG): 2
+[OK] UFS boot LUN coincide con slot activo
+[INFO] ro.vendor.bootctrl.enable (GVMQ/BCB): false
+[INFO] uid efectivo actual: 0
+Resumen doctor: 0 error(es), 1 aviso(s)
+
+[yupei-installer] root@yupei /
+> yupei-boot: slot cambiado b→a (32 parejas GPT, UFS boot LUN 1)
+yupei-boot: selección persistente guardada; se aplicará en el próximo arranque
+[yupei-installer] root@yupei /
+> profile=phase7.2-charger-fast-v1
+parent_profile=phase7.1-battery-exposure-v1
+parent_profile_sha256=8826f0bc156fe7c0242c21362b4dd2494d39ff5e40b59c250e2b747fd16b32ad
+parent_profile_70_sha256=422950d99211e9fe03799d85c7d92f0c9968b9db1be6e0e8f3efae572d3d393e
+baseline_v22_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+stable_boot_image_sha256=d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc
+purpose=Phase 7.2: early stock charger/CP/PD/auth/thermal module closure before ADSP, restoring DCP input/charge current and stock fast-charge negotiation; inherits Phase 7.1 battery/UPower and Phase 7.0 Ultra Deep Idle
+audio_stack=FastRPC+pd-mapper+AudioReach(PAL/AGM/GSL)+Xiaomi ACDB+WirePlumber/PipeWire
+idle_policy=yupei-idle-policy (reversible; RTC-guarded suspend; no forced clocks/regulators/MMIO/votes)
+ 23:01:07 up 0 min,  1 user,  load average: 0.89, 0.21, 0.07
+yupei-boot 0.1.0
+SO en ejecución: Debian/YupeiLinux
+Slot activo (GPT): a (Debian/YupeiLinux)
+Slot de arranque del kernel: no detectado en cmdline/bootconfig/DT
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 1 (A; lectura vía BSG)
+Partición raíz Debian (yupeilinux): sda LBA 14135296, 190.86 GiB
+boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+boot_b: Android (boot v4)
+Virtual A/B: merge_status=0 (NONE), source_slot=b
+BCB (misc): sin comando pendiente
+
+[yupei-installer] INSTALL COMPLETE: YupeiLinux is running from slot A.
+[yupei-installer] Next: on the tablet, clone this repo and run 'sudo ./install-userland.sh install all' to apply the phase 9.x userspace improvements.

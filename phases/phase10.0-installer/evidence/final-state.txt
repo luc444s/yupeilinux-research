@@ -1,0 +1,57 @@
+$ [0] cat /proc/1/comm; cat /etc/yupei-profile | head -1; uptime
+systemd
+profile=phase7.2-charger-fast-v1
+ 23:06:03 up 5 min,  1 user,  load average: 1.42, 0.97, 0.45
+
+$ [0] yupei-boot status 2>&1 | head -11
+root@yupei /
+> yupei-boot 0.1.0
+SO en ejecución: Debian/YupeiLinux
+Slot activo (GPT): a (Debian/YupeiLinux)
+Slot de arranque del kernel: no detectado en cmdline/bootconfig/DT
+Parejas A/B Qualcomm: 32 (sincronizadas)
+LUN de arranque UFS: 1 (A; lectura vía BSG)
+Partición raíz Debian (yupeilinux): sda LBA 14135296, 190.86 GiB
+boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+boot_b: Android (boot v4)
+Virtual A/B: merge_status=0 (NONE), source_slot=b
+BCB (misc): sin comando pendiente
+
+$ [0] yupei-boot doctor 2>&1 | tail -14
+root@yupei /
+> [INFO] kernel boot slot no expuesto en cmdline/bootconfig/DT
+[INFO] boot_a: Debian/YupeiLinux (boot v4, cmdline YupeiLinux)
+[OK] boot_a contiene kernel YupeiLinux
+[INFO] boot_b: Android (boot v4)
+[OK] raíz Debian yupeilinux en sda LBA 14135296, 190.86 GiB
+[INFO] Virtual A/B: version=2, merge_status=0 (NONE), source_slot=b
+[OK] sin merge Virtual A/B pendiente
+[OK] BCB de misc sin comando pendiente
+[INFO] misc.reserved[0..2]=0x00,0x00,0x00
+[INFO] UFS boot LUN actual (lectura BSG): 1
+[OK] UFS boot LUN coincide con slot activo
+[INFO] ro.vendor.bootctrl.enable (GVMQ/BCB): false
+[INFO] uid efectivo actual: 0
+Resumen doctor: 0 error(es), 0 aviso(s)
+
+$ [0] for p in sda34 sda35; do echo -n "$p "; cat /sys/class/block/$p/size 2>/dev/null; done
+root@yupei /
+> sda34 83886080
+sda35 400261080
+
+$ [0] ls /root | head -8; ls /home/yupei 2>/dev/null | head -5
+root@yupei /
+> Desktop
+Documents
+Downloads
+Music
+Pictures
+Proyectos
+Screenshots
+Videos
+
+$ [0] systemctl is-system-running; systemctl --failed --no-legend | head -5
+root@yupei /
+> degraded
+● systemd-timesyncd.service loaded failed failed Network Time Synchronization
+

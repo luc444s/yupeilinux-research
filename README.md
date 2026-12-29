@@ -63,6 +63,7 @@ Cada carpeta de `phases/` contiene su documentación, scripts y evidencia cruda.
 | `9.1–9.2` | Brillo GNOME y apagado de pantalla por `idle-delay` |
 | `9.3` | Límite de carga al 80 % vía pogo-governor + UPower/GNOME |
 | `9.4` | Auto-suspensión con USB conectado (no aborta en `dwc3`) |
+| `10.0` | Instalador automático `install.sh` validado en hardware (errores y milestone documentados) |
 
 ## Estructura del repositorio
 
