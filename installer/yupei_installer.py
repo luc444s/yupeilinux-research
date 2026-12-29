@@ -1129,7 +1129,7 @@ def main():
                 die(f"remote GPT command failed ({rc}): {c}\n{out}")
         if c == "cat /sys/class/block/sda35/size":
             try:
-                got512 = int(out.strip().splitlines()[-1])
+                got512 = int(re.findall(r"\d+", out)[-1])
                 exp512 = yl["bytes"] // 512
                 log(f"sda35 size: {got512*512} bytes (expected {yl['bytes']})")
                 if got512 != exp512:
@@ -1143,7 +1143,7 @@ def main():
                   "mdev -s 2>/dev/null || true", "cat /sys/class/block/sda35/size"):
             rc, out = sh.run(c, timeout=60)
         try:
-            got512 = int(out.strip().splitlines()[-1])
+            got512 = int(re.findall(r"\d+", out)[-1])
             if got512 != yl["bytes"] // 512:
                 die("new yupeilinux partition disappeared or wrong size; aborting before rootfs write")
             gpt_ok = True
