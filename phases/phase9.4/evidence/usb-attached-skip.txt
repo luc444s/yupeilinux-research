@@ -1,0 +1,13 @@
+=== before
+Tue Dec 22 03:44:17 UTC 2026
+usb_online=1 udc=configured dpms=On
+success=6 fail=10 last_failed=a600000.dwc3
+=== t+2 dpms=Off
+=== t+22
+Tue Dec 22 03:44:39 UTC 2026
+dpms=Off bl_power=4
+success=6 fail=10 last_failed=a600000.dwc3
+=== journal
+2026-12-22T03:44:17+00:00 yupei kernel: [MI_TP_I][xiaomi_drm_panel_notifier_callback:818]: resume skip = 1
+2026-12-22T03:44:17+00:00 yupei kernel: [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-12-22 03:44:17.430194] [I]conn68 early_trigger:1 (power mode 2->1, fps 60->0) - 65.383(ms)
+2026-12-22T03:44:28+00:00 yupei yupei-auto-suspend[129583]: panel Off for 10s; USB attached -> skipping s2idle, panel stays off

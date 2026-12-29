@@ -1,0 +1,79 @@
+#!/bin/sh
+# Suspend after the DSI panel has remained off. One suspend per off/on cycle.
+#
+# s2idle cannot work while USB is attached: the vendor dwc3 driver refuses
+# suspend in peripheral mode ("dwc3_core_prepare: peripheral mode still
+# active", -EBUSY) and the aborted suspend/resume unblanks the panel, so a
+# screen turned off while plugged in lights up again by itself. While external
+# USB power/data is present, stay in the screen-off awake state and leave the
+# panel off; s2idle resumes automatically once the cable is removed.
+# If suspend fails for any other reason, re-blank the panel and back off.
+set -eu
+
+DPMS=/sys/class/drm/card0-DSI-1/dpms
+USB_ONLINE=/sys/class/power_supply/usb/online
+UDC_STATE=/sys/class/udc/a600000.dwc3/state
+DELAY=${YUPEI_SUSPEND_DELAY:-10}
+POLL=${YUPEI_SUSPEND_POLL:-1}
+RETRY=${YUPEI_SUSPEND_RETRY:-30}
+
+case "$DELAY" in *[!0-9]*|'') echo "invalid YUPEI_SUSPEND_DELAY" >&2; exit 2;; esac
+[ -r "$DPMS" ] || { echo "yupei-auto-suspend: missing $DPMS" >&2; exit 1; }
+
+usb_present() {
+    [ "$(cat "$USB_ONLINE" 2>/dev/null || echo 0)" = 1 ] && return 0
+    case "$(cat "$UDC_STATE" 2>/dev/null || echo '')" in
+        configured|addressed) return 0 ;;
+    esac
+    return 1
+}
+
+reblank_panel() {
+    if [ -x /usr/local/sbin/yupei-lid-screen ]; then
+        /usr/local/sbin/yupei-lid-screen off >/dev/null 2>&1 && return 0
+    fi
+    /usr/lib/yupei/power-short on >/dev/null 2>&1 || true
+}
+
+off_since=0
+armed=1
+usb_noted=0
+retry_after=0
+
+while :; do
+    state=$(cat "$DPMS" 2>/dev/null || echo Unknown)
+    case "$state" in
+        On)
+            off_since=0
+            armed=1
+            usb_noted=0
+            retry_after=0
+            ;;
+        Off|Standby|Suspend)
+            now=$(date +%s)
+            [ "$off_since" -ne 0 ] || off_since=$now
+            if [ "$armed" -eq 1 ] && [ $((now-off_since)) -ge "$DELAY" ] && [ "$now" -ge "$retry_after" ]; then
+                if usb_present; then
+                    if [ "$usb_noted" -eq 0 ]; then
+                        logger -t yupei-auto-suspend "panel $state for ${DELAY}s; USB attached -> skipping s2idle, panel stays off"
+                        usb_noted=1
+                    fi
+                else
+                    armed=0
+                    logger -t yupei-auto-suspend "panel $state for ${DELAY}s; entering s2idle"
+                    echo s2idle > /sys/power/mem_sleep
+                    systemctl suspend || {
+                        rc=$?
+                        logger -t yupei-auto-suspend "systemctl suspend failed: rc=$rc; re-blanking and retrying in ${RETRY}s"
+                        retry_after=$((now + RETRY))
+                        reblank_panel
+                    }
+                fi
+            fi
+            ;;
+        *)
+            off_since=0
+            ;;
+    esac
+    sleep "$POLL"
+done

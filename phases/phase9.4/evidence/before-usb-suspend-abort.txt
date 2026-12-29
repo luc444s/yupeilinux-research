@@ -1,0 +1,25 @@
+2026-12-22T03:41:57+00:00 yupei systemd-logind[7327]: Power key pressed short.
+2026-12-22T03:41:57+00:00 yupei yupei-powerkey[14878]: yupei-powerkey: run /usr/lib/yupei/power-short on
+2026-12-22T03:41:57+00:00 yupei kernel: [MI_TP_I][xiaomi_drm_panel_notifier_callback:818]: resume skip = 1
+2026-12-22T03:41:57+00:00 yupei kernel: [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-12-22 03:41:57.762204] [I]conn68 early_trigger:1 (power mode 2->1, fps 60->0) - 65.502(ms)
+2026-12-22T03:42:08+00:00 yupei yupei-auto-suspend[128485]: panel Off for 10s; entering s2idle
+2026-12-22T03:42:08+00:00 yupei systemd-sleep[128499]: Successfully froze unit 'user.slice'.
+2026-12-22T03:42:08+00:00 yupei systemd-sleep[128503]: suspend-pre: monitoring paused
+2026-12-22T03:42:16+00:00 yupei systemd-sleep[128499]: Performing sleep operation 'suspend'...
+2026-12-22T03:42:16+00:00 yupei kernel: PM: suspend entry (s2idle)
+2026-12-22T03:42:16+00:00 yupei kernel: dwc3 a600000.dwc3: dwc3_core_prepare: peripheral mode still active
+2026-12-22T03:42:16+00:00 yupei kernel: dwc3 a600000.dwc3: PM: device_prepare(): dwc3_core_prepare+0x0/0xd4 [dwc3_msm] returns -16
+2026-12-22T03:42:16+00:00 yupei kernel: dwc3 a600000.dwc3: PM: not prepared for power transition: code -16
+2026-12-22T03:42:16+00:00 yupei kernel: Abort: Device a600000.dwc3 not prepared for power transition: code -16
+2026-12-22T03:42:16+00:00 yupei kernel: [xiaomi_power] pi_pm_notify:  [xiaomi_power]suspend exit at boottime 20528528 ms, AP total resume time 4 ms, suspend for 0 ms
+2026-12-22T03:42:16+00:00 yupei kernel: PM: suspend exit
+2026-12-22T03:42:16+00:00 yupei systemd-sleep[128499]: Failed to put system to sleep. System resumed again: Device or resource busy
+2026-12-22T03:42:16+00:00 yupei systemd-sleep[128562]: suspend-post: resume signaled
+2026-12-22T03:42:16+00:00 yupei systemd-sleep[128499]: Successfully thawed unit 'user.slice'.
+2026-12-22T03:42:16+00:00 yupei kernel: [mi_disp:_sde_kms_drm_check_dpms [msm_drm]][2026-12-22 03:42:16.101660] [I]conn68 early_trigger:1 (power mode 1->2, fps 0->60) - 0.6(ms)
+2026-12-22T03:42:16+00:00 yupei kernel: [MI_TP_I][xiaomi_touch_resume_work:629]: touch id 0 enter
+2026-12-22T03:42:16+00:00 yupei kernel: [MI_TP_I][xiaomi_touch_resume_work:640]: [ktime:utc] [15167.785035 : 2026-12-22 03:42:16.411209]
+2026-12-22T03:42:16+00:00 yupei kernel: [03:42:16.411] [NVT-ts] nvt_ts_resume 5822: start
+2026-12-22T03:42:16+00:00 yupei kernel: [03:42:16.411] <5> [nanodev] keyboard_drm_notifier_callback 209: keyboard resume
+2026-12-22T03:42:16+00:00 yupei kernel: [03:42:16.554] [NVT-ts] nvt_ts_resume 5902: end
+2026-12-22T03:42:18+00:00 yupei kernel: [03:42:18.888] <5> [nanodev] keyboard_resume_work 610: send screen on:66
