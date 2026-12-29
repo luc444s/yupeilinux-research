@@ -1,0 +1,68 @@
+=== date
+2026-12-22T01:43:39Z
+=== installed file sha256
+e3b99f95b654c1b4e3de5bb2932adc6f937bbc68f7d08c834de2ae34027facfc  /usr/local/bin/yupei-pogo-governor
+2f89dcf5f11cd94db491f57fb315356ae5b06a5cad3f4dcd08ab0f2dd0ad2948  /etc/udev/rules.d/70-yupei-battery-charge-limit.rules
+4ed4a4546e6f2224f62689370348e7210320c3a54e0dfe42f68e5988d2962047  /etc/tmpfiles.d/yupei-battery-limiter.conf
+f3726c8709052ffbe0d7c3145c105c851e9e43fdec2b8281999f577a19819a75  /etc/systemd/system/upower.service.d/yupei.conf
+823759b2905903c81198587c23759bee28977125f75ee039f921e9c7307e4177  /etc/polkit-1/rules.d/70-yupei-battery-limiter.rules
+=== version
+yupei-pogo-governor 0.2.1 (hold-at-limit charge limiter)
+=== services
+yupei-pogo-governor.service active=active enabled=enabled
+upower.service active=active enabled=enabled
+yupei-battery-guard.service active=active enabled=enabled
+upower NeedDaemonReload=no
+pogo MainPID=87705 upower MainPID=89256
+=== udev battery properties
+POWER_SUPPLY_NAME=battery
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_CHARGE_TYPE=Fast
+POWER_SUPPLY_CAPACITY=64
+POWER_SUPPLY_CAPACITY_LEVEL=Normal
+CHARGE_LIMIT=79,80
+=== upower device properties
+ChargeThresholdSupported=b true
+ChargeThresholdEnabled=b true
+ChargeStartThreshold=u 79
+ChargeEndThreshold=u 80
+State=u 1
+Capacity=d 97.3696
+upower LidIsClosed=b false
+upower LidIsPresent=b true
+=== upower env
+UMOCKDEV_DIR=/run/yupei/upower-sys
+=== fake threshold files
+start=79 end=80 state=1
+=== battery / limiter control
+capacity=64 raw_status=Charging charge_type=Fast current_now=477000
+charge_enable=buck eff_client:yupei-limiter 1
+upower_status_mirror=Charging
+=== upower -d battery summary
+Device: /org/freedesktop/UPower/devices/battery_battery
+    state:               charging
+    percentage:          64%
+    charge-start-threshold:        79%
+    charge-end-threshold:          80%
+    charge-threshold-enabled:      yes
+    charge-threshold-supported:    yes
+Device: /org/freedesktop/UPower/devices/line_power_usb
+Device: /org/freedesktop/UPower/devices/line_power_wireless
+Device: /org/freedesktop/UPower/devices/mouse_dev_D1_16_D8_81_02_BC
+    state:               unknown
+    percentage:          83%
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+    state:               charging
+    percentage:          64%
+=== recent pogo logs
+Dec 22 00:05:55 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: panel Off at startup; pogo vdd rail cut
+Dec 22 00:07:14 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: battery limiter engaged at 59% (limit 59%) -> charging disabled
+Dec 22 00:07:18 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: battery limiter released at 59% (limit 80%) -> charging enabled
+Dec 22 00:08:12 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: battery limiter engaged at 59% (limit 59%) -> charging disabled
+Dec 22 00:08:16 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: battery limiter released at 59% (limit off) -> charging enabled
+Dec 22 01:32:29 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: panel On -> pogo already restored before unblank
+Dec 22 01:40:35 yupei yupei-pogo-governor[87705]: yupei-pogo-governor: battery limiter engaged at 64% (limit 64%) -> charging disabled
+Dec 22 01:41:10 yupei yupei-pogo-governor[87705]: yupei-pogo-governor: battery limiter released at 64% (limit 65%) -> charging enabled
+=== polkit rule
+-rw-r--r-- 1 root root 556 Dec 22 00:07 /etc/polkit-1/rules.d/70-yupei-battery-limiter.rules

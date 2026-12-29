@@ -1,0 +1,57 @@
+--- initial 01:40:34
+capacity=64 raw_status=Charging charge_type=Fast
+charge_enable=buck eff_client:yupei-limiter 1
+mirror=Charging state_file=1 fake_end=80
+upower_state=u 1
+upower_enabled=b true
+=== synthetic stop at current capacity (fake end=64, state enabled)
+--- held_35s_at_64 01:41:09
+capacity=64 raw_status=Charging charge_type=N/A
+charge_enable=buck eff_client:yupei-limiter 0
+mirror=Not charging state_file=1 fake_end=64
+upower_state=u 5
+upower_enabled=b true
+=== fake end=65: with 1% hold band, stopped release threshold is 64
+--- resumed_at_1pct_band 01:41:44
+capacity=64 raw_status=Charging charge_type=Fast
+charge_enable=buck eff_client:yupei-limiter 1
+mirror=Charging state_file=1 fake_end=65
+upower_state=u 1
+upower_enabled=b true
+=== restore fixed 80 threshold
+--- final_80 01:41:47
+capacity=64 raw_status=Charging charge_type=Fast
+charge_enable=buck eff_client:yupei-limiter 1
+mirror=Charging state_file=1 fake_end=80
+upower_state=u 1
+upower_enabled=b true
+=== pogo logs
+Dec 22 00:04:11 yupei yupei-pogo-governor[47369]: yupei-pogo-governor: battery limiter engaged at 59% (limit Some(59)) -> charging disabled
+Dec 22 00:04:46 yupei yupei-pogo-governor[47369]: yupei-pogo-governor: battery limiter released at 59% (limit Some(80)) -> charging enabled
+Dec 22 00:07:14 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: battery limiter engaged at 59% (limit 59%) -> charging disabled
+Dec 22 00:07:18 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: battery limiter released at 59% (limit 80%) -> charging enabled
+Dec 22 00:08:12 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: battery limiter engaged at 59% (limit 59%) -> charging disabled
+Dec 22 00:08:16 yupei yupei-pogo-governor[50683]: yupei-pogo-governor: battery limiter released at 59% (limit off) -> charging enabled
+Dec 22 01:40:35 yupei yupei-pogo-governor[87705]: yupei-pogo-governor: battery limiter engaged at 64% (limit 64%) -> charging disabled
+Dec 22 01:41:10 yupei yupei-pogo-governor[87705]: yupei-pogo-governor: battery limiter released at 64% (limit 65%) -> charging enabled
+=== kernel buckchg
+[ 9739.244578] [  T35795] [01:40:21:092-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][yupei-limiter], chg_type: 1, vbat: 4025, vbus: 4877000, ibus: 456000
+[ 9739.244588] [  T35795] [01:40:21:092-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 9749.486625] [  T35795] [01:40:31:334-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][yupei-limiter], chg_type: 1, vbat: 4040, vbus: 4876000, ibus: 453000
+[ 9749.486634] [  T35795] [01:40:31:334-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 9753.234903] [  T87705] [01:40:35:082-E][87705][mca_strategy_buckchg]strategy_buckchg_enable:398 0
+[ 9759.723568] [  T35795] [01:40:41:571-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [0][yupei-limiter], chg_type: 1, vbat: 4039, vbus: 4909000, ibus: 456000
+[ 9759.723573] [  T35795] [01:40:41:571-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 9769.965495] [  T85620] [01:40:51:813-E][85620][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [0][yupei-limiter], chg_type: 1, vbat: 4039, vbus: 4876000, ibus: 359000
+[ 9769.965501] [  T85620] [01:40:51:813-E][85620][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 9780.204264] [  T85620] [01:41:02:052-E][85620][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [0][yupei-limiter], chg_type: 1, vbat: 4038, vbus: 4873000, ibus: 453000
+[ 9780.204270] [  T85620] [01:41:02:052-E][85620][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 9788.253376] [  T87705] [01:41:10:101-E][87705][mca_strategy_buckchg]strategy_buckchg_enable:398 1
+[ 9790.443790] [  T85620] [01:41:12:291-E][85620][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][yupei-limiter], chg_type: 1, vbat: 4039, vbus: 4877000, ibus: 456000
+[ 9790.443797] [  T85620] [01:41:12:291-E][85620][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 9800.684079] [  T35795] [01:41:22:531-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][yupei-limiter], chg_type: 1, vbat: 4037, vbus: 4877000, ibus: 453000
+[ 9800.684084] [  T35795] [01:41:22:531-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 9810.923727] [  T35795] [01:41:32:771-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][yupei-limiter], chg_type: 1, vbat: 4038, vbus: 4881000, ibus: 456000
+[ 9810.923733] [  T35795] [01:41:32:771-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 9821.164113] [  T35795] [01:41:43:011-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][yupei-limiter], chg_type: 1, vbat: 4040, vbus: 4873000, ibus: 453000
+[ 9821.164120] [  T35795] [01:41:43:011-E][35795][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]

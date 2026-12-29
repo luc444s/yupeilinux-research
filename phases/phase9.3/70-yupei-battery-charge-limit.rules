@@ -1,0 +1,5 @@
+# Expose GNOME Settings -> Power -> Battery Charging -> Preserve Battery Health.
+# UPower 1.90 only reports ChargeThresholdSupported when the battery udev
+# device has CHARGE_LIMIT="<start>,<end>" (percent). Actual enforcement is done
+# by yupei-pogo-governor through the MCA charge interface vote.
+SUBSYSTEM=="power_supply", KERNEL=="battery", ENV{CHARGE_LIMIT}="79,80"

@@ -1,0 +1,51 @@
+--- initial_enabled 01:43:26
+ChargeThresholdSupported=b true
+ChargeThresholdEnabled=b true
+ChargeStartThreshold=u 79
+ChargeEndThreshold=u 80
+State=u 1
+fake=79,80 state_file=1
+charge_enable=buck eff_client:yupei-limiter 1 capacity=64 status=Charging type=Fast mirror=Charging
+lid_closed=b false lid_present=b true
+=== desktop user disables limiter (Maximize Charge)
+call_rc=0
+--- disabled 01:43:28
+ChargeThresholdSupported=b true
+ChargeThresholdEnabled=b false
+ChargeStartThreshold=u 79
+ChargeEndThreshold=u 80
+State=u 1
+fake=0,100 state_file=0
+charge_enable=buck eff_client:yupei-limiter 1 capacity=64 status=Charging type=Fast mirror=Charging
+lid_closed=b false lid_present=b true
+=== simulate /run loss with disabled state, restart upower
+--- coldstart_disabled 01:43:30
+ChargeThresholdSupported=b true
+ChargeThresholdEnabled=b false
+ChargeStartThreshold=u 79
+ChargeEndThreshold=u 80
+State=u 1
+fake=0,100 state_file=0
+charge_enable=buck eff_client:yupei-limiter 1 capacity=64 status=Charging type=Fast mirror=Charging
+lid_closed=b false lid_present=b true
+=== desktop user enables limiter (Preserve Battery Health)
+call_rc=0
+--- reenabled 01:43:32
+ChargeThresholdSupported=b true
+ChargeThresholdEnabled=b true
+ChargeStartThreshold=u 79
+ChargeEndThreshold=u 80
+State=u 1
+fake=79,80 state_file=1
+charge_enable=buck eff_client:yupei-limiter 1 capacity=64 status=Charging type=Fast mirror=Charging
+lid_closed=b false lid_present=b true
+=== simulate /run loss with enabled state, restart upower
+--- coldstart_enabled 01:43:34
+ChargeThresholdSupported=b true
+ChargeThresholdEnabled=b true
+ChargeStartThreshold=u 79
+ChargeEndThreshold=u 80
+State=u 1
+fake=79,80 state_file=1
+charge_enable=buck eff_client:yupei-limiter 1 capacity=64 status=Charging type=Fast mirror=Charging
+lid_closed=b false lid_present=b true

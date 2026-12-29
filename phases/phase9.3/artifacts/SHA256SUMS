@@ -1,0 +1,9 @@
+e3b99f95b654c1b4e3de5bb2932adc6f937bbc68f7d08c834de2ae34027facfc  artifacts/yupei-pogo-governor-aarch64
+66f7001ce3e662ac538bb0d37cd14669c704f0650bf8711106370834db27385b  ../phase8.6/pogo-governor/src/main.rs
+054adb3e9f5ff59f1667f53a98738c763d0e9f8ef8d3ff594dce5411cad3d224  ../phase8.6/pogo-governor/Cargo.toml
+c6a1c06fe36df398f9b87eb2d1d5bd4206b6b4eb4edb6b32c860116bb0926ed6  ../phase8.6/pogo-governor/Cargo.lock
+2f89dcf5f11cd94db491f57fb315356ae5b06a5cad3f4dcd08ab0f2dd0ad2948  70-yupei-battery-charge-limit.rules
+4ed4a4546e6f2224f62689370348e7210320c3a54e0dfe42f68e5988d2962047  yupei-battery-limiter.tmpfiles.conf
+f3726c8709052ffbe0d7c3145c105c851e9e43fdec2b8281999f577a19819a75  upower-yupei.conf
+823759b2905903c81198587c23759bee28977125f75ee039f921e9c7307e4177  70-yupei-battery-limiter.rules
+131440a6da60cee4cc4b97176715fd22149131943c14c8e49cc2e0e9afc55dd1  install-battery-limiter.sh

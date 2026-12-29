@@ -1,0 +1,11 @@
+// Allow the desktop user (yupei) to toggle the battery charge limiter from
+// GNOME Settings. The Yupei GNOME session is started by a custom session unit
+// rather than a seat0 login session, so polkit does not classify it as an
+// "active" local session and the distro default (allow_active=yes,
+// allow_inactive=no) denies EnableChargeThreshold for uid 1000.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.UPower.enable-charging-limit" &&
+        subject.user == "yupei") {
+        return polkit.Result.YES;
+    }
+});
