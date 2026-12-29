@@ -62,41 +62,56 @@ phases/          Documentación, scripts, parches, artefactos y evidencia por fa
 backups/         Manifiestos y validación GPT (las imágenes .img no se versionan)
 reports/         Análisis previos del dispositivo, kernel y energía
 research/        Notas y material de investigación (dumps grandes ignorados)
-install.sh       Instalador/actualizador de componentes de usuario en un YupeiLinux ya arrancado
+install.sh          Instalador automatizado host-side (unlock, dual/Linux-only, GPT, backup, instalación)
+install-userland.sh Instalador/actualizador de componentes de usuario en un YupeiLinux ya arrancado
+installer/          Planificador GPT y orquestador Python del instalador host-side
 ```
 
 ## Instalación
 
-No existe un instalador único del sistema operativo completo. El motivo es deliberado: el arranque implica escritura en GPT/UFS y en `vbmeta_a`, y las imágenes base (rootfs, boot) pesan cientos de MB y no están en git. El camino seguro es:
+### Instalador automatizado desde el PC (`install.sh`)
 
-1. Leer `phases/phase8.1/README.md` y hacer backups verificados de particiones críticas y bordes GPT.
-2. Seguir el plan de aprovisionamiento de `phases/phase8.6/APPROVAL_REQUEST.md` y `APPROVAL_VBETA_FIX.md`.
-3. Construir/escribir el rootfs persistente con los scripts de `phases/phase8.2`–`8.3` y el arranque persistente de `phases/phase8.4`.
-4. Usar `yupei-boot` (`phases/phase8.7`) para alternar entre Android y Debian.
+`install.sh` es el instalador/planificador **host-side** para una Xiaomi Pad 8 (`yupei`) conectada por USB. Por defecto solo planifica (`--dry-run`):
 
-### Instalador de mejoras de usuario (`install.sh`)
-
-En una tablet que ya arranca YupeiLinux/Debian, `install.sh` aplica las mejoras de las fases 8.7 y 9.x de forma guiada, con backups y sin tocar particiones ni el bootloader:
+1. Detecta el dispositivo vía `adb`/`fastboot` y comprueba `product=yupei` y que el bootloader esté **desbloqueado** (`unlocked=yes` / `verifiedbootstate=orange`). Si está bloqueado, aborta.
+2. Pregunta si quieres **dual boot Android + YupeiLinux** o **solo Linux**, y el espacio en GiB para Android y Linux (si no indicas tamaño de Linux, usa todo el espacio restante).
+3. Calcula una GPT nueva a partir de la GPT real del dispositivo (LBA 4096, conserva las 32 parejas A/B de Qualcomm) y muestra el plan.
+4. Con `--apply` y confirmación explícita (`INSTALAR`): hace backup de bordes GPT y particiones críticas en el host, construye el rootfs ext4, flashea la cadena de arranque del slot A, escribe GPT y rootfs, recrea `userdata` Android (solo dual boot), instala `yupei-boot` y deja el slot A activo para arrancar YupeiLinux.
 
 ```bash
-# Ver qué componentes detecta y si el dispositivo es compatible
-./install.sh check
+# 1) Planificación (no escribe nada en la tablet)
+./install.sh
 
-# Instalar componentes concretos (como root, en la tablet)
-sudo ./install.sh install boot          # yupei-boot en Debian + servicio oneshot
-sudo ./install.sh install brightness   # gsd-power para brillo GNOME
-sudo ./install.sh install session      # respetar idle-delay de GNOME
-sudo ./install.sh install limiter      # límite de carga al 80 % + UPower/GNOME
-sudo ./install.sh install autosuspend  # fix de auto-suspend con USB conectado
-sudo ./install.sh install zramd        # yupei-zramd (se instala sin habilitar)
+# 2) Igual con parámetros explícitos: dual boot 40 GiB Android / resto Linux
+./install.sh --mode dual --android-gib 40
 
-# O el bloque userspace completo:
-sudo ./install.sh install all
+# 3) Solo Linux (usa todo el espacio de userdata; Android deja de arrancar)
+./install.sh --mode linux-only
+
+# 4) Aplicar en la tablet (requiere root en el host y root adb/Magisk en Android)
+sudo ./install.sh --mode dual --android-gib 40 --apply \
+  --rom /ruta/al/ROM/images \
+  --rootfs /ruta/rootfs-phase7.2-charger-fast-v1.tar.gz
 ```
 
-También existen los instaladores originales por fase (`install-gnome-shell.sh`, `install-session-manager.sh`, `install-battery-limiter.sh`, `install-auto-suspend.sh`, `install-device.sh`, etc.) con su propia documentación y criterios de rollback.
+Requisitos para `--apply`:
+- Host Linux con `adb`, `fastboot`, `python3`, `tar`, `mkfs.ext4`, `e2fsck` y `ip`; ejecutarse como root (configura la interfaz USB NCM del host y escribe los artefactos).
+- Tablet con bootloader desbloqueado, Android con rooteo Magisk autorizado para `adb shell su` (para leer la GPT y hacer el backup de particiones críticas) y depuración USB.
+- ROM global extraída (`vendor_boot.img`, `init_boot.img`, `dtbo.img`, `vbmeta.img`, `vbmeta_system.img`, `recovery.img`, `metadata.img`, `misc.img`).
+- Rootfs pineado (SHA-256 `97b6dfbe…`, 635 MB) e imágenes de arranque de Fase 8.4/8.6; se pueden pasar por argumento o colocar en las rutas por defecto del repo. Las imágenes grandes no están en git por tamaño.
 
-> **Advertencia:** no instales `phases/phase8.9` (parche Nanosic) ni actives `yupei-auto-suspend.service` sin seguir las pruebas y criterios de aceptación de sus README. La escritura en particiones de arranque requiere aprobación explícita y backups previos.
+> **Aviso:** el modo dual boot **recrea `userdata` Android desde cero** (se pierden los datos de Android; haz backup lógico antes). Solo Linux elimina `userdata` de la GPT. El planificador GPT está probado contra backups reales y `--dry-run` funciona sin dispositivo; el flujo `--apply` completo requiere validación en hardware. Para operaciones manuales paso a paso, sigue `phases/phase8.1`–`8.7`.
+
+### Mejoras de usuario en una tablet ya instalada (`install-userland.sh`)
+
+Si la tablet ya arranca YupeiLinux/Debian, `install-userland.sh` aplica las mejoras de usuario de las fases 8.7 y 9.x con backups, sin tocar particiones ni el bootloader:
+
+```bash
+./install-userland.sh check
+sudo ./install-userland.sh install boot|brightness|session|limiter|autosuspend|zramd|all
+```
+
+> **Advertencia:** no instales `phases/phase8.9` (parche Nanosic) ni actives `yupei-auto-suspend.service` sin seguir las pruebas y criterios de aceptación de sus README.
 
 ## Evidencia y reproducibilidad
 
