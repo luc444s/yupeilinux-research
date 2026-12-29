@@ -1,0 +1,17 @@
+[package]
+name = "yupei-boot"
+version = "0.1.0"
+edition = "2021"
+description = "Selector de arranque autónomo Android/Debian para YupeiLinux (GPT A/B + UFS boot LUN)"
+license = "MIT"
+
+[[bin]]
+name = "yupei-boot"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,14 @@
+[Unit]
+Description=Marca el slot activo de YupeiLinux como arranque exitoso (one-shot)
+Documentation=file:///usr/local/sbin/yupei-boot
+After=local-fs.target
+ConditionPathExists=/usr/local/sbin/yupei-boot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/yupei-boot mark-boot-successful
+RemainAfterExit=no
+TimeoutStartSec=20
+
+[Install]
+WantedBy=multi-user.target

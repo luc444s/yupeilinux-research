@@ -1,0 +1,27 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <N===; yupei-boot --version; echo INSTALL_DONE; exit
+Created symlink '/etc/systemd/system/multi-user.target.wants/yupei-boot-mark-successful.service' → '/etc/systemd/system/yupei-boot-mark-successful.service'.
+===HASH===
+8e286e429e5937acc6b9dfae3f77f98ea1894e02f1939fe86baec8c337b7b69f  /usr/local/sbin/yupei-boot
+lrwxrwxrwx 1 root root     18 Apr 13 19:44 /usr/local/bin/yupei-boot -> ../sbin/yupei-boot
+-rwxr-xr-x 1 root root 398064 Apr 13 19:44 /usr/local/sbin/yupei-boot
+===SERVICE_NOOP===
+○ yupei-boot-mark-successful.service - Marca el slot activo de YupeiLinux como arranque exitoso (one-shot)
+     Loaded: loaded (/etc/systemd/system/yupei-boot-mark-successful.service; enabled; preset: enabled)
+     Active: inactive (dead) since Mon 2026-04-13 19:44:48 UTC; 7ms ago
+ Invocation: f5e8179d4dbd4e3793878c71dfd44bc3
+       Docs: file:///usr/local/sbin/yupei-boot
+    Process: 20424 ExecStart=/usr/local/sbin/yupei-boot mark-boot-successful (code=exited, status=0/SUCCESS)
+   Main PID: 20424 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.5M
+        CPU: 8ms
+
+Apr 13 19:44:48 yupei yupei-boot[20424]: yupei-boot: no-op; slot activo b no corresponde al SO en ejecución Debian/YupeiLinux
+===VERSION===
+yupei-boot 0.1.0
+INSTALL_DONE
+exit
