@@ -1,0 +1,120 @@
+[  604.682671] [  T22900]     	gcc_usb30_prim_mock_utmi_postdiv_clk_src [19200000]
+[  604.682673] [  T22900]     	gcc_usb30_prim_mock_utmi_clk_src [19200000]
+[  604.682674] [  T22900]     	gcc_usb30_prim_mock_utmi_clk [19200000]
+[  604.682675] [  T22900]     	gcc_usb30_prim_master_clk_src [66666666]
+[  604.682676] [  T22900]     	gcc_usb30_prim_master_clk [66666666]
+[  604.682677] [  T22900]     	gcc_usb30_prim_atb_clk [66666666]
+[  604.682679] [  T22900]     	gcc_ufs_phy_unipro_core_clk_src [403000000]
+[  604.682680] [  T22900]     	gcc_ufs_phy_unipro_core_clk [403000000]
+[  604.682681] [  T22900]     	gcc_ufs_phy_tx_symbol_0_clk_src [1000]
+[  604.682682] [  T22900]     	gcc_ufs_phy_tx_symbol_0_clk [1000]
+[  604.682683] [  T22900]     	gcc_ufs_phy_rx_symbol_1_clk_src [1000]
+[  604.682684] [  T22900]     	gcc_ufs_phy_rx_symbol_1_clk [1000]
+[  604.682686] [  T22900]     	gcc_ufs_phy_rx_symbol_0_clk_src [1000]
+[  604.682687] [  T22900]     	gcc_ufs_phy_rx_symbol_0_clk [1000]
+[  604.682688] [  T22900]     	gcc_ufs_phy_phy_aux_clk_src [19200000]
+[  604.682689] [  T22900]     	gcc_ufs_phy_phy_aux_clk [19200000]
+[  604.682690] [  T22900]     	gcc_ufs_phy_ice_core_clk_src [403000000]
+[  604.682691] [  T22900]     	gcc_ufs_phy_ice_core_clk [403000000]
+[  604.682692] [  T22900]     	gcc_ufs_phy_axi_clk_src [403000000]
+[  604.682693] [  T22900]     	gcc_ufs_phy_axi_clk [403000000]
+[  604.682695] [  T22900]     	gcc_ufs_phy_ahb_clk [0]
+[  604.682696] [  T22900]     	gcc_qupv3_wrap_2_s_ahb_clk [0]
+[  604.682697] [  T22900]     	gcc_qupv3_wrap_2_m_ahb_clk [0]
+[  604.682698] [  T22900]     	gcc_qupv3_wrap_1_s_ahb_clk [0]
+[  604.682699] [  T22900]     	gcc_qupv3_wrap_1_m_ahb_clk [0]
+[  604.682701] [  T22900]     	gcc_qupv3_wrap2_s3_clk_src [19200000]
+[  604.682702] [  T22900]     	gcc_qupv3_wrap2_s3_clk [19200000]
+[  604.682703] [  T22900]     	gcc_qupv3_wrap2_core_clk [0]
+[  604.682704] [  T22900]     	gcc_qupv3_wrap2_core_2x_clk [0]
+[  604.682705] [  T22900]     	gcc_qupv3_wrap1_s7_clk_src [7372800]
+[  604.682706] [  T22900]     	gcc_qupv3_wrap1_s7_clk [7372800]
+[  604.682707] [  T22900]     	gcc_qupv3_wrap1_s6_clk_src [19200000]
+[  604.682708] [  T22900]     	gcc_qupv3_wrap1_s6_clk [19200000]
+[  604.682710] [  T22900]     	gcc_qupv3_wrap1_s2_clk_src [19200000]
+[  604.682711] [  T22900]     	gcc_qupv3_wrap1_s2_clk [19200000]
+[  604.682712] [  T22900]     	gcc_qupv3_wrap1_qspi_ref_clk_src [19200000]
+[  604.682714] [  T22900]     	gcc_qupv3_wrap1_core_clk [0]
+[  604.682715] [  T22900]     	gcc_qupv3_wrap1_core_2x_clk [0]
+[  604.682718] [  T22900]     	gcc_gpu_gpll0_cph_clk_src [600000000]
+[  604.682719] [  T22900]     	gcc_gpu_gemnoc_gfx_clk [0]
+[  604.682720] [  T22900]     	gcc_disp_hf_axi_clk [0]
+[  604.682722] [  T22900]     	gcc_cfg_noc_usb3_prim_axi_clk [66666666]
+[  604.682723] [  T22900]     	gcc_boot_rom_ahb_clk [0]
+[  604.682724] [  T22900]     	gcc_aggre_usb3_prim_axi_clk [66666666]
+[  604.682725] [  T22900]     	gcc_aggre_ufs_phy_axi_clk [403000000]
+[  604.682726] [  T22900]     	gcc_gpll4 [806000000]
+[  604.682727] [  T22900]     	gcc_gpll0_out_even [300000000]
+[  604.682728] [  T22900]     	gcc_gpll0 [600000000]
+[  604.682731] [  T22900]     	xo_pad_ao [38400000]
+[  604.682732] [  T22900]     	xo_pad [38400000]
+[  604.682734] [  T22900]     	bi_tcxo_ao [19200000]
+[  604.682735] [  T22900]     	bi_tcxo [19200000]
+[  604.682736] [  T22900] Enabled clock count: 87
+[  604.682737] [  T22900] Enabled regulators:
+[  604.682741] [  T22900] cam_cc_titan_top_gdsc[0] 56 uV, mode=2
+[  604.682744] [  T22900] gcc_ufs_mem_phy_gdsc[1] 384 uV, mode=2
+[  604.682745] [  T22900]   1d80000.ufsphy_mem-vdd-phy-gdsc 
+[  604.682747] [  T22900] pm_v6g_l2[1] 1200000 uV, mode=4
+[  604.682749] [  T22900] pm_v8f_l3[1] 1200000 uV, mode=1
+[  604.682750] [  T22900]   1d84000.ufshc-vccq              
+[  604.682751] [  T22900] pm_v8f_s8_level[6] 384 uV
+[  604.682752] [  T22900]   af00000.clock-controller-vdd_mx 
+[  604.682753] [  T22900]   ade0000.clock-controller-vdd_mx 
+[  604.682753] [  T22900]   1760000.clock-controller-vdd_mx 
+[  604.682754] [  T22900]   3d90000.clock-controller-vdd_mx 
+[  604.682754] [  T22900]   100000.clock-controller-vdd_mx  
+[  604.682755] [  T22900]   regulator.62-SUPPLY             
+[  604.682755] [  T22900] pm_v8f_s1_level[2] 384 uV
+[  604.682756] [  T22900]   3d90000.clock-controller-vdd_cx 
+[  604.682757] [  T22900]   100000.clock-controller-vdd_cx  
+[  604.682758] [  T22900] pm_v6d_s2_level[2] 384 uV
+[  604.682759] [  T22900]   ade0000.clock-controller-vdd_mxc
+[  604.682759] [  T22900]   17a00000.rsc:drv@2:rpmh-regulator-mxclvl-proxy
+[  604.682760] [  T22900] pm_v8f_s2_level[3] 384 uV
+[  604.682761] [  T22900]   af00000.clock-controller-vdd_mm 
+[  604.682762] [  T22900]   ade0000.clock-controller-vdd_mm 
+[  604.682762] [  T22900]   17a00000.rsc:drv@2:rpmh-regulator-mmcxlvl-proxy
+[  604.682764] [  T22900] pmxr2230_l23[1] 1800000 uV, mode=1
+[  604.682764] [  T22900]   5-004c-dvdd                     
+[  604.682765] [  T22900] pmxr2230_l22[1] 3300000 uV, mode=1
+[  604.682766] [  T22900]   5-004c-vdd                      
+[  604.682768] [  T22900] pmxr2230_l12[1] 2504000 uV, mode=1
+[  604.682769] [  T22900]   1d84000.ufshc-vcc               
+[  604.682770] [  T22900] pmxr2230_l5[1] 1200000 uV, mode=8
+[  604.682771] [  T22900]   1d84000.ufshc-qcom,vddp-ref-clk 
+[  604.682772] [  T22900] pmxr2230_l4[1] 1200000 uV, mode=4
+[  604.682773] [  T22900]   17a00000.rsc:drv@2:rpmh-regulator-ldob4-proxy
+[  604.682774] [  T22900] pmxr2230_l2[1] 880000 uV, mode=1
+[  604.682775] [  T22900]   17a00000.rsc:drv@2:rpmh-regulator-ldob2-proxy
+[  604.682810] [      C0] PM: pm_system_irq_wakeup: 36 triggered pm8xxx_rtc_alarm
+[  604.683677] [  T22900] [xiaomi_power] [2026-04-14 03:50:57.631286]
+[  604.683688] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  apss:7023:12600536895 sleep increased:1:1937151924
+[  604.683689] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  Last Entered/Exit:13708494838/15645646762
+[  604.683698] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  adsp:190:14145575726 sleep increased:2:1918338911
+[  604.683699] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  Last Entered/Exit:15522173108/15512486930
+[  604.683703] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  adsp_island:0:0 sleep increased:0:0
+[  604.683704] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  Last Entered/Exit:0/0
+[  604.683736] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  aosd:0:0 sleep increased:0:0
+[  604.683737] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  Last Entered/Exit:0/0
+[  604.683746] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  cxsd:0:0 sleep increased:0:0
+[  604.683746] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  Last Entered/Exit:0/0
+[  604.683755] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  ddr:0:0 sleep increased:0:0
+[  604.683756] [  T22900] [xiaomi_power] soc_rpmh_master_print_one:  Last Entered/Exit:0/0
+[  604.685773] [  T22900] [debug][sipa_driver] sipa_pm_resume: running 
+[  604.685775] [  T22900] [debug][sipa_driver] sipa_pm_resume: running 
+[  604.685776] [  T22900] [debug][sipa_driver] sipa_pm_resume: running 
+[  604.685776] [  T22900] [debug][sipa_driver] sipa_pm_resume: running 
+[  604.685827] [  T22900] resume: display vci on, 0x87
+[  604.688069] [  T22900] [19:50:57.635] [NVT-ts] nvt_pm_resume 6016: ++
+[  604.688071] [  T22900] [19:50:57.635] [NVT-ts] nvt_pm_resume 6025: --
+[  604.688126] [     T84] [19:50:57.635] <5> [nanodev] xiaomi_keyboard_pm_resume 677: disable_irq_wake
+[  604.688136] [   T2271] [19:50:57.635] <5> [nanodev] rawdata_show 329: would not write i2c cmd -> [[[0500]]]
+[  604.688206] [  T22900] [yupei-][0x3a48f7fa7][19:50:57.635815] wcn7750: [22900:I:HDD] wlan_hdd_bus_resume: starting bus resume
+[  604.692023] [  T22900] OOM killer enabled.
+[  604.692024] [  T22900] Restarting tasks ... 
+[  604.692571] [     T84] msm-dwc3 a600000.ssusb: idle state, mdwc->inputs is 1
+[  604.692851] [  T22900] done.
+[  604.692868] [  T22900] Resume caused by IRQ 36, pm8xxx_rtc_alarm
+[  604.692871] [  T22900] [xiaomi_power] pi_pm_notify:  [xiaomi_power]suspend exit at boottime 806524 ms, AP total resume time 18 ms, suspend for 100895 ms
+[  604.692884] [  T22900] PM: suspend exit

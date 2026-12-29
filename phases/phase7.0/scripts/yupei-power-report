@@ -1,0 +1,928 @@
+#!/usr/bin/env python3
+"""yupei-power-report - lightweight interval power monitor for Xiaomi Pad 8 (yupei).
+
+Collects battery, CPU cpuidle/cpufreq, GPU, display, runtime PM, wakeups,
+interrupts, SoC sleep and thermal data without high-frequency polling.
+Defaults to a 30 s measurement at 5 s intervals so idle residency is not
+disturbed by the monitor itself. Output is JSON (schema yupei-power-report/1).
+"""
+import argparse, glob, json, os, re, socket, sys, time
+from datetime import datetime, timezone
+
+SCHEMA = "yupei-power-report/1"
+VERSION = "1.2"
+# Qualcomm RPMh/subsystem sleep counters on SM8735 (qcom_stats) tick at 19.2 MHz.
+QCOM_TICK_HZ = 19200000.0
+SAMPLE_TIMEOUT = 1.0
+BATTERY_STATIC = {}
+NO_BATTERY = False
+READ_ADSP_SLEEPMON = False
+READ_INTERCONNECT = False
+
+def rd(path, default=None):
+    try:
+        with open(path, "r", errors="replace") as f:
+            return f.read().strip().replace("\x00", " ").replace("\x01", " ")
+    except OSError:
+        return default
+
+def rdi(path, default=None):
+    v = rd(path)
+    if v is None or v == "":
+        return default
+    try:
+        return int(v.split()[0])
+    except (ValueError, IndexError):
+        return default
+
+def rdf(path, default=None):
+    v = rd(path)
+    if v is None or v == "":
+        return default
+    try:
+        return float(v.split()[0])
+    except (ValueError, IndexError):
+        return default
+
+def uniq(seq):
+    out = []
+    for x in seq:
+        if x not in out:
+            out.append(x)
+    return out
+
+def clamp_pct(v):
+    """Residency percentages are physically bounded to [0, 100]."""
+    if v is None:
+        return None
+    return round(max(0.0, min(100.0, v)), 2)
+
+# --------------------------------------------------------------------------
+# Snapshot collection
+# --------------------------------------------------------------------------
+
+def read_battery():
+    """Prefer standard power_supply/battery if it carries real data, otherwise
+    the Xiaomi fuel-gauge master sysfs (fg_master). Documents units/sign."""
+    if NO_BATTERY:
+        return {"source": None, "units": {}, "voltage_mV": None, "current_uA": None,
+                "power_mW": None, "soc_pct": None, "temp_C": None, "status": None,
+                "external_power": None, "rm_uAh": None, "design_capacity_mAh": None,
+                "soh_pct": None, "cycle_count": None, "charging": None,
+                "power_valid": False, "note": "disabled by --no-battery"}
+    out = {"source": None, "units": {}, "voltage_mV": None, "current_uA": None,
+           "power_mW": None, "soc_pct": None, "temp_C": None, "status": None,
+           "external_power": None, "rm_uAh": None, "design_capacity_mAh": None,
+           "soh_pct": None, "cycle_count": None, "charging": None,
+           "power_valid": False, "note": None}
+    # external power from UCSI power supply
+    usb_online = None
+    for p in glob.glob("/sys/class/power_supply/ucsi*"):
+        online = rdi(os.path.join(p, "online"))
+        if online is not None:
+            usb_online = bool(online) if usb_online is None else (usb_online or bool(online))
+    out["external_power"] = usb_online
+
+    # standard battery power supply (only if voltage/current/capacity nonzero)
+    b = "/sys/class/power_supply/battery"
+    v_uv = rdi(os.path.join(b, "voltage_now"), 0) or 0
+    i_ua = rdi(os.path.join(b, "current_now"), 0) or 0
+    cap = rdi(os.path.join(b, "capacity"), 0) or 0
+    if os.path.exists(b) and (v_uv or i_ua or cap):
+        out.update(source="power_supply/battery", units={"voltage": "uV", "current": "uA", "temp": "0.1C"},
+                   voltage_mV=v_uv / 1000.0 if v_uv else None,
+                   current_uA=float(i_ua) if i_ua else None,
+                   soc_pct=float(cap) if cap else None,
+                   temp_C=(rdi(os.path.join(b, "temp")) or 0) / 10.0 or None,
+                   status=rd(os.path.join(b, "status")),
+                   rm_uAh=rdi(os.path.join(b, "charge_now")),
+                   design_capacity_mAh=rdi(os.path.join(b, "charge_full_design")))
+    else:
+        fg = "/sys/class/xm_power/fg_master"
+        vb = rdi(os.path.join(fg, "vbatt"))
+        ib = rdi(os.path.join(fg, "ibatt"))
+        rs = rdi(os.path.join(fg, "rsoc"))
+        tp = rdi(os.path.join(fg, "temp"))
+        if vb is not None or ib is not None or rs is not None:
+            # Static attributes are read once: every fg_master read reaches the
+            # battery gauge/ADSP via sysfs show handlers, so keep polling minimal.
+            for key, fn in (("rm", "rm"), ("design", "design_capacity"), ("soh", "soh"), ("cycles", "cyclecount")):
+                if key not in BATTERY_STATIC:
+                    BATTERY_STATIC[key] = rdi(os.path.join(fg, fn))
+            out.update(source="xm_power/fg_master",
+                       units={"voltage": "mV", "current": "uA", "temp": "0.1C", "resistance": "uOhm"},
+                       voltage_mV=float(vb) if vb is not None else None,
+                       current_uA=float(ib) if ib is not None else None,
+                       soc_pct=float(rs) if rs is not None else None,
+                       temp_C=tp / 10.0 if tp is not None else None,
+                       rm_uAh=BATTERY_STATIC.get("rm"),
+                       design_capacity_mAh=BATTERY_STATIC.get("design"),
+                       soh_pct=BATTERY_STATIC.get("soh"),
+                       cycle_count=BATTERY_STATIC.get("cycles"))
+            if os.path.exists(b):
+                out["note"] = "power_supply/battery is present but reports zeros; using xm_power/fg_master"
+            else:
+                out["note"] = "power_supply/battery absent; using xm_power/fg_master"
+    if out["voltage_mV"] is not None and out["current_uA"] is not None:
+        # fg_master ibatt and MCA battery current_now are positive when
+        # discharging, negative when charging (verified in Phase 5 baseline).
+        # P[mW] = V[mV] * I[uA] / 1e6 (positive = battery discharging).
+        out["power_mW"] = out["voltage_mV"] * out["current_uA"] / 1e6
+        out["power_valid"] = True
+        if out["power_mW"] < 0:
+            out["charging"] = True
+        elif out["power_mW"] > 0:
+            out["charging"] = False
+    st = out.get("status")
+    if st in ("Charging", "Full"):
+        out["charging"] = True
+    elif st == "Discharging":
+        out["charging"] = False
+    return out
+
+def read_cpu_util():
+    txt = rd("/proc/stat", "")
+    out = {}
+    for line in txt.splitlines():
+        m = re.match(r"^(cpu\d*)\s+(.+)$", line)
+        if not m:
+            continue
+        name, vals = m.group(1), [int(x) for x in m.group(2).split()[:10]]
+        while len(vals) < 10:
+            vals.append(0)
+        idle = vals[3] + vals[4]
+        total = sum(vals)
+        out[name] = (total, idle)
+    return out
+
+def read_cpuidle():
+    res = {}
+    for cdir in sorted(glob.glob("/sys/devices/system/cpu/cpu[0-9]*"), key=lambda p: int(os.path.basename(p)[3:])):
+        cpu = os.path.basename(cdir)
+        if not os.path.exists(os.path.join(cdir, "online")):
+            online = True
+        else:
+            online = rdi(os.path.join(cdir, "online"), 1) == 1
+        states = {}
+        for sdir in sorted(glob.glob(os.path.join(cdir, "cpuidle/state*")), key=lambda p: int(os.path.basename(p)[5:])):
+            idx = int(os.path.basename(sdir)[5:])
+            states[idx] = {"name": rd(os.path.join(sdir, "name")),
+                           "disable": rdi(os.path.join(sdir, "disable")),
+                           "latency_us": rdi(os.path.join(sdir, "latency")),
+                           "residency_us": rdi(os.path.join(sdir, "residency")),
+                           "usage": rdi(os.path.join(sdir, "usage"), 0),
+                           "time_us": rdi(os.path.join(sdir, "time"), 0)}
+        freq = rdi(os.path.join(cdir, "cpufreq/scaling_cur_freq"))
+        if freq is None:
+            freq = rdi(os.path.join(cdir, "cpuinfo_cur_freq"))
+        res[cpu] = {"online": online, "freq_kHz": freq, "states": states,
+                    "capacity": rdi(os.path.join(cdir, "cpu_capacity"))}
+    return res
+
+def read_policy_time_in_state(policy_path):
+    txt = rd(os.path.join(policy_path, "stats/time_in_state"), "")
+    out = {}
+    for line in txt.splitlines():
+        parts = line.split()
+        if len(parts) >= 2:
+            try:
+                out[int(parts[0])] = int(parts[1])
+            except ValueError:
+                pass
+    return out
+
+def read_cpufreq():
+    out = {}
+    for p in sorted(glob.glob("/sys/devices/system/cpu/cpufreq/policy*")):
+        name = os.path.basename(p)
+        out[name] = {"affected_cpus": rd(os.path.join(p, "affected_cpus")),
+                     "governor": rd(os.path.join(p, "scaling_governor")),
+                     "min_kHz": rdi(os.path.join(p, "scaling_min_freq")),
+                     "max_kHz": rdi(os.path.join(p, "scaling_max_freq")),
+                     "cur_kHz": rdi(os.path.join(p, "scaling_cur_freq")),
+                     "total_trans": rdi(os.path.join(p, "stats/total_trans")),
+                     "time_in_state": read_policy_time_in_state(p)}
+    return out
+
+def read_gpu():
+    k = "/sys/class/kgsl/kgsl-3d0"
+    out = {"freq_kHz": None, "busy_pct": None, "governor": rd(k + "/devfreq/governor"),
+           "available_frequencies_kHz": rd(k + "/gpu_available_frequencies"),
+           "min_pwrlevel": rdi(k + "/min_pwrlevel"), "max_pwrlevel": rdi(k + "/max_pwrlevel"),
+           "force_clk_on": rdi(k + "/force_clk_on"), "force_bus_on": rdi(k + "/force_bus_on"),
+           "force_rail_on": rdi(k + "/force_rail_on"), "idle_timer_ms": rdi(k + "/idle_timer"),
+           "runtime_status": rd(k + "/power/runtime_status"),
+           "runtime_control": rd(k + "/power/control"),
+           "reset_count": rdi(k + "/reset_count")}
+    f = rdi(k + "/devfreq/cur_freq")
+    if f is None:
+        f = rdi(k + "/gpuclk")
+    out["freq_kHz"] = f / 1000.0 if f else None
+    busy = rd(k + "/gpu_busy_percentage")
+    if busy:
+        m = re.search(r"(\d+)", busy)
+        if m:
+            out["busy_pct"] = int(m.group(1))
+    # lifetime GPU clock stats (optional)
+    cs = rd(k + "/gpu_clock_stats")
+    out["clock_stats"] = cs
+    return out
+
+def read_display():
+    out = {"connector": "card0-DSI-1", "status": rd("/sys/class/drm/card0-DSI-1/status"),
+           "enabled": rd("/sys/class/drm/card0-DSI-1/enabled"),
+           "dpms": rd("/sys/class/drm/card0-DSI-1/dpms"),
+           "active_mode": None, "refresh_hz": None,
+           "brightness": rdi("/sys/class/backlight/panel0-backlight/brightness"),
+           "max_brightness": rdi("/sys/class/backlight/panel0-backlight/max_brightness"),
+           "bl_power": rdi("/sys/class/backlight/panel0-backlight/bl_power")}
+    st = rd("/sys/kernel/debug/dri/0/state", "")
+    if st:
+        lines = st.splitlines()
+        for i, line in enumerate(lines):
+            if re.match(r"^crtc\[\d+\]: crtc-0", line):
+                active = False; mode = None
+                for l in lines[i+1:i+30]:
+                    if l.startswith("crtc["):
+                        break
+                    if l.strip().startswith("active="):
+                        active = l.strip().endswith("=1")
+                    if l.strip().startswith("mode:"):
+                        mode = l.strip()
+                if active and mode:
+                    m = re.search(r'mode: "([^"]*)":\s*(\d+)', mode)
+                    if m:
+                        out["active_mode"] = m.group(1)
+                        out["refresh_hz"] = int(m.group(2))
+                    break
+    return out
+
+def read_thermal():
+    zones = {}
+    for z in glob.glob("/sys/class/thermal/thermal_zone*"):
+        t = rd(os.path.join(z, "type"))
+        v = rdi(os.path.join(z, "temp"))
+        if t is not None and v is not None:
+            zones[t] = v
+    return zones
+
+def read_qcom_stats():
+    """Parse /sys/kernel/debug/qcom_stats/* exposed when qcom_stats.ko is
+    loaded (DT node qcom,rpmh-stats-v4; RPMh shared-memory sleep counters).
+    Counters are cumulative; Accumulated Duration units are raw sleep-clock
+    ticks (observed ~19.2 MHz, see SOC_SLEEP.md), not microseconds."""
+    base = "/sys/kernel/debug/qcom_stats"
+    if not os.path.isdir(base):
+        return None
+    out = {"present": True, "subsystems": {}}
+    for name in ("apss", "adsp", "adsp_island", "modem", "wpss", "cdsp",
+                 "aosd", "cxsd", "ddr"):
+        txt = rd(os.path.join(base, name))
+        if txt is None:
+            continue
+        d = {}
+        for key, pat in (("count", r"Count:\s*(\d+)"),
+                         ("last_entered", r"Last Entered At:\s*(\d+)"),
+                         ("last_exited", r"Last Exited At:\s*(\d+)"),
+                         ("acc_duration", r"Accumulated Duration:\s*(\d+)")):
+            m = re.search(pat, txt)
+            if m:
+                d[key] = int(m.group(1))
+        if d:
+            out["subsystems"][name] = d
+    ddr = rd(os.path.join(base, "ddr_stats"))
+    if ddr:
+        out["ddr_stats_raw"] = ddr
+    return out
+
+def read_soc_sleep():
+    raw = rd("/sys/class/power_debug/subsystem_sleep_state", "") or ""
+    out = {"raw_present": bool(raw),
+           "unsupported": [], "null_stats": []}
+    for m in re.finditer(r"([A-Za-z0-9_]+):\s*Count\s*=\s*(\d+)\s*Last Entered At\s*=\s*(\d+)\s*Last Exited At\s*=\s*(\d+)\s*Accumulated Duration\s*=\s*(\d+)", raw, re.S):
+        name = m.group(1)
+        out[name] = {"count": int(m.group(2)), "last_entered": int(m.group(3)),
+                     "last_exited": int(m.group(4)), "acc_duration": int(m.group(5))}
+    for m in re.finditer(r"subsystem ([A-Za-z0-9_]+) stats is not support\.", raw):
+        out["unsupported"].append(m.group(1))
+    for m in re.finditer(r"subsystem ([A-Za-z0-9_]+) stats is NULL\.", raw):
+        out["null_stats"].append(m.group(1))
+    st = rd("/sys/kernel/debug/sleep_time", "")
+    out["sleep_time"] = st
+    out["power_mode"] = rd("/sys/class/power_debug/power_mode")
+    out["debug_suspend"] = rd("/sys/class/power_debug/debug_suspend")
+    out["temp_aware"] = rd("/sys/class/power_debug/temp_aware")
+    # Xiaomi mi_power exposes these placeholders; when qcom_stats is loaded
+    # cxvt_state/llcvt_state can show active votes.
+    for name in ("cxvt_state", "ddrvt_state", "llcvt_state"):
+        out[name] = rd("/sys/class/power_debug/" + name)
+    out["qcom_stats"] = read_qcom_stats()
+    return out
+
+def read_adsp_sleepmon():
+    """Optional read of /sys/kernel/debug/adspsleepmon/master_stats.
+    NOTE: this debugfs show path fetches DSPPM/SysMon stats from ADSP over
+    GLINK, so it is NOT sampled by default (only with --adsp-sleepmon)."""
+    path = "/sys/kernel/debug/adspsleepmon/master_stats"
+    txt = rd(path)
+    if not txt:
+        return None
+    out = {"path": path, "raw": txt}
+    sections = {}
+    cur = None
+    for line in txt.splitlines():
+        m = re.match(r"^\s*([A-Za-z0-9 ]+ stats):\s*$", line)
+        if m:
+            cur = m.group(1).strip()
+            sections[cur] = []
+            continue
+        if cur and line.strip():
+            sections[cur].append(line.strip())
+    out["sections"] = sections
+    def kv(lines):
+        d = {}
+        for l in lines:
+            if ":" in l:
+                k, v = l.split(":", 1)
+                d[k.strip()] = v.strip()
+            elif l.startswith("Count =") or l.startswith("Last ") or l.startswith("Accumulated "):
+                k, _, v = l.partition("=")
+                d[k.strip()] = v.strip()
+        return d
+    for sec in ("LPM stats", "LPI stats"):
+        if sec in sections:
+            d = kv(sections[sec])
+            try:
+                out[sec] = {"count": int(d.get("Count", -1)),
+                            "last_entered": int(d.get("Last Entered At", 0)),
+                            "last_exited": int(d.get("Last Exited At", 0)),
+                            "acc_duration": int(d.get("Accumulated Duration", 0))}
+            except ValueError:
+                out[sec] = d
+    if "sysMon stats" in sections:
+        out["sysmon"] = kv(sections["sysMon stats"])
+    if "DSPPM stats" in sections:
+        out["dsppm"] = sections["DSPPM stats"]
+    return out
+
+def read_pm_qos():
+    out = {"cpu_resume_latency_us": {}, "usb": {}}
+    for c in sorted(glob.glob("/sys/devices/system/cpu/cpu[0-9]*")):
+        cpu = os.path.basename(c)
+        v = rdi(os.path.join(c, "power/pm_qos_resume_latency_us"))
+        if v is not None:
+            out["cpu_resume_latency_us"][cpu] = v
+    for name in ("pm_qos_latency", "qos_req_state"):
+        p = "/sys/kernel/debug/a600000.ssusb/" + name
+        if os.path.exists(p):
+            out["usb"][name] = rd(p)
+    return out
+
+def read_interconnect_summary():
+    txt = rd("/sys/kernel/debug/interconnect/interconnect_summary", "")
+    if not txt:
+        return None
+    nodes = {}
+    cur = None
+    for line in txt.splitlines()[2:]:
+        if not line.strip():
+            continue
+        indented = line[0].isspace()
+        toks = line.split()
+        if len(toks) < 3:
+            continue
+        try:
+            peak = int(toks[-1]); avg = int(toks[-2])
+        except ValueError:
+            continue
+        # client lines may carry a numeric tag before avg/peak; node lines
+        # normally have just name avg peak.
+        if len(toks) >= 4 and indented:
+            name = " ".join(toks[:-3])
+        else:
+            name = " ".join(toks[:-2])
+        if indented and cur:
+            if avg or peak:
+                nodes[cur]["clients"].append({"name": name, "avg": avg, "peak": peak})
+        else:
+            cur = name
+            nodes[cur] = {"avg": avg, "peak": peak, "clients": []}
+    # Keep active nodes/clients only to bound JSON size; raw file is captured
+    # separately for full evidence.
+    active = {}
+    for n, v in nodes.items():
+        if v["avg"] or v["peak"] or v["clients"]:
+            active[n] = v
+    return {"active_nodes": active}
+
+def read_wakeup_sources():
+    txt = rd("/sys/kernel/debug/wakeup_sources", "")
+    res = {}
+    if not txt:
+        return res
+    for line in txt.splitlines()[1:]:
+        toks = line.split()
+        if len(toks) < 10:
+            continue
+        nums = toks[-9:]
+        if not all(re.match(r"^-?\d+$", x) for x in nums):
+            continue
+        name = " ".join(toks[:-9])
+        vals = [int(x) for x in nums]
+        res[name] = {"active_count": vals[0], "event_count": vals[1], "wakeup_count": vals[2],
+                     "expire_count": vals[3], "active_since": vals[4], "total_time_ms": vals[5],
+                     "max_time_ms": vals[6], "last_change": vals[7], "prevent_suspend_time": vals[8]}
+    return res
+
+def read_interrupts():
+    txt = rd("/proc/interrupts", "")
+    res = {}
+    if not txt:
+        return res
+    for line in txt.splitlines()[1:]:
+        m = re.match(r"^\s*(\d+):\s+(.*)$", line)
+        if not m:
+            continue
+        irq = m.group(1)
+        rest = m.group(2)
+        toks = rest.split()
+        counts = []
+        desc = []
+        for t in toks:
+            if re.match(r"^\d+$", t) and not desc:
+                counts.append(int(t))
+            else:
+                desc.append(t)
+        if not counts:
+            continue
+        res[irq] = {"counts": counts, "total": sum(counts), "desc": " ".join(desc)}
+    return res
+
+def read_remoteproc():
+    out = {}
+    for r in sorted(glob.glob("/sys/class/remoteproc/remoteproc*")):
+        out[os.path.basename(r)] = {"name": rd(r + "/name"), "state": rd(r + "/state"),
+                                    "firmware": rd(r + "/firmware")}
+    return out
+
+def discover_pm_devices():
+    keys = ("kgsl", "sde_cesta", "msm_drm", "ufshc", "ssusb", "dwc3", "wlan", "ttyHS",
+            "nt36532", "xiaomi_touch", "gmu", "kgsl-smmu", "adsp", "cdsp", "wpss",
+            "genpd", "qup", "smmu", "sound", "asoc", "i2c", "spi")
+    found = []
+    seen = set()
+    for root in ("/sys/class/kgsl/kgsl-3d0", "/sys/class/net/wlan0/device",
+                 "/sys/class/tty/ttyHS0/device", "/sys/bus/i2c/devices", "/sys/bus/platform/devices",
+                 "/sys/devices/platform/soc", "/sys/devices/virtual"):
+        if os.path.exists(root):
+            base = os.path.realpath(root)
+            candidates = [base]
+            try:
+                candidates += [os.path.join(base, d) for d in os.listdir(base)]
+            except OSError:
+                pass
+            for c in candidates:
+                rp = os.path.join(c, "power/runtime_status")
+                if os.path.exists(rp) and c not in seen:
+                    low = c.lower()
+                    status = rd(rp)
+                    known = ("kgsl", "sde_cesta", "ufshc", "ssusb", "ttyhs", "wlan", "gmu", "remoteproc", "adsp", "cdsp", "wpss")
+                    if any(k in low for k in known) or status not in (None, "unsupported"):
+                        seen.add(c)
+                        found.append(c)
+    # also locate DRM device, touch, sound via class
+    for extra in ("/sys/class/drm/card0/device", "/sys/class/bluetooth/hci0/device"):
+        if os.path.exists(extra):
+            c = os.path.realpath(extra)
+            if c not in seen and os.path.exists(os.path.join(c, "power/runtime_status")):
+                seen.add(c); found.append(c)
+    return sorted(found)
+
+def read_pm(devices):
+    out = {}
+    for d in devices:
+        name = d.replace("/sys/devices/", "")
+        p = os.path.join(d, "power")
+        out[name] = {"status": rd(p + "/runtime_status"), "control": rd(p + "/control"),
+                     "usage": rdi(p + "/runtime_usage"), "active_ms": rdi(p + "/runtime_active_time"),
+                     "suspended_ms": rdi(p + "/runtime_suspended_time")}
+    return out
+
+def snapshot(pm_devices):
+    s = {"mono": time.monotonic(), "utc": datetime.now(timezone.utc).isoformat()}
+    s["battery"] = read_battery()
+    s["cpu_util_raw"] = read_cpu_util()
+    s["cpuidle"] = read_cpuidle()
+    s["cpufreq"] = read_cpufreq()
+    s["gpu"] = read_gpu()
+    s["display"] = read_display()
+    s["runtime_pm"] = read_pm(pm_devices)
+    s["wakeup_sources"] = read_wakeup_sources()
+    s["interrupts"] = read_interrupts()
+    s["soc_sleep"] = read_soc_sleep()
+    if READ_ADSP_SLEEPMON:
+        s["soc_sleep"]["adsp_sleepmon"] = read_adsp_sleepmon()
+    s["pm_qos"] = read_pm_qos()
+    if READ_INTERCONNECT:
+        s["interconnect"] = read_interconnect_summary()
+    s["remoteproc"] = read_remoteproc()
+    s["thermal_mC"] = read_thermal()
+    return s
+
+# --------------------------------------------------------------------------
+# Interval delta calculation
+# --------------------------------------------------------------------------
+
+def delta_map(new, old):
+    """new/old: {irq: {counts:[..], total, desc}} -> list of deltas."""
+    out = []
+    for irq, nv in new.items():
+        ov = old.get(irq, {"total": 0, "desc": nv["desc"]})
+        d = nv["total"] - ov.get("total", 0)
+        if d > 0:
+            out.append({"irq": irq, "delta": d, "desc": nv["desc"]})
+    out.sort(key=lambda x: -x["delta"])
+    return out
+
+def build_interval(prev, cur, pm_devices):
+    dt = cur["mono"] - prev["mono"]
+    rep = {"t_mono": round(cur["mono"], 3), "timestamp": cur["utc"], "dt_s": round(dt, 3)}
+    # battery (point sample)
+    rep["battery"] = {k: cur["battery"].get(k) for k in
+                      ("source", "voltage_mV", "current_uA", "power_mW", "soc_pct", "temp_C",
+                       "status", "external_power", "charging", "power_valid", "rm_uAh",
+                       "design_capacity_mAh", "soh_pct", "cycle_count", "note")}
+    # CPU utilization
+    util = {}
+    for name, (tot, idle) in cur["cpu_util_raw"].items():
+        ptot, pidle = prev["cpu_util_raw"].get(name, (tot, idle))
+        dtot = tot - ptot; didle = idle - pidle
+        util[name] = round(100.0 * (1.0 - didle / dtot), 2) if dtot > 0 else None
+    rep["cpu_util_pct"] = util
+    # CPU frequencies
+    rep["cpu_freq_kHz"] = {c: v["freq_kHz"] for c, v in cur["cpuidle"].items()}
+    rep["cpufreq_governors"] = {p: v["governor"] for p, v in cur["cpufreq"].items()}
+    # CPUFREQ frequency residency (delta of policy stats/time_in_state; raw ticks)
+    freq_resid = {}
+    for pol, cv in cur["cpufreq"].items():
+        pv = prev["cpufreq"].get(pol, {})
+        nv = cv.get("time_in_state") or {}
+        ov = pv.get("time_in_state") or {}
+        deltas = {}
+        tot = 0
+        for f, t in nv.items():
+            d = t - ov.get(f, 0)
+            if d > 0:
+                deltas[f] = d
+                tot += d
+        states = []
+        for f in sorted(deltas):
+            states.append({"freq_kHz": f, "delta_ticks": deltas[f],
+                           "share_pct": round(100.0 * deltas[f] / tot, 2) if tot > 0 else None})
+        freq_resid[pol] = {"delta_total_ticks": tot,
+                           "total_trans": cv.get("total_trans"),
+                           "delta_trans": (cv.get("total_trans") - pv.get("total_trans")) if cv.get("total_trans") is not None and pv.get("total_trans") is not None else None,
+                           "states": states}
+    rep["frequency_residency"] = freq_resid
+    # CPUIDLE deltas - identified by STATE INDEX (state0/state1/state2), never by name:
+    # vendor PSCI states state1 and state2 share the same name on this device.
+    idle_delta = {}
+    for cpu, cv in cur["cpuidle"].items():
+        pv = prev["cpuidle"].get(cpu)
+        states = {}
+        for idx, st in cv["states"].items():
+            old = (pv or {}).get("states", {}).get(idx, {"time_us": 0, "usage": 0})
+            dtime = st["time_us"] - old["time_us"]
+            dusage = st["usage"] - old["usage"]
+            denom = dt * 1e6
+            key = "state%d" % idx
+            raw_pct = (100.0 * dtime / denom) if denom > 0 else None
+            states[key] = {"index": idx, "name": st["name"],
+                           "latency_us": st.get("latency_us"),
+                           "residency_us": st.get("residency_us"),
+                           "disable": st.get("disable"),
+                           "delta_usage": max(0, dusage), "delta_ms": round(max(0, dtime) / 1000.0, 2),
+                           "residency_pct": clamp_pct(raw_pct),
+                           "raw_residency_pct": round(raw_pct, 2) if raw_pct is not None else None,
+                           "counter_anomaly": bool(raw_pct is not None and (raw_pct > 100.05 or raw_pct < -0.05))}
+        idle_delta[cpu] = states
+    rep["cpuidle"] = idle_delta
+    # GPU
+    g = dict(cur["gpu"])
+    prev_g = prev["gpu"]
+    g["busy_pct"] = cur["gpu"].get("busy_pct")
+    rep["gpu"] = g
+    # display
+    rep["display"] = cur["display"]
+    # runtime PM
+    rep["runtime_pm"] = cur["runtime_pm"]
+    # wakeups
+    ws = []
+    total_events = total_wakeup = 0
+    active = []
+    for name, nv in cur["wakeup_sources"].items():
+        ov = prev["wakeup_sources"].get(name, {k: 0 for k in ("event_count", "wakeup_count", "active_count", "total_time_ms")})
+        de = nv["event_count"] - ov["event_count"]
+        dw = nv["wakeup_count"] - ov["wakeup_count"]
+        dtm = nv["total_time_ms"] - ov["total_time_ms"]
+        total_events += max(de, 0); total_wakeup += max(dw, 0)
+        if de > 0 or dw > 0 or nv["active_count"] > 0:
+            ws.append({"name": name, "delta_event_count": de, "delta_wakeup_count": dw,
+                       "delta_active_ms": dtm, "active_count": nv["active_count"],
+                       "active_since_ms": nv["active_since"]})
+        if nv["active_count"] > 0:
+            active.append({"name": name, "active_since_ms": nv["active_since"]})
+    ws.sort(key=lambda x: -x["delta_event_count"])
+    rep["wakeups"] = {"sources": ws[:25], "total_delta_events": total_events,
+                      "total_delta_wakeups": total_wakeup,
+                      "events_per_s": round(total_events / dt, 2) if dt > 0 else None,
+                      "active": active}
+    # interrupts
+    dints = delta_map(cur["interrupts"], prev["interrupts"])
+    tot_int = sum(x["delta"] for x in dints)
+    rep["interrupts"] = {"total_delta": tot_int,
+                         "per_s": round(tot_int / dt, 1) if dt > 0 else None,
+                         "top": dints[:15]}
+    # SoC sleep stats
+    soc = {"power_mode": cur["soc_sleep"].get("power_mode"),
+           "debug_suspend": cur["soc_sleep"].get("debug_suspend"),
+           "temp_aware": cur["soc_sleep"].get("temp_aware"),
+           "sleep_time": cur["soc_sleep"].get("sleep_time")}
+    for k, v in cur["soc_sleep"].items():
+        if isinstance(v, dict) and "count" in v:
+            pv = prev["soc_sleep"].get(k, {"count": 0, "acc_duration": 0, "last_entered": 0, "last_exited": 0})
+            dd = v["acc_duration"] - pv["acc_duration"]
+            ds = dd / QCOM_TICK_HZ if dd >= 0 else None
+            soc[k] = {"count": v["count"], "delta_count": v["count"] - pv["count"],
+                      "acc_duration": v["acc_duration"],
+                      "delta_duration": dd,
+                      "delta_duration_s": round(ds, 3) if ds is not None else None,
+                      "residency_pct": clamp_pct(100.0 * ds / dt) if (ds is not None and dt > 0) else None,
+                      "last_entered": v["last_entered"], "last_exited": v["last_exited"]}
+    soc["unsupported"] = cur["soc_sleep"].get("unsupported")
+    soc["null_stats"] = cur["soc_sleep"].get("null_stats")
+    if "adsp_sleepmon" in cur["soc_sleep"]:
+        soc["adsp_sleepmon"] = cur["soc_sleep"].get("adsp_sleepmon")
+    cs = cur["soc_sleep"].get("qcom_stats")
+    if cs:
+        pcs = (prev["soc_sleep"].get("qcom_stats") or {})
+        ps = pcs.get("subsystems", {})
+        qd = {}
+        for name, v in cs.get("subsystems", {}).items():
+            pv = ps.get(name, {"count": 0, "acc_duration": 0})
+            dd = v.get("acc_duration", 0) - pv.get("acc_duration", 0)
+            ds = dd / QCOM_TICK_HZ if dd >= 0 else None
+            qd[name] = {"count": v.get("count"), "delta_count": v.get("count", 0) - pv.get("count", 0),
+                        "acc_duration": v.get("acc_duration"),
+                        "delta_duration": dd,
+                        "delta_duration_s": round(ds, 3) if ds is not None else None,
+                        "residency_pct": clamp_pct(100.0 * ds / dt) if (ds is not None and dt > 0) else None,
+                        "last_entered": v.get("last_entered"), "last_exited": v.get("last_exited")}
+        soc["qcom_stats"] = {"subsystems": qd, "ddr_stats_raw": cs.get("ddr_stats_raw")}
+    else:
+        soc["qcom_stats"] = None
+    soc["cxvt_state"] = cur["soc_sleep"].get("cxvt_state")
+    soc["llcvt_state"] = cur["soc_sleep"].get("llcvt_state")
+    soc["ddrvt_state"] = cur["soc_sleep"].get("ddrvt_state")
+    rep["soc_sleep"] = soc
+    rep["pm_qos"] = cur.get("pm_qos")
+    if "interconnect" in cur:
+        rep["interconnect"] = cur["interconnect"]
+    rep["remoteproc"] = cur["remoteproc"]
+    # thermal: report full map plus summary
+    th = cur["thermal_mC"]
+    rep["thermal_max_mC"] = max(th.values()) if th else None
+    rep["thermal_mC"] = th
+    return rep
+
+def capabilities():
+    caps = {"tool": "yupei-power-report", "version": VERSION, "schema": SCHEMA,
+            "qcom_stats_tick_hz": QCOM_TICK_HZ,
+            "residency_clamp": "cpuidle and Qualcomm sleep residency percentages clamped to [0,100]; raw value kept in raw_residency_pct/counter_anomaly",
+            "kernel": os.uname().release, "machine": os.uname().machine,
+            "systemd_state": None, "failed_units": None}
+    try:
+        import subprocess
+        caps["systemd_state"] = subprocess.run(["systemctl", "is-system-running"], capture_output=True, text=True, timeout=3).stdout.strip() or None
+        fl = subprocess.run(["systemctl", "--failed", "--no-legend"], capture_output=True, text=True, timeout=3).stdout.strip()
+        caps["failed_units"] = len([l for l in fl.splitlines() if l.strip()])
+    except Exception:
+        pass
+    caps["battery_source"] = "power_supply/battery (nonzero)" if (rdi("/sys/class/power_supply/battery/voltage_now", 0) or 0) else (
+        "xm_power/fg_master" if os.path.exists("/sys/class/xm_power/fg_master/vbatt") else None)
+    caps["battery_sign_convention"] = "positive = discharging (fg_master ibatt; MCA battery current_now); power_mW=V*I/1e6, positive=discharge"
+    caps["power_supply_classes"] = [os.path.basename(p) for p in glob.glob("/sys/class/power_supply/*")]
+    caps["cpuidle_driver"] = rd("/sys/devices/system/cpu/cpuidle/current_driver")
+    caps["cpuidle_governor"] = rd("/sys/devices/system/cpu/cpuidle/current_governor")
+    caps["cpuidle_available_governors"] = rd("/sys/devices/system/cpu/cpuidle/available_governors")
+    caps["cpufreq_governors"] = {os.path.basename(p): rd(p + "/scaling_governor") for p in glob.glob("/sys/devices/system/cpu/cpufreq/policy*")}
+    caps["cpufreq_available_governors"] = {os.path.basename(p): rd(p + "/scaling_available_governors") for p in glob.glob("/sys/devices/system/cpu/cpufreq/policy*")}
+    caps["cpufreq_time_in_state_available"] = all(os.path.exists(p + "/stats/time_in_state") for p in glob.glob("/sys/devices/system/cpu/cpufreq/policy*"))
+    caps["cpuidle_state_identity"] = "index (state0/state1/state2); names are informational only"
+    caps["cpufreq_driver"] = {os.path.basename(p): rd(p + "/scaling_driver") for p in glob.glob("/sys/devices/system/cpu/cpufreq/policy*")}
+    caps["gpu"] = {"model": rd("/sys/class/kgsl/kgsl-3d0/gpu_model"),
+                   "devfreq_governor": rd("/sys/class/kgsl/kgsl-3d0/devfreq/governor"),
+                   "available_frequencies_kHz": rd("/sys/class/kgsl/kgsl-3d0/gpu_available_frequencies"),
+                   "runtime_status": rd("/sys/class/kgsl/kgsl-3d0/power/runtime_status"),
+                   "note": "KGSL devfreq/clock gating is driver-managed; power/runtime_status is unsupported on this vendor KGSL"}
+    caps["display"] = {"modes": (rd("/sys/class/drm/card0-DSI-1/modes") or "").splitlines(),
+                       "backlight_max": rdi("/sys/class/backlight/panel0-backlight/max_brightness"),
+                       "debugfs_state": os.path.exists("/sys/kernel/debug/dri/0/state")}
+    caps["remoteproc"] = read_remoteproc()
+    caps["soc_sleep_interface"] = {
+        "subsystem_sleep_state": os.path.exists("/sys/class/power_debug/subsystem_sleep_state"),
+        "sleep_time": os.path.exists("/sys/kernel/debug/sleep_time"),
+        "suspend_stats": rd("/sys/kernel/debug/suspend_stats"),
+        "adspsleepmon_debugfs": os.path.exists("/sys/kernel/debug/adspsleepmon/master_stats"),
+        "qcom_stats_debugfs": os.path.exists("/sys/kernel/debug/qcom_stats"),
+        "cpuss_sleep_stats_debugfs": os.path.exists("/sys/kernel/debug/qcom_cpuss_sleep_stats"),
+        "rpmh_sleep_debugfs": os.path.exists("/sys/kernel/debug/rpmh"),
+    }
+    caps["pm_qos_paths"] = glob.glob("/sys/kernel/debug/*/pm_qos_latency") + glob.glob("/sys/devices/system/cpu/cpu0/cpuidle/*qos*")
+    caps["interconnect_summary_present"] = os.path.exists("/sys/kernel/debug/interconnect/interconnect_summary")
+    caps["pm_genpd_summary_present"] = os.path.exists("/sys/kernel/debug/pm_genpd/pm_genpd_summary")
+    caps["walt_present"] = os.path.isdir("/proc/sys/walt")
+    caps["thermal_zone_count"] = len(glob.glob("/sys/class/thermal/thermal_zone*"))
+    caps["warnings"] = []
+    if caps["battery_source"] == "xm_power/fg_master":
+        caps["warnings"].append("standard power_supply/battery is absent or zeroed; using xm_power/fg_master (ADSP battery gauge + mca_business_battery_comp loaded at runtime)")
+    if caps["gpu"]["runtime_status"] == "unsupported":
+        caps["warnings"].append("KGSL device power/runtime_status is unsupported; GPU idle is measured via gpu_busy_percentage and devfreq frequency only")
+    if not os.path.exists("/sys/kernel/debug/rpmh"):
+        if os.path.exists("/sys/kernel/debug/qcom_stats"):
+            caps["warnings"].append("no /sys/kernel/debug/rpmh; RPMh sleep counters are exposed via qcom_stats debugfs instead")
+        else:
+            caps["warnings"].append("no /sys/kernel/debug/rpmh or qcom_stats debugfs; RPMh sleep statistics are not exposed")
+    return caps
+
+def summarize(reports):
+    if not reports:
+        return {}
+    s = {"intervals": len(reports), "total_duration_s": round(sum(r["dt_s"] for r in reports), 2)}
+    pw = [r["battery"]["power_mW"] for r in reports if r["battery"].get("power_valid")]
+    dis = [p for p in pw if p > 0]
+    s["battery_power_mW"] = {"valid_samples": len(pw), "discharge_samples": len(dis),
+                             "mean_all_mW": round(sum(pw)/len(pw), 2) if pw else None,
+                             "mean_discharge_mW": round(sum(dis)/len(dis), 2) if dis else None,
+                             "min_discharge_mW": round(min(dis), 2) if dis else None,
+                             "max_discharge_mW": round(max(dis), 2) if dis else None}
+    def avg(vals):
+        vals = [v for v in vals if v is not None]
+        return round(sum(vals)/len(vals), 2) if vals else None
+    s["battery_voltage_mV_mean"] = avg([r["battery"].get("voltage_mV") for r in reports])
+    s["battery_current_uA_mean"] = avg([r["battery"].get("current_uA") for r in reports])
+    s["battery_soc_pct_mean"] = avg([r["battery"].get("soc_pct") for r in reports])
+    s["battery_temp_C_mean"] = avg([r["battery"].get("temp_C") for r in reports])
+    s["cpu_util_pct_mean"] = avg([r["cpu_util_pct"].get("cpu") for r in reports])
+    freqs = {}
+    for c in sorted({c for r in reports for c in r["cpu_freq_kHz"]}):
+        freqs[c] = avg([r["cpu_freq_kHz"].get(c) for r in reports])
+    s["cpu_freq_kHz_mean"] = freqs
+    # frequency residency aggregated over all intervals (share of delta ticks per policy)
+    fr = {}
+    for pol in reports[0].get("frequency_residency", {}):
+        agg = {}
+        for r in reports:
+            for st in r["frequency_residency"].get(pol, {}).get("states", []):
+                f = str(st["freq_kHz"])
+                agg.setdefault(f, {"delta_ticks": 0, "share_pct_weighted": 0.0})
+                agg[f]["delta_ticks"] += st["delta_ticks"]
+        tot = sum(v["delta_ticks"] for v in agg.values())
+        for f, v in agg.items():
+            v["share_pct"] = round(100.0 * v["delta_ticks"] / tot, 2) if tot else None
+            del v["share_pct_weighted"]
+        fr[pol] = {"delta_total_ticks": tot,
+                   "delta_trans_total": sum((r["frequency_residency"].get(pol, {}) or {}).get("delta_trans") or 0 for r in reports),
+                   "states": dict(sorted(agg.items(), key=lambda kv: int(kv[0])))}
+    s["frequency_residency"] = fr
+    # idle residency per CPU/state index aggregated over all intervals
+    resid = {}
+    for c in sorted(reports[0]["cpuidle"]):
+        resid[c] = {}
+        for st in reports[0]["cpuidle"][c]:
+            vals = [r["cpuidle"].get(c, {}).get(st, {}).get("residency_pct") for r in reports]
+            vals = [v for v in vals if v is not None]
+            if vals:
+                nm = None
+                for r in reports:
+                    nm = r["cpuidle"].get(c, {}).get(st, {}).get("name")
+                    if nm: break
+                resid[c][st] = {"name": nm,
+                                "mean_residency_pct": round(sum(vals)/len(vals), 2),
+                                "max_residency_pct": round(max(vals), 2),
+                                "total_delta_usage": sum(r["cpuidle"].get(c, {}).get(st, {}).get("delta_usage", 0) for r in reports)}
+    s["cpuidle_residency"] = resid
+    s["wakeups_per_s_mean"] = avg([r["wakeups"].get("events_per_s") for r in reports])
+    s["interrupts_per_s_mean"] = avg([r["interrupts"].get("per_s") for r in reports])
+    s["gpu_busy_pct_mean"] = avg([r["gpu"].get("busy_pct") for r in reports])
+    s["gpu_freq_kHz_mean"] = avg([r["gpu"].get("freq_kHz") for r in reports])
+    s["display_refresh_hz"] = uniq([r["display"].get("refresh_hz") for r in reports])
+    s["display_brightness"] = uniq([r["display"].get("brightness") for r in reports])
+    # SoC sleep totals
+    soc = {}
+    for k in reports[0]["soc_sleep"]:
+        if isinstance(reports[0]["soc_sleep"][k], dict) and "delta_count" in reports[0]["soc_sleep"][k]:
+            dd = sum(r["soc_sleep"].get(k, {}).get("delta_duration", 0) for r in reports)
+            ds = dd / QCOM_TICK_HZ if dd >= 0 else None
+            tot = s["total_duration_s"]
+            soc[k] = {"delta_count_total": sum(r["soc_sleep"].get(k, {}).get("delta_count", 0) for r in reports),
+                      "delta_duration_total": dd,
+                      "delta_duration_s": round(ds, 3) if ds is not None else None,
+                      "residency_pct": clamp_pct(100.0 * ds / tot) if (ds is not None and tot > 0) else None}
+    soc["unsupported"] = reports[0]["soc_sleep"].get("unsupported")
+    soc["null_stats"] = reports[0]["soc_sleep"].get("null_stats")
+    qs = {}
+    for r in reports:
+        q = r["soc_sleep"].get("qcom_stats")
+        if not q:
+            continue
+        for name, v in q.get("subsystems", {}).items():
+            e = qs.setdefault(name, {"delta_count_total": 0, "delta_duration_total": 0})
+            e["delta_count_total"] += v.get("delta_count", 0)
+            e["delta_duration_total"] += v.get("delta_duration", 0)
+    if qs:
+        tot = s["total_duration_s"]
+        for name, e in qs.items():
+            dd = e["delta_duration_total"]
+            ds = dd / QCOM_TICK_HZ if dd >= 0 else None
+            e["delta_duration_s"] = round(ds, 3) if ds is not None else None
+            e["residency_pct"] = clamp_pct(100.0 * ds / tot) if (ds is not None and tot > 0) else None
+            e["qcom_tick_hz"] = QCOM_TICK_HZ
+        soc["qcom_stats"] = qs
+    s["soc_sleep"] = soc
+    # PM QoS and remoteproc summary (point-in-time last interval)
+    s["pm_qos"] = reports[-1].get("pm_qos")
+    s["remoteproc"] = reports[-1].get("remoteproc")
+    if reports[-1].get("interconnect") is not None:
+        s["interconnect"] = reports[-1].get("interconnect")
+    # thermal maxima
+    thmax = {}
+    for r in reports:
+        for z, t in r.get("thermal_mC", {}).items():
+            thmax[z] = max(thmax.get(z, t), t)
+    s["thermal_max_mC"] = dict(sorted(thmax.items(), key=lambda kv: -kv[1])[:12])
+    return s
+
+def main():
+    ap = argparse.ArgumentParser(description="yupei-power-report - Xiaomi Pad 8 interval power monitor")
+    ap.add_argument("--duration", type=float, default=30.0, help="total measurement duration in seconds (default 30)")
+    ap.add_argument("--interval", type=float, default=5.0, help="sampling interval in seconds (default 5, minimum 2)")
+    ap.add_argument("--scenario", default="unspecified", help="label for the test scenario")
+    ap.add_argument("--output", "-o", default=None, help="write JSON to this path (default stdout)")
+    ap.add_argument("--once", action="store_true", help="take a single point-in-time snapshot (no delta intervals)")
+    ap.add_argument("--no-sleep", action="store_true", help="do not sleep between samples (debug only)")
+    ap.add_argument("--compact", action="store_true", help="compact JSON (one line)")
+    ap.add_argument("--no-battery", action="store_true", help="skip battery sysfs reads (for monitor-overhead / wakeup tests)")
+    ap.add_argument("--adsp-sleepmon", action="store_true", help="also read /sys/kernel/debug/adspsleepmon/master_stats (fetches DSPPM stats from ADSP over GLINK; intrusive, off by default)")
+    ap.add_argument("--interconnect", action="store_true", help="also snapshot /sys/kernel/debug/interconnect/interconnect_summary each interval (larger, off by default)")
+    args = ap.parse_args()
+    global NO_BATTERY, READ_ADSP_SLEEPMON, READ_INTERCONNECT
+    NO_BATTERY = args.no_battery
+    READ_ADSP_SLEEPMON = args.adsp_sleepmon
+    READ_INTERCONNECT = args.interconnect
+    if args.interval < 2 and not args.no_sleep:
+        ap.error("--interval must be >= 2 seconds to avoid disturbing idle residency")
+    t0 = time.monotonic()
+    caps = capabilities()
+    pm_devices = discover_pm_devices()
+    report = {"schema": SCHEMA, "version": VERSION,
+              "generated": datetime.now(timezone.utc).isoformat(),
+              "scenario": args.scenario,
+              "config": {"duration_s": args.duration, "interval_s": args.interval, "once": args.once},
+              "device": {"hostname": socket.gethostname(), "kernel": os.uname().release},
+              "capabilities": caps,
+              "intervals": [], "summary": {}}
+    if args.once:
+        s = snapshot(pm_devices)
+        report["initial"] = {"timestamp": s["utc"], "battery": s["battery"], "cpu_util_raw": s["cpu_util_raw"],
+                             "cpuidle": s["cpuidle"], "cpufreq": s["cpufreq"], "gpu": s["gpu"],
+                             "display": s["display"], "runtime_pm": s["runtime_pm"],
+                             "soc_sleep": s["soc_sleep"], "remoteproc": s["remoteproc"],
+                             "pm_qos": s.get("pm_qos"),
+                             "thermal_mC": s["thermal_mC"], "wakeup_sources_count": len(s["wakeup_sources"]),
+                             "interrupts_count": len(s["interrupts"])}
+        if "interconnect" in s:
+            report["initial"]["interconnect"] = s["interconnect"]
+    else:
+        prev = snapshot(pm_devices)
+        cycles = max(1, int(args.duration // args.interval))
+        for _ in range(cycles):
+            target = prev["mono"] + args.interval
+            if not args.no_sleep:
+                delay = target - time.monotonic()
+                if delay > 0:
+                    time.sleep(delay)
+            cur = snapshot(pm_devices)
+            report["intervals"].append(build_interval(prev, cur, pm_devices))
+            prev = cur
+        report["summary"] = summarize(report["intervals"])
+    text = json.dumps(report, indent=None if args.compact else 1, separators=(",", ":") if args.compact else None)
+    if args.output:
+        with open(args.output, "w") as f:
+            f.write(text + "\n")
+        sys.stderr.write("wrote %s (%d bytes)\n" % (args.output, len(text)))
+    else:
+        print(text)
+
+if __name__ == "__main__":
+    main()

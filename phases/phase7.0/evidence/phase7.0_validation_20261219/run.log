@@ -1,0 +1,51 @@
+[19:41:37] START profile=profile=phase7.0-ultra-deep-idle-v1 up=246.20
+[19:41:37] battery0 vbatt=3681 ibatt=166000 rsoc=5 temp=330 rm=481000
+[19:41:37] usb udc=configured carrier=1 dwc3=active ssusb=active
+[19:41:37] lpm sleep_disabled=0 pred=0 gov=qcom-cpu-lpm
+yupei-audio-idle: auto-released (no playback/capture)
+[19:41:40] prepared display bl=4 drm=	active=0 wifi=down hci=0
+[19:41:40] user_frozen=1
+[19:41:40] READY_UNPLUG
+[19:42:00] UNPLUGGED i=39 udc=not attached carrier=0 dwc3=suspended ssusb=suspended battery vbatt=3685 ibatt=24000 rsoc=5 temp=330 rm=481000
+[19:42:00] USB_RUNTIME udc=not attached carrier=0 dwc3=suspended ssusb=suspended
+[19:42:00] === CONFIG A awake-idle begin vbatt=3685 ibatt=24000 rsoc=5 temp=330 rm=481000
+[19:42:00] A_rm_start=481000
+[19:42:15] A_RUN vbatt=3685 ibatt=101000 rsoc=5 temp=330 rm=481000
+[19:43:55] A_RUN rc=0 vbatt=3685 ibatt=87000 rsoc=5 temp=330 rm=480000
+[19:44:00] A_RUN vbatt=3685 ibatt=117000 rsoc=5 temp=330 rm=480000
+[19:45:40] A_RUN rc=0 vbatt=3685 ibatt=87000 rsoc=5 temp=320 rm=480000
+[19:45:45] A_RUN vbatt=3685 ibatt=101000 rsoc=5 temp=320 rm=480000
+[19:47:25] A_RUN rc=0 vbatt=3685 ibatt=90000 rsoc=5 temp=320 rm=478000
+[19:47:30] A_rm_end=478000 delta_rm=-3000
+[19:47:30] === CONFIG B s2idle-100s begin vbatt=3685 ibatt=90000 rsoc=5 temp=320 rm=478000
+[19:47:30] B_rm_start=478000
+[19:47:30] B_RUN vbatt=3685 ibatt=90000 rsoc=5 temp=320 rm=478000 apss=Count: 6982 Accumulated Duration: 8635927497 
+[19:49:11] B_RUN rc=0 vbatt=3685 ibatt=87000 rsoc=5 temp=320 rm=478000 apss=Count: 6983 Accumulated Duration: 10573931783 
+[19:49:16] B_RUN vbatt=3685 ibatt=102000 rsoc=5 temp=320 rm=478000 apss=Count: 7022 Accumulated Duration: 10663384971 
+[19:50:57] B_RUN rc=0 vbatt=3685 ibatt=88000 rsoc=5 temp=320 rm=477000 apss=Count: 7023 Accumulated Duration: 12600536895 
+[19:51:02] B_RUN vbatt=3684 ibatt=119000 rsoc=5 temp=320 rm=477000 apss=Count: 7062 Accumulated Duration: 12690380245 
+[19:52:43] B_RUN rc=0 vbatt=3686 ibatt=86000 rsoc=5 temp=310 rm=477000 apss=Count: 7063 Accumulated Duration: 14627460623 
+[19:52:48] B_rm_end=477000 delta_rm=-1000
+[19:52:48] === STABILITY 20 cycles begin vbatt=3686 ibatt=86000 rsoc=5 temp=310 rm=477000
+[19:52:54] CYCLE 1 rc=0 ok=1 fail=0 vbatt=3685 ibatt=88000 rsoc=5 temp=310 rm=477000
+[19:53:01] CYCLE 2 rc=0 ok=2 fail=0 vbatt=3686 ibatt=87000 rsoc=5 temp=310 rm=477000
+[19:53:08] CYCLE 3 rc=0 ok=3 fail=0 vbatt=3686 ibatt=85000 rsoc=5 temp=310 rm=477000
+[19:53:15] CYCLE 4 rc=0 ok=4 fail=0 vbatt=3685 ibatt=84000 rsoc=5 temp=310 rm=477000
+[19:53:22] CYCLE 5 rc=0 ok=5 fail=0 vbatt=3686 ibatt=87000 rsoc=5 temp=310 rm=477000
+[19:53:29] CYCLE 6 rc=0 ok=6 fail=0 vbatt=3685 ibatt=86000 rsoc=5 temp=310 rm=477000
+[19:53:36] CYCLE 7 rc=0 ok=7 fail=0 vbatt=3685 ibatt=86000 rsoc=5 temp=310 rm=477000
+[19:53:43] CYCLE 8 rc=0 ok=8 fail=0 vbatt=3685 ibatt=87000 rsoc=5 temp=310 rm=477000
+[19:53:50] CYCLE 9 rc=0 ok=9 fail=0 vbatt=3686 ibatt=88000 rsoc=5 temp=310 rm=477000
+[19:53:57] CYCLE 10 rc=0 ok=10 fail=0 vbatt=3684 ibatt=191000 rsoc=5 temp=310 rm=477000
+[19:54:04] CYCLE 11 rc=0 ok=11 fail=0 vbatt=3685 ibatt=86000 rsoc=5 temp=310 rm=477000
+[19:54:11] CYCLE 12 rc=0 ok=12 fail=0 vbatt=3686 ibatt=89000 rsoc=5 temp=310 rm=477000
+[19:54:18] CYCLE 13 rc=0 ok=13 fail=0 vbatt=3685 ibatt=86000 rsoc=5 temp=310 rm=477000
+[19:54:25] CYCLE 14 rc=0 ok=14 fail=0 vbatt=3685 ibatt=86000 rsoc=5 temp=310 rm=477000
+[19:54:32] CYCLE 15 rc=0 ok=15 fail=0 vbatt=3685 ibatt=88000 rsoc=5 temp=310 rm=477000
+[19:54:39] CYCLE 16 rc=0 ok=16 fail=0 vbatt=3685 ibatt=86000 rsoc=5 temp=310 rm=475000
+[19:54:46] CYCLE 17 rc=0 ok=17 fail=0 vbatt=3686 ibatt=87000 rsoc=5 temp=310 rm=475000
+[19:54:53] CYCLE 18 rc=0 ok=18 fail=0 vbatt=3685 ibatt=87000 rsoc=5 temp=310 rm=475000
+[19:55:00] CYCLE 19 rc=0 ok=19 fail=0 vbatt=3685 ibatt=86000 rsoc=5 temp=310 rm=475000
+[19:55:07] CYCLE 20 rc=0 ok=20 fail=0 vbatt=3685 ibatt=86000 rsoc=5 temp=310 rm=475000
+[19:55:08] STABILITY_DONE ok=20 fail=0
+[19:55:08] systemd=running failed_units=0

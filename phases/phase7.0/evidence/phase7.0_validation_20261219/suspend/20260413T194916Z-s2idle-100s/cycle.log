@@ -1,0 +1,4 @@
+START 2026-04-13T19:49:16Z mode=s2idle dur=100 up=705.58 4790.71
+ARMED=21797704 rtc_before=21797604
+RETURNED rc=0 rtc_after=21797705 elapsed=101 up=806.52 4791.02
+END 2026-04-13T19:50:57Z evidence=/var/tmp/p70_session/suspend/20260413T194916Z-s2idle-100s

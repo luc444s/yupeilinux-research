@@ -1,0 +1,7 @@
+path=/home/lucas/yupei-phase7-work/phase7.0-ultra-deep-idle-v1/rootfs-phase7.0-ultra-deep-idle-v1.tar.gz
+bytes=635488225
+sha256=422950d99211e9fe03799d85c7d92f0c9968b9db1be6e0e8f3efae572d3d393e
+built_utc=2026-12-19T07:14:41Z
+parent_profile_sha256=e97a3da0a79a0049984b3aa9d1b39be0d55057145250e781733abb889e48ec60
+baseline_v22_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+stable_boot_image_sha256=d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc

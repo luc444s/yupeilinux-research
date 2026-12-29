@@ -1,0 +1,23 @@
+{
+  "profile": "phase7.0-ultra-deep-idle-v1",
+  "parent_profile": "phase6.0-hardware-audio-v1",
+  "parent_profile_sha256": "e97a3da0a79a0049984b3aa9d1b39be0d55057145250e781733abb889e48ec60",
+  "baseline_v22_sha256": "d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a",
+  "stable_boot_image_sha256": "d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc",
+  "artifact": "/home/lucas/yupei-phase7-work/phase7.0-ultra-deep-idle-v1/rootfs-phase7.0-ultra-deep-idle-v1.tar.gz",
+  "artifact_sha256": "422950d99211e9fe03799d85c7d92f0c9968b9db1be6e0e8f3efae572d3d393e",
+  "artifact_bytes": 635488225,
+  "added_paths": [
+    "/etc/yupei-profile",
+    "/usr/local/bin/yupei-power-report",
+    "/usr/local/bin/yupei-display.py",
+    "/usr/local/sbin/yupei-battery-telemetry",
+    "/usr/local/sbin/yupei-audio-idle",
+    "/usr/local/sbin/yupei-suspend-guard",
+    "/usr/local/sbin/yupei-idle-policy",
+    "/etc/systemd/system/yupei-battery-telemetry.service",
+    "/etc/systemd/system/yupei-battery-telemetry.timer",
+    "/etc/systemd/system/yupei-idle-policy.service"
+  ],
+  "note": "Independent profile derived from immutable 6.0; Phase 6.0/5.8/v22/archive/boot image untouched."
+}

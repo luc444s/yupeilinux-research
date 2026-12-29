@@ -1,0 +1,16 @@
+Button wake clean run (Phase 7.0 final suspend-guard) — device log /var/tmp/p70_button2/log.txt (pre-rebuild profile; suspend policy identical)
+[20:04:59] START profile=profile=phase7.0-ultra-deep-idle-v1 udc=configured carrier=1 dwc3=active ssusb=active
+[20:05:00] READY_UNPLUG
+[20:05:16] UNPLUGGED udc=not attached carrier=0 dwc3=suspended ssusb=suspended
+[20:05:16] SUSPEND_60_BEGIN rtc_irq=23 pwrkey_irq=8 rtc_epoch=21798563
+[20:05:21] SUSPEND_60_END rc=0 rtc_irq_delta=0 pwrkey_irq_delta=1 rtc_elapsed=6
+[20:05:21] suspend_stats: success: 25;fail: 0;failed_prepare: 0;failed_suspend: 0;failed_resume: 0; last_failed_dev empty
+cycle.log: START 2026-04-13T20:05:16Z mode=s2idle dur=60 up=1665.02; ARMED=21798623 rtc_before=21798563; RETURNED rc=0 rtc_after=21798569 elapsed=6
+dmesg:
+[ 1234.048573] PM: suspend entry (s2idle)
+[ 1234.057889] PM: pm_system_irq_wakeup: 300 triggered pmic_pwrkey
+[ 1234.065201] Resume caused by IRQ 300, pmic_pwrkey
+[ 1234.065203] [xiaomi_power] pi_pm_notify: suspend exit ..., AP total resume time 16 ms, suspend for 5599 ms
+[ 1234.065211] PM: suspend exit
+[20:05:21] systemd=running failed=0 udc=not attached carrier=0 dwc3=suspended ssusb=suspended
+[20:05:21] COMPLETE

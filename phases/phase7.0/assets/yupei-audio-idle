@@ -1,0 +1,83 @@
+#!/bin/sh
+# Phase 7.0 dynamic audio resource release.
+# Stops PipeWire/WirePlumber user endpoints only when no PCM stream is open;
+# restart restores the full audio stack. Firmware PDs (pd-mapper, adsprpcd) and
+# ADSP (needed for battery telemetry) are left intact.
+set -u
+RUN_USER=${RUN_USER:-yupei}
+UID_N=$(id -u "$RUN_USER" 2>/dev/null || echo 1000)
+RT=/run/user/$UID_N
+BUS="unix:path=$RT/bus"
+STATE=/run/yupei-audio-idle.released
+usys() {
+    runuser -u "$RUN_USER" -- env XDG_RUNTIME_DIR="$RT" DBUS_SESSION_BUS_ADDRESS="$BUS" \
+        systemctl --user "$@"
+}
+uwp() {
+    runuser -u "$RUN_USER" -- env XDG_RUNTIME_DIR="$RT" DBUS_SESSION_BUS_ADDRESS="$BUS" \
+        wpctl "$@"
+}
+pcm_users() {
+    n=0
+    for p in /proc/[0-9]*; do
+        [ -r "$p/comm" ] || continue
+        comm=$(cat "$p/comm" 2>/dev/null)
+        case "$comm" in
+            pipewire|pipewire-pulse|pw-play|pw-record|wireplumber) continue ;;
+        esac
+        for f in "$p"/fd/*; do
+            t=$(readlink "$f" 2>/dev/null) || continue
+            case "$t" in
+                /dev/snd/pcm*) n=$((n+1)); break ;;
+            esac
+        done
+    done
+    echo "$n"
+}
+streams() {
+    runuser -u "$RUN_USER" -- env XDG_RUNTIME_DIR="$RT" DBUS_SESSION_BUS_ADDRESS="$BUS" \
+        wpctl status 2>/dev/null | awk '/Streams:/{f=1;next} f&&/^Video|^Settings/{f=0} f&&/Streams:/{s++} END{print s+0}'
+}
+case "${1:-status}" in
+    active)
+        # Active if any client holds a /dev/snd/pcm* node.
+        n=$(pcm_users); [ "$n" -gt 0 ] && exit 0 || exit 1 ;;
+    status)
+        echo "released=$([ -e "$STATE" ] && echo yes || echo no) pcm_clients=$(pcm_users)"
+        usys is-active pipewire.service wireplumber.service pipewire-pulse.service 2>/dev/null | tr '\n' ' '; echo ;;
+    release)
+        if [ "$(pcm_users)" -gt 0 ]; then
+            echo "yupei-audio-idle: active PCM client present; refusing release" >&2
+            exit 3
+        fi
+        usys stop pipewire.service pipewire.socket pipewire-pulse.service pipewire-pulse.socket wireplumber.service >/dev/null 2>&1 || true
+        touch "$STATE"
+        echo "yupei-audio-idle: released" ;;
+    resume)
+        usys start pipewire.socket pipewire.service pipewire-pulse.socket pipewire-pulse.service wireplumber.service >/dev/null 2>&1 || true
+        # Restoring the user stack can lose the default source/sink selection;
+        # restore Speakers + Microphone so playback/capture work immediately.
+        sink=""; src=""; i=0
+        while [ $i -lt 30 ]; do
+            st=$(uwp status 2>/dev/null || true)
+            sink=$(printf '%s\n' "$st" | awk '/Sinks:/{f=1;next} f&&/Headphones/{f=0} f&&/Speakers/{for(j=1;j<=NF;j++)if($j~/^[0-9]+\.$/){sub(/\./,"",$j);print $j;exit}}')
+            src=$(printf '%s\n' "$st" | awk '/Sources:/{f=1;next} f&&/Microphone/{for(j=1;j<=NF;j++)if($j~/^[0-9]+\.$/){sub(/\./,"",$j);print $j;exit}}')
+            [ -n "$sink" ] && [ -n "$src" ] && break
+            sleep 0.5; i=$((i+1))
+        done
+        [ -n "$sink" ] && uwp set-default "$sink" >/dev/null 2>&1 || true
+        [ -n "$src" ] && uwp set-default "$src" >/dev/null 2>&1 || true
+        sleep 1
+        rm -f "$STATE"
+        echo "yupei-audio-idle: resumed default_sink=${sink:-?} default_source=${src:-?}" ;;
+    auto)
+        # Release only when no stream is open; otherwise leave the stack running.
+        if [ "$(pcm_users)" -eq 0 ]; then
+            usys stop pipewire.service pipewire.socket pipewire-pulse.service pipewire-pulse.socket wireplumber.service >/dev/null 2>&1 || true
+            touch "$STATE"
+            echo "yupei-audio-idle: auto-released (no playback/capture)"
+        else
+            echo "yupei-audio-idle: audio active; keeping resources"
+        fi ;;
+    *) echo "usage: $0 status|active|release|resume|auto" >&2; exit 2 ;;
+esac

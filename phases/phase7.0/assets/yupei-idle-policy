@@ -1,0 +1,70 @@
+#!/bin/sh
+# Phase 7.0 reversible Ultra Deep Idle policy helper.
+# Levels are explicit and reversible; no forced clocks/regulators/MMIO/votes.
+# Usage:
+#   yupei-idle-policy status
+#   yupei-idle-policy audio-release|audio-resume
+#   yupei-idle-policy suspend <s2idle|freeze|deep> <seconds> [--keep-display-off]
+#   yupei-idle-policy awake-enter [--freeze-users] [--keep-display-off]
+#   yupei-idle-policy awake-leave
+set -u
+DISPLAY_HELPER=/usr/local/bin/yupei-display.py
+AUDIO_HELPER=/usr/local/sbin/yupei-audio-idle
+SUSPEND_HELPER=/usr/local/sbin/yupei-suspend-guard
+FREEZE_FILE=/sys/fs/cgroup/user.slice/cgroup.freeze
+as_session(){
+    gpid=$(pgrep -x gnome-shell | head -1)
+    [ -n "$gpid" ] || return 0
+    uid=$(stat -c %u "/proc/$gpid")
+    bus=$(tr '\0' '\n' < "/proc/$gpid/environ" | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+    [ -n "$bus" ] || return 0
+    uname=$(id -nu "$uid")
+    setpriv --reuid="$uid" --regid="$(id -g "$uid")" --init-groups \
+        env HOME="$(getent passwd "$uid" | cut -d: -f6)" USER="$uname" LOGNAME="$uname" \
+        XDG_RUNTIME_DIR=/run/yupei-desktop XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME \
+        DBUS_SESSION_BUS_ADDRESS="$bus" "$@"
+}
+display(){ [ -x "$DISPLAY_HELPER" ] && as_session python3 "$DISPLAY_HELPER" "$@" >/dev/null 2>&1 || true; }
+case "${1:-status}" in
+    status)
+        echo "profile=$(head -1 /etc/yupei-profile 2>/dev/null)"
+        echo "qcom_lpm_sleep_disabled=$(cat /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled 2>/dev/null)"
+        echo "cpuidle_governor=$(cat /sys/devices/system/cpu/cpuidle/current_governor 2>/dev/null)"
+        echo "display bl=$(cat /sys/class/backlight/panel0-backlight/bl_power 2>/dev/null) dpms=$(cat /sys/class/drm/card0-DSI-1/dpms 2>/dev/null)"
+        echo "user_frozen=$(cat $FREEZE_FILE 2>/dev/null || echo n/a)"
+        echo "audio=[$($AUDIO_HELPER status 2>/dev/null | tr '\n' ';')]"
+        echo "wifi=$(cat /sys/class/net/wlan0/operstate 2>/dev/null) bt=$(rfkill list bluetooth 2>/dev/null | grep -c 'Soft blocked: yes')"
+        echo "suspend_stats=$(tr '\n' ';' < /sys/kernel/debug/suspend_stats 2>/dev/null | head -c 240)" ;;
+    audio-release) "$AUDIO_HELPER" release ;;
+    audio-resume) "$AUDIO_HELPER" resume ;;
+    audio-auto) "$AUDIO_HELPER" auto ;;
+    freeze-users)
+        if [ -w "$FREEZE_FILE" ]; then echo 1 > "$FREEZE_FILE"; echo frozen; else echo "cgroup freeze unavailable" >&2; exit 3; fi ;;
+    unfreeze-users)
+        if [ -w "$FREEZE_FILE" ]; then echo 0 > "$FREEZE_FILE"; echo unfrozen; fi ;;
+    awake-enter)
+        keep=0; freeze=0
+        for a in "$@"; do case "$a" in --keep-display-off) keep=1;; --freeze-users) freeze=1;; esac; done
+        display blank
+        [ "$keep" = 1 ] || true
+        "$AUDIO_HELPER" auto
+        [ "$freeze" = 1 ] && { [ -w "$FREEZE_FILE" ] && echo 1 > "$FREEZE_FILE"; }
+        echo "awake-idle entered" ;;
+    awake-leave)
+        [ -w "$FREEZE_FILE" ] && echo 0 > "$FREEZE_FILE"
+        "$AUDIO_HELPER" resume
+        display unblank
+        echo "awake-idle left" ;;
+    suspend)
+        mode=${2:-s2idle}; dur=${3:-100}; keep=0
+        [ "${4:-}" = "--keep-display-off" ] && keep=1
+        display blank
+        "$AUDIO_HELPER" auto
+        [ -w "$FREEZE_FILE" ] && echo 1 > "$FREEZE_FILE"
+        if "$SUSPEND_HELPER" "$mode" "$dur"; then rc=0; else rc=$?; fi
+        [ -w "$FREEZE_FILE" ] && echo 0 > "$FREEZE_FILE"
+        "$AUDIO_HELPER" resume
+        [ "$keep" = 1 ] || display unblank
+        exit "$rc" ;;
+    *) echo "usage: $0 status|audio-release|audio-resume|audio-auto|freeze-users|unfreeze-users|awake-enter [--freeze-users]|awake-leave|suspend <mode> <seconds> [--keep-display-off]" >&2; exit 2 ;;
+esac

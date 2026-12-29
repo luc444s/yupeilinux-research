@@ -1,0 +1,13 @@
+[Unit]
+Description=Yupei battery gauge telemetry (minimal stock MCA closure)
+After=yupei-firmware.service yupei-vendor-modules.service yupei-dsp.service
+Wants=yupei-firmware.service yupei-vendor-modules.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/yupei-battery-telemetry
+TimeoutStartSec=45
+
+[Install]
+WantedBy=graphical.target

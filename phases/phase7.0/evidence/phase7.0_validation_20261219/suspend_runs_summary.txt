@@ -1,0 +1,23 @@
+20260413T194730Z-s2idle-100s rc=0 elapsed_s=101 apss_residency_s=100.94 adsp_residency_s=100.03 batt_before=['3685', '90000', '478000'] batt_after=['3685', '87000', '478000']
+20260413T194916Z-s2idle-100s rc=0 elapsed_s=101 apss_residency_s=100.89 adsp_residency_s=99.95 batt_before=['3685', '102000', '478000'] batt_after=['3685', '88000', '477000']
+20260413T195102Z-s2idle-100s rc=0 elapsed_s=101 apss_residency_s=100.89 adsp_residency_s=100.47 batt_before=['3684', '119000', '477000'] batt_after=['3686', '86000', '477000']
+CYCLE 20260413T195248Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195255Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195302Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195309Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195316Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195323Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195330Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195337Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195344Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195351Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195358Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195405Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195412Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195419Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195426Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195433Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195440Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195447Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195454Z-s2idle-5s rc=0 elapsed_s=6
+CYCLE 20260413T195501Z-s2idle-5s rc=0 elapsed_s=6

@@ -1,0 +1,14 @@
+root@yupei:/# profile=profile=phase7.0-ultra-deep-idle-v1 up=119.37 state=running failed=0
+timer=active service=active batt=3677/24000/3 rm=310000
+card= 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card|                      tuna-mtp-snd-card| adsp=running lpm=0/qcom-cpu-lpm
+display bl=4 drm=       active=0
+yupei-audio-idle: released
+yupei-audio-idle: resumed default_sink=46 default_source=48
+ │  *   46. Speakers                            [vol: 1.00]
+ │  *   48. Microphone                          [vol: 1.00]
+play_rc=0
+final_rec_bytes=372736 rms=26.5 peak=163
+failed_units=0
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18588]: already loaded: qcom_glink
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18588]: loaded: mca_qcom_battery_gauge (/opt/yupei/mods/vendor_dlkm/mca_qcom_battery_gauge.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18583]: yupei-battery-telemetry: adsp=running vbatt=3660 ibatt=843000 rsoc=3

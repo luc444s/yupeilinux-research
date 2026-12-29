@@ -1,0 +1,4 @@
+Count: 6982
+Last Entered At: 11667115876
+Last Exited At: 11671179219
+Accumulated Duration: 8635927497

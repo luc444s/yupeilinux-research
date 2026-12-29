@@ -1,0 +1,17 @@
+#!/bin/sh
+# Phase 7.0: persist the minimal battery-gauge telemetry closure from Phase 5.
+# ADSP must be running (started by yupei-dsp.service); battery gauge depends on
+# ADSP GLINK. This does not stop ADSP and does not alter thermal/charge policy.
+set -u
+for i in $(seq 1 40); do
+    st=$(cat /sys/class/remoteproc/remoteproc0/state 2>/dev/null || true)
+    [ "$st" = "running" ] && break
+    sleep 0.5
+done
+/usr/local/sbin/yupei-modload.sh mca_qcom_battery_gauge 2>&1 | tail -20
+i=0
+while [ $i -lt 40 ]; do
+    [ -s /sys/class/xm_power/fg_master/vbatt ] && break
+    sleep 0.5; i=$((i+1))
+done
+echo "yupei-battery-telemetry: adsp=$(cat /sys/class/remoteproc/remoteproc0/state 2>/dev/null) vbatt=$(cat /sys/class/xm_power/fg_master/vbatt 2>/dev/null) ibatt=$(cat /sys/class/xm_power/fg_master/ibatt 2>/dev/null) rsoc=$(cat /sys/class/xm_power/fg_master/rsoc 2>/dev/null)"

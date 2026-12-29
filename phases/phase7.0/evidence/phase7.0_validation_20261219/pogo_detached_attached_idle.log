@@ -1,0 +1,19 @@
+root@yupei:/# root@yupei:/# profile=profile=phase7.0-ultra-deep-idle-v1 state=running failed=0
+timer=active batt=3676/172000/4
+display bl=4 drm=       active=0
+=== audio release/resume
+yupei-audio-idle: released
+after_release pw=0 wp=0
+yupei-audio-idle: resumed default_sink=? default_source=?
+ │  *   45. Speakers                            [vol: 1.00]
+ │      47. Microphone                          [vol: 1.00]
+rec_rc=124 bytes=380928 err=
+final_rec_rms=0.0 peak=0
+=== pogo status
+[   38.558448] [   T8889] [19:38:09.477] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[   38.564587] [   T8889] [19:38:09.483] <5> [nanodev] Nanosic_i2c_specified_packets_detect 129: KeyboardState=[0] versionKeyboard=[0]
+[   38.564593] [   T8889] [19:38:09.483] <5> [nanodev] Nanosic_i2c_specified_packets_detect 145: Connected=[0] Power=[0]
+[   38.567270] [   T8889] [19:38:09.486] <5> [nanodev] Nanosic_i2c_specified_packets_detect 80: version803x=XM_P81_V206-0828
+=== attached pogo-detached idle 100s
+report_rc=0 wrote /tmp/p70_pogo_idle2.json (287893 bytes)
+batt_after=3683/11000/4

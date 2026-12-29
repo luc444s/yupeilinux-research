@@ -1,0 +1,56 @@
+#!/bin/sh
+# Phase 7.0 guarded suspend entry with mandatory RTC wake safety.
+# Usage: yupei-suspend-guard <s2idle|freeze|deep> <seconds> [logdir]
+# Never writes regulators/clocks/MMIO/energy votes. Refuses without RTC alarm.
+set -eu
+MODE=${1:-s2idle}
+DUR=${2:-100}
+OUTROOT=${3:-/var/tmp/yupei-suspend}
+case "$MODE" in s2idle|freeze|deep) ;; *) echo "bad mode" >&2; exit 2;; esac
+case "$DUR" in *[!0-9]*|'') echo "bad duration" >&2; exit 2;; esac
+[ "$DUR" -ge 5 ] || { echo "duration <5s refused" >&2; exit 2; }
+RTC=/sys/class/rtc/rtc0
+[ -w "$RTC/wakealarm" ] || { echo "RTC wakealarm unavailable; refusing suspend" >&2; exit 3; }
+mkdir -p "$OUTROOT"
+RUN="$OUTROOT/$(date -u +%Y%m%dT%H%M%SZ)-${MODE}-${DUR}s"
+mkdir -p "$RUN"
+ln -sfn "$RUN" "$OUTROOT/latest" 2>/dev/null || true
+exec >>"$RUN/cycle.log" 2>&1
+cleanup(){ echo 0 >"$RTC/wakealarm" 2>/dev/null || true; }
+trap cleanup EXIT INT TERM
+echo "START $(date -u +%FT%TZ) mode=$MODE dur=$DUR up=$(cat /proc/uptime)"
+cat /sys/power/mem_sleep >"$RUN/mem_sleep-before.txt"
+cat /sys/power/state >>"$RUN/mem_sleep-before.txt"
+find /sys/power/suspend_stats -maxdepth 1 -type f -print -exec cat {} \; >"$RUN/suspend_stats-before.txt"
+cat /sys/class/xm_power/fg_master/vbatt >"$RUN/battery-before.txt" 2>/dev/null || true
+cat /sys/class/xm_power/fg_master/ibatt >>"$RUN/battery-before.txt" 2>/dev/null || true
+cat /sys/class/xm_power/fg_master/rm >>"$RUN/battery-before.txt" 2>/dev/null || true
+cat /sys/kernel/debug/qcom_stats/apss >"$RUN/qcom_apss-before.txt" 2>/dev/null || true
+cat /sys/kernel/debug/qcom_stats/adsp >"$RUN/qcom_adsp-before.txt" 2>/dev/null || true
+dmesg >"$RUN/dmesg-before.txt"
+sync
+echo 0 >"$RTC/wakealarm"
+echo "+$DUR" >"$RTC/wakealarm"
+armed=$(cat "$RTC/wakealarm")
+rtc0=$(cat "$RTC/since_epoch")
+echo "ARMED=$armed rtc_before=$rtc0"
+rc=0
+case "$MODE" in
+  freeze) echo freeze > /sys/power/state || rc=$? ;;
+  s2idle) echo s2idle > /sys/power/mem_sleep; echo mem > /sys/power/state || rc=$? ;;
+  deep) echo deep > /sys/power/mem_sleep; echo mem > /sys/power/state || rc=$? ;;
+esac
+rtc1=$(cat "$RTC/since_epoch")
+echo 0 >"$RTC/wakealarm" || true
+echo "RETURNED rc=$rc rtc_after=$rtc1 elapsed=$((rtc1-rtc0)) up=$(cat /proc/uptime)"
+find /sys/power/suspend_stats -maxdepth 1 -type f -print -exec cat {} \; >"$RUN/suspend_stats-after.txt"
+cat /sys/kernel/debug/wakeup_sources >"$RUN/wakeup_sources-after.txt"
+dmesg | tail -120 >"$RUN/dmesg-after.txt"
+cat /sys/class/xm_power/fg_master/vbatt >"$RUN/battery-after.txt" 2>/dev/null || true
+cat /sys/class/xm_power/fg_master/ibatt >>"$RUN/battery-after.txt" 2>/dev/null || true
+cat /sys/class/xm_power/fg_master/rm >>"$RUN/battery-after.txt" 2>/dev/null || true
+cat /sys/kernel/debug/qcom_stats/apss >"$RUN/qcom_apss-after.txt" 2>/dev/null || true
+cat /sys/kernel/debug/qcom_stats/adsp >"$RUN/qcom_adsp-after.txt" 2>/dev/null || true
+systemctl is-system-running >"$RUN/systemd-after.txt" 2>&1 || true
+echo "END $(date -u +%FT%TZ) evidence=$RUN"
+exit "$rc"
