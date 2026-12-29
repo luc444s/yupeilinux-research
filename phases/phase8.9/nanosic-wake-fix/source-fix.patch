@@ -1,0 +1,24 @@
+--- a/nano_driver.c
++++ b/nano_driver.c
+@@
+ static int xiaomi_keyboard_pm_suspend(struct device *dev)
+ {
+ 	int ret = 0;
+ 	dbgprint(ALERT_LEVEL,
+ 		 "xiaomi_keyboard_pm_suspend: enter, enable_irq_wake\n");
+-	ret = enable_irq_wake(mdata->irq); /* normal I2C data IRQ */
+-	if (ret < 0)
+-		dbgprint(ALERT_LEVEL,
+-			 "xiaomi_keyboard_pm_suspend: data irq failed\n");
++	/* mdata->irq is the noisy 8030 I2C data IRQ. The driver has a
++	 * separate g_wakeup_irqno specifically for system wake. */
+ 	ret = enable_irq_wake(g_wakeup_irqno);
+@@
+ static int xiaomi_keyboard_pm_resume(struct device *dev)
+ {
+ 	int ret = 0;
+-	ret = disable_irq_wake(mdata->irq);
+-	if (ret < 0)
+-		dbgprint(ALERT_LEVEL,
+-			 "xiaomi_keyboard_pm_resume: data irq failed\n");
+ 	ret = disable_irq_wake(g_wakeup_irqno);
