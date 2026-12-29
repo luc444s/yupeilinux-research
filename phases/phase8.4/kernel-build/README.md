@@ -3,7 +3,14 @@
 Archived from `/home/lucas/yupei-kbuild-out-p84` (full build tree is ~1.9 GB
 and stays outside git). Full kernel source and the complete `out-p84` archive
 are published at https://github.com/luc444s/yupei-kernel-gki
-(release `gki-6.6.118-p84`).
+(release `gki-6.6.118-p84`). Reproducible clean build with Clang 18 and the
+verified upstream/device diff are documented there in `BUILDING.md` and
+`PROVENANCE.md`: the source matches AOSP `kernel/common`
+`0908354dac1b8a65a215da1ca0c9c78dcd83014f` exactly except for the generated
+`abi_symbollist.raw`; device-specific pieces are config, whitelist, initramfs
+and the `Image-p84` initramfs block patch. `Image-p84` was produced by patching
+the vendor image, not by a completed clean compile; `build-p84.log` records an
+interrupted rebuild (`Terminated`).
 
 | File | SHA-256 |
 |---|---|
