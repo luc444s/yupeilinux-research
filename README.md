@@ -83,6 +83,15 @@ installer/          Planificador GPT y orquestador Python del instalador host-si
 
 Requisitos: Linux en el PC con `adb`, `fastboot`, `python3`, `tar`, `mkfs.ext4`, `e2fsck`, `ip` y `sudo`; Xiaomi Pad 8 (`yupei`) con bootloader desbloqueado, ROM global (`OS4.0.2.0.XPZMIXM`) y Android arrancado con depuración USB y root Magisk autorizado (`adb shell su -c id` → `uid=0`).
 
+En Debian/Ubuntu, instala las dependencias del host con:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y adb fastboot python3 tar e2fsprogs iproute2 sudo gzip ca-certificates
+```
+
+(`e2fsprogs` proporciona `mkfs.ext4` y `e2fsck`; `iproute2` proporciona `ip`.)
+
 ```bash
 git clone https://github.com/luc444s/yupeilinux-research.git
 cd yupeilinux-research
