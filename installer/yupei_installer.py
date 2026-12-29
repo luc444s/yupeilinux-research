@@ -510,8 +510,8 @@ def remote_downloader(sh: "TelnetShell") -> str:
         "elif command -v curl >/dev/null 2>&1; then echo CURL; "
         "elif command -v python3 >/dev/null 2>&1; then echo PY; "
         "else echo NONE; fi", timeout=20)
-    line = out.strip().splitlines()[-1].strip() if out.strip() else "NONE"
-    return line
+    m = re.search(r"(BB:\S+|WGET|CURL|PY|NONE)", out)
+    return m.group(1) if m else "NONE"
 
 
 def dl_command(tool: str, url: str, dest: str) -> str:
@@ -623,18 +623,24 @@ class TelnetShell:
         self.close()
 
 
-def wait_telnet(timeout=90):
+def wait_telnet(timeout=90, expect_debian=False):
     end = time.time() + timeout
     last = None
     while time.time() < end:
         try:
             sh = TelnetShell()
-            rc, out = sh.run("echo READY", timeout=10)
-            if rc == 0 and "READY" in out:
-                return sh
+            rc, out = sh.run("cat /proc/1/comm 2>/dev/null; head -n1 /etc/yupei-profile 2>/dev/null", timeout=10)
+            if rc == 0:
+                if expect_debian:
+                    if "systemd" in out and "profile=" in out:
+                        return sh
+                else:
+                    if "READY" in out or out.strip():
+                        return sh
+            sh.close()
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(1)
+        time.sleep(1)
     die(f"timed out waiting for USB NCM telnet shell 172.16.42.1:23 ({last})")
 
 
@@ -1097,7 +1103,7 @@ def main():
     log("booting temporary YupeiLinux image (recovery shell, or existing Debian if preserved)")
     dev.fastboot("boot", str(boot_temp))
     configure_usb_network(before_ifaces)
-    sh = wait_telnet(120)
+    sh = wait_telnet(120, expect_debian=preserve_linux)
     dl = remote_downloader(sh)
     log(f"tablet root shell connected (downloader: {dl}); writing GPT...")
     writes = meta["writes"]
@@ -1211,7 +1217,7 @@ def main():
         configure_usb_network(before_ifaces, timeout=30)
     except SystemExit:
         configure_usb_network(set(), timeout=30)
-    sh = wait_telnet(120)
+    sh = wait_telnet(120, expect_debian=True)
     log("new Debian booted; installing yupei-boot and selecting slot A permanently")
     dl2 = remote_downloader(sh)
     sh.run(dl_command(dl2, "http://172.16.42.2:8767/install-boot.sh", "/tmp/install-boot.sh"), timeout=30)
@@ -1226,7 +1232,7 @@ def main():
     log(out.strip())
     sh.reboot("sync; reboot")
     time.sleep(5)
-    sh = wait_telnet(120)
+    sh = wait_telnet(120, expect_debian=True)
     rc, out = sh.run("cat /etc/yupei-profile; uptime; yupei-boot status | head -n 12", timeout=30)
     log(out)
     sh.close()
