@@ -1181,17 +1181,33 @@ def main():
         log("existing ext4 filesystem on /dev/sda35 preserved and verified")
 
     # Reboot to fastboot; format userdata only in dual mode and clear BCB.
-    sh.reboot("printf 'bootonce-bootloader' | dd of=/dev/block/by-name/misc bs=1 conv=notrunc 2>/dev/null; sync; reboot")
-    time.sleep(3)
-    try:
-        wait_fastboot(dev.serial, 90)
-    except SystemExit:
-        if dev.in_adb():
-            log("device booted Android; rebooting to bootloader")
-            dev.adb("reboot", "bootloader", capture=True)
-            wait_fastboot(dev.serial, 120)
+    rc_yb, out_yb = sh.run("command -v yupei-boot >/dev/null 2>&1 && echo YES || echo NO", timeout=15)
+    have_yupei_boot = "YES" in out_yb
+    if mode == "dual" and have_yupei_boot:
+        log("switching to Android slot B via yupei-boot to reach fastboot reliably")
+        sh.reboot("yupei-boot android")
+        sh.close()
+        wait_adb(dev.serial, 150)
+        log("Android is up; rebooting to bootloader")
+        dev.adb("reboot", "bootloader", capture=True)
+        wait_fastboot(dev.serial, 120)
+    else:
+        # Fallback for fresh installs without a Debian yupei-boot yet.
+        sh.reboot("sync; reboot")
+        sh.close()
+        time.sleep(5)
+        end = time.time() + 120
+        while time.time() < end:
+            if dev.in_fastboot():
+                break
+            if dev.in_adb():
+                log("device booted Android; rebooting to bootloader")
+                dev.adb("reboot", "bootloader", capture=True)
+                wait_fastboot(dev.serial, 120)
+                break
+            time.sleep(2)
         else:
-            raise
+            die("could not reach fastboot after reboot")
     if dev.getvar("unlocked") != "yes":
         die("device left fastboot or is locked unexpectedly")
 
