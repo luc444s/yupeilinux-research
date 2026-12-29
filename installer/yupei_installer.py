@@ -620,6 +620,10 @@ class TelnetShell:
 
     def reboot(self, cmd: str = "sync; reboot"):
         self.sock.sendall((cmd + "\n").encode())
+        # Keep the socket open briefly: closing immediately sends SIGHUP to the
+        # foreground shell command before commands like 'yupei-boot android'
+        # can finish writing GPT/UFS metadata and call reboot(2).
+        time.sleep(4)
         self.close()
 
 
