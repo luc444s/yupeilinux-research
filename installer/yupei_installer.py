@@ -322,7 +322,8 @@ def wait_fastboot(serial: str, timeout: int):
     while time.time() < end:
         p = subprocess.run(["fastboot", "devices"], stdout=subprocess.PIPE,
                            stderr=subprocess.DEVNULL, text=True)
-        if any(l.startswith(serial + "\tfastboot") for l in p.stdout.splitlines()):
+        if any(len(l.split()) >= 2 and l.split()[0] == serial and l.split()[1] == "fastboot"
+               for l in p.stdout.splitlines()):
             log("device is in fastboot")
             return
         time.sleep(1)
@@ -334,7 +335,8 @@ def wait_adb(serial: str, timeout: int):
     while time.time() < end:
         p = subprocess.run(["adb", "devices"], stdout=subprocess.PIPE,
                            stderr=subprocess.DEVNULL, text=True)
-        if any(l.startswith(serial + "\tdevice") for l in p.stdout.splitlines()):
+        if any(len(l.split()) >= 2 and l.split()[0] == serial and l.split()[1] == "device"
+               for l in p.stdout.splitlines()):
             log("device is in adb")
             return
         time.sleep(1)
