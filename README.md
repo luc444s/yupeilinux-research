@@ -94,11 +94,55 @@ sudo ./install.sh --mode dual --android-gib 40 --apply \
   --rootfs /ruta/rootfs-phase7.2-charger-fast-v1.tar.gz
 ```
 
+#### Descarga automática de imágenes y kernel
+
+El rootfs Debian no es una ISO oficial de Debian: es un rootfs **Debian 13
+trixie ARM64** con los perfiles, drivers, firmware y servicios de este proyecto
+(`rootfs-phase7.2-charger-fast-v1.tar.gz`, 635 MB, SHA-256 `97b6dfbe…`). Por
+tamaño no vive en git; se publica como *asset* de una GitHub Release junto con
+las imágenes de arranque y un paquete con las 8 imágenes necesarias de la ROM
+Xiaomi. El kernel (`Image-p84`, configuración, `System.map`, `Module.symvers`,
+log) sí está en el repo (`phases/phase8.4/kernel-build/`).
+
+El instalador resuelve cada asset así: si existe en la ruta local lo verifica
+por SHA-256; si falta, lo descarga de la release (`--release-url`, variable
+`YUPEI_RELEASE_URL`, o automáticamente `releases/latest/download` del remoto
+`origin` de GitHub) y verifica su SHA-256 antes de usarlo.
+
+```bash
+# Descargar y verificar todo lo necesario sin tocar la tablet
+./install.sh --download-only --work-dir ./yupei-downloads
+
+# O indicar una release concreta
+./install.sh --download-only --release-url https://github.com/USUARIO/REPO/releases/download/TAG
+```
+
+Assets que espera la release:
+
+| Asset | Contenido | SHA-256 |
+|---|---|---|
+| `rootfs-phase7.2-charger-fast-v1.tar.gz` | Rootfs Debian 13 ARM64 del perfil 7.2 | `97b6dfbe…` |
+| `boot-p84-persist-v2.img` | Kernel `Image-p84` + initramfs persistente (arranque temporal/recuperación) | `96526aac…` |
+| `boot-a-p84-avb-v2.img` | Boot v4 del slot A con kernel 4K y footer AVB | `f9abbd79…` |
+| `yupei-rom-slot-a-OS4.0.2.0.XPZMIXM.tar.gz` | Solo `vendor_boot`, `init_boot`, `dtbo`, `vbmeta`, `vbmeta_system`, `recovery`, `metadata` y `misc` de la ROM | `9f8dd50c…` |
+
+Para preparar esos assets localmente antes de subirlos a la release:
+
+```bash
+python3 release/build-release-assets.py --out dist
+# opcional: solo el archivo de ROM necesario
+python3 release/build-release-assets.py --out dist --skip-copy-big
+```
+
+También puedes usar tu propia ROM Xiaomi extraída (`--rom /ruta/images`) o el
+`.tar.gz` completo; el instalador extrae/verifica solo las imágenes necesarias.
+
 Requisitos para `--apply`:
 - Host Linux con `adb`, `fastboot`, `python3`, `tar`, `mkfs.ext4`, `e2fsck` y `ip`; ejecutarse como root (configura la interfaz USB NCM del host y escribe los artefactos).
 - Tablet con bootloader desbloqueado, Android con rooteo Magisk autorizado para `adb shell su` (para leer la GPT y hacer el backup de particiones críticas) y depuración USB.
-- ROM global extraída (`vendor_boot.img`, `init_boot.img`, `dtbo.img`, `vbmeta.img`, `vbmeta_system.img`, `recovery.img`, `metadata.img`, `misc.img`).
-- Rootfs pineado (SHA-256 `97b6dfbe…`, 635 MB) e imágenes de arranque de Fase 8.4/8.6; se pueden pasar por argumento o colocar en las rutas por defecto del repo. Las imágenes grandes no están en git por tamaño.
+- ROM global (`OS4.0.2.0.XPZMIXM`) extraída o su `.tar.gz`, o el asset de ROM de la release.
+- Rootfs pineado e imágenes de arranque: locales o descargados automáticamente de la release con `--release-url`/`YUPEI_RELEASE_URL`.
+- Kernel: `phases/phase8.4/kernel-build/Image-p84` está en git; las imágenes de arranque que lo incorporan están en la release o en las rutas locales de `phases/phase8.4/boot` y `phases/phase8.6/work`.
 
 > **Aviso:** el modo dual boot **recrea `userdata` Android desde cero** (se pierden los datos de Android; haz backup lógico antes). Solo Linux elimina `userdata` de la GPT. El planificador GPT está probado contra backups reales y `--dry-run` funciona sin dispositivo; el flujo `--apply` completo requiere validación en hardware. Para operaciones manuales paso a paso, sigue `phases/phase8.1`–`8.7`.
 

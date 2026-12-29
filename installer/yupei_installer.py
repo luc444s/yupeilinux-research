@@ -28,9 +28,12 @@ import shutil
 import socket
 import subprocess
 import sys
+import tarfile
 import tempfile
 import threading
 import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -48,6 +51,19 @@ ROOTFS_SHA = "97b6dfbe0e348aa2ed42a58579cd7a1acad202ae20ec50162ec43a1f2a3cf731"
 DEFAULT_TEMP_BOOT = REPO / "phases/phase8.4/boot/boot-p84-persist-v2.img"
 DEFAULT_SLOT_A_BOOT = REPO / "phases/phase8.6/work/boot-a-p84-avb-v2.img"
 SLOT_A_BOOT_SHA = "f9abbd79842e95ef4ef7a8d03289ad8ca36d59188fbeb0da917810d469f6b394"
+TEMP_BOOT_SHA = "96526aac64afc2829e69333652fec4f7bf148bf9ae5799d0c5b3e11fda42a47a"
+ROM_ASSET_NAME = "yupei-rom-slot-a-OS4.0.2.0.XPZMIXM.tar.gz"
+ROM_ASSET_SHA = "9f8dd50cc01d0d6c7a735e1ccb4df4f2686c420ac1319715d526d5f779ec90cb"
+ROM_SHAS = {
+    "vendor_boot.img": "5cfc1d847391f2457f8f33227e0b5429e635fb66284f926dbc8eae77c260b0d7",
+    "init_boot.img": "e2191663313aecbb8422f57b67de5f6bee8b6e90d479005495d10b7b2e0c499d",
+    "dtbo.img": "b6431941a9f4010677b4ef6b54eb1c39c68748a048c90a58728b5458098ce3d3",
+    "vbmeta.img": "11f59c5b06f86fe909ad699380dc1861dc2fc6f284253ae1e00e156526d70149",
+    "vbmeta_system.img": "583269d014d02407b62ced7e5e60ebec945aeff645c52ed540117947e2a5e60a",
+    "recovery.img": "acb130964c0e3fc1e4521bcf4d8239ca4212e747736e0e9e0909fb36174cfdd5",
+    "metadata.img": "e3203ec421d68dd10d05f7c3d04f0b0ca2db5ca9a2daef036d399502e7e3c694",
+    "misc.img": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+}
 DEFAULT_YUPEI_BOOT = REPO / "phases/phase8.7/yupei-boot/artifacts/yupei-boot-aarch64-linux-gnu"
 DEFAULT_ROM_CANDIDATES = [
     Path("/mnt/no-tocar/yupei-roms/OS4.0.2.0.XPZMIXM/"
@@ -610,6 +626,138 @@ def hex_size(n: int) -> str:
     return f"0x{n:x}"
 
 
+
+def default_release_url() -> str | None:
+    if os.environ.get("YUPEI_RELEASE_URL"):
+        return os.environ["YUPEI_RELEASE_URL"].rstrip("/")
+    try:
+        p = subprocess.run(["git", "-C", str(REPO), "remote", "get-url", "origin"],
+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        url = p.stdout.strip()
+        m = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?$", url)
+        if m:
+            return f"https://github.com/{m.group(1)}/{m.group(2)}/releases/latest/download"
+    except Exception:
+        pass
+    return None
+
+
+def download_file(url: str, dest: Path, expected_sha: str):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_suffix(dest.suffix + ".part")
+    log(f"downloading {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": "yupei-installer/1.0"})
+    got = 0
+    last = 0
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp, part.open("wb") as f:
+            total = int(resp.headers.get("Content-Length") or 0)
+            while True:
+                chunk = resp.read(1024 * 1024)
+                if not chunk:
+                    break
+                f.write(chunk)
+                got += len(chunk)
+                if got - last >= 64 * 1024 * 1024:
+                    last = got
+                    pct = f" / {total//(1024*1024)} MiB" if total else ""
+                    log(f"  downloaded {got//(1024*1024)} MiB{pct}")
+    except Exception as e:  # noqa: BLE001
+        part.unlink(missing_ok=True)
+        die(f"download failed: {url}: {e}")
+    digest = sha256_file(part)
+    if digest != expected_sha:
+        part.unlink(missing_ok=True)
+        die(f"downloaded asset SHA-256 mismatch for {dest.name}: "
+            f"got {digest}, expected {expected_sha}")
+    part.replace(dest)
+    log(f"downloaded and verified {dest.name} ({got} bytes)")
+    return dest
+
+
+def ensure_asset(path_arg: Path, asset_name: str, expected_sha: str,
+                 release_url: str | None, destdir: Path) -> Path:
+    if path_arg.is_file():
+        check_sha(path_arg, expected_sha)
+        return path_arg
+    if release_url:
+        dest = destdir / asset_name
+        if dest.is_file():
+            check_sha(dest, expected_sha)
+            return dest
+        return download_file(f"{release_url.rstrip('/')}/{asset_name}", dest, expected_sha)
+    die(f"missing {path_arg} and no --release-url/YUPEI_RELEASE_URL configured. "
+        f"Download {asset_name} (SHA-256 {expected_sha}) from the GitHub release "
+        f"and pass the local path, or use --release-url URL.")
+
+
+def verify_rom_dir(rom: Path):
+    for name, sha in ROM_SHAS.items():
+        f = rom / name
+        if not f.is_file():
+            die(f"ROM image missing: {f}")
+        check_sha(f, sha)
+    log(f"ROM images verified: {rom}")
+
+
+def extract_rom_archive(archive: Path, dest: Path):
+    dest.mkdir(parents=True, exist_ok=True)
+    log(f"extracting ROM images from {archive} ...")
+    with tarfile.open(archive, "r:*") as tf:
+        for m in tf.getmembers():
+            base = Path(m.name).name
+            if m.isfile() and base in ROM_SHAS:
+                target = dest / base
+                with tf.extractfile(m) as src, target.open("wb") as out:
+                    shutil.copyfileobj(src, out)
+    verify_rom_dir(dest)
+
+
+def resolve_rom(args, release_url: str | None, destdir: Path) -> Path:
+    if args.rom:
+        if args.rom.is_dir():
+            verify_rom_dir(args.rom)
+            return args.rom
+        if args.rom.is_file():
+            ext = destdir / "rom-extracted"
+            if not all((ext / n).is_file() for n in ROM_SHAS):
+                extract_rom_archive(args.rom, ext)
+            else:
+                verify_rom_dir(ext)
+            return ext
+        die(f"--rom path not found: {args.rom}")
+    for c in DEFAULT_ROM_CANDIDATES:
+        if (c / "vendor_boot.img").is_file():
+            verify_rom_dir(c)
+            return c
+    # Try a release ROM archive.
+    if release_url:
+        archive = destdir / ROM_ASSET_NAME
+        if not archive.is_file():
+            download_file(f"{release_url.rstrip('/')}/{ROM_ASSET_NAME}", archive, ROM_ASSET_SHA)
+        else:
+            check_sha(archive, ROM_ASSET_SHA)
+        ext = destdir / "rom-extracted"
+        if not all((ext / n).is_file() for n in ROM_SHAS):
+            extract_rom_archive(archive, ext)
+        else:
+            verify_rom_dir(ext)
+        return ext
+    die("Xiaomi ROM images not found. Pass --rom DIR (or .tar.gz), or provide "
+        "--release-url so the installer can download the pinned slot-A ROM asset.")
+
+
+def resolve_install_assets(args, release_url: str | None, workdir: Path):
+    destdir = workdir / "downloads"
+    rootfs = ensure_asset(args.rootfs, DEFAULT_ROOTFS.name, ROOTFS_SHA, release_url, destdir)
+    boot_a = ensure_asset(args.boot_image, DEFAULT_SLOT_A_BOOT.name, SLOT_A_BOOT_SHA,
+                          release_url, destdir)
+    boot_temp = ensure_asset(args.temp_boot_image, DEFAULT_TEMP_BOOT.name, TEMP_BOOT_SHA,
+                             release_url, destdir)
+    rom = resolve_rom(args, release_url, destdir)
+    return rootfs, boot_a, boot_temp, rom
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="YupeiLinux automated installer (detect unlock, dual/Linux-only, repartition and install)")
@@ -622,7 +770,11 @@ def main():
     ap.add_argument("--gpt-dir", type=Path, help="use saved GPT edge dumps instead of reading via adb root")
     ap.add_argument("--backup-dir", type=Path)
     ap.add_argument("--work-dir", type=Path)
-    ap.add_argument("--rom", type=Path, help="extracted Xiaomi ROM images/ directory")
+    ap.add_argument("--rom", type=Path, help="extracted Xiaomi ROM images/ directory (or required-images .tar.gz)")
+    ap.add_argument("--release-url", help="base URL with release assets (defaults to YUPEI_RELEASE_URL or "
+                                         "the GitHub origin releases/latest/download)")
+    ap.add_argument("--download-only", action="store_true",
+                    help="download and verify required assets, then exit without touching a device")
     ap.add_argument("--rootfs", type=Path, default=DEFAULT_ROOTFS)
     ap.add_argument("--boot-image", type=Path, default=DEFAULT_SLOT_A_BOOT)
     ap.add_argument("--temp-boot-image", type=Path, default=DEFAULT_TEMP_BOOT)
@@ -638,6 +790,16 @@ def main():
     workdir = args.work_dir or Path.cwd() / f"yupei-install-work-{stamp}"
     workdir.mkdir(parents=True, exist_ok=True)
     log(f"work directory: {workdir}")
+    release_url = args.release_url.rstrip("/") if args.release_url else default_release_url()
+    if release_url:
+        log(f"release asset URL: {release_url}")
+    if args.download_only:
+        rootfs, boot_a, boot_temp, rom = resolve_install_assets(args, release_url, workdir)
+        log("download-only complete; assets verified:")
+        for p in (rootfs, boot_a, boot_temp):
+            log(f"  {p}")
+        log(f"  ROM images: {rom}")
+        return
 
     dev = Device(args.serial)
     if args.gpt_dir:
@@ -715,27 +877,8 @@ def main():
         if token != "INSTALAR":
             die("cancelled")
 
-    # Validate required artifacts before any write.
-    for fn in ("vendor_boot.img", "init_boot.img", "dtbo.img", "vbmeta.img",
-               "vbmeta_system.img", "recovery.img", "metadata.img", "misc.img"):
-        if fn not in ROM_FILES.values():
-            pass
-    rom = args.rom
-    if rom is None:
-        for c in DEFAULT_ROM_CANDIDATES:
-            if (c / "vendor_boot.img").is_file():
-                rom = c
-                break
-    if rom is None or not (rom / "vendor_boot.img").is_file():
-        die("Xiaomi ROM images directory not found. Extract the matching global ROM and pass --rom DIR "
-            "(needs vendor_boot.img, init_boot.img, dtbo.img, vbmeta.img, vbmeta_system.img, "
-            "recovery.img, metadata.img, misc.img)")
-    for fn in ROM_FILES.values():
-        if not (rom / fn).is_file():
-            die(f"ROM image missing: {rom / fn}")
-    check_sha(args.boot_image, SLOT_A_BOOT_SHA)
-    if not args.temp_boot_image.is_file():
-        die(f"missing temporary boot image: {args.temp_boot_image}")
+    # Validate/download required artifacts before any write.
+    rootfs_tar, boot_slot_a, boot_temp, rom = resolve_install_assets(args, release_url, workdir)
     if not args.yupei_boot.is_file():
         die(f"missing yupei-boot binary: {args.yupei_boot}")
     for tool in ("adb", "fastboot", "tar", "mkfs.ext4", "e2fsck", "ip"):
@@ -744,7 +887,7 @@ def main():
 
     if dev.mode != "adb" or not dev.has_root():
         die("apply requires the tablet booted in Android with root adb (su) for backups")
-    if dev.getvar("current-slot") not in ("b", ""):
+    if dev.mode == "fastboot" and dev.getvar("current-slot") not in ("b", ""):
         log("WARNING: current slot is not b; installer still writes slot A only")
 
     # Backups
@@ -760,7 +903,7 @@ def main():
 
     # Build rootfs image on host
     rootfs_image = workdir / "rootfs-yupeilinux.img"
-    build_rootfs_image(args.rootfs, rootfs_image, rootfs_size)
+    build_rootfs_image(rootfs_tar, rootfs_image, rootfs_size)
     extents = sparse_extents(rootfs_image)
     log(f"rootfs sparse extents: {len(extents)}, data bytes: "
         f"{sum(c for _, c in extents) * 4096 // (1024*1024)} MiB")
@@ -807,7 +950,7 @@ def main():
     dev.reboot_bootloader()
     log("flashing slot A boot chain (slot B/Android data untouched)")
     flashes = [
-        ("boot_a", args.boot_image),
+        ("boot_a", boot_slot_a),
         ("vendor_boot_a", rom / "vendor_boot.img"),
         ("init_boot_a", rom / "init_boot.img"),
         ("dtbo_a", rom / "dtbo.img"),
@@ -821,10 +964,10 @@ def main():
     # Boot temporary Debian recovery shell and write GPT + rootfs
     log("booting temporary YupeiLinux recovery shell")
     rc = subprocess.run(["fastboot", "-s", dev.serial, "boot", "--cmdline",
-                         "yupei.root=shell", str(args.temp_boot_image)]).returncode
+                         "yupei.root=shell", str(boot_temp)]).returncode
     if rc != 0:
         log("fastboot boot --cmdline not supported; retrying with image default cmdline")
-        dev.fastboot("boot", str(args.temp_boot_image))
+        dev.fastboot("boot", str(boot_temp))
     configure_usb_network(before_ifaces)
     sh = wait_telnet(90)
     log("recovery shell connected; writing GPT...")
@@ -928,7 +1071,7 @@ def main():
     log("slot A boot chain ready; booting new YupeiLinux temporarily")
 
     before_ifaces = net_ifaces()
-    dev.fastboot("boot", str(args.temp_boot_image))
+    dev.fastboot("boot", str(boot_temp))
     # Network interface may be the same or reappear.
     try:
         configure_usb_network(before_ifaces, timeout=30)
