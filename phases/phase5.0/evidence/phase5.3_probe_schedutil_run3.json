@@ -1,0 +1,40 @@
+{
+ "fixed_work_n": 3000000,
+ "fixed_work_ms": [
+  107.78,
+  116.52,
+  116.34,
+  117.21,
+  117.7
+ ],
+ "fork_exec_ms": [
+  0.75,
+  0.54,
+  0.9,
+  0.73,
+  0.54,
+  0.55,
+  0.71,
+  0.66,
+  0.53,
+  0.52
+ ],
+ "dbus_ping_ms": [
+  8.9,
+  9.27,
+  8.59,
+  8.63,
+  7.26
+ ],
+ "dbus_bus": true,
+ "fixed_work_median_ms": 116.52,
+ "fork_exec_median_ms": 0.6,
+ "dbus_ping_median_ms": 8.63,
+ "governors": {
+  "policy0": "schedutil",
+  "policy2": "schedutil",
+  "policy5": "schedutil",
+  "policy7": "schedutil"
+ },
+ "timestamp": "2026-04-13T19:59:09Z"
+}

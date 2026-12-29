@@ -1,0 +1,223 @@
+=== qcom_stats before ===
+--- /sys/kernel/debug/qcom_stats/adsp
+Count: 2871
+Last Entered At: 138653516655
+Last Exited At: 138653508490
+Accumulated Duration: 137135260490
+--- /sys/kernel/debug/qcom_stats/adsp_island
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+--- /sys/kernel/debug/qcom_stats/aosd
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+--- /sys/kernel/debug/qcom_stats/apss
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+--- /sys/kernel/debug/qcom_stats/cdsp
+--- /sys/kernel/debug/qcom_stats/cxsd
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+--- /sys/kernel/debug/qcom_stats/ddr
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+--- /sys/kernel/debug/qcom_stats/ddr_stats
+LPM 1:	Name:0xd4	count:0	Duration (ticks):0 (~0%)
+LPM 2:	Name:0xd3	count:0	Duration (ticks):0 (~0%)
+LPM 3:	Name:0x11	count:0	Duration (ticks):0 (~0%)
+LPM 4:	Name:0xd0	count:0	Duration (ticks):0 (~0%)
+ddr_stats: Freq update failed.
+--- /sys/kernel/debug/qcom_stats/island_stats
+--- /sys/kernel/debug/qcom_stats/modem
+--- /sys/kernel/debug/qcom_stats/wpss
+Count: 2310
+Last Entered At: 138647395335
+Last Exited At: 138647187195
+Accumulated Duration: 106707497498
+=== interconnect cdsp/remoteproc before ===
+llcc_mc                                         1000000     19046400
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+ebi                                          2148483647   2147483647
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+llcc_mc_cam_ife_0                                     0            0
+ebi_cam_ife_0                                         0            0
+llcc_mc_cam_ife_1                                     0            0
+ebi_cam_ife_1                                         0            0
+llcc_mc_cam_ife_2                                     0            0
+ebi_cam_ife_2                                         0            0
+llcc_mc_pcie_crm_hw_0                                 0            0
+ebi_pcie_crm_hw_0                                     0            0
+llcc_mc_disp_crm_sw_0                                 0            0
+ebi_disp_crm_sw_0                                     0            0
+llcc_mc_disp_crm_hw_0                                 0            0
+ebi_disp_crm_hw_0                                     0            0
+llcc_mc_disp_crm_hw_1                                 0            0
+ebi_disp_crm_hw_1                                     0            0
+llcc_mc_disp_crm_hw_2                                 0            0
+ebi_disp_crm_hw_2                                     0            0
+llcc_mc_disp_crm_hw_3                                 0            0
+ebi_disp_crm_hw_3                                     0            0
+llcc_mc_disp_crm_hw_4                                 0            0
+ebi_disp_crm_hw_4                                     0            0
+llcc_mc_disp_crm_hw_5                                 0            0
+ebi_disp_crm_hw_5                                     0            0
+qnm_aggre1_noc                                  1000000      1450000
+qnm_aggre2_noc                                        0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+chm_apps                                              0     19379200
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+=== dmesg cdsp/sync before ===
+[   12.768040] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:yupei_rpmh-regulator-ldod3: sync_state() pending due to ac7c000.qcom,cci1:qcom,eeprom0
+[   12.768042] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:yupei_rpmh-regulator-ldod3: sync_state() pending due to ac7c000.qcom,cci1:qcom,cam-sensor0
+[   12.768044] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:yupei_rpmh-regulator-ldod3: sync_state() pending due to soc:qcom,dsi-display-primary
+[   12.768053] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to a88000.i2c
+[   12.768056] [   T2312] qnoc-tuna 16e0000.interconnect: sync_state() pending due to a88000.i2c
+[   12.768057] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to a88000.i2c
+[   12.768059] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to a88000.i2c
+[   12.768061] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to a88000.i2c
+[   12.768063] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to a88000.i2c
+[   12.768064] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to a8c000.i2c
+[   12.768066] [   T2312] qnoc-tuna 16e0000.interconnect: sync_state() pending due to a8c000.i2c
+[   12.768068] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to a8c000.i2c
+[   12.768069] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to a8c000.i2c
+[   12.768071] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to a8c000.i2c
+[   12.768073] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to a8c000.i2c
+[   12.768075] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to a90000.spi
+[   12.768076] [   T2312] qnoc-tuna 16e0000.interconnect: sync_state() pending due to a90000.spi
+[   12.768078] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to a90000.spi
+[   12.768080] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to a90000.spi
+[   12.768081] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to a90000.spi
+[   12.768083] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to a90000.spi
+[   12.768085] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to a94000.i2c
+[   12.768087] [   T2312] qnoc-tuna 16e0000.interconnect: sync_state() pending due to a94000.i2c
+[   12.768088] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to a94000.i2c
+[   12.768090] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to a94000.i2c
+[   12.768092] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to a94000.i2c
+[   12.768093] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to a94000.i2c
+[   12.768095] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldob23: sync_state() pending due to a94000.i2c
+[   12.768097] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldob22: sync_state() pending due to a94000.i2c
+[   12.768099] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to a98000.i2c
+[   12.768101] [   T2312] qnoc-tuna 16e0000.interconnect: sync_state() pending due to a98000.i2c
+[   12.768103] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to a98000.i2c
+[   12.768104] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to a98000.i2c
+[   12.768106] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to a98000.i2c
+[   12.768108] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to a98000.i2c
+[   12.768110] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to 880000.i2c
+[   12.768112] [   T2312] qnoc-tuna 1700000.interconnect: sync_state() pending due to 880000.i2c
+[   12.768114] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to 880000.i2c
+[   12.768116] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to 880000.i2c
+[   12.768117] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to 880000.i2c
+[   12.768119] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to 880000.i2c
+[   12.768121] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to 884000.i2c
+[   12.768123] [   T2312] qnoc-tuna 1700000.interconnect: sync_state() pending due to 884000.i2c
+[   12.768124] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to 884000.i2c
+[   12.768126] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to 884000.i2c
+[   12.768128] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to 884000.i2c
+[   12.768130] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to 884000.i2c
+[   12.768132] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-ldob21: sync_state() pending due to 884000.i2c
+[   12.768134] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to 888000.spi
+[   12.768135] [   T2312] qnoc-tuna 1700000.interconnect: sync_state() pending due to 888000.spi
+[   12.768137] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to 888000.spi
+[   12.768139] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to 888000.spi
+[   12.768141] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to 888000.spi
+[   12.768142] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to 888000.spi
+[   12.768144] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to 88c000.i2c
+[   12.768146] [   T2312] qnoc-tuna 1700000.interconnect: sync_state() pending due to 88c000.i2c
+[   12.768148] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to 88c000.i2c
+[   12.768149] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to 88c000.i2c
+[   12.768151] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to 88c000.i2c
+[   12.768153] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to 88c000.i2c
+[   12.768154] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to 898000.qcom,qup_uart
+[   12.768157] [   T2312] qnoc-tuna 1700000.interconnect: sync_state() pending due to 898000.qcom,qup_uart
+[   12.768158] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to 898000.qcom,qup_uart
+[   12.768160] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to 898000.qcom,qup_uart
+[   12.768162] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to 898000.qcom,qup_uart
+[   12.768164] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to 898000.qcom,qup_uart
+[   12.768166] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to 89c000.i2c
+[   12.768168] [   T2312] qnoc-tuna 1700000.interconnect: sync_state() pending due to 89c000.i2c
+[   12.768169] [   T2312] qnoc-tuna 1600000.interconnect: sync_state() pending due to 89c000.i2c
+[   12.768171] [   T2312] qnoc-tuna 24100000.interconnect: sync_state() pending due to 89c000.i2c
+[   12.768173] [   T2312] qnoc-tuna soc:interconnect@0: sync_state() pending due to 89c000.i2c
+[   12.768174] [   T2312] gcc-tuna 100000.clock-controller: sync_state() pending due to 89c000.i2c
+[   34.809245] [   T5168] (udev-worker)[5168]: qcom,cma-secure-cdsp: Failed to apply ACL: Operation not supported
+[   35.659830] [   T8087] tcsr_cc-tuna 1fbf000.clock-controller: sync_state
+[   38.198004] [   T2323] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[   38.198815] [   T2323] remoteproc remoteproc1: 32300000.remoteproc-cdsp is available
+[   38.199211] [   T2320] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[   38.199217] [   T2320] remoteproc remoteproc1: powering up 32300000.remoteproc-cdsp
+[   38.199229] [   T2320] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[   38.199232] [   T2320] remoteproc remoteproc1: request_firmware failed: -2
+=== genpd before ===
+domain                          status          children                           performance
+    /device                                             runtime status
+----------------------------------------------------------------------------------------------
+disp_cc_mdss_core_int2_gdsc     off-0                                              0
+disp_cc_mdss_core_gdsc          off-0                                              0
+    /devices/platform/soc/af20000.qcom,sde_cesta        suspended                  0
+gx_clkctl_gx_gdsc               off-0                                              0
+    /devices/genpd:2:3d37000.qcom,gmu                   suspended                  0
+gpu_cc_cx_gmu_gdsc              off-0                                              0
+    /devices/genpd:1:3d37000.qcom,gmu                   suspended                  0
+gpu_cc_cx_smmu_gdsc             off-0                                              0
+    /devices/platform/soc/3da0000.kgsl-smmu             suspended                  0
+gpu_cc_cx_gdsc                  off-0                                              0
+                                                gpu_cc_cx_smmu_gdsc, gpu_cc_cx_gmu_gdsc, gx_clkctl_gx_gdsc
+    /devices/platform/soc/3d68024.clock-controller      suspended                  0
+    /devices/platform/soc/3da0000.qcom,kgsl-iommu       suspended                  0
+    /devices/genpd:0:3d37000.qcom,gmu                   suspended                  0
+cluster-pd                      on                                                 0
+                                                cpu-pd0, cpu-pd1, cpu-pd2, cpu-pd3, cpu-pd4, cpu-pd5, cpu-pd6, cpu-pd7
+    /devices/platform/soc/17a00000.rsc                  suspended                  0
+cpu-pd7                         on                                                 0
+    /devices/genpd:0:cpu7                               active                     0
+cpu-pd6                         off-0                                              0
+    /devices/genpd:0:cpu6                               suspended                  0
+cpu-pd5                         off-0                                              0
+    /devices/genpd:0:cpu5                               suspended                  0
+cpu-pd4                         off-0                                              0
+    /devices/genpd:0:cpu4                               suspended                  0
+cpu-pd3                         on                                                 0
+    /devices/genpd:0:cpu3                               active                     0
+cpu-pd2                         on                                                 0
+    /devices/genpd:0:cpu2                               active                     0
+cpu-pd1                         off-0                                              0
+    /devices/genpd:0:cpu1                               suspended                  0
+cpu-pd0                         off-0                                              0
+    /devices/genpd:0:cpu0                               suspended                  0

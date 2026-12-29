@@ -1,0 +1,74 @@
+=== part A: set ttyHS0 control=auto after init ===
+== before ==
+control=on status=active usage=1 suspended_ms=15001 delay=150
+bt_mouse=1
+== set auto ==
+wrote_auto
+after3 control=auto status=suspended usage=0 suspended_ms=18003
+after18 control=auto status=suspended usage=0 suspended_ms=33007
+bt_mouse_after18=1 conn_after18=1
+== HCI command wake test ==
+after_hci status=suspended usage=0 suspended_ms=33033
+after_hci_2s status=suspended usage=0 suspended_ms=35036
+== dmesg tail ==
+[   54.391891] [  T12500] Bluetooth: MGMT ver 1.22
+[   55.987929] [  T12493] [19:38:27.222] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  162.946996] [  T12493] [19:40:14.181] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  527.244233] [     T93] [19:46:18.479] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  535.131690] [  T12493] [19:46:26.366] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  538.998145] [     T93] [19:46:30.233] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  542.857553] [  T12493] [19:46:34.092] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  546.739512] [     T93] [19:46:37.974] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  550.612341] [  T12493] [19:46:41.847] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  783.688297] [   T2313] hid-generic 0005:046D:B03F.0005: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+[ 2547.163594] [  T14183] hid-generic 0005:046D:B03F.0006: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+[ 2930.190880] [     T93] [20:26:21.425] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+
+
+=== part B: HCI wake test with UART auto ===
+before control=auto status=suspended usage=0 active_ms=2909114 suspended_ms=46924
+bt_run: bluetoothctl: 5.82
+btmgmt_find_lines=0
+after_find status=suspended usage=0 active_ms=2910009 suspended_ms=49034
+after_2s status=suspended usage=0 active_ms=2910591 suspended_ms=50456
+bt_mouse=1
+[ 2992.863509] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 2990228 ms , active_count: 1
+[ 2993.183332] [  T13935] Bluetooth: hci0: command 0x2005 tx timeout
+[ 2993.183366] [     T93] Bluetooth: hci0: Opcode 0x2005 failed: -110
+[ 2995.199325] [     T93] Bluetooth: hci0: Opcode 0x2041 failed: -110
+[ 2995.199359] [  T13935] Bluetooth: hci0: command 0x2005 tx timeout
+
+
+=== part C: restore on and verify ===
+after_auto_hci_test: status=suspended control=auto usage=0 active_ms=2913067 suspended_ms=55927
+[   55.987929] [  T12493] [19:38:27.222] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  162.946996] [  T12493] [19:40:14.181] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  527.244233] [     T93] [19:46:18.479] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  535.131690] [  T12493] [19:46:26.366] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  538.998145] [     T93] [19:46:30.233] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  542.857553] [  T12493] [19:46:34.092] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  546.739512] [     T93] [19:46:37.974] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  550.612341] [  T12493] [19:46:41.847] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[  783.688297] [   T2313] hid-generic 0005:046D:B03F.0005: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+[ 2547.163594] [  T14183] hid-generic 0005:046D:B03F.0006: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+[ 2930.190880] [     T93] [20:26:21.425] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[ 2993.183332] [  T13935] Bluetooth: hci0: command 0x2005 tx timeout
+[ 2993.183366] [     T93] Bluetooth: hci0: Opcode 0x2005 failed: -110
+[ 2995.199325] [     T93] Bluetooth: hci0: Opcode 0x2041 failed: -110
+[ 2995.199359] [  T13935] Bluetooth: hci0: command 0x2005 tx timeout
+== restore on ==
+restored: status=active control=on usage=1 active_ms=2914071 suspended_ms=55948
+btmgmt check:
+hci0:   Primary controller
+        current settings: powered ssp br/edr le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name yupei
+        short name 
+hci0:   Configuration options
+bt_mouse=1 conn=1
+[ 2547.163594] [  T14183] hid-generic 0005:046D:B03F.0006: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+[ 2930.190880] [     T93] [20:26:21.425] [NVT-ts] update_pen_status 3782: ++, enforce_send_cmd:1, bluetooth:0, charge:0, gamemode:0, game_in_whitelist:0, enable_last_time:0
+[ 2993.183332] [  T13935] Bluetooth: hci0: command 0x2005 tx timeout
+[ 2993.183366] [     T93] Bluetooth: hci0: Opcode 0x2005 failed: -110
+[ 2995.199325] [     T93] Bluetooth: hci0: Opcode 0x2041 failed: -110
+[ 2995.199359] [  T13935] Bluetooth: hci0: command 0x2005 tx timeout
+

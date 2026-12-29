@@ -1,0 +1,40 @@
+== bluetoothctl devices Connected ==
+Device <bt-addr> Logi M196
+== bluetoothctl info ==
+Device <bt-addr> (random)
+        Name: Logi M196
+        Alias: Logi M196
+        Appearance: 0x03c2 (962)
+        Icon: input-mouse
+        Paired: yes
+        Bonded: yes
+        Trusted: yes
+        Blocked: no
+        Connected: yes
+        WakeAllowed: no
+        LegacyPairing: no
+        UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+        UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+        UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+        UUID: Battery Service           (0000180f-0000-1000-8000-00805f9b34fb)
+        UUID: Human Interface Device    (00001812-0000-1000-8000-00805f9b34fb)
+        Modalias: usb:v046DpB03Fd0008
+        ManufacturerData.Key: 0x0006 (6)
+        ManufacturerData.Value:
+  03 00 80                                         ...             
+        AdvertisingFlags:
+  05                                               .               
+        Battery Percentage: 0x56 (86)
+== dmesg connect ==
+[    0.216844] [      T1] yupei-init: deb-init v4 started, kernel=6.6.118-4k, uptime=0.21s, exe=/yupei/bin/busybox
+[   54.160991] [   T2443] Bluetooth: hci0: QCA setup on UART is completed
+[  783.688250] [   T2313] input: Logi M196 Mouse as /devices/virtual/misc/uhid/0005:046D:B03F.0005/input/input11
+[  783.688273] [   T2313] [19:50:34.923] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Logi M196 Mouse
+[  783.688297] [   T2313] hid-generic 0005:046D:B03F.0005: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on <bt-addr>
+== uptime ==
+840.51 6653.15
+== ttyHS0 ==
+active
+on
+== wlan ==
+Not connected.

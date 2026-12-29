@@ -1,0 +1,77 @@
+timestamp=2026-04-13T22:53:10Z uptime=11739.28 93521.55
+battery_vbatt=3906 ibatt=126000 rsoc=56 temp=330
+display bl_power=4 brightness=307
+drm: 
+wifi: oper=up link=1 ps=Power save: on
+rfkill: 0: bt_power: Bluetooth|	Soft blocked: no|	Hard blocked: no|1: phy0: Wireless LAN|	Soft blocked: no|	Hard blocked: no|29: hci0: Bluetooth|	Soft blocked: no|	Hard blocked: no|
+bt: hci=1 mouse=0
+ttyHS0: status=active control=on usage=1 active_ms=8268890 suspended_ms=3435302
+usb: udc=[a600000.dwc3] state=configured usb0=up runtime=active usage=1
+remoteproc adsp=running cdsp=offline wpss=running
+governors=performance/performance/performance/performance/
+cpuidle=psci_idle/menu
+pm_qos_cpu=0/0/0/0/0/0/0/0/ usb_pm_qos=0x3a9b1118
+cnss_runtime_pm:
+             Current timestamp: 225552632810
+              Runtime PM state: ON
+           Last Busy timestamp: 225552131902
+ Last resume request timestamp: 225533919094
+        Last resume request by: 0
+              Last Busy Marker: hif_pci_ce_recv_data [qca_cld3_wcn7750]
+Rx busy marker counts:
+                   HIF_RTPM_DP: 2365 225534204176
+                   HIF_RTPM_CE: 1990 225552131902
+                  last_busy_id: 6
+                  resume_count: 152
+                 suspend_count: 152
+             suspend_err_count: 0
+                PM Usage count: 0
+get  put  get-timestamp put-timestamp :DBGID_NAME
+55         55         0x30329bd60d 0x30329bd618 :1  HIF_RTPM_HAL_REO_CMD          
+1411       1411       0x3483f1d43f 0x3483f45fc3 :2  HIF_RTPM_WMI                  
+276        276        0x3482dee933 0x3482dee953 :3  HIF_RTPM_HTT                  
+4536       4536       0x3482e2dc14 0x3482e2dc5b :4  HIF_RTPM_DP                   
+0          0          0x0          0x0          :5  HIF_RTPM_RING_STATS           
+subsystem_sleep_state:
+apss:
+Count = 3879
+Last Entered At = 220305541771
+Last Exited At = 220305894393
+Accumulated Duration = 3256050784
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 6333
+Last Entered At = 225551911422
+Last Exited At = 225551903122
+Accumulated Duration = 223960191421
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+cdsp:
+Count = 1
+Last Entered At = 142598595175
+Last Exited At = 146735724999
+Accumulated Duration = 4137129824
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+aosd:aosd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+cxsd:cxsd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+ddr:ddr 
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+failed_units=0 systemd=running

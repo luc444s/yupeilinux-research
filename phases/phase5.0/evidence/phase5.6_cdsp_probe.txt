@@ -1,0 +1,121 @@
+root@yupei:/# === remoteproc states ===
+/sys/class/remoteproc/remoteproc0 name=3000000.remoteproc-adsp state=running fw=adsp.mdt
+/sys/class/remoteproc/remoteproc1 name=32300000.remoteproc-cdsp state=offline fw=cdsp.mdt
+/sys/class/remoteproc/remoteproc2 name=97000000.remoteproc-wpss state=running fw=wcn7750/wpss.mdt
+=== cdsp platform device binding ===
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/bus/platform/devices/32300000.remoteproc-cdsp/driver -> ../../../../bus/platform/drivers/qcom_q6v5_pas
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/bus/platform/devices/32300000.remoteproc-cdsp -> ../../../devices/platform/soc/32300000.remoteproc-cdsp
+=== firmware files ===
+-rwxr-xr-x 1 root root     468 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b00
+-rwxr-xr-x 1 root root   26524 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b01
+-rwxr-xr-x 1 root root   76388 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b02
+-rwxr-xr-x 1 root root  138991 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b03
+-rwxr-xr-x 1 root root    1376 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b04
+-rwxr-xr-x 1 root root 2142564 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b05
+-rwxr-xr-x 1 root root  131080 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b06
+-rwxr-xr-x 1 root root    2840 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b07
+-rwxr-xr-x 1 root root  117038 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b08
+-rwxr-xr-x 1 root root  106384 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b09
+-rwxr-xr-x 1 root root    5472 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b10
+-rwxr-xr-x 1 root root    4376 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.b12
+-rwxr-xr-x 1 root root    4844 Nov 18  2026 /vendor/firmware_mnt/image/cdsp.mdt
+-rwxr-xr-x 1 root root     148 Nov 18  2026 /vendor/firmware_mnt/image/cdsp_dtb.b00
+-rwxr-xr-x 1 root root   38052 Nov 18  2026 /vendor/firmware_mnt/image/cdsp_dtb.b01
+-rwxr-xr-x 1 root root    3896 Nov 18  2026 /vendor/firmware_mnt/image/cdsp_dtb.b02
+-rwxr-xr-x 1 root root    4044 Nov 18  2026 /vendor/firmware_mnt/image/cdsp_dtb.mdt
+-rwxr-xr-x 1 root root     513 Nov 18  2026 /vendor/firmware_mnt/image/cdspr.jsn
+-rwxr-xr-x 1 root root     513 Nov 18  2026 /vendor/firmware_mnt/image/cdspr.jsn
+=== /lib/firmware cdsp links ===
+ls: cannot access '/lib/firmware/cdsp*': No such file or directory
+=== dmesg cdsp/sync_state ===
+[    0.000000] [      T0] OF: reserved mem: initialized node cdsp_eva_region, compatible id shared-dma-pool
+[    0.000000] [      T0] OF: reserved mem: 0x00000000ff400000..0x00000000ff7fffff (4096 KiB) map reusable cdsp_eva_region
+[    0.000000] [      T0] OF: reserved mem: initialized node secure_cdsp_region, compatible id shared-dma-pool
+[    0.000000] [      T0] OF: reserved mem: 0x00000000eb800000..0x00000000efffffff (73728 KiB) map reusable secure_cdsp_region
+[    0.000000] [      T0] OF: reserved mem: 0x0000000098900000..0x0000000099cfffff (20480 KiB) nomap non-reusable cdsp_region@98900000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000099d00000..0x0000000099d7ffff (512 KiB) nomap non-reusable q6_cdsp_dtb_region@99d00000
+[    0.646484] [    T615] platform soc:qcom,dma-heaps:qcom,secure_cdsp: assigned reserved memory node secure_cdsp_region
+[    0.646579] [    T615] qcom_dma_heap_probe: DMA-BUF Heap: Created qcom,cma-secure-cdsp
+[   12.767648] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767651] [   T2312] qnoc-tuna soc:interconnect@1: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767655] [   T2312] qnoc-tuna 1700000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767657] [   T2312] qnoc-tuna 1700000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767661] [   T2312] qnoc-tuna 320c0000.interconnect: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.767663] [   T2312] qnoc-tuna 7420000.interconnect: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.767999] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-nsplvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.768007] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-mxclvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.768012] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lmxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   12.768014] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-cxlvl: sync_state() pending due to 32300000.remoteproc-cdsp
+[   12.768024] [   T2312] qcom,rpmh-regulator 17a00000.rsc:drv@2:rpmh-regulator-lcxlvl: sync_state() pending due to 3000000.remoteproc-adsp
+[   34.809245] [   T5168] (udev-worker)[5168]: qcom,cma-secure-cdsp: Failed to apply ACL: Operation not supported
+[   38.198004] [   T2323] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[   38.198815] [   T2323] remoteproc remoteproc1: 32300000.remoteproc-cdsp is available
+[   38.199211] [   T2320] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+[   38.199217] [   T2320] remoteproc remoteproc1: powering up 32300000.remoteproc-cdsp
+[   38.199229] [   T2320] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+=== counts of sync_state pending ===
+263
+6
+5
+=== cdsp DT node ===
+clock-names: xo 
+clocks:    T    
+compatible: qcom,tuna-cdsp-pas 
+cx-supply:    K
+cx-uV-uA:   � ��
+interconnect-names: rproc_ddr crypto_ddr 
+interconnects:    +   )   (      U   &   (   
+interrupt-names: wdog fatal handover ready stop-ack shutdown-ack 
+interrupts-extended:          B      `           `          `          `          `       
+memory-region:    ]   ^   _
+mx-supply:    H
+mx-uV-uA:   � ��
+name: remoteproc-cdsp 
+nsp-supply:    \
+nsp-uV-uA:   � ��
+phandle:   j
+qcom,qmp:    B
+qcom,smem-state-names: stop 
+qcom,smem-states:    a    
+reg: 20     
+reg-names: cx mx nsp 
+status: ok 
+=== interconnect cdsp votes ===
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  32300000.remoteproc-cdsp               0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+  3000000.remoteproc-adsp                0            0            0
+=== regulators cdsp / mx,cx ===
+    32300000.remoteproc-cdsp-nsp   0                                 0mA     0mV     0mV
+    17a00000.rsc:drv@2:rpmh-regulator-mmcxlvl-proxy   1                                 0mA     0mV     0mV
+    32300000.remoteproc-cdsp-mx   0                                 0mA     0mV     0mV
+    17a00000.rsc:drv@2:rpmh-regulator-mxclvl-proxy   1                                 0mA     0mV     0mV
+    32300000.remoteproc-cdsp-cx   0                                 0mA     0mV     0mV

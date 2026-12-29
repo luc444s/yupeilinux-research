@@ -1,0 +1,73 @@
+timestamp=2026-04-13T21:36:10Z uptime=7119.38 56693.66
+battery_vbatt=3952 ibatt=70000 rsoc=62 temp=320
+display bl_power=4 brightness=307
+drm: 
+wifi: oper=up link=1 ps=Power save: on
+rfkill: 0: bt_power: Bluetooth|	Soft blocked: no|	Hard blocked: no|1: phy0: Wireless LAN|	Soft blocked: no|	Hard blocked: no|8: hci0: Bluetooth|	Soft blocked: no|	Hard blocked: no|
+bt: hci=1 mouse=0
+ttyHS0: status=active control=on usage=1 active_ms=6359194 suspended_ms=725164
+usb: udc=[a600000.dwc3] state=configured usb0=up runtime=active usage=1
+remoteproc adsp=running cdsp=offline wpss=running
+governors=walt/walt/walt/walt/
+cpuidle=psci_idle/menu
+pm_qos_cpu=0/0/0/0/0/0/0/0/ usb_pm_qos=0x3a9b1118
+cnss_runtime_pm:
+             Current timestamp: 136851926793
+              Runtime PM state: SUSPENDED
+           Last Busy timestamp: 136785381406
+ Last resume request timestamp: 136766834706
+        Last resume request by: 0
+              Last Busy Marker: dp_rx_process_be [qca_cld3_wcn7750]
+Rx busy marker counts:
+                   HIF_RTPM_DP: 1185 136785381406
+                   HIF_RTPM_CE: 1529 136785374475
+                  last_busy_id: 4
+               Suspended Since: 1fd90b4c2f us
+                  resume_count: 107
+                 suspend_count: 108
+             suspend_err_count: 2
+                PM Usage count: 0
+get  put  get-timestamp put-timestamp :DBGID_NAME
+38         38         0x1bcf8a7a32 0x1bcf8a7a5a :1  HIF_RTPM_HAL_REO_CMD          
+1368       1368       0x1f19e505cc 0x1f19e7cc2f :2  HIF_RTPM_WMI                  
+126        126        0x1fd7f41f90 0x1fd7f4201f :3  HIF_RTPM_HTT                  
+181        181        0x1fd59d302f 0x1fd59d307d :4  HIF_RTPM_DP                   
+subsystem_sleep_state:
+apss:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 2862
+Last Entered At = 136850211892
+Last Exited At = 136850203480
+Accumulated Duration = 135333431685
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+aosd:aosd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+cxsd:cxsd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+ddr:ddr 
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+failed_units=0 systemd=running

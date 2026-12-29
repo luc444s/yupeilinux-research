@@ -1,0 +1,11 @@
+{
+ "wifi_link": "1",
+ "wlan_oper": "up",
+ "iw_ps": "Power save: on",
+ "bt_mouse": "1",
+ "bt_conn": "1",
+ "brightness": "307 bl_power=0",
+ "mode": "",
+ "gov": "performance cpuidle=menu",
+ "failed": "0 systemd=running"
+}

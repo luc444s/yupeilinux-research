@@ -1,0 +1,90 @@
+<p -E '^(adsp|cdsp)' | grep -iE 'dtb|mdt' | head -20
+adsp.mdt
+adsp_dtb.b00
+adsp_dtb.b01
+adsp_dtb.b02
+adsp_dtb.mdt
+cdsp.mdt
+cdsp_dtb.b00
+cdsp_dtb.b01
+cdsp_dtb.b02
+cdsp_dtb.mdt
+<&& ln -sf "$f" /lib/firmware/$(basename "$f"); done
+echo start > /sys/class/remoteproc/remoteproc0/state 2>&1
+sleep 4
+<(cat /sys/class/remoteproc/remoteproc0/state 2>&1)"
+adsp state: running
+<q6v5|glink|mca|battery|qbg|qcom_battery' | tail -50
+[16604.094997] [  T14705] [00:14:15:466-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16604.095004] [  T14705] [00:14:15:466-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16604.095007] [  T14705] [00:14:15:466-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 8
+[16605.118992] [  T14705] [00:14:16:490-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16605.118999] [  T14705] [00:14:16:490-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16605.119001] [  T14705] [00:14:16:490-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 9
+[16606.142996] [  T14705] [00:14:17:514-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16606.143003] [  T14705] [00:14:17:514-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16606.143006] [  T14705] [00:14:17:514-E][14705][onewire_auth_core]onewire_battery_authentication_work:354 No valid onewire device found, try 10 times ended
+[16622.559749] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16627.069830] [  T20955] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[16627.073213] [  T20955] remoteproc remoteproc0: Booting fw image adsp.mdt, size 8044
+[16627.073316] [  T20955] qcom_q6v5_pas 3000000.remoteproc-adsp: Direct firmware load for adsp_dtb.mdt failed with error -2
+[16627.073322] [  T20955] qcom_q6v5_pas 3000000.remoteproc-adsp: request_firmware failed for adsp_dtb.mdt: -2
+[16627.073366] [  T20955] remoteproc remoteproc0: Failed to load program segments: -2
+[16627.073373] [  T20955] remoteproc remoteproc0: Boot failed: -2
+[16627.073388] [  T20955] remoteproc remoteproc0: Unrecognised option: bash: echo: write error: No such file or directory
+[16635.781252] [  T21107] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[16635.781274] [  T21107] remoteproc remoteproc0: Booting fw image adsp.mdt, size 8044
+[16635.802146] [  T21107] qcom_q6v5_pas 97000000.remoteproc-wpss: subsystem event accepted
+[16636.255321] [  T20659] [00:14:47:627-E][20659][qcom_battery_gauge]battery_gauge_probe:1978 starts
+[16636.255329] [  T20659] [00:14:47:627-E][20659][qcom_battery_gauge]battery_gauge_probe:1984 glink probe not ok, retry 2
+[16636.255361] [  T21107] qcom_q6v5_pas 97000000.remoteproc-wpss: subsystem event accepted
+[16636.255367] [  T21107] remoteproc remoteproc0: remote processor 3000000.remoteproc-adsp is now up
+[16636.259130] [  T20659] [00:14:47:630-E][20659][qcom_battery_gauge]battery_gauge_probe:1978 starts
+[16636.259136] [  T20659] [00:14:47:630-E][20659][qcom_battery_gauge]battery_gauge_probe:1984 glink probe not ok, retry 3
+[16637.367473] [  T21131] [00:14:48:739-E][21131][mca_adsp_glink]mca_adsp_glink_probe:437 probe ok
+[16637.368130] [  T18367] [00:14:48:739-E][18367][qcom_battery_gauge]battery_gauge_probe:1978 starts
+[16637.368928] [  T18367] [00:14:48:740-E][18367][mca_smem]get_smem_battery_is_new_batt_sn:149 uefi_is_new_batt_sn: 0
+[16637.368934] [  T18367] [00:14:48:740-E][18367][mca_hwid]mca_get_hwid_info:89 platform_version: 10, country_version: 1, major_version: 25, minor_version: 0, build_version: 9, product_name: unknown, hwid_value: 0x190000
+[16637.368953] [  T18367] [00:14:48:740-E][18367][mca_smem]get_smem_battery_cell_sn:122 uefi_battery_cell_sn: 2
+[16637.368957] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]qbg_get_cell_name:1944 cell sn: 2, cell name: swd, pack_vendor: 2
+[16637.368962] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1755 buck: ibatt_full_delta, vbatt_full_delta = (250, 25), quick: ibatt_full_delta, vbatt_full_delta = (800, 7)
+[16637.368966] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1775 batt_full_params: swd: Zone 0, Iterm 565, IbattFull 1000
+[16637.368967] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1775 batt_full_params: swd: Zone 1, Iterm 2200, IbattFull 2800
+[16637.368969] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1775 batt_full_params: swd: Zone 2, Iterm 2825, IbattFull 3800
+[16637.368972] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1803 batt_full_params: nvt: Zone 0, Iterm 565, IbattFull 1000
+[16637.368974] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1803 batt_full_params: nvt: Zone 1, Iterm 2260, IbattFull 2800
+[16637.368977] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1803 batt_full_params: nvt: Zone 2, Iterm 3390, IbattFull 4350
+[16637.368979] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1831 batt_full_params: donghai: Zone 0, Iterm 597, IbattFull 1000
+[16637.368981] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1831 batt_full_params: donghai: Zone 1, Iterm 1900, IbattFull 2808
+[16637.368984] [  T18367] [00:14:48:740-E][18367][qcom_battery_gauge]battery_gauge_parse_dt:1831 batt_full_params: donghai: Zone 2, Iterm 2600, IbattFull 4028
+[16637.369447] [  T21131] altmode-glink soc:qcom,pmic_glink:qcom,altmode: enter altmode probe
+[16637.369592] [  T21131] altmode-glink soc:qcom,pmic_glink:qcom,altmode: start to notify dp_altmode registe
+[16637.387068] [  T20659] altmode-glink soc:qcom,pmic_glink:qcom,altmode: len: 16 owner: 32780 type: 1 opcode 0015
+[16637.387113] [      T9] altmode-glink soc:qcom,pmic_glink:qcom,altmode: Sent PAN EN
+[16637.388863] [  T18367] [00:14:48:760-E][18367][qcom_battery_gauge]qbg_sysfs_create_group:1620 create fg sysfs success
+[16637.388867] [  T18367] [00:14:48:760-E][18367][qcom_battery_gauge]battery_gauge_probe:2019 done
+[16637.943512] [  T18367] PMIC_GLINK: pmic_glink_rx_callback: No client present for 32778 1 83
+[16638.790846] [  T18367] PMIC_GLINK: pmic_glink_rx_callback: No client present for 32778 1 83
+echo '== power_supply =='; ls -la /sys/class/power_supply/ 2>&1
+== power_supply ==
+total 0
+drwxr-xr-x   2 root root 0 Apr 14 00:14 .
+drwxr-xr-x 103 root root 0 Apr 14 00:14 ..
+lrwxrwxrwx   1 root root 0 Apr 14 00:14 ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1 -> ../../devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+<lgauge/ 2>&1; ls /sys/class/xm_power/fg_master 2>&1
+== fg ==
+total 0
+drwxr-xr-x  3 root root    0 Apr 14 00:10 .
+drwxr-xr-x 12 root root    0 Apr 14 00:14 ..
+drwxr-xr-x  2 root root    0 Apr 14 00:10 power
+lrwxrwxrwx  1 root root    0 Apr 14 00:10 subsystem -> ../../../../class/xm_power
+-rw-r--r--  1 root root 4096 Apr 14 00:10 uevent
+aged_flag     cyclecount        manufacturing_date  soh             uevent
+avercurrent   design_capacity   pack_vendor         soh_aging_test  ui_soh
+batt_sn       device_name       power               soh_new         vbatt
+charger_full  fast_charge       resistance_id       subsystem
+chip_ok       first_usage_date  rm                  temp
+cutoff_vol    ibatt             rsoc                temp_max
+
+echo __YUPEI_DONE_1797607154978__
+

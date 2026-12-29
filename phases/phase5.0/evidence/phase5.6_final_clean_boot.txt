@@ -1,0 +1,13 @@
+root@yupei:/# 2026-04-13T19:42:10Z
+systemd
+Linux yupei 6.6.118-4k #20 SMP PREEMPT Thu Dec 17 15:06:36 -05 2026 aarch64 GNU/Linux
+279.47 2195.91
+running
+failed_units=0
+extra_modules=0
+governor=menu
+bl_power=0
+remoteproc0=offline
+hci=hci0,
+ttyhs=active/on
+d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a  /tmp/opencode/phase4/http/rootfs.tar.gz

@@ -1,0 +1,57 @@
+timestamp=2026-04-13T22:23:03Z uptime=9931.93 79104.94
+battery_vbatt=3921 ibatt=172000 rsoc=58 temp=330
+display bl_power=4 brightness=307
+drm: 
+wifi: oper=down link=0 ps=Power save: on
+rfkill: 0: bt_power: Bluetooth|	Soft blocked: no|	Hard blocked: no|1: phy0: Wireless LAN|	Soft blocked: yes|	Hard blocked: no|12: hci0: Bluetooth|	Soft blocked: no|	Hard blocked: no|
+bt: hci=1 mouse=1
+ttyHS0: status=active control=on usage=1 active_ms=6989874 suspended_ms=2906963
+usb: udc=[a600000.dwc3] state=not attached usb0=down runtime=suspended usage=0
+remoteproc adsp=running cdsp=offline wpss=running
+governors=performance/performance/performance/performance/
+cpuidle=psci_idle/menu
+pm_qos_cpu=0/0/0/0/0/0/0/0/ usb_pm_qos=0x3a9b1118
+cnss_runtime_pm:
+subsystem_sleep_state:
+apss:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 5084
+Last Entered At = 190850801006
+Last Exited At = 190850792372
+Accumulated Duration = 189293348880
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+cdsp:
+Count = 1
+Last Entered At = 142598595175
+Last Exited At = 146735724999
+Accumulated Duration = 4137129824
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+aosd:aosd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+cxsd:cxsd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+ddr:ddr 
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+failed_units=0 systemd=running

@@ -1,0 +1,58 @@
+already loaded: mca_parse_dts
+already loaded: mca_log
+already loaded: mca_event
+already loaded: mca_sysfs
+loaded: mca_qcom_smem (/opt/yupei/mods/vendor_dlkm/mca_qcom_smem.ko)
+loaded: mca_hwid (/opt/yupei/mods/vendor_dlkm/mca_hwid.ko)
+loaded: mca_platform_fg_ic_ops (/opt/yupei/mods/vendor_dlkm/mca_platform_fg_ic_ops.ko)
+already loaded: qti_pmic_glink
+already loaded: pdr_interface
+already loaded: qmi_helpers
+already loaded: rproc_qcom_common
+already loaded: qcom_smd
+already loaded: qcom_glink_smem
+already loaded: qcom_glink
+loaded: mca_adsp_glink (/opt/yupei/mods/vendor_dlkm/mca_adsp_glink.ko)
+loaded: mca_onewire_auth_core (/opt/yupei/mods/vendor_dlkm/mca_onewire_auth_core.ko)
+loaded: mca_qcom_battery_gauge (/opt/yupei/mods/vendor_dlkm/mca_qcom_battery_gauge.ko)
+remoteproc0=running
+fg_master vbatt=4087 ibatt=307000 rsoc=92 temp=340
+== state ==
+307
+4095
+connected
+down
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+257
+mca_qcom_battery_gauge    40960  0
+mca_onewire_auth_core    28672  1 mca_qcom_battery_gauge
+mca_adsp_glink         20480  1 mca_qcom_battery_gauge
+mca_platform_fg_ic_ops    61440  1 mca_qcom_battery_gauge
+mca_hwid               16384  1 mca_qcom_battery_gauge
+mca_qcom_smem          16384  3 mca_hwid,mca_onewire_auth_core,mca_qcom_battery_gauge
+mca_wireless_revchg    53248  1 nt36532_touch
+mca_platform_wireless_class    69632  1 mca_wireless_revchg
+mca_platform_buckchg_class    65536  1 mca_wireless_revchg
+mca_strategy_fg_class    32768  1 mca_wireless_revchg
+mca_platform_cp_class    53248  1 mca_wireless_revchg
+mca_parse_dts          20480  4 mca_wireless_revchg,mca_platform_cp_class,mca_platform_wireless_class,mca_qcom_battery_gauge
+mca_charge_mievent     53248  1 mca_wireless_revchg
+mca_strategy_class     20480  1 mca_wireless_revchg
+mca_common             28672  1 mca_wireless_revchg
+mca_log                24576  11 mca_hwid,mca_wireless_revchg,mca_platform_cp_class,mca_onewire_auth_core,mca_common,mca_qcom_smem,mca_adsp_glink,mca_parse_dts,mca_platform_wireless_class,mca_qcom_battery_gauge,mca_charge_mievent
+mca_event              20480  3 mca_wireless_revchg,mca_log,mca_charge_mievent
+mca_protocol_class     24576  1 mca_wireless_revchg
+mca_sysfs              20480  7 mca_wireless_revchg,dwc3_msm,mca_platform_cp_class,mca_log,mca_event,mca_platform_wireless_class,mca_qcom_battery_gauge
+qti_pmic_glink         24576  4 ucsi_qti_glink,altmode_glink,pmic_glink_debug,mca_adsp_glink
+miev                   24576  6 ufs_qcom,xiaomi_touch,msm_kgsl,mca_charge_mievent,msm_drm,wcd_usbss_i2c
+hwid                   20480  10 ufs_qcom,repeater_qti_pmic_eusb2,mca_hwid,dwc3_msm,qca_cld3_wcn7750,xiaomi_wifi_gpio,icnss2,msm_drm,phy_msm_ssusb_qmp,wcd_usbss_i2c
+smem                   24576  12 smp2p,msm_qmp,rproc_qcom_common,qcom_glink_smem,socinfo,qcom_q6v5,mca_qcom_smem,qcom_smd,mi_power,msm_drm,smem_mailbox,minidump
+

@@ -1,0 +1,92 @@
+<are_mnt/image/ | grep -E '^(adsp|cdsp)\.' | head -5
+adsp.b00
+adsp.b01
+adsp.b02
+adsp.b03
+adsp.b04
+ls /vendor/firmware_mnt/image/ | grep -cE '^adsp\.'
+52
+ls /vendor/firmware_mnt/image/ | grep -cE '^cdsp\.'
+13
+<do ln -sf "$f" /lib/firmware/$(basename "$f"); done
+<do ln -sf "$f" /lib/firmware/$(basename "$f"); done
+echo '== start adsp =='
+== start adsp ==
+echo start > /sys/class/remoteproc/remoteproc0/state 2>&1
+sleep 3
+<(cat /sys/class/remoteproc/remoteproc0/state 2>&1)"
+adsp state: offline
+<q6v5|glink|mca|battery|qbg|qcom_battery' | tail -60
+== dmesg ==
+[16038.879270] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16069.599746] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16100.319443] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16131.039750] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16161.759746] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16192.479249] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16223.199746] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16253.919789] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16284.639751] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16315.359750] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16346.079252] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16376.799256] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16407.519916] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16438.239294] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16468.959751] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16499.679266] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16530.399258] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16561.119749] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16591.839753] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16596.421414] [  T20826] gpio-527 (soc:mca_onewire_core): enforced open drain please flag it properly in DT/ACPI DSDT/board file
+[16596.427223] [  T20829] [00:14:07:799-E][20829][qcom_battery_gauge]battery_gauge_probe:1978 starts
+[16596.427227] [  T20829] [00:14:07:799-E][20829][qcom_battery_gauge]battery_gauge_probe:1984 glink probe not ok, retry 1
+[16596.926997] [  T14705] [00:14:08:298-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16596.927002] [  T14705] [00:14:08:298-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16596.927005] [  T14705] [00:14:08:298-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 1
+[16597.950996] [  T14705] [00:14:09:322-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16597.951002] [  T14705] [00:14:09:322-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16597.951004] [  T14705] [00:14:09:322-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 2
+[16598.975003] [  T14705] [00:14:10:346-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16598.975009] [  T14705] [00:14:10:346-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16598.975012] [  T14705] [00:14:10:346-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 3
+[16599.998998] [  T14705] [00:14:11:370-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16599.999007] [  T14705] [00:14:11:370-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16599.999009] [  T14705] [00:14:11:370-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 4
+[16601.022996] [  T14705] [00:14:12:394-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16601.023004] [  T14705] [00:14:12:394-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16601.023006] [  T14705] [00:14:12:394-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 5
+[16602.046999] [  T14705] [00:14:13:418-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16602.047005] [  T14705] [00:14:13:418-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16602.047007] [  T14705] [00:14:13:418-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 6
+[16603.070996] [  T14705] [00:14:14:442-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16603.071003] [  T14705] [00:14:14:442-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16603.071006] [  T14705] [00:14:14:442-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 7
+[16604.094997] [  T14705] [00:14:15:466-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16604.095004] [  T14705] [00:14:15:466-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16604.095007] [  T14705] [00:14:15:466-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 8
+[16605.118992] [  T14705] [00:14:16:490-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16605.118999] [  T14705] [00:14:16:490-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16605.119001] [  T14705] [00:14:16:490-E][14705][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 9
+[16606.142996] [  T14705] [00:14:17:514-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[16606.143003] [  T14705] [00:14:17:514-E][14705][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[16606.143006] [  T14705] [00:14:17:514-E][14705][onewire_auth_core]onewire_battery_authentication_work:354 No valid onewire device found, try 10 times ended
+[16622.559749] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16627.069830] [  T20955] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[16627.073213] [  T20955] remoteproc remoteproc0: Booting fw image adsp.mdt, size 8044
+[16627.073316] [  T20955] qcom_q6v5_pas 3000000.remoteproc-adsp: Direct firmware load for adsp_dtb.mdt failed with error -2
+[16627.073322] [  T20955] qcom_q6v5_pas 3000000.remoteproc-adsp: request_firmware failed for adsp_dtb.mdt: -2
+[16627.073366] [  T20955] remoteproc remoteproc0: Failed to load program segments: -2
+[16627.073373] [  T20955] remoteproc remoteproc0: Boot failed: -2
+[16627.073388] [  T20955] remoteproc remoteproc0: Unrecognised option: bash: echo: write error: No such file or directory
+echo '== power_supply =='; ls -la /sys/class/power_supply/ 2>&1
+== power_supply ==
+total 0
+drwxr-xr-x   2 root root 0 Apr 14 00:09 .
+drwxr-xr-x 103 root root 0 Apr 14 00:14 ..
+<s/class/xm_power/fg_master/* 2>/dev/null | head -40
+== xm_power ==
+battery     charger    fuelgauge   mca_event  wireless_master
+charge_log  cp_master  hw_monitor  typec
+
+echo __YUPEI_DONE_1797607146177__
+

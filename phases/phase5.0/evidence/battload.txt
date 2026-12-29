@@ -1,0 +1,80 @@
+<; ls /sys/class/power_supply/ 2>&1; dmesg | tail -3
+== PRE ==
+[16591.839005] [   T7084] PowerDet:active wake lock: a600000.ssusb, active_since: 16589246 ms , active_count: 1
+[16591.839753] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16593.437776] [      T1] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+<i-modload.sh mca_qcom_battery_gauge 2>&1 | tail -30
+== LOAD ==
+already loaded: mca_parse_dts
+already loaded: mca_log
+already loaded: mca_event
+already loaded: mca_sysfs
+loaded: mca_qcom_smem (/opt/yupei/mods/vendor_dlkm/mca_qcom_smem.ko)
+loaded: mca_hwid (/opt/yupei/mods/vendor_dlkm/mca_hwid.ko)
+loaded: mca_platform_fg_ic_ops (/opt/yupei/mods/vendor_dlkm/mca_platform_fg_ic_ops.ko)
+already loaded: qti_pmic_glink
+already loaded: pdr_interface
+already loaded: qmi_helpers
+already loaded: rproc_qcom_common
+already loaded: qcom_smd
+already loaded: qcom_glink_smem
+already loaded: qcom_glink
+loaded: mca_adsp_glink (/opt/yupei/mods/vendor_dlkm/mca_adsp_glink.ko)
+loaded: mca_onewire_auth_core (/opt/yupei/mods/vendor_dlkm/mca_onewire_auth_core.ko)
+loaded: mca_qcom_battery_gauge (/opt/yupei/mods/vendor_dlkm/mca_qcom_battery_gauge.ko)
+< -la /sys/class/xm_power/fuelgauge/ 2>&1 | head -20
+== POST ==
+total 0
+drwxr-xr-x   2 root root 0 Apr 14 00:09 .
+drwxr-xr-x 103 root root 0 Apr 14 00:14 ..
+total 0
+drwxr-xr-x  3 root root    0 Apr 14 00:10 .
+drwxr-xr-x 11 root root    0 Apr 14 00:10 ..
+drwxr-xr-x  2 root root    0 Apr 14 00:10 power
+lrwxrwxrwx  1 root root    0 Apr 14 00:10 subsystem -> ../../../../class/xm_power
+-rw-r--r--  1 root root 4096 Apr 14 00:10 uevent
+echo '== dmesg tail =='; dmesg | tail -40
+== dmesg tail ==
+[16541.919153] [   T7084] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[16541.919154] [   T7084] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[16551.902991] [   T7084] PowerDet:start 
+[16551.902998] [   T7084] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 16502027 ms , active_count: 1
+[16551.902999] [   T7084] PowerDet:active wake lock: a600000.ssusb, active_since: 16549310 ms , active_count: 1
+[16561.119749] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16561.887016] [   T7084] PowerDet:start 
+[16561.887026] [   T7084] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 16512011 ms , active_count: 1
+[16561.887028] [   T7084] PowerDet:active wake lock: a600000.ssusb, active_since: 16559294 ms , active_count: 1
+[16563.365737] [      T1] systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+[16563.393767] [      T1] systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+[16571.870991] [   T7084] PowerDet:start 
+[16571.871002] [   T7084] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 16521995 ms , active_count: 1
+[16571.871004] [   T7084] PowerDet:active wake lock: a600000.ssusb, active_since: 16569278 ms , active_count: 1
+[16571.871163] [   T7084] PowerDet:dump_top5_task:2026-04-14 00:13:43.242990(android time)
+[16571.871165] [   T7084] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/240-xiaomi_, pid:8416, pcomm:irq/240-xiaomi_, ppid:8416
+[16571.871167] [   T7084] PowerDet:Cpu usage:0% user + 4% kernel, comm:yupei-touchd, pid:11122, pcomm:yupei-touchd, ppid:11122
+[16571.871168] [   T7084] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[16571.871169] [   T7084] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:12474, pcomm:gnome-shell, ppid:12474
+[16571.871171] [   T7084] PowerDet:Cpu usage:0% user + 0% kernel, comm:kgsl_hwsched, pid:8636, pcomm:kgsl_hwsched, ppid:8636
+[16581.854990] [   T7084] PowerDet:start 
+[16581.855002] [   T7084] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 16531979 ms , active_count: 1
+[16581.855005] [   T7084] PowerDet:active wake lock: a600000.ssusb, active_since: 16579262 ms , active_count: 1
+[16591.838992] [   T7084] PowerDet:start 
+[16591.839002] [   T7084] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 16541963 ms , active_count: 1
+[16591.839005] [   T7084] PowerDet:active wake lock: a600000.ssusb, active_since: 16589246 ms , active_count: 1
+[16591.839753] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16593.437776] [      T1] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[16596.365811] [  T20751] BPF: [141977] Invalid name_offset:2548690
+[16596.372287] [  T20755] BPF: [141977] Invalid name_offset:2548690
+[16596.385523] [  T20774] BPF: [141977] Invalid name_offset:2548690
+[16596.405181] [  T20803] BPF: [141977] Invalid name_offset:2548690
+[16596.420733] [  T20826] BPF: [141977] Invalid name_offset:2548690
+[16596.421067] [  T20826] [00:14:07:792-E][20826][onewire_auth_core]onewire_core_probe:435 probe in
+[16596.421414] [  T20826] gpio-527 (soc:mca_onewire_core): enforced open drain please flag it properly in DT/ACPI DSDT/board file
+[16596.421420] [  T20826] [00:14:07:793-E][20826][onewire_auth_core]onewire_core_probe:470 onewire gpio num: 15
+[16596.421422] [  T20826] [00:14:07:793-E][20826][onewire_auth_core]onewire_core_probe:478 probe successful
+[16596.427033] [  T20829] BPF: [141977] Invalid name_offset:2548690
+[16596.427223] [  T20829] [00:14:07:799-E][20829][qcom_battery_gauge]battery_gauge_probe:1978 starts
+[16596.427227] [  T20829] [00:14:07:799-E][20829][qcom_battery_gauge]battery_gauge_probe:1984 glink probe not ok, retry 1
+
+echo __YUPEI_DONE_1797607115499__
+

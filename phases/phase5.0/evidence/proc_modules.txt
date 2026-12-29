@@ -1,0 +1,271 @@
+cat /proc/modules 2>&1
+mca_qcom_sysfs 28672 0 - Live 0xffffffdbe52a7000
+mca_basic_wireless 86016 1 mca_qcom_sysfs, Live 0xffffffdbe528f000
+mca_charge_interface 20480 1 mca_basic_wireless, Live 0xffffffdbe5287000
+mca_charger_thermal 32768 1 mca_qcom_sysfs, Live 0xffffffdbe527c000
+mca_strategy_fg_comp 110592 0 - Live 0xffffffdbe525e000
+mca_workqueue 16384 2 mca_basic_wireless,mca_strategy_fg_comp, Live 0xffffffdbe5257000
+mca_protocol_pd_class 57344 3 mca_qcom_sysfs,mca_basic_wireless,mca_strategy_fg_comp, Live 0xffffffdbe5246000
+mca_smart_charge 49152 3 mca_basic_wireless,mca_charger_thermal,mca_strategy_fg_comp, Live 0xffffffdbe5237000
+charger_partition 32768 3 mca_strategy_fg_comp,mca_protocol_pd_class,mca_smart_charge, Live 0xffffffdbe522c000
+mca_platform_loadsw_class 20480 2 mca_basic_wireless,mca_strategy_fg_comp, Live 0xffffffdbe5224000
+mca_business_battery_comp 20480 0 - Live 0xffffffdbe521c000
+mca_qcom_battery_gauge 40960 0 - Live 0xffffffdbe520f000
+mca_onewire_auth_core 28672 2 mca_strategy_fg_comp,mca_qcom_battery_gauge, Live 0xffffffdbe5205000
+mca_adsp_glink 20480 1 mca_qcom_battery_gauge, Live 0xffffffdbe51fd000
+mca_platform_fg_ic_ops 61440 3 mca_charger_thermal,mca_strategy_fg_comp,mca_qcom_battery_gauge, Live 0xffffffdbe51eb000
+mca_hwid 16384 6 mca_basic_wireless,mca_charger_thermal,mca_strategy_fg_comp,mca_smart_charge,charger_partition,mca_qcom_battery_gauge, Live 0xffffffdbe51e4000
+mca_qcom_smem 16384 5 mca_charger_thermal,mca_strategy_fg_comp,mca_qcom_battery_gauge,mca_onewire_auth_core,mca_hwid, Live 0xffffffdbe51dd000
+hci_uart 90112 1 - Live 0xffffffdbe51c4000 (O)
+btqca 24576 1 hci_uart, Live 0xffffffdbe51bb000 (O)
+btbcm 24576 1 hci_uart, Live 0xffffffdbe51b2000 (O)
+bluetooth 720896 28 hci_uart,btqca,btbcm, Live 0xffffffdbe50ff000 (O)
+qca_cld3_wcn7750 12533760 0 - Live 0xffffffdbe4507000 (O)
+cfg80211 1351680 1 qca_cld3_wcn7750, Live 0xffffffdbe43b9000
+cnss_nl 24576 1 qca_cld3_wcn7750, Live 0xffffffdbe43af000 (O)
+icnss2 229376 1 qca_cld3_wcn7750, Live 0xffffffdbe4374000 (O)
+cnss_prealloc 20480 2 qca_cld3_wcn7750,icnss2, Live 0xffffffdbe436c000 (O)
+wlan_firmware_service 98304 1 icnss2,[permanent], Live 0xffffffdbe4351000 (O)
+xiaomi_wifi_gpio 20480 0 - Live 0xffffffdbe4348000
+btpower 69632 0 - Live 0xffffffdbe4334000 (O)
+cnss_utils 28672 2 qca_cld3_wcn7750,btpower, Live 0xffffffdbe432a000 (O)
+smem_mailbox 20480 1 cnss_utils, Live 0xffffffdbe4322000 (O)
+qrtr_smd 16384 0 - Live 0xffffffdbe431b000
+rfkill 36864 6 bluetooth,cfg80211,btpower, Live 0xffffffdbe430f000 (O)
+smp2p_sleepstate 16384 0 [permanent], Live 0xffffffdbe4308000
+smp2p 24576 0 - Live 0xffffffdbe42ff000
+pinctrl_spmi_mpp 28672 0 - Live 0xffffffdbe42f5000
+pinctrl_spmi_gpio 36864 7 - Live 0xffffffdbe42e9000
+nanosic_driver 159744 0 - Live 0xffffffdbe42be000 (O)
+xiaomi_keyboard_driver 40960 1 nanosic_driver, Live 0xffffffdbe42b1000 (O)
+msm_kgsl 2068480 4 - Live 0xffffffdbe40b4000 (O)
+coresight 98304 1 msm_kgsl, Live 0xffffffdbe4099000
+msm_performance 45056 1 msm_kgsl,[permanent], Live 0xffffffdbe408b000
+msm_sysstats 32768 1 msm_kgsl, Live 0xffffffdbe407f000
+perfmgr 65536 1 msm_kgsl,[permanent], Live 0xffffffdbe406c000
+governor_gpubw_mon 16384 0 - Live 0xffffffdbe4065000
+governor_msm_adreno_tz 20480 0 - Live 0xffffffdbe405d000
+nvmem_qfprom 20480 0 - Live 0xffffffdbe4055000
+nt36532_touch 536576 0 - Live 0xffffffdbe3fcf000 (O)
+mca_wireless_revchg 53248 3 mca_qcom_sysfs,mca_basic_wireless,nt36532_touch, Live 0xffffffdbe3fbf000
+mca_platform_wireless_class 69632 3 mca_qcom_sysfs,mca_basic_wireless,mca_wireless_revchg, Live 0xffffffdbe3fab000
+mca_platform_buckchg_class 65536 5 mca_qcom_sysfs,mca_basic_wireless,mca_strategy_fg_comp,mca_business_battery_comp,mca_wireless_revchg, Live 0xffffffdbe3f98000
+mca_strategy_fg_class 32768 6 mca_qcom_sysfs,mca_basic_wireless,mca_strategy_fg_comp,mca_smart_charge,mca_business_battery_comp,mca_wireless_revchg, Live 0xffffffdbe3f8d000
+mca_platform_cp_class 53248 3 mca_qcom_sysfs,mca_basic_wireless,mca_wireless_revchg, Live 0xffffffdbe3f7d000
+mca_parse_dts 20480 11 mca_basic_wireless,mca_charger_thermal,mca_strategy_fg_comp,mca_protocol_pd_class,mca_smart_charge,mca_platform_loadsw_class,mca_business_battery_comp,mca_qcom_battery_gauge,mca_wireless_revchg,mca_platform_wireless_class,mca_platform_cp_class, Live 0xffffffdbe3f75000
+mca_charge_mievent 53248 4 mca_basic_wireless,mca_strategy_fg_comp,mca_smart_charge,mca_wireless_revchg, Live 0xffffffdbe3f65000
+mca_strategy_class 20480 7 mca_qcom_sysfs,mca_basic_wireless,mca_charger_thermal,mca_strategy_fg_comp,mca_smart_charge,charger_partition,mca_wireless_revchg, Live 0xffffffdbe3f5d000
+mca_common 28672 6 mca_basic_wireless,mca_charger_thermal,mca_strategy_fg_comp,mca_smart_charge,mca_business_battery_comp,mca_wireless_revchg, Live 0xffffffdbe3f53000
+mca_log 24576 22 mca_qcom_sysfs,mca_basic_wireless,mca_charge_interface,mca_charger_thermal,mca_strategy_fg_comp,mca_workqueue,mca_protocol_pd_class,mca_smart_charge,charger_partition,mca_platform_loadsw_class,mca_business_battery_comp,mca_qcom_battery_gauge,mca_onewire_auth_core,mca_adsp_glink,mca_hwid,mca_qcom_smem,mca_wireless_revchg,mca_platform_wireless_class,mca_platform_cp_class,mca_parse_dts,mca_charge_mievent,mca_common, Live 0xffffffdbe3f4a000
+mca_event 20480 9 mca_basic_wireless,mca_charge_interface,mca_strategy_fg_comp,mca_protocol_pd_class,mca_smart_charge,mca_business_battery_comp,mca_wireless_revchg,mca_charge_mievent,mca_log, Live 0xffffffdbe3f42000
+mca_protocol_class 24576 5 mca_qcom_sysfs,mca_charger_thermal,mca_strategy_fg_comp,mca_protocol_pd_class,mca_wireless_revchg, Live 0xffffffdbe3f39000
+xiaomi_touch 172032 2 nt36532_touch, Live 0xffffffdbe3f0c000 (O)
+msm_drm 3293184 7 nt36532_touch, Live 0xffffffdbe3be4000 (O)
+msm_ext_display 20480 1 msm_drm,[permanent], Live 0xffffffdbe3bdc000 (O)
+fsa4480_i2c 20480 1 msm_drm, Live 0xffffffdbe3bd4000
+gh_mem_notifier 16384 1 msm_drm, Live 0xffffffdbe3bcd000
+msm_mmrm 57344 1 msm_drm, Live 0xffffffdbe3bbc000 (O)
+panel_event_notifier 16384 3 nanosic_driver,xiaomi_touch,msm_drm, Live 0xffffffdbe3bb5000
+drm_display_helper 176128 1 msm_drm, Live 0xffffffdbe3b87000
+hdcp_qseecom_dlkm 49152 1 msm_drm, Live 0xffffffdbe3b78000 (O)
+gh_irq_lend 20480 1 msm_drm, Live 0xffffffdbe3b70000
+altmode_glink 24576 1 msm_drm, Live 0xffffffdbe3b67000
+sync_fence 24576 1 msm_drm, Live 0xffffffdbe3b5e000 (O)
+smmu_proxy_dlkm 24576 1 msm_drm,[permanent], Live 0xffffffdbe3b55000 (O)
+smcinvoke_dlkm 36864 2 hdcp_qseecom_dlkm,smmu_proxy_dlkm, Live 0xffffffdbe3b49000 (O)
+mem_object 20480 1 smcinvoke_dlkm, Live 0xffffffdbe3b41000
+si_core_module 36864 2 smcinvoke_dlkm,mem_object, Live 0xffffffdbe3b35000
+qseecom_proxy 20480 3 hdcp_qseecom_dlkm,smcinvoke_dlkm,si_core_module, Live 0xffffffdbe3b2d000
+qcom_va_minidump 24576 3 qca_cld3_wcn7750,msm_kgsl,msm_drm, Live 0xffffffdbe3b24000
+synx_driver 139264 2 msm_kgsl,msm_drm, Live 0xffffffdbe3aff000 (O)
+msm_hw_fence 180224 2 msm_drm,synx_driver, Live 0xffffffdbe3ad0000 (O)
+qcom_q6v5_pas 65536 3 msm_kgsl,msm_hw_fence, Live 0xffffffdbe3abc000
+qcom_q6v5 98304 1 qcom_q6v5_pas, Live 0xffffffdbe3aa0000
+qcom_sysmon 32768 2 qcom_q6v5_pas,qcom_q6v5, Live 0xffffffdbe3a94000
+qcom_ramdump 20480 2 icnss2,qcom_q6v5_pas, Live 0xffffffdbe3a8c000
+qcom_pil_info 16384 1 qcom_q6v5_pas, Live 0xffffffdbe3a85000
+spi_msm_geni 61440 0 - Live 0xffffffdbe3a72000
+msm_geni_serial 122880 0 - Live 0xffffffdbe3a50000
+bam_dma 40960 0 - Live 0xffffffdbe3a42000
+i2c_msm_geni 69632 0 - Live 0xffffffdbe3a2d000
+msm_gpi 81920 3 i2c_msm_geni, Live 0xffffffdbe3a15000
+nb7vpq904m 24576 0 - Live 0xffffffdbe3a0c000
+pmic_glink_debug 16384 0 - Live 0xffffffdbe3a05000
+repeater_qti_pmic_eusb2 24576 1 - Live 0xffffffdbe39fc000
+phy_msm_snps_eusb2 28672 2 - Live 0xffffffdbe39f2000
+phy_msm_m31_eusb2 24576 0 - Live 0xffffffdbe39e9000
+dwc3_msm 110592 2 msm_drm, Live 0xffffffdbe39cb000
+eud 24576 0 - Live 0xffffffdbe39c2000
+phy_msm_ssusb_qmp 20480 3 - Live 0xffffffdbe39ba000
+phy_generic 20480 0 - Live 0xffffffdbe39b2000
+mca_sysfs 20480 15 mca_basic_wireless,mca_charge_interface,mca_charger_thermal,mca_strategy_fg_comp,mca_protocol_pd_class,mca_smart_charge,charger_partition,mca_platform_loadsw_class,mca_qcom_battery_gauge,mca_wireless_revchg,mca_platform_wireless_class,mca_platform_cp_class,mca_log,mca_event,dwc3_msm, Live 0xffffffdbe39aa000
+redriver 20480 2 nb7vpq904m,dwc3_msm, Live 0xffffffdbe39a2000
+wcd_usbss_i2c 53248 2 msm_drm,dwc3_msm, Live 0xffffffdbe3992000
+ucsi_qti_glink 24576 2 fsa4480_i2c,wcd_usbss_i2c, Live 0xffffffdbe3989000
+qti_pmic_glink 24576 4 mca_adsp_glink,altmode_glink,pmic_glink_debug,ucsi_qti_glink, Live 0xffffffdbe3980000
+pdr_interface 24576 2 icnss2,qti_pmic_glink, Live 0xffffffdbe3977000
+rproc_qcom_common 45056 9 qca_cld3_wcn7750,icnss2,synx_driver,msm_hw_fence,qcom_q6v5_pas,qcom_q6v5,qcom_sysmon,qti_pmic_glink,pdr_interface, Live 0xffffffdbe3968000
+qcom_glink_smem 20480 1 rproc_qcom_common, Live 0xffffffdbe3960000
+qcom_glink 57344 3 qrtr_smd,rproc_qcom_common,qcom_glink_smem, Live 0xffffffdbe394f000
+qcom_smd 28672 1 rproc_qcom_common, Live 0xffffffdbe3945000
+qmi_helpers 32768 5 qca_cld3_wcn7750,icnss2,wlan_firmware_service,qcom_sysmon,pdr_interface, Live 0xffffffdbe3939000
+repeater 20480 4 repeater_qti_pmic_eusb2,phy_msm_snps_eusb2,phy_msm_m31_eusb2,dwc3_msm, Live 0xffffffdbe3931000
+ipclite 61440 1 synx_driver, Live 0xffffffdbe391f000 (O)
+debug_ext 32768 0 - Live 0xffffffdbe3914000 (O)
+bootinfo 20480 0 - Live 0xffffffdbe390c000 (O)
+qrtr_gunyah 24576 0 - Live 0xffffffdbe3903000
+qrtr 69632 18 qrtr_smd,qrtr_gunyah, Live 0xffffffdbe38ee000
+rt_mod 45056 0 - Live 0xffffffdbe38e0000
+millet_oem_cgroup 16384 0 [permanent], Live 0xffffffdbe38d9000
+millet_sig 20480 0 [permanent], Live 0xffffffdbe38d0000
+millet_binder 24576 0 [permanent], Live 0xffffffdbe38c6000
+millet_hs 16384 0 - Live 0xffffffdbe38bf000
+millet_pkg 20480 1 millet_binder, Live 0xffffffdbe38b7000
+binder_gki 24576 1 millet_binder,[permanent], Live 0xffffffdbe38ad000
+millet_core 40960 5 millet_sig,millet_binder,millet_hs,millet_pkg,binder_gki, Live 0xffffffdbe38a0000
+node_cache 36864 0 - Live 0xffffffdbe3893000
+io_monitor 81920 0 - Live 0xffffffdbe387c000
+mi_wq_dynamic_priority 16384 1 - Live 0xffffffdbe3875000
+kshrink_slabd 16384 0 - Live 0xffffffdbe386e000
+printk_enhance 16384 0 - Live 0xffffffdbe3867000
+mi_ubt 20480 0 - Live 0xffffffdbe385e000
+boottime 24576 0 - Live 0xffffffdbe3855000
+mi_memory 32768 0 - Live 0xffffffdbe384a000
+qnoc_tuna 548864 0 [permanent], Live 0xffffffdbe37c1000
+qnoc_kera 405504 0 [permanent], Live 0xffffffdbe375b000
+qnoc_sun 593920 0 [permanent], Live 0xffffffdbe36c7000
+qnoc_qos 16384 3 qnoc_tuna,qnoc_kera,qnoc_sun, Live 0xffffffdbe36c0000
+icc_rpmh 24576 3 qnoc_tuna,qnoc_kera,qnoc_sun, Live 0xffffffdbe36b7000
+icc_debug 16384 1 icc_rpmh, Live 0xffffffdbe36b0000
+icc_bcm_voter 28672 1 icc_rpmh,[permanent], Live 0xffffffdbe36a5000
+nvmem_qcom_spmi_sdam 16384 6 - Live 0xffffffdbe369e000
+gunyah_loader 110592 2 gh_irq_lend,qrtr_gunyah, Live 0xffffffdbe367f000
+gh_virt_wdt 16384 0 - Live 0xffffffdbe3678000
+msm_qmp 24576 0 - Live 0xffffffdbe366f000
+qcom_ipcc 20480 33 [permanent], Live 0xffffffdbe3667000
+mi_rmap_efficiency 16384 0 - Live 0xffffffdbe3660000 (C)
+ufs_qcom 552960 7 mi_memory, Live 0xffffffdbe35d5000
+ufshcd_crypto_qti 16384 1 ufs_qcom, Live 0xffffffdbe35ce000
+miev 24576 6 msm_kgsl,mca_charge_mievent,xiaomi_touch,msm_drm,wcd_usbss_i2c,ufs_qcom, Live 0xffffffdbe35c5000 (C)
+sdhci_msm 61440 0 - Live 0xffffffdbe35b3000
+cqhci 32768 1 sdhci_msm, Live 0xffffffdbe35a8000
+qcom_cpufreq_thermal 16384 0 [permanent], Live 0xffffffdbe35a1000
+qcom_cpufreq_hw 40960 0 - Live 0xffffffdbe3593000
+thermal_pause 20480 0 - Live 0xffffffdbe358b000
+cpu_hotplug 16384 0 - Live 0xffffffdbe3584000
+bcl_pmic5 32768 0 - Live 0xffffffdbe3579000
+qcom_tsens 65536 0 - Live 0xffffffdbe3566000
+qti_thermal_vendor_hooks 16384 0 - Live 0xffffffdbe355f000
+xm_power 32768 0 - Live 0xffffffdbe3554000
+qcom_reboot_reason 16384 0 - Live 0xffffffdbe354d000
+qcom_dload_mode 20480 0 - Live 0xffffffdbe3545000
+rtc_pm8xxx 20480 1 - Live 0xffffffdbe353d000
+spmi_pmic_arb 36864 1 msm_drm, Live 0xffffffdbe3531000
+sg 61440 0 - Live 0xffffffdbe351e000
+qcom_spmi_pmic 20480 0 - Live 0xffffffdbe3516000
+mi_sw_sync 20480 0 - Live 0xffffffdbe350e000
+hwid 20480 11 charger_partition,mca_hwid,qca_cld3_wcn7750,icnss2,xiaomi_wifi_gpio,msm_drm,repeater_qti_pmic_eusb2,dwc3_msm,phy_msm_ssusb_qmp,wcd_usbss_i2c,ufs_qcom, Live 0xffffffdbe3506000
+perf_helper 765952 0 - Live 0xffffffdbe3448000
+mi_power 45056 1 qcom_spmi_pmic, Live 0xffffffdbe3439000
+zram 176128 0 - Live 0xffffffdbe340a000
+qti_regmap_debugfs 24576 3 fsa4480_i2c,wcd_usbss_i2c,qcom_spmi_pmic, Live 0xffffffdbe3401000
+arm_smmu 155648 14 - Live 0xffffffdbe33d7000
+iommu_logger 16384 1 arm_smmu, Live 0xffffffdbe33d0000
+qcom_iommu_util 86016 5 qca_cld3_wcn7750,icnss2,msm_kgsl,msm_drm,arm_smmu,[permanent], Live 0xffffffdbe33b7000
+stub_regulator 16384 0 - Live 0xffffffdbe33b0000
+rpmh_regulator 32768 75 - Live 0xffffffdbe33a5000
+pmic_pon_log 24576 0 - Live 0xffffffdbe339c000
+qcom_cpu_vendor_hooks 16384 0 - Live 0xffffffdbe3395000
+mem_buf 40960 0 - Live 0xffffffdbe3387000
+mem_buf_msgq 24576 1 mem_buf, Live 0xffffffdbe337d000
+cpucp_fast 16384 0 - Live 0xffffffdbe3376000
+qcom_ice 20480 3 ufs_qcom,ufshcd_crypto_qti,sdhci_msm, Live 0xffffffdbe336e000
+gic_intr_routing 24576 0 - Live 0xffffffdbe3365000
+qcom_logbuf_boot_log 16384 0 - Live 0xffffffdbe335e000
+qcom_logbuf_vendor_hooks 16384 0 [permanent], Live 0xffffffdbe3357000
+memory_dump_v2 28672 0 - Live 0xffffffdbe334d000
+llcc_qcom 49152 2 msm_kgsl,msm_drm, Live 0xffffffdbe333e000
+qcom_wdt_core 24576 1 gh_virt_wdt, Live 0xffffffdbe3335000
+dcc_v2 40960 0 - Live 0xffffffdbe3328000
+mdt_loader 16384 3 msm_kgsl,qcom_q6v5_pas,gunyah_loader, Live 0xffffffdbe3321000
+qcom_aoss 24576 5 icnss2,btpower,msm_kgsl,qcom_q6v5,msm_qmp, Live 0xffffffdbe3318000
+videocc_sun 28672 0 - Live 0xffffffdbe330e000
+tcsrcc_sun 20480 0 - Live 0xffffffdbe3306000
+cambistmclkcc_sun 28672 0 - Live 0xffffffdbe32fc000
+dispcc_sun 73728 0 - Live 0xffffffdbe32e7000
+gpucc_sun 32768 0 - Live 0xffffffdbe32dc000
+evacc_sun 24576 0 - Live 0xffffffdbe32d3000
+camcc_sun 86016 0 - Live 0xffffffdbe32bb000
+camcc_kera 81920 0 - Live 0xffffffdbe32a4000
+tcsrcc_tuna 20480 4 - Live 0xffffffdbe329c000
+camcc_tuna 86016 0 - Live 0xffffffdbe3284000
+cambistmclkcc_tuna 28672 0 - Live 0xffffffdbe327a000
+gpucc_kera 36864 0 - Live 0xffffffdbe326e000
+gpucc_tuna 32768 6 - Live 0xffffffdbe3263000
+gcc_tuna 94208 78 - Live 0xffffffdbe3249000
+gcc_kera 98304 0 - Live 0xffffffdbe322e000
+gcc_sun 106496 0 - Live 0xffffffdbe3211000
+dispcc_tuna 77824 27 - Live 0xffffffdbe31fb000
+clk_rpmh 57344 12 - Live 0xffffffdbe31ea000
+clk_dummy 16384 0 - Live 0xffffffdbe31e3000
+pinctrl_sun 122880 0 - Live 0xffffffdbe31c2000
+pinctrl_kera 110592 0 - Live 0xffffffdbe31a4000
+pinctrl_tuna 110592 15 - Live 0xffffffdbe3186000
+pinctrl_msm 40960 67 icnss2,btpower,msm_drm,sdhci_msm,mi_power,pinctrl_sun,pinctrl_kera,pinctrl_tuna, Live 0xffffffdbe3179000
+phy_qcom_ufs_qrbtc_sdm845 20480 0 - Live 0xffffffdbe3171000
+phy_qcom_ufs_qmp_v4_sun 20480 0 - Live 0xffffffdbe3169000
+phy_qcom_ufs_qmp_v4_niobe 20480 1 - Live 0xffffffdbe3161000
+phy_qcom_ufs 32768 4 ufs_qcom,phy_qcom_ufs_qrbtc_sdm845,phy_qcom_ufs_qmp_v4_sun,phy_qcom_ufs_qmp_v4_niobe, Live 0xffffffdbe3156000
+qcom_pdc 20480 0 [permanent], Live 0xffffffdbe314e000
+cpq 36864 0 - Live 0xffffffdbe3141000
+dynamic_readahead 16384 0 - Live 0xffffffdbe313a000
+zsmalloc 53248 2 node_cache,zram, Live 0xffffffdbe3129000
+sched_penalty 20480 0 - Live 0xffffffdbe3121000
+mi_game 274432 0 - Live 0xffffffdbe30da000
+sched_walt 618496 7 qca_cld3_wcn7750,msm_performance,ufs_qcom,thermal_pause,perf_helper,cpucp_fast,mi_game,[permanent], Live 0xffffffdbe303f000
+mist 106496 4 msm_kgsl,governor_msm_adreno_tz,mi_game,sched_walt, Live 0xffffffdbe3022000
+qcom_dcvs 77824 3 msm_kgsl,perfmgr,mist, Live 0xffffffdbe300b000
+dcvs_fp 16384 1 qcom_dcvs, Live 0xffffffdbe3004000
+qcom_rpmh 69632 4 icc_bcm_voter,rpmh_regulator,clk_rpmh,dcvs_fp,[permanent], Live 0xffffffdbe2fef000
+cmd_db 20480 6 msm_kgsl,icc_rpmh,rpmh_regulator,clk_rpmh,dcvs_fp,qcom_rpmh,[permanent], Live 0xffffffdbe2fe7000
+qcom_pmu_lib 32768 2 msm_performance,mist, Live 0xffffffdbe2fdc000
+qcom_llcc_pmu 20480 1 qcom_pmu_lib, Live 0xffffffdbe2fd4000
+socinfo 53248 5 icnss2,msm_kgsl,icc_rpmh,hwid,sched_walt, Live 0xffffffdbe2fc4000
+clk_qcom 249856 27 msm_kgsl,msm_drm,msm_mmrm,dwc3_msm,ufs_qcom,sdhci_msm,mi_power,videocc_sun,tcsrcc_sun,cambistmclkcc_sun,dispcc_sun,gpucc_sun,evacc_sun,camcc_sun,camcc_kera,tcsrcc_tuna,camcc_tuna,cambistmclkcc_tuna,gpucc_kera,gpucc_tuna,gcc_tuna,gcc_kera,gcc_sun,dispcc_tuna,clk_rpmh,clk_dummy,mist, Live 0xffffffdbe2f83000
+gdsc_regulator 32768 12 clk_qcom, Live 0xffffffdbe2f77000
+debug_regulator 28672 4 mi_power,stub_regulator,rpmh_regulator,gdsc_regulator, Live 0xffffffdbe2f6d000
+proxy_consumer 20480 2 rpmh_regulator,gdsc_regulator, Live 0xffffffdbe2f65000
+crm_v2 53248 4 msm_drm,icc_bcm_voter,qcom_rpmh,clk_qcom, Live 0xffffffdbe2f54000
+qcom_ipc_logging 36864 26 icnss2,smp2p,msm_drm,altmode_glink,spi_msm_geni,msm_geni_serial,bam_dma,i2c_msm_geni,msm_gpi,dwc3_msm,ucsi_qti_glink,qti_pmic_glink,qcom_glink_smem,qcom_glink,qrtr,msm_qmp,ufs_qcom,sdhci_msm,bcl_pmic5,qcom_tsens,rpmh_regulator,pmic_pon_log,qcom_aoss,qcom_pdc,qcom_rpmh,crm_v2,[permanent], Live 0xffffffdbe2f48000
+minidump 1134592 10 msm_kgsl,qcom_va_minidump,ufs_qcom,qcom_dload_mode,qcom_logbuf_boot_log,qcom_logbuf_vendor_hooks,memory_dump_v2,qcom_wdt_core,dcc_v2,qcom_ipc_logging, Live 0xffffffdbe2e2f000
+qcom_dma_heaps 118784 12 msm_sysstats,smmu_proxy_dlkm,debug_ext,minidump,[permanent], Live 0xffffffdbe2e0e000
+msm_dma_iommu_mapping 20480 2 msm_drm,qcom_dma_heaps, Live 0xffffffdbe2e06000
+mem_buf_dev 114688 7 msm_kgsl,msm_drm,smmu_proxy_dlkm,mem_object,mem_buf,mem_buf_msgq,qcom_dma_heaps, Live 0xffffffdbe2de6000
+secure_buffer 40960 4 msm_kgsl,gunyah_loader,qcom_dma_heaps,mem_buf_dev, Live 0xffffffdbe2dd8000
+debug_symbol 16384 4 debug_ext,qcom_logbuf_vendor_hooks,minidump,qcom_dma_heaps,[permanent], Live 0xffffffdbe2dd1000
+smem 24576 12 mca_qcom_smem,smem_mailbox,smp2p,msm_drm,qcom_q6v5,rproc_qcom_common,qcom_glink_smem,qcom_smd,msm_qmp,mi_power,socinfo,minidump, Live 0xffffffdbe2dc8000
+qcom_hwspinlock 16384 3 - Live 0xffffffdbe2dc1000
+qcom_scm 98304 26 msm_kgsl,governor_msm_adreno_tz,msm_drm,hdcp_qseecom_dlkm,smcinvoke_dlkm,mem_object,si_core_module,msm_hw_fence,qcom_q6v5_pas,phy_msm_snps_eusb2,phy_msm_m31_eusb2,eud,qrtr_gunyah,gunyah_loader,qcom_dload_mode,mi_power,arm_smmu,qcom_iommu_util,qcom_ice,memory_dump_v2,qcom_wdt_core,mdt_loader,pinctrl_msm,qcom_pdc,qcom_dma_heaps,secure_buffer, Live 0xffffffdbe2da6000
+gh_rm_drv 118784 10 msm_drm,gh_mem_notifier,gh_irq_lend,msm_hw_fence,qrtr_gunyah,gunyah_loader,minidump,mem_buf_dev,secure_buffer,qcom_scm, Live 0xffffffdbe2d85000
+gh_dbl 20480 3 msm_hw_fence,qrtr_gunyah,gh_rm_drv, Live 0xffffffdbe2d7d000
+gh_msgq 24576 4 msm_drm,smmu_proxy_dlkm,mem_buf_msgq,gh_rm_drv, Live 0xffffffdbe2d74000
+cpu_phys_log_map 16384 2 qcom_pmu_lib,qcom_llcc_pmu,[permanent], Live 0xffffffdbe2d6d000
+qcom_scmi_client 16384 1 qcom_pmu_lib, Live 0xffffffdbe2d66000
+qcom_scmi_vendor 16384 0 - Live 0xffffffdbe2d5f000
+qcom_cpucp 16384 1 - Live 0xffffffdbe2d58000
+xr_qs 102400 1 sched_walt,[permanent], Live 0xffffffdbe2d3b000
+xr_qi 258048 6 msm_kgsl,msm_drm,mi_wq_dynamic_priority,cpq,sched_walt,xr_qs,[permanent], Live 0xffffffdbe2cf8000
+vip_sched 77824 4 mi_game,sched_walt,xr_qs,xr_qi,[permanent], Live 0xffffffdbe2ce1000
+rtg 20480 1 sched_walt,[permanent], Live 0xffffffdbe2cd9000
+perf_actuator 20480 3 xr_qi,vip_sched,rtg, Live 0xffffffdbe2cd1000
+plat_common 32768 6 mi_game,sched_walt,xr_qs,xr_qi,vip_sched,rtg, Live 0xffffffdbe2cc6000
+gh_arm_drv 20480 1 gh_rm_drv, Live 0xffffffdbe2cbe000
+mtdoops 24576 0 - Live 0xffffffdbe2cb5000
+mtdblock 16384 0 - Live 0xffffffdbe2cae000
+mtd_blkdevs 28672 1 mtdblock, Live 0xffffffdbe2ca3000
+block2mtd 28672 0 - Live 0xffffffdbe2c98000
+mtd 98304 6 mtdoops,mtdblock,mtd_blkdevs,block2mtd, Live 0xffffffdbe2c7d000
+pm8941_pwrkey 20480 2 msm_drm,mtdoops, Live 0xffffffdbe2c75000
+
+echo __YUPEI_DONE_1797607673877__
+

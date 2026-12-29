@@ -1,0 +1,40 @@
+{
+ "fixed_work_n": 3000000,
+ "fixed_work_ms": [
+  108.24,
+  117.01,
+  118.12,
+  118.69,
+  119.0
+ ],
+ "fork_exec_ms": [
+  1.26,
+  1.2,
+  1.14,
+  0.87,
+  0.88,
+  0.96,
+  0.88,
+  0.87,
+  0.88,
+  0.96
+ ],
+ "dbus_ping_ms": [
+  24.52,
+  29.85,
+  36.15,
+  35.88,
+  31.82
+ ],
+ "dbus_bus": true,
+ "fixed_work_median_ms": 118.12,
+ "fork_exec_median_ms": 0.92,
+ "dbus_ping_median_ms": 31.82,
+ "governors": {
+  "policy0": "walt",
+  "policy2": "walt",
+  "policy5": "walt",
+  "policy7": "walt"
+ },
+ "timestamp": "2026-04-13T19:55:30Z"
+}

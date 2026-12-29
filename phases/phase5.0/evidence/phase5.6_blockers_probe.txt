@@ -1,0 +1,478 @@
+root@yupei:/# root@yupei:/# === listening sockets ===
+Netid State  Recv-Q Send-Q                     Local Address:Port Peer Address:PortProcess                                    
+udp   UNCONN 0      0                           0.0.0.0%usb0:67        0.0.0.0:*    users:(("busybox",pid=6628,fd=6))         
+udp   UNCONN 0      0      [fe80::bbc2:97d3:d377:b3f9]%wlan0:546          [::]:*    users:(("NetworkManager",pid=12321,fd=28))
+tcp   LISTEN 0      1                            172.16.42.1:23        0.0.0.0:*    users:(("busybox",pid=8059,fd=3))         
+=== sshd ===
+inactive
+inactive
+=== NetworkManager ===
+active
+NAME       UUID                                  TYPE      DEVICE 
+Pollos-5g  ac88d7c1-f8f1-4008-a9a1-db1c00956574  wifi      wlan0  
+lo         1245c469-6527-4aaa-94e1-e2fc6fa3c599  loopback  lo     
+GENERAL.DEVICE:                         wlan0
+GENERAL.TYPE:                           wifi
+GENERAL.HWADDR:                         A4:C3:BE:16:F8:A5
+GENERAL.MTU:                            1500
+GENERAL.STATE:                          100 (connected)
+GENERAL.CONNECTION:                     Pollos-5g
+GENERAL.CON-PATH:                       /org/freedesktop/NetworkManager/ActiveConnection/2
+IP4.ADDRESS[1]:                         192.168.18.59/24
+IP4.GATEWAY:                            192.168.18.1
+IP4.ROUTE[1]:                           dst = 192.168.18.0/24, nh = 0.0.0.0, mt = 600
+IP4.ROUTE[2]:                           dst = 0.0.0.0/0, nh = 192.168.18.1, mt = 600
+IP4.DNS[1]:                             192.168.18.1
+=== NM conf ===
+[main]
+plugins=ifupdown,keyfile
+
+[ifupdown]
+managed=false
+/etc/NetworkManager/conf.d/yupei.conf
+[keyfile]
+# usb0 is the USB NCM recovery/link interface, not a NetworkManager uplink.
+unmanaged-devices=interface-name:usb0
+=== NM profiles ===
+--- /etc/NetworkManager/system-connections/Pollos-5g.nmconnection
+[connection]
+id=Pollos-5g
+uuid=ac88d7c1-f8f1-4008-a9a1-db1c00956574
+type=wifi
+interface-name=wlan0
+permissions=user:yupei:;
+
+[wifi]
+mode=infrastructure
+ssid=Pollos-5g
+
+[wifi-security]
+auth-alg=open
+key-mgmt=wpa-psk
+psk=<redacted>
+
+[ipv4]
+method=auto
+
+[ipv6]
+addr-gen-mode=default
+method=auto
+
+[proxy]
+=== wpa_supplicant conf/process ===
+     90 kworker/4:1-eve [kworker/4:1-events_power_efficient]
+   6957 wpa_supplicant  /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+   8059 busybox         /bin/busybox telnetd -b 172.16.42.1 -p 23 -l /bin/bash
+  11133 yupei-touchd    /usr/local/bin/yupei-touchd
+  12321 NetworkManager  /usr/sbin/NetworkManager --no-daemon
+  12322 bluetooth-up    /bin/sh /usr/lib/yupei/bluetooth-up
+  12500 bluetoothd      /usr/libexec/bluetooth/bluetoothd
+  12504 dbus-run-sessio dbus-run-session -- sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  12511 sh              sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  12513 gnome-shell     gnome-shell --wayland --mode=user
+  12617 gjs             /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+  13872 gnome-control-c /usr/bin/gnome-control-center
+  14688 gnome-keyring-d /usr/bin/gnome-keyring-daemon --start --foreground --components=secrets
+=== wifi power save / stats ===
+Power save: on
+Station a4:c3:be:16:f8:a5 (on wlan0)
+        rx bytes:       83077
+        rx packets:     901
+        tx bytes:       23651
+        tx packets:     291
+        tx retries:     35
+        tx failed:      0
+        signal:         -62 dBm
+        signal avg:     -63 [-63, -68] dBm
+        tx bitrate:     1152.8 MBit/s 160MHz HE-MCS 5 HE-NSS 2 HE-GI 0 HE-DCM 0
+        rx bitrate:     1152.8 MBit/s 160MHz HE-MCS 5 HE-NSS 2 HE-GI 0 HE-DCM 0
+        current time:   1776112807277 ms
+=== cnss runtime pm ===
+             Current timestamp: 72273483308
+              Runtime PM state: ON
+           Last Busy timestamp: 72273463507
+ Last resume request timestamp: 72255724144
+        Last resume request by: 0
+              Last Busy Marker: hif_pci_ce_recv_data [qca_cld3_wcn7750]
+Rx busy marker counts:
+                   HIF_RTPM_DP: 2348 72263438321
+                   HIF_RTPM_CE: 24420 72273463507
+                  last_busy_id: 6
+                  resume_count: 212
+                 suspend_count: 212
+             suspend_err_count: 0
+                PM Usage count: 0
+get  put  get-timestamp put-timestamp :DBGID_NAME
+55         55         0x1002c5cbca 0x1002c5cbd7 :1  HIF_RTPM_HAL_REO_CMD          
+4165       4165       0x10d3d36594 0x10d3d56f50 :2  HIF_RTPM_WMI                  
+230        230        0x10d2c79334 0x10d2c7934e :3  HIF_RTPM_HTT                  
+272        272        0x10c92c18e9 0x10c92c1904 :4  HIF_RTPM_DP                   
+0          0          0x0          0x0          :5  HIF_RTPM_RING_STATS           
+0          0          0x0          0x0          :6  HIF_RTPM_CE                   
+0          0          0x0          0x0          :7  HIF_RTPM_FORCE_WAKE           
+0          0          0x0          0x0          :8  HIF_RTPM_ID_PM_QOS_NOTIFY     
+0          0          0x0          0x0          :9  HIF_RTPM_ID_WIPHY_SUSPEND     
+
+=== icnss stats ===
+        ind_register_req: 1
+       ind_register_resp: 1
+        ind_register_err: 0
+                 cap_req: 1
+                cap_resp: 1
+                 cap_err: 0
+      pin_connect_result: 1
+                 cfg_req: 1
+                cfg_resp: 1
+             cfg_req_err: 0
+                mode_req: 2
+               mode_resp: 2
+            mode_req_err: 0
+                 ini_req: 1
+                ini_resp: 1
+             ini_req_err: 0
+   recovery.pdr_fw_crash: 0
+ recovery.pdr_host_error: 0
+  recovery.root_pd_crash: 0
+recovery.root_pd_shutdown: 0
+
+<------------------ PM stats ------------------->
+              pm_suspend: 0
+          pm_suspend_err: 0
+               pm_resume: 0
+           pm_resume_err: 0
+        pm_suspend_noirq: 0
+    pm_suspend_noirq_err: 0
+         pm_resume_noirq: 0
+     pm_resume_noirq_err: 0
+           pm_stay_awake: 11
+                pm_relax: 11
+
+<------------------ IRQ stats ------------------->
+CE_ID  IRQ  Request     Free   Enable  Disable
+   0:    0        0        0        0        0
+   1:    0        0        0        0        0
+   2:    0        0        0        0        0
+   3:    0        0        0        0        0
+   4:    0        0        0        0        0
+   5:    0        0        0        0        0
+   6:    0        0        0        0        0
+   7:    0        0        0        0        0
+   8:    0        0        0        0        0
+   9:    0        0        0        0        0
+  10:    0        0        0        0        0
+  11:    0        0        0        0        0
+
+<---------------- FW Capability ----------------->
+Chip ID: 0x21
+Chip family: 0x4
+Board ID: 0xff
+SOC Info: 0x40262100
+Firmware Version: 0x10077fff
+Firmware Build Timestamp: 2026-09-14 09:20
+Firmware Build ID: QC_IMAGE_VERSION_STRING=WLAN.ORN.1.0-01343-QCABORNSWPLZ-1.109770.46
+RD card chain cap: 0
+PHY HE channel width cap: 0
+PHY QAM cap: 0
+
+<----------------- Events stats ------------------->
+                  Events           Posted        Processed
+           SERVER_ARRIVE                1                1
+             SERVER_EXIT                0                0
+                FW_READY                1                1
+         REGISTER_DRIVER                1                1
+       UNREGISTER_DRIVER                0                0
+         PD_SERVICE_DOWN                0                0
+      FW_EARLY_CRASH_IND                0                0
+           IDLE_SHUTDOWN                0                0
+            IDLE_RESTART                0                0
+            FW_INIT_DONE                1                1
+      QDSS_TRACE_REQ_MEM                0                0
+         QDSS_TRACE_SAVE                0                0
+         QDSS_TRACE_FREE                0                0
+          M3_DUMP_UPLOAD                0                0
+        IMS_WFC_CALL_IND                0                0
+        WLFW_TWC_CFG_IND                0                0
+     QDSS_TRACE_REQ_DATA                0                0
+    SUBSYS_RESTART_LEVEL                0                0
+=== bluetooth power/status ===
+Controller A4:C3:BE:1A:05:E5 (public)
+        Manufacturer: 0x001d (29)
+        Version: 0x0e (14)
+        Name: yupei
+        Alias: yupei
+        Class: 0x000c0000 (786432)
+        Powered: yes
+        PowerState: on
+        Discoverable: no
+        DiscoverableTimeout: 0x000000b4 (180)
+        Pairable: no
+        UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+        UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
+        UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+        UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+        UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+        UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+        UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+        UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+        UUID: Vendor specific           (03b80e5a-ede8-4b33-a751-6ce34ec4c700)
+        Modalias: usb:v1D6Bp0246d0552
+        Discovering: no
+        Roles: central
+        Roles: peripheral
+Advertising Features:
+        ActiveInstances: 0x00 (0)
+        SupportedInstances: 0x10 (16)
+        SupportedIncludes: tx-power
+        SupportedIncludes: appearance
+        SupportedIncludes: local-name
+1
+active
+on
+1
+3655980
+64949
+=== USB gadget ===
+total 0
+drwxr-xr-x   2 root root 0 Apr 13 20:40 .
+drwxr-xr-x 103 root root 0 Jan  1  1970 ..
+lrwxrwxrwx   1 root root 0 Sep  9  1970 a600000.dwc3 -> ../../devices/platform/soc/a600000.ssusb/a600000.dwc3/udc/a600000.dwc3
+/sys/class/udc/a600000.dwc3 state=configured soft_connect=
+/sys/kernel/config/usb_gadget/g1/webusb/landingPage
+/sys/kernel/config/usb_gadget/g1/webusb/bVendorCode
+/sys/kernel/config/usb_gadget/g1/webusb/bcdVersion
+/sys/kernel/config/usb_gadget/g1/webusb/use
+/sys/kernel/config/usb_gadget/g1/os_desc/qw_sign
+/sys/kernel/config/usb_gadget/g1/os_desc/b_vendor_code
+/sys/kernel/config/usb_gadget/g1/os_desc/use
+/sys/kernel/config/usb_gadget/g1/max_speed
+/sys/kernel/config/usb_gadget/g1/UDC
+/sys/kernel/config/usb_gadget/g1/bcdUSB
+/sys/kernel/config/usb_gadget/g1/bcdDevice
+/sys/kernel/config/usb_gadget/g1/idProduct
+/sys/kernel/config/usb_gadget/g1/idVendor
+/sys/kernel/config/usb_gadget/g1/bMaxPacketSize0
+/sys/kernel/config/usb_gadget/g1/bDeviceProtocol
+/sys/kernel/config/usb_gadget/g1/bDeviceSubClass
+/sys/kernel/config/usb_gadget/g1/bDeviceClass
+=== PM QoS cpu ===
+/sys/devices/system/cpu/cpu0/power resume_latency=0
+/sys/devices/system/cpu/cpu1/power resume_latency=0
+/sys/devices/system/cpu/cpu2/power resume_latency=0
+/sys/devices/system/cpu/cpu3/power resume_latency=0
+/sys/devices/system/cpu/cpu4/power resume_latency=0
+/sys/devices/system/cpu/cpu5/power resume_latency=0
+/sys/devices/system/cpu/cpu6/power resume_latency=0
+/sys/devices/system/cpu/cpu7/power resume_latency=0
+0x3a9b1118
+0
+=== interconnect key nodes ===
+qup1_core_master                                  51000        51000
+qup2_core_master                                  50000        50000
+qup1_core_slave                              2147483647   2147483647
+qup2_core_slave                              2147533647   2147483647
+ipa_core_master_pcie_crm_hw_0                         0            0
+ipa_core_slave_pcie_crm_hw_0                          0            0
+llcc_mc                                         1155850     19046400
+ebi                                          2148637247   2147483647
+llcc_mc_cam_ife_0                                     0            0
+ebi_cam_ife_0                                         0            0
+llcc_mc_cam_ife_1                                     0            0
+ebi_cam_ife_1                                         0            0
+llcc_mc_cam_ife_2                                     0            0
+ebi_cam_ife_2                                         0            0
+llcc_mc_pcie_crm_hw_0                                 0            0
+ebi_pcie_crm_hw_0                                     0            0
+llcc_mc_disp_crm_sw_0                                 0            0
+ebi_disp_crm_sw_0                                     0            0
+llcc_mc_disp_crm_hw_0                                 0            0
+ebi_disp_crm_hw_0                                     0            0
+llcc_mc_disp_crm_hw_1                                 0            0
+ebi_disp_crm_hw_1                                     0            0
+llcc_mc_disp_crm_hw_2                                 0     27800000
+ebi_disp_crm_hw_2                                     0     27800000
+llcc_mc_disp_crm_hw_3                                 0            0
+ebi_disp_crm_hw_3                                     0            0
+llcc_mc_disp_crm_hw_4                                 0            0
+ebi_disp_crm_hw_4                                     0            0
+llcc_mc_disp_crm_hw_5                                 0            0
+ebi_disp_crm_hw_5                                     0            0
+qsm_cfg                                      2147763647   2147483647
+qhs_ahb2phy0                                          0            0
+qhs_ahb2phy1                                          0            0
+qhs_camera_cfg                                        0            0
+qhs_clk_ctl                                           0            0
+qhs_crypto0_cfg                                       0            0
+qhs_display_cfg                                       0        14000
+qhs_eva_cfg                                           0            0
+qhs_gpuss_cfg                                         0            0
+qhs_i3c_ibi0_cfg                                      0            0
+qhs_i3c_ibi1_cfg                                      0            0
+qhs_imem_cfg                                          0            0
+qhs_mss_cfg                                           0            0
+qhs_pcie_cfg                                          0            0
+qhs_prng                                              0            0
+qhs_qdss_cfg                                          0            0
+qhs_qspi                                              0            0
+qhs_qup1                                         140000       140000
+qhs_qup2                                         140000       140000
+qhs_sdc2                                              0            0
+qhs_tcsr                                              0            0
+qhs_tlmm                                              0            0
+qhs_ufs_mem_cfg                                       0            0
+qhs_usb3_0                                            0        40000
+qhs_venus_cfg                                         0            0
+qhs_vsense_ctrl_cfg                                   0            0
+qss_mnoc_hf_cfg                                       0            0
+qss_mnoc_sf_cfg                                       0            0
+qss_pcie_anoc_cfg                                     0            0
+xs_qdss_stm                                           0            0
+xs_sys_tcu_cfg                                        0            0
+qnm_gemnoc_cnoc                                  280000       140000
+qnm_gemnoc_pcie                                       0            0
+qhs_aoss                                              0            0
+qhs_ipa                                               0            0
+qhs_ipc_router                                        0            0
+qhs_soccp                                             0            0
+qhs_tme_cfg                                           0            0
+qss_apss                                              0            0
+qss_cfg                                          280000       140000
+qss_ddrss_cfg                                         0            0
+qxs_boot_imem                                         0            0
+qxs_imem                                              0            0
+qxs_modem_boot_imem                                   0            0
+srvc_cnoc_main                                        0            0
+xs_pcie                                               0            0
+qnm_aggre1_noc                                  1076800      1450000
+qnm_aggre2_noc                                    76800        76800
+qnm_cnoc_data                                         0            0
+qnm_nsinoc_snoc                                       0            0
+qns_gemnoc_sf                                2148637247   2147483647
+qsm_pcie_anoc_cfg                                     0            0
+xm_pcie3                                           2250       400000
+qns_pcie_mem_noc                             2147483647   2147483647
+srvc_pcie_aggre_noc                                   0            0
+xm_pcie3_pcie_crm_hw_0                                0            0
+qns_pcie_mem_noc_pcie_crm_hw_0                        0            0
+qhm_qspi                                              0            0
+qhm_qup1                                          76800        76800
+xm_sdc2                                               0            0
+xm_ufs_mem                                            0            0
+xm_usb3_0                                       1000000      1450000
+qns_a1noc_snoc                                  1076800      1450000
+qhm_qup2                                          76800        76800
+qxm_crypto                                            0            0
+qxm_ipa                                               0            0
+qxm_soccp                                             0            0
+xm_qdss_etr_0                                         0            0
+xm_qdss_etr_1                                         0            0
+qns_a2noc_snoc                                    76800        76800
+qnm_camnoc_hf                                         0            0
+qnm_camnoc_nrt_icp_sf                                 0            0
+qnm_camnoc_rt_cdm_sf                                  0            0
+qnm_camnoc_sf                                         0            0
+qnm_mdp                                               0      2500000
+qnm_video_cv_cpu                                      0            0
+qnm_video_eva                                         0            0
+qnm_video_mvp                                         0            0
+qnm_video_v_cpu                                       0            0
+qsm_hf_mnoc_cfg                                       0            0
+qsm_sf_mnoc_cfg                                       0            0
+qns_mem_noc_hf                               2147483647   2147483647
+qns_mem_noc_sf                                        0            0
+srvc_mnoc_hf                                          0            0
+srvc_mnoc_sf                                          0            0
+qnm_camnoc_hf_cam_ife_0                               0            0
+qnm_camnoc_nrt_icp_sf_cam_ife_0                       0            0
+qnm_camnoc_rt_cdm_sf_cam_ife_0                        0            0
+qnm_camnoc_sf_cam_ife_0                               0            0
+qns_mem_noc_hf_cam_ife_0                              0            0
+=== power debug full ===
+--- /sys/class/power_debug/cxvt_state
+--- /sys/class/power_debug/ddrvt_state
+--- /sys/class/power_debug/debug_suspend
+0x3
+--- /sys/class/power_debug/llcvt_state
+--- /sys/class/power_debug/mi_power_device
+--- /sys/class/power_debug/power_mode
+0
+--- /sys/class/power_debug/subsystem_sleep_state
+apss:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 926
+Last Entered At = 72053696627
+Last Exited At = 72053580718
+Accumulated Duration = 70787351233
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+subsystem aosd stats is NULL.
+subsystem cxsd stats is NULL.
+subsystem ddr stats is NULL.
+--- /sys/class/power_debug/temp_aware
+10
+--- /sys/class/power_debug/wakeup_device_list
+
+=== services ===
+  accounts-daemon.service   loaded active running Accounts Service
+  bluetooth.service         loaded active running Bluetooth service
+  colord.service            loaded active running Manage, Install and Generate Color Profiles
+  dbus.service              loaded active running D-Bus System Message Bus
+  NetworkManager.service    loaded active running Network Manager
+  polkit.service            loaded active running Authorization Manager
+  systemd-journald.service  loaded active running Journal Service
+  systemd-logind.service    loaded active running User Login Management
+  systemd-udevd.service     loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service           loaded active running Disk Manager
+  user@1000.service         loaded active running User Manager for UID 1000
+  wpa_supplicant.service    loaded active running WPA supplicant
+  yupei-bluetooth.service   loaded active running Bring up the WCN7750 Bluetooth controller (UART attach)
+  yupei-gnome-shell.service loaded active running Yupei GNOME Shell desktop on native Wayland
+  yupei-touchd.service      loaded active running Xiaomi THP frames to standard multi-touch input
+=== failed ===
+=== bluetooth units ===
+  bluetooth.service            loaded active   running Bluetooth service
+  yupei-bluetooth.service      loaded active   running Bring up the WCN7750 Bluetooth controller (UART attach)
+  yupei-devnodes.service       loaded active   exited  Create Yupei device nodes from sysfs
+  yupei-display-prime.service  loaded inactive dead    Prime the WCN panel with a two-plane modeset before GNOME
+  yupei-display-quirks.service loaded active   exited  Hide SDE writeback connectors from the compositor
+  yupei-firmware.service       loaded active   exited  Mount Yupei firmware and persist partitions read-only
+  yupei-gnome-shell.service    loaded active   running Yupei GNOME Shell desktop on native Wayland
+  yupei-mutter-test.service    loaded inactive dead    Yupei native Wayland Mutter smoke session
+  yupei-recovery.service       loaded active   exited  yupei USB NCM recovery telnet shell
+  yupei-touchd.service         loaded active   running Xiaomi THP frames to standard multi-touch input
+  yupei-vendor-modules.service loaded active   exited  Load Yupei display, GPU and touch modules in stock order
+  yupei-wifi.service           loaded active   exited  Start WCN7750 Wi-Fi (WPSS + qca_cld3)
+=== dmesg PowerDet sample ===
+[ 3732.960106] [  T14030] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 667606 ms , active_count: 25
+[ 3732.960108] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 3730325 ms , active_count: 1
+[ 3732.960242] [  T14030] PowerDet:dump_top5_task:2026-04-13 20:39:44.195184(android time)
+[ 3732.960244] [  T14030] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/240-xiaomi_, pid:8429, pcomm:irq/240-xiaomi_, ppid:8429
+[ 3732.960246] [  T14030] PowerDet:Cpu usage:1% user + 5% kernel, comm:yupei-touchd, pid:11133, pcomm:yupei-touchd, ppid:11133
+[ 3732.960247] [  T14030] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 3732.960249] [  T14030] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[ 3732.960250] [  T14030] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 3742.944094] [  T14030] PowerDet:start 
+[ 3742.944101] [  T14030] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 677590 ms , active_count: 25
+[ 3742.944103] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 3740309 ms , active_count: 1
+[ 3752.927510] [  T14030] PowerDet:start 
+[ 3752.927518] [  T14030] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 687574 ms , active_count: 25
+[ 3752.927520] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 3750292 ms , active_count: 1
+[ 3754.975329] [  T14183] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 3756.062971] [  T16523] [xiaomi_power] cxvt_stats_sysfs_print:  mi_cx_stats_get_ss_vote_info is NULL!
+[ 3756.063429] [  T16524] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 3756.064531] [  T16526] [xiaomi_power] llcvt_stats_sysfs_print:  mi_llc_stats_get_ss_vote_info is NULL!
+[ 3756.065704] [  T16529] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 3756.065708] [  T16529] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.

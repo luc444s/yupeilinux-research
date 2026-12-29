@@ -1,0 +1,48 @@
+=== identity ===
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+Linux localhost 6.6.118-android15-8-g0908354dac1b-ab16143355-4k #1 SMP PREEMPT Thu Aug 20 09:40:32 UTC 2026 aarch64 Toybox
+50.59 237.52
+=== lpm/idle ===
+driver=psci_idle governor=qcom-cpu-lpm avail=menu teo qcom-cpu-lpm
+sleep_disabled=0 prediction_disabled=0
+D0/disable=0
+D1/disable=0
+D2/disable=0
+mem_sleep=[s2idle] deep state=freeze mem disk
+=== cpufreq ===
+policy0 gov=walt cur=1900800 min=441600 max=2016000
+policy2 gov=walt cur=2707200 min=633600 max=2707200
+policy5 gov=walt cur=480000 min=480000 max=2707200
+policy7 gov=walt cur=2054400 min=633600 max=2745600
+=== cpuidle states ===
+--- /sys/devices/system/cpu/cpu0
+state0 name=WFI disable=0 usage=43737 time=22282692
+state1 name=gold-cluster0-c disable=0 usage=123 time=342296
+state2 name=gold-cluster0-c disable=0 usage=247 time=1011565
+--- /sys/devices/system/cpu/cpu7
+state0 name=WFI disable=0 usage=15297 time=6446513
+state1 name=gold-plus-c3 disable=0 usage=4 time=12495
+state2 name=gold-plus-clust disable=0 usage=669 time=22578971
+=== qcom_stats ===
+ls: /sys/kernel/debug/qcom_stats: No such file or directory
+=== battery/suspend ===
+/sys/class/power_supply/battery/status=Charging
+/sys/class/power_supply/battery/voltage_now=3911000
+/sys/class/power_supply/battery/current_now=-371000
+/sys/class/power_supply/battery/capacity=58
+/sys/class/power_supply/battery/temp=330
+/sys/class/power_supply/battery/charge_counter=4977000
+/sys/class/power_supply/battery/charge_full=9024000
+/sys/class/power_supply/battery/charge_full_design=9200000
+/sys/class/power_supply/battery/time_to_empty_now=0
+suspend_stats
+cat: /sys/kernel/debug/suspend_stats: No such file or directory
+cat: /sys/power/mem_sleep: Permission denied
+governor=qcom-cpu-lpm
+sleep_disabled=0
+prediction_disabled=0
+mem_sleep=
+-456000
+3919000
+Charging
+ls: /sys/kernel/debug/qcom_stats: No such file or directory

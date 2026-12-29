@@ -1,0 +1,192 @@
+root@yupei:/# === before ===
+drwxr-xr-x   2 root root 0 Jan  1  1970 asoc
+drwxr-xr-x  15 root root 0 Jan  1  1970 qcom_socinfo
+-r--r--r--   1 root root 0 Jan  1  1970 sleep_time
+drwxr-xr-x   2 root root 0 Sep  9  1970 soc:qcom,pmic_glink
+drwxr-xr-x   2 root root 0 Sep  9  1970 soc:qcom,pmic_glink_log
+not loaded
+=== load adsp_sleepmon ===
+already loaded: qcom_q6v5_pas
+already loaded: qcom_pil_info
+already loaded: qcom_ramdump
+already loaded: qcom_q6v5
+already loaded: qcom_sysmon
+already loaded: qmi_helpers
+already loaded: rproc_qcom_common
+already loaded: qcom_smd
+already loaded: qcom_glink_smem
+already loaded: qcom_glink
+loaded: adsp_sleepmon (/opt/yupei/mods/vendor_dlkm/adsp_sleepmon.ko)
+=== lsmod ===
+adsp_sleepmon 40960 0 - Live 0xffffffd3ad676000
+qcom_q6v5_pas 65536 5 adsp_sleepmon,msm_kgsl,msm_hw_fence, Live 0xffffffd3abf16000
+rproc_qcom_common 45056 10 adsp_sleepmon,qca_cld3_wcn7750,icnss2,synx_driver,msm_hw_fence,qcom_q6v5_pas,qcom_q6v5,qcom_sysmon,qti_pmic_glink,pdr_interface, Live 0xffffffd3abdc2000
+smem 24576 13 adsp_sleepmon,mca_qcom_smem,smem_mailbox,smp2p,msm_drm,qcom_q6v5,rproc_qcom_common,qcom_glink_smem,qcom_smd,msm_qmp,mi_power,socinfo,minidump, Live 0xffffffd3a8d71000
+=== debugfs dirs ===
+/sys/kernel/debug/adspsleepmon
+/sys/kernel/debug/adspsleepmon/adsp_panic_state
+/sys/kernel/debug/adspsleepmon/read_adsp_panic_state
+/sys/kernel/debug/clk/cam_bist_mclk_cc_sleep_clk_src
+/sys/kernel/debug/clk/cam_cc_sleep_clk_src
+/sys/kernel/debug/clk/disp_cc_sleep_clk_src
+/sys/kernel/debug/clk/gcc_usb30_prim_sleep_clk
+/sys/kernel/debug/clk/sleep_clk
+/sys/kernel/debug/cma/adsp_heap_region
+/sys/kernel/debug/ipc_logging/PMIC_LOGS_ADSP_APPS
+/sys/kernel/debug/ipc_logging/PMIC_RTR_ADSP_APPS
+/sys/kernel/debug/ipc_logging/adsp
+/sys/kernel/debug/qcom_socinfo/adsp
+/sys/kernel/debug/sleep_time
+=== adspsleepmon debugfs contents ===
+DIR /sys/kernel/debug/adspsleepmon
+total 0
+drwxr-xr-x  2 root root 0 Apr 13 20:38 .
+drwx------ 81 root root 0 Jan  1  1970 ..
+-rw-r--r--  1 root root 0 Apr 13 20:38 adsp_panic_state
+-r--r--r--  1 root root 0 Apr 13 20:38 master_stats
+-r--r--r--  1 root root 0 Apr 13 20:38 read_adsp_panic_state
+-r--r--r--  1 root root 0 Apr 13 20:38 read_panic_state
+--- /sys/kernel/debug/adspsleepmon/adsp_panic_state
+0
+--- /sys/kernel/debug/adspsleepmon/master_stats
+
+sysMon stats:
+
+Core clock(KHz): 1497600
+Ab vote(Bytes): 15000000
+Ib vote(Bytes): 15000000
+Sleep latency(usec): 4294967295
+Timestamp: 1503015590
+
+DSPPM stats:
+
+Version: 1
+Sleep latency(usec): 4294967295
+Timestamp: 1503015525
+Pid: 4, Num active clients: 3
+Pid: 0, Num active clients: 0
+Pid: 0, Num active clients: 0
+Pid: 0, Num active clients: 0
+Pid: 0, Num active clients: 0
+
+LPM stats:
+
+Count = 914
+Last Entered At = 70687291331
+Last Exited At = 70687294539
+Accumulated Duration = 69201274667
+
+LPI stats:
+
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+--- /sys/kernel/debug/adspsleepmon/read_adsp_panic_state
+
+ADSP panic on LPM violation is disabled
+
+ADSP panic on LPI violation is disabled
+
+ADSP panic for LPM overall violation is disabled
+
+ADSP SSR config disabled
+--- /sys/kernel/debug/adspsleepmon/read_panic_state
+
+Panic State: LPM and LPI panics Disabled
+=== dmesg tail ===
+[ 3629.168212] [      C0] [soft_i][0x1042a37e68][20:38:00.403155] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 3630.283246] [      C0] [soft_i][0x1043ea29d6][20:38:01.518187] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 3630.283304] [  T15785] [kworke][0x1043ea2e3c][20:38:01.518246] wcn7750: [15785:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 3630.294580] [      C0] [soft_i][0x1043ed7be7][20:38:01.529521] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 3630.294634] [      C0] [soft_i][0x1043ed800c][20:38:01.529577] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 3632.095327] [  T14183] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 3632.864094] [  T14030] PowerDet:start 
+[ 3632.864104] [  T14030] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 567510 ms , active_count: 25
+[ 3632.864106] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 3630229 ms , active_count: 1
+[ 3634.399385] [   T2319] [kworke][0x1048a01055][20:38:05.634327] wcn7750: [2319:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 3642.847442] [  T14030] PowerDet:start 
+[ 3642.847453] [  T14030] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 577494 ms , active_count: 25
+[ 3642.847456] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 3640212 ms , active_count: 1
+[ 3645.131422] [      C0] [soft_i][0x1054e836fa][20:38:16.366362] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 3645.131493] [  T15785] [kworke][0x1054e83c76][20:38:16.366435] wcn7750: [15785:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 3645.143284] [      C0] [soft_i][0x1054ebb0a8][20:38:16.378225] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 3645.143338] [      C0] [soft_i][0x1054ebb4d3][20:38:16.378280] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 3648.520693] [      C0] [soft_i][0x1058c92a4e][20:38:19.755633] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 3648.520761] [  T15785] [kworke][0x1058c92f80][20:38:19.755703] wcn7750: [15785:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 3648.521915] [      C0] [soft_i][0x1058c98616][20:38:19.756857] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 3648.521948] [      C0] [soft_i][0x1058c98895][20:38:19.756890] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 3652.831436] [  T14030] PowerDet:start 
+[ 3652.831448] [  T14030] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 587478 ms , active_count: 25
+[ 3652.831450] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 3650196 ms , active_count: 1
+[ 3652.831578] [  T14030] PowerDet:dump_top5_task:2026-04-13 20:38:24.66521(android time)
+[ 3652.831581] [  T14030] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/240-xiaomi_, pid:8429, pcomm:irq/240-xiaomi_, ppid:8429
+[ 3652.831582] [  T14030] PowerDet:Cpu usage:2% user + 3% kernel, comm:yupei-touchd, pid:11133, pcomm:yupei-touchd, ppid:11133
+[ 3652.831584] [  T14030] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:0, pid:93, pcomm:kworker/u17:0, ppid:93
+[ 3652.831585] [  T14030] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 3652.831586] [  T14030] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[ 3656.190615] [      C0] [soft_i][0x106190367d][20:38:27.425556] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 3656.190698] [  T15785] [kworke][0x1061903cd2][20:38:27.425640] wcn7750: [15785:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 3656.202513] [      C0] [soft_i][0x106193b2d9][20:38:27.437454] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 3656.202579] [      C0] [soft_i][0x106193b7e6][20:38:27.437521] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 3662.815329] [  T14183] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 3662.816087] [  T14030] PowerDet:start 
+[ 3662.816093] [  T14030] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 597462 ms , active_count: 25
+[ 3662.816095] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 3660181 ms , active_count: 1
+[ 3663.870674] [      C0] [soft_i][0x106a5a3aee][20:38:35.105615] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 3663.870733] [  T15785] [kworke][0x106a5a3f78][20:38:35.105675] wcn7750: [15785:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 3663.882266] [      C0] [soft_i][0x106a5da052][20:38:35.117207] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 3663.882326] [      C0] [soft_i][0x106a5da4f0][20:38:35.117268] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 3668.068893] [      C0] [soft_i][0x106f282d53][20:38:39.303834] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 3668.068985] [  T15785] [kworke][0x106f28345c][20:38:39.303927] wcn7750: [15785:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 3668.080601] [      C0] [soft_i][0x106f2b9b70][20:38:39.315542] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 3668.080647] [      C0] [soft_i][0x106f2b9ef4][20:38:39.315589] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 3671.415271] [  T16240] BPF: [141976] Invalid name_offset:2548690
+[ 3671.418926] [  T16240] adsp_sleepmon soc:adsp-sleepmon: ADSP sleep monitor probe called
+[ 3671.419238] [  T16245] adsp_sleepmon: Received ADSP version 0x2
+[ 3672.799442] [  T14030] PowerDet:start 
+[ 3672.799453] [  T14030] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 607446 ms , active_count: 25
+[ 3672.799455] [  T14030] PowerDet:active wake lock: a600000.ssusb, active_since: 3670164 ms , active_count: 1
+[ 3672.892260] [      C0] [soft_i][0x1074ad45d2][20:38:44.127200] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 3672.892330] [  T15785] [kworke][0x1074ad4ab3][20:38:44.127265] wcn7750: [15785:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 3672.893779] [      C0] [soft_i][0x1074adb7d3][20:38:44.128720] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 3672.893807] [      C0] [soft_i][0x1074adb9f9][20:38:44.128749] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 3673.429373] [  T16256] adsp_sleepmon: TS:0x59963166,AC:3,TMIPS:1500,TMPPS:0,QCLK:1401000000,KF:0,DDRAB:15000000,DDRIB:15000000,SNOCAB:15000000,SNOCIB:15000000,AL:0,SL:0,AHBE:204800000,AHBI:19200000,ASL:4294967295
+[ 3673.429380] [  T16256] adsp_sleepmon: 0:N:sns_q6_sw_gdsc_4,ID:18,RTS:531C593E,TMIPS:0,MIPSPT:0,TMPPS:0,ADSPFCLK:0,BPS:0,UP:0,SL:0,POW:133,PD:qsh_process,ISP:0
+[ 3673.429383] [  T16256] adsp_sleepmon: 1:N:ssc_mips_4,ID:24,RTS:531E4439,TMIPS:1500,MIPSPT:375,TMPPS:0,ADSPFCLK:0,BPS:0,UP:0,SL:0,POW:0,PD:qsh_process,ISP:0
+[ 3673.429385] [  T16256] adsp_sleepmon: 2:N:ssc_pwr_ddr_4,ID:26,RTS:531E85FF,TMIPS:0,MIPSPT:0,TMPPS:0,ADSPFCLK:0,BPS:15000000,UP:100,SL:0,POW:0,PD:qsh_process,ISP:1
+=== interfaces ===
+=== before unload ===
+apss:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 915
+Last Entered At = 70687314582
+Last Exited At = 70687306259
+Accumulated Duration = 69201759106
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+subsystem aosd stats is NULL.
+subsystem cxsd stats is NULL.
+subsystem ddr stats is NULL.
+=== unload ===
+unloaded
+=== after unload debugfs ===
+drwxr-xr-x   2 root root 0 Jan  1  1970 asoc
+drwxr-xr-x  15 root root 0 Jan  1  1970 qcom_socinfo
+-r--r--r--   1 root root 0 Jan  1  1970 sleep_time
+drwxr-xr-x   2 root root 0 Sep  9  1970 soc:qcom,pmic_glink
+drwxr-xr-x   2 root root 0 Sep  9  1970 soc:qcom,pmic_glink_log

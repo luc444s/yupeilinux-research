@@ -1,0 +1,17 @@
+uid=1000(yupei) gid=1000(yupei) groups=1000(yupei),29(audio),44(video),996(input),992(render)
+drwx------ 8 yupei yupei 260 Apr 13 19:38 /run/user/1000
+drwx------ 8 yupei yupei 260 Apr 13 19:38 /run/user/1000
+gpid=12484
+bus=unix:path=/tmp/dbus-zWHk3AMr4i,guid=09d2704cce07b303b7c0f19569dd4631
+idle_before=uint32 300
+Error: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.Shell.ScreenShield was not provided by any .service files
+bl_power=0 brightness=307 actual=0
+        active=1
+        self_refresh_active=0
+        mode: "3200x2136x120vid": 120 969645 3200 3434 3466 3498 2136 2204 2206 2310 0x8 0x0
+        active=0
+        self_refresh_active=0
+        mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+        active=0
+        self_refresh_active=0
+

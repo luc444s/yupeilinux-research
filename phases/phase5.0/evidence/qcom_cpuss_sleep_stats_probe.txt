@@ -1,0 +1,57 @@
+root@yupei:/# == DT cpuss sleep nodes ==
+--- /sys/firmware/devicetree/base/soc/thermal-zones/cpuss-0-0
+--- /sys/firmware/devicetree/base/soc/thermal-zones/cpuss-0-1
+--- /sys/firmware/devicetree/base/soc/cpuss-sleep-stats@17800054
+compatible=qcom,cpuss-sleep-stats 
+== debugfs before ==
+sleep_time
+== load qcom_cpuss_sleep_stats ==
+loaded: qcom_cpuss_sleep_stats (/opt/yupei/mods/vendor_dlkm/qcom_cpuss_sleep_stats.ko)
+qcom_cpuss_sleep_stats    24576  0
+qcom_scm               98304  27 si_core_module,smcinvoke_dlkm,qrtr_gunyah,hdcp_qseecom_dlkm,qcom_iommu_util,mdt_loader,qcom_pdc,msm_kgsl,msm_hw_fence,qcom_q6v5_pas,qcom_dload_mode,eud,governor_msm_adreno_tz,gunyah_loader,phy_msm_m31_eusb2,secure_buffer,qcom_ice,qcom_wdt_core,memory_dump_v2,mi_power,msm_drm,mem_object,qcom_dma_heaps,pinctrl_msm,arm_smmu,qcom_cpuss_sleep_stats,phy_msm_snps_eusb2
+[ 1542.880869] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1540305 ms , active_count: 1
+[ 1552.099587] [  T14599] cpuidle: using governor menu
+[ 1552.865652] [    T106] PowerDet:start 
+[ 1552.865667] [    T106] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1502924 ms , active_count: 1
+[ 1552.865669] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1550290 ms , active_count: 1
+[ 1552.865799] [    T106] PowerDet:dump_top5_task:2026-04-13 20:03:24.211813(android time)
+[ 1552.865801] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:irq/240-xiaomi_, pid:8428, pcomm:irq/240-xiaomi_, ppid:8428
+[ 1552.865803] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:yupei-touchd, pid:11129, pcomm:yupei-touchd, ppid:11129
+[ 1552.865804] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:12484, pcomm:gnome-shell, ppid:12484
+[ 1552.865805] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 1552.865806] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 1562.848953] [    T106] PowerDet:start 
+[ 1562.848968] [    T106] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1512907 ms , active_count: 1
+[ 1562.848971] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1560273 ms , active_count: 1
+[ 1566.222390] [  T14641] qcom_cpuss_sleep_stats: probe of 17800054.cpuss-sleep-stats failed with error -22
+== new debugfs ==
+qcom_cpuss_sleep_stats
+sleep_time
+/sys/kernel/debug/qcom_cpuss_sleep_stats
+== unload qcom_cpuss_sleep_stats ==
+unloaded
+== load qcom_cpuss_sleep_stats_v4 ==
+loaded: qcom_cpuss_sleep_stats_v4 (/opt/yupei/mods/vendor_dlkm/qcom_cpuss_sleep_stats_v4.ko)
+qcom_cpuss_sleep_stats_v4    16384  0
+[ 1552.099587] [  T14599] cpuidle: using governor menu
+[ 1552.865652] [    T106] PowerDet:start 
+[ 1552.865667] [    T106] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1502924 ms , active_count: 1
+[ 1552.865669] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1550290 ms , active_count: 1
+[ 1552.865799] [    T106] PowerDet:dump_top5_task:2026-04-13 20:03:24.211813(android time)
+[ 1552.865801] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:irq/240-xiaomi_, pid:8428, pcomm:irq/240-xiaomi_, ppid:8428
+[ 1552.865803] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:yupei-touchd, pid:11129, pcomm:yupei-touchd, ppid:11129
+[ 1552.865804] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:12484, pcomm:gnome-shell, ppid:12484
+[ 1552.865805] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 1552.865806] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 1562.848953] [    T106] PowerDet:start 
+[ 1562.848968] [    T106] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1512907 ms , active_count: 1
+[ 1562.848971] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1560273 ms , active_count: 1
+[ 1566.222390] [  T14641] qcom_cpuss_sleep_stats: probe of 17800054.cpuss-sleep-stats failed with error -22
+[ 1567.279435] [  T14680] BPF: [141976] Invalid name_offset:2548690
+== new debugfs v4 ==
+qcom_cpuss_sleep_stats
+sleep_time
+/sys/kernel/debug/qcom_cpuss_sleep_stats
+== unload v4 ==
+unloaded
+

@@ -1,0 +1,40 @@
+{
+ "fixed_work_n": 3000000,
+ "fixed_work_ms": [
+  116.79,
+  123.64,
+  123.47,
+  123.58,
+  123.4
+ ],
+ "fork_exec_ms": [
+  0.59,
+  0.5,
+  0.5,
+  0.43,
+  0.43,
+  0.51,
+  0.43,
+  0.42,
+  0.47,
+  0.43
+ ],
+ "dbus_ping_ms": [
+  7.91,
+  7.49,
+  7.31,
+  7.07,
+  6.98
+ ],
+ "dbus_bus": true,
+ "fixed_work_median_ms": 123.47,
+ "fork_exec_median_ms": 0.45,
+ "dbus_ping_median_ms": 7.31,
+ "governors": {
+  "policy0": "performance",
+  "policy2": "performance",
+  "policy5": "performance",
+  "policy7": "performance"
+ },
+ "timestamp": "2026-04-13T20:03:14Z"
+}

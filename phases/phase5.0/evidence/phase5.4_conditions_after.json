@@ -1,0 +1,17 @@
+{
+ "brightness": "307",
+ "bl_power": "0",
+ "connector_status": "connected",
+ "wlan_operstate": "down",
+ "governors": {
+  "policy0": "performance",
+  "policy2": "performance",
+  "policy5": "performance",
+  "policy7": "performance"
+ },
+ "cpuidle_governor": "menu",
+ "remoteproc0": "running",
+ "uptime": "552.84 4372.93",
+ "systemd": "running",
+ "failed_units": 0
+}

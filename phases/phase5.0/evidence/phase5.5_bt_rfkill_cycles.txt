@@ -1,0 +1,78 @@
+root@yupei:/# === cycle 1 block ===
+blocked: 0: bt_power: Bluetooth;        Soft blocked: yes;      Hard blocked: no;
+hci= uart=auto/suspended
+=== cycle 1 unblock ===
+after12: hci=hci0 hci0:1  uart=on/active
+rfkill: 0: bt_power: Bluetooth; Soft blocked: no;       Hard blocked: no;3: hci0: Bluetooth;    Soft blocked: no;       Hard blocked: no;
+bt_connected=1 conn=1
+dmesg recent:
+[ 3025.315864] [     T93] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[ 3025.316434] [  T13935] Bluetooth: hci0: unexpected event for opcode 0xfc48
+[ 3025.827664] [     T93] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[ 3026.097967] [     T93] Bluetooth: hci0: QCA setup on UART is completed
+[ 3026.126282] [  T12500] Bluetooth: MGMT ver 1.22
+[ 3026.607341] [  T14183] input: Logi M196 Mouse as /devices/virtual/misc/uhid/0005:046D:B03F.0007/input/input13
+[ 3026.607364] [  T14183] [20:27:57.842] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Logi M196 Mouse
+[ 3026.607390] [  T14183] hid-generic 0005:046D:B03F.0007: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+=== cycle 2 block ===
+blocked: 0: bt_power: Bluetooth;        Soft blocked: yes;      Hard blocked: no;3: hci0: Bluetooth;    Soft blocked: yes;      Hard blocked: no;
+hci=hci0  uart=on/active
+=== cycle 2 unblock ===
+after12: hci=hci0  uart=on/active
+rfkill: 0: bt_power: Bluetooth; Soft blocked: no;       Hard blocked: no;3: hci0: Bluetooth;    Soft blocked: no;       Hard blocked: no;
+bt_connected=0 conn=0
+dmesg recent:
+[ 3025.316434] [  T13935] Bluetooth: hci0: unexpected event for opcode 0xfc48
+[ 3025.827664] [     T93] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[ 3026.097967] [     T93] Bluetooth: hci0: QCA setup on UART is completed
+[ 3026.126282] [  T12500] Bluetooth: MGMT ver 1.22
+[ 3026.607341] [  T14183] input: Logi M196 Mouse as /devices/virtual/misc/uhid/0005:046D:B03F.0007/input/input13
+[ 3026.607364] [  T14183] [20:27:57.842] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Logi M196 Mouse
+[ 3026.607390] [  T14183] hid-generic 0005:046D:B03F.0007: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+[ 3036.863325] [  T13935] Bluetooth: hci0: Opcode 0x0c03 failed: -110
+=== final ===
+systemd=running failed=0 hci=hci0 
+mouse=0 control=on status=active
+
+
+=== recovery clean block/unblock + reconnect ===
+== current ==
+hci=hci0  uart=on/active rfkill=0: bt_power: Bluetooth; Soft blocked: no;       Hard blocked: no;3: hci0: Bluetooth;    Soft blocked: no;       Hard blocked: no;
+● yupei-bluetooth.service - Bring up the WCN7750 Bluetooth controller (UART attach)
+     Loaded: loaded (/etc/systemd/system/yupei-bluetooth.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:21 UTC; 50min ago
+ Invocation: 7589b61b66794dbf9dd99f05269db640
+   Main PID: 12322 (bluetooth-up)
+     Memory: 332K (peak: 2M)
+        CPU: 761ms
+     CGroup: /system.slice/yupei-bluetooth.service
+== clean block (wait 6s) ==
+blocked6: hci= uart=auto/suspended
+== clean unblock ==
+after15: hci=hci0  uart=on/active
+mouse=0 conn=0
+[ 3026.607390] [  T14183] hid-generic 0005:046D:B03F.0007: input,hidraw4: BLUETOOTH HID v0.08 Mouse [Logi M196] on a4:c3:be:1a:05:e5
+[ 3034.754140] [  T15443] vreg_configure: regulator_set_voltage(qcom,bt-vdd-rfa2) failed rc=-22
+[ 3036.863325] [  T13935] Bluetooth: hci0: Opcode 0x0c03 failed: -110
+[ 3037.295106] [  T11246] [schedu][0xd9d4b2b91][20:28:08.530050] wcn7750: [11246:I:CMN_MLME] [20:28:08.527000] [ROAM_RESULT]: VDEV[0] FAILED Reason: NO AP FOUND
+[ 3048.415340] [   T2312] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 3051.918247] [  T11246] [schedu][0xdae074b20][20:28:23.153191] wcn7750: [11246:I:CMN_MLME] [20:28:23.151000] [ROAM_RESULT]: VDEV[0] FAILED Reason: NO AP FOUND
+[ 3064.492214] [  T15512] vreg_configure: regulator_set_voltage(qcom,bt-vdd-rfa2) failed rc=-22
+[ 3067.380979] [  T11246] [schedu][0xdbfb9640d][20:28:38.615923] wcn7750: [11246:I:CMN_MLME] [20:28:38.614000] [ROAM_RESULT]: VDEV[0] FAILED Reason: NO AP FOUND
+[ 3067.457109] [  T12322] vreg_configure: regulator_set_voltage(qcom,bt-vdd-rfa2) failed rc=-22
+[ 3068.592773] [  T13935] Bluetooth: hci0: setting up wcn7850
+[ 3068.597032] [  T13935] Bluetooth: hci0: QCA Product ID   :0x00000020
+[ 3068.597034] [  T13935] Bluetooth: hci0: QCA SOC Version  :0x40262100
+[ 3068.597035] [  T13935] Bluetooth: hci0: QCA ROM Version  :0x00000100
+[ 3068.597035] [  T13935] Bluetooth: hci0: QCA Patch Version:0x00007304
+[ 3068.611859] [  T13935] Bluetooth: hci0: QCA controller version 0x21000100
+[ 3068.611861] [  T13935] Bluetooth: hci0: QCA Downloading qca/hmtbtfw10.tlv
+[ 3069.123623] [  T13935] Bluetooth: hci0: QCA Downloading qca/hmtnv10.bin
+[ 3069.392980] [  T13935] Bluetooth: hci0: QCA setup on UART is completed
+[ 3069.422395] [  T12500] Bluetooth: MGMT ver 1.22
+[ 3079.135330] [   T2312] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+== service state ==
+active
+active
+0
+

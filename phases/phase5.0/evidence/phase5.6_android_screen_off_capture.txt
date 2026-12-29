@@ -1,0 +1,102 @@
+=== Android screen-off capture ===
+2026-12-18T19:39:56Z
+  mWakefulness=Asleep
+  mWakeLockSummary=0x0
+  mLastSleepTime=35026 (168104 ms ago)
+  mLastSleepReason=timeout
+  mHoldingWakeLockSuspendBlocker=false
+  mHoldingDisplaySuspendBlocker=false
+mWakeLockSummary=0x0
+mLastSleepReason=2
+mWakefulness=0
+--- turning screen off with KEYCODE_SLEEP (223)
+--- after 5s
+  mWakefulness=Asleep
+  mWakeLockSummary=0x0
+  mLastSleepTime=35026 (173298 ms ago)
+  mLastSleepReason=timeout
+  mHoldingWakeLockSuspendBlocker=false
+  mHoldingDisplaySuspendBlocker=false
+mWakeLockSummary=0x0
+mLastSleepReason=2
+mWakefulness=0
+--- sleep 30s idle
+  mWakefulness=Asleep
+  mWakefulnessChanging=false
+  mIsPowered=true
+  mPlugType=2
+  mBatteryLevel=58
+--
+  mWakeLockSummary=0x0
+  mNotifyLongScheduled=+14s989ms
+  mNotifyLongDispatched=-45s17ms
+  mNotifyLongNextCheck=(none)
+  mRequestWaitForNegativeProximity=false
+--
+  mLastSleepTime=35026 (203417 ms ago)
+  mLastSleepReason=timeout
+  mLastGlobalWakeTimeRealtime=0 (238443 ms ago)
+  mLastGlobalSleepTimeRealtime=35033 (203410 ms ago)
+  mLastInteractivePowerHintTime=13272 (225171 ms ago)
+  mLastScreenBrightnessBoostTime=0 (238443 ms ago)
+--
+  mHoldingWakeLockSuspendBlocker=false
+  mHoldingDisplaySuspendBlocker=false
+  mLastFlipTime=0
+  mIsFaceDown=false
+
+Settings and Configuration:
+--
+Battery saving stats:
+  Battery Saver is currently: OFF
+    Times full enabled: 0
+    Times adaptive enabled: 0
+[writeDump] write ERROR: Broken pipe
+battery
+  USB powered: true
+  Max charging voltage: 5000000
+  Charge counter: 4981000
+  status: 2
+  level: 58
+  voltage: 3920
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +1m7s69ms
+ The last voltage value sent via the battery changed broadcast: 3914
+  temperature: 330
+  Capacity level: 3
+current
+-453000
+3920000
+330
+cpuidle
+cpu0/state0 WFI u=62822 t=84241978
+cpu0/state1 gold-cluster0-c u=492 t=2464094
+cpu0/state2 gold-cluster0-c u=4233 t=113447628
+cpu7/state0 WFI u=15708 t=8754007
+cpu7/state1 gold-plus-c3 u=4 t=12495
+cpu7/state2 gold-plus-clust u=794 t=207325564
+topology
+wifi
+SupportedFeatures: [WIFI_FEATURE_INFRA, WIFI_FEATURE_PASSPOINT, WIFI_FEATURE_P2P, WIFI_FEATURE_MOBILE_HOTSPOT, WIFI_FEATURE_AWARE, WIFI_FEATURE_PNO, WIFI_FEATURE_TDLS, WIFI_FEATURE_AP_STA, WIFI_FEATURE_LINK_LAYER_STATS, WIFI_FEATURE_RSSI_MONITOR, WIFI_FEATURE_CONFIG_NDO, WIFI_FEATURE_CONTROL_ROAMING, WIFI_FEATURE_TX_POWER_LIMIT, WIFI_FEATURE_WPA3_SAE, WIFI_FEATURE_WPA3_SUITE_B, WIFI_FEATURE_OWE, WIFI_FEATURE_LOW_LATENCY, WIFI_FEATURE_DPP, WIFI_FEATURE_CONNECTED_RAND_MAC, WIFI_FEATURE_AP_RAND_MAC, WIFI_FEATURE_MBO, WIFI_FEATURE_OCE, WIFI_FEATURE_WAPI, WIFI_FEATURE_FILS_SHA256, WIFI_FEATURE_FILS_SHA384, WIFI_FEATURE_SAE_PK, WIFI_FEATURE_DPP_ENROLLEE_RESPONDER, WIFI_FEATURE_PASSPOINT_TERMS_AND_CONDITIONS, WIFI_FEATURE_SAE_H2E, WIFI_FEATURE_WFD_R2, WIFI_FEATURE_DECORATED_IDENTITY, WIFI_FEATURE_TRUST_ON_FIRST_USE, WIFI_FEATURE_SET_TLS_MINIMUM_VERSION, WIFI_FEATURE_TLS_V1_3, WIFI_FEATURE_WEP, WIFI_FEATURE_WPA_PERSONAL, WIFI_FEATURE_AGGRESSIVE_ROAMING_MODE_SUPPORT]
+mLastActiveScreenStateQuery: 
+mLastScreenOn: false
+Wi-Fi is enabled
+  rec[0]: time=12-18 14:36:51.302 processed=DefaultState org=EnabledState dest=<null> what=CMD_UPDATE_AP_CONFIG 0 0 num ClientModeManagers:1 num SoftApManagers:0 ssid = "AndroidAP_4608" 
+ HiddenSsid = false 
+ rec[0]: time=12-18 14:36:51.413 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_IPCLIENT_CREATED screen=on 1 0
+ rec[1]: time=12-18 14:36:51.426 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_SCREEN_STATE_CHANGED screen=on 1 0
+ rec[2]: time=12-18 14:36:51.426 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_ENABLE_RSSI_POLL screen=on 1 0
+ rec[3]: time=12-18 14:36:51.426 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_SET_SUSPEND_OPT_ENABLED screen=on 0 0
+[writeDump] write ERROR: Broken pipe
+bt
+  State:         ON
+  BluetoothHalfOnState: false
+  ConnectionState: STATE_DISCONNECTED
+  MaxConnectedAudioDevices: 5
+  A2dpOffloadEnabled: true
+    Connected count: 0
+    Connected count: 0
+    Connected count: 0
+    Connected count: 0
+    Connected count: 0
+[writeDump] write ERROR: Broken pipe
+--- wake screen

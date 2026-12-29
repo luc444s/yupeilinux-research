@@ -1,0 +1,218 @@
+root@yupei:/# root@yupei:/# === WIFI LINK/PS ===
+Connected to ea:a3:4e:2a:8f:68 (on wlan0)
+        SSID: <redacted>
+        freq: 5180.0
+        RX: 7510 bytes (77 packets)
+        TX: 3304 bytes (35 packets)
+        signal: -60 dBm
+        rx bitrate: 1152.8 MBit/s 160MHz HE-MCS 5 HE-NSS 2 HE-GI 0 HE-DCM 0
+        tx bitrate: 1297.1 MBit/s 160MHz HE-MCS 6 HE-NSS 2 HE-GI 0 HE-DCM 0
+power_save=Power save: on
+operstate=up
+wifi_dev_pm=suspended ctl=auto usage=0
+=== ICNS S STATS ===
+        ind_register_req: 1
+       ind_register_resp: 1
+        ind_register_err: 0
+                 cap_req: 1
+                cap_resp: 1
+                 cap_err: 0
+      pin_connect_result: 1
+                 cfg_req: 1
+                cfg_resp: 1
+             cfg_req_err: 0
+                mode_req: 2
+               mode_resp: 2
+            mode_req_err: 0
+                 ini_req: 1
+                ini_resp: 1
+             ini_req_err: 0
+   recovery.pdr_fw_crash: 0
+ recovery.pdr_host_error: 0
+  recovery.root_pd_crash: 0
+recovery.root_pd_shutdown: 0
+
+<------------------ PM stats ------------------->
+              pm_suspend: 0
+          pm_suspend_err: 0
+               pm_resume: 0
+           pm_resume_err: 0
+        pm_suspend_noirq: 0
+    pm_suspend_noirq_err: 0
+         pm_resume_noirq: 0
+     pm_resume_noirq_err: 0
+           pm_stay_awake: 11
+                pm_relax: 11
+
+<------------------ IRQ stats ------------------->
+CE_ID  IRQ  Request     Free   Enable  Disable
+   0:    0        0        0        0        0
+   1:    0        0        0        0        0
+   2:    0        0        0        0        0
+   3:    0        0        0        0        0
+   4:    0        0        0        0        0
+   5:    0        0        0        0        0
+   6:    0        0        0        0        0
+   7:    0        0        0        0        0
+   8:    0        0        0        0        0
+   9:    0        0        0        0        0
+  10:    0        0        0        0        0
+  11:    0        0        0        0        0
+
+<---------------- FW Capability ----------------->
+Chip ID: 0x21
+Chip family: 0x4
+Board ID: 0xff
+SOC Info: 0x40262100
+Firmware Version: 0x10077fff
+Firmware Build Timestamp: 2026-09-14 09:20
+Firmware Build ID: QC_IMAGE_VERSION_STRING=WLAN.ORN.1.0-01343-QCABORNSWPLZ-1.109770.46
+RD card chain cap: 0
+PHY HE channel width cap: 0
+PHY QAM cap: 0
+
+<----------------- Events stats ------------------->
+                  Events           Posted        Processed
+           SERVER_ARRIVE                1                1
+             SERVER_EXIT                0                0
+                FW_READY                1                1
+         REGISTER_DRIVER                1                1
+       UNREGISTER_DRIVER                0                0
+         PD_SERVICE_DOWN                0                0
+      FW_EARLY_CRASH_IND                0                0
+           IDLE_SHUTDOWN                0                0
+            IDLE_RESTART                0                0
+            FW_INIT_DONE                1                1
+      QDSS_TRACE_REQ_MEM                0                0
+         QDSS_TRACE_SAVE                0                0
+         QDSS_TRACE_FREE                0                0
+          M3_DUMP_UPLOAD                0                0
+        IMS_WFC_CALL_IND                0                0
+        WLFW_TWC_CFG_IND                0                0
+     QDSS_TRACE_REQ_DATA                0                0
+    SUBSYS_RESTART_LEVEL                0                0
+=== CNSS RUNTIME PM ===
+             Current timestamp: 50756013399
+              Runtime PM state: SUSPENDED
+           Last Busy timestamp: 50720448078
+ Last resume request timestamp: 50590783345
+        Last resume request by: 2
+              Last Busy Marker: dp_rx_process_be [qca_cld3_wcn7750]
+Rx busy marker counts:
+                   HIF_RTPM_DP: 650 50720448078
+                   HIF_RTPM_CE: 14383 50720446275
+                  last_busy_id: 4
+               Suspended Since: bcf2c9ef8 us
+                  resume_count: 73
+                 suspend_count: 74
+             suspend_err_count: 0
+                PM Usage count: 0
+get  put  get-timestamp put-timestamp :DBGID_NAME
+38         38         0xb8b1d793a  0xb8b1d795b  :1  HIF_RTPM_HAL_REO_CMD          
+3591       3591       0xbcde925cf  0xbcde92c40  :2  HIF_RTPM_WMI                  
+91         91         0xbc7762c8e  0xbc7762ca5  :3  HIF_RTPM_HTT                  
+35         35         0xbbac63b66  0xbbac63b86  :4  HIF_RTPM_DP                   
+0          0          0x0          0x0          :5  HIF_RTPM_RING_STATS           
+0          0          0x0          0x0          :6  HIF_RTPM_CE                   
+0          0          0x0          0x0          :7  HIF_RTPM_FORCE_WAKE           
+0          0          0x0          0x0          :8  HIF_RTPM_ID_PM_QOS_NOTIFY     
+0          0          0x0          0x0          :9  HIF_RTPM_ID_WIPHY_SUSPEND     
+
+=== WLAN DEBUGFS LIST ===
+/sys/kernel/debug/wlan0
+/sys/kernel/debug/wlan0/roam_stats
+/sys/kernel/debug/wlan0/offload_info
+/sys/kernel/debug/wlan0/ll_stats
+/sys/kernel/debug/wlan0/mib_stats
+/sys/kernel/debug/wlan0/pattern_gen
+/sys/kernel/debug/wlan0/wow_pattern
+/sys/kernel/debug/ieee80211/phy0
+=== WLAN MODULE PARAMS ===
+con_mode
+con_mode_epping
+con_mode_ftm
+country_code
+enable_11d
+enable_dfs_chan_scan
+fwpath
+pcie_gen_speed
+prealloc_disabled
+qdf_log_dump_at_kernel_enable
+qdf_log_flush_timer_period
+timer_multiplier
+con_mode=0
+con_mode_epping=0
+con_mode_ftm=0
+country_code=(null)
+enable_11d=-1
+enable_dfs_chan_scan=-1
+fwpath=
+pcie_gen_speed=0
+prealloc_disabled=Y
+qdf_log_dump_at_kernel_enable=Y
+qdf_log_flush_timer_period=0
+timer_multiplier=1
+=== NM POWERSAVE CONFIG ===
+=== BT STATE ===
+Device <bt-addr> Logi M196
+        Name: Logi M196
+        Paired: yes
+        Trusted: yes
+        Connected: yes
+        Battery Percentage: 0x56 (86)
+btmgmt:
+        addr <redacted> version 14 manufacturer 29 class 0x0c0000
+        supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration cis-central cis-peripheral 
+        current settings: powered ssp br/edr le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver 
+        name yupei
+        short name 
+ttyHS0: status=active control=on usage=1 suspended_ms=15001 autosuspend=150
+qup_uart: status=cat: /sys/devices/platform/soc/898000.qcom,qup_uart/power/runtime_status: No such file or directory control=cat: /sys/devices/platform/soc/898000.qcom,qup_uart/power/control: No such file or directory usage=cat: /sys/devices/platform/soc/898000.qcom,qup_uart/power/runtime_usage: No such file or directory
+=== RFKILL ===
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+=== WAKEUP SOURCES (radio active summary) ===
+name            active_count    event_count     wakeup_count    expire_count    active_since    total_time      max_time        last_change     prevent_suspend_time
+ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1  3               4               0               0               0               0               0               67017           0
+qrtr_ws         13              13              0               0               0               0               0               64435           0
+wlan_pno_wl     0               0               0               0               0               0               0               0               0
+wlan_fw_rsp_wakelock    1               1               0               0               0               4               4               2571673         0
+vdev_delete     16              16              0               0               0               456             125             2552902         0
+vdev_stop       0               0               0               0               0               0               0               0               0
+vdev_start      1               1               0               0               0               231             231             2571904         0
+wlan_go_d3_wow_wake_lock        0               0               0               0               0               0               0               0               0
+wlan_sap_d3_wow_wake_lock       0               0               0               0               0               0               0               0               0
+wlan_probe_req_wps_wl   0               0               0               0               0               0               0               0               0
+wlan_roam_preauth_wl    0               0               0               0               0               0               0               0               0
+wlan_roam_ho_wl 0               0               0               0               0               0               0               0               0
+wlan_auto_shutdown_wl   0               0               0               0               0               0               0               0               0
+wlan_ap_assoc_lost_wl   0               0               0               0               0               0               0               0               0
+wlan_disassoc_rec_wl    0               0               0               0               0               0               0               0               0
+wlan_deauth_rec_wl      0               0               0               0               0               0               0               0               0
+wlan_assoc_req_wl       0               0               0               0               0               0               0               0               0
+wlan_auth_req_wl        0               0               0               0               0               0               0               0               0
+wlan_wow_wl     0               0               0               0               0               0               0               0               0
+wlan_tdls       0               0               0               0               0               0               0               0               0
+wlan            11              11              0               0               0               270             237             2571905         0
+qrtr_ws         101             101             0               0               0               0               0               2635333         0
+17110040.qcom,wcn7750   11              11              0               0               0               2352            1206            50008           0
+898000.qcom,qup_uart    1               1               0               0               2585267         2585267         2585267         50121           0
+a600000.ssusb   1               1               0               0               2632756         2632756         2632756         2631            0
+=== PERIPHERAL RUNTIME PM SUMMARY ===
+1d84000.ufshc status=suspended ctl=auto usage=0
+a600000.ssusb status=active ctl=auto usage=1
+soc:xiaomi_touch status=unsupported ctl=auto usage=0
+ae00000.qcom,mdss_mdp status=active ctl=auto usage=3
+af20000.qcom,sde_cesta status=suspended ctl=auto usage=0
+5-004c status=unsupported ctl=auto usage=0
+11-003f status=unsupported ctl=auto usage=0
+11-0065 status=unsupported ctl=auto usage=0
+11-006a status=unsupported ctl=auto usage=0
+

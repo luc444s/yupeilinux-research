@@ -1,0 +1,36 @@
+domain                          status          children                           performance
+    /device                                             runtime status
+----------------------------------------------------------------------------------------------
+disp_cc_mdss_core_int2_gdsc     off-0                                              0
+disp_cc_mdss_core_gdsc          off-0                                              0
+    /devices/platform/soc/af20000.qcom,sde_cesta        suspended                  0
+gx_clkctl_gx_gdsc               off-0                                              0
+    /devices/genpd:2:3d37000.qcom,gmu                   suspended                  0
+gpu_cc_cx_gmu_gdsc              off-0                                              0
+    /devices/genpd:1:3d37000.qcom,gmu                   suspended                  0
+gpu_cc_cx_smmu_gdsc             off-0                                              0
+    /devices/platform/soc/3da0000.kgsl-smmu             suspended                  0
+gpu_cc_cx_gdsc                  off-0                                              0
+                                                gpu_cc_cx_smmu_gdsc, gpu_cc_cx_gmu_gdsc, gx_clkctl_gx_gdsc
+    /devices/platform/soc/3d68024.clock-controller      suspended                  0
+    /devices/platform/soc/3da0000.qcom,kgsl-iommu       suspended                  0
+    /devices/genpd:0:3d37000.qcom,gmu                   suspended                  0
+cluster-pd                      on                                                 0
+                                                cpu-pd0, cpu-pd1, cpu-pd2, cpu-pd3, cpu-pd4, cpu-pd5, cpu-pd6, cpu-pd7
+    /devices/platform/soc/17a00000.rsc                  suspended                  0
+cpu-pd7                         on                                                 0
+    /devices/genpd:0:cpu7                               active                     0
+cpu-pd6                         off-0                                              0
+    /devices/genpd:0:cpu6                               suspended                  0
+cpu-pd5                         off-0                                              0
+    /devices/genpd:0:cpu5                               suspended                  0
+cpu-pd4                         off-0                                              0
+    /devices/genpd:0:cpu4                               suspended                  0
+cpu-pd3                         off-0                                              0
+    /devices/genpd:0:cpu3                               suspended                  0
+cpu-pd2                         on                                                 0
+    /devices/genpd:0:cpu2                               active                     0
+cpu-pd1                         off-0                                              0
+    /devices/genpd:0:cpu1                               suspended                  0
+cpu-pd0                         off-0                                              0
+    /devices/genpd:0:cpu0                               suspended                  0

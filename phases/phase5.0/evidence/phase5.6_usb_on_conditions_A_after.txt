@@ -1,0 +1,41 @@
+timestamp=2026-04-13T21:07:26Z uptime=5395.39 42923.57
+battery_vbatt=3963 ibatt=72000 rsoc=64 temp=320
+display bl_power=4 brightness=307
+drm: 
+wifi: oper=down link=0 ps=Power save: on
+rfkill: 0: bt_power: Bluetooth|	Soft blocked: yes|	Hard blocked: no|1: phy0: Wireless LAN|	Soft blocked: yes|	Hard blocked: no|
+bt: hci=0 mouse=0
+ttyHS0: status=suspended control=auto usage=0 active_ms=4997833 suspended_ms=362462
+usb: udc=[a600000.dwc3] state=configured usb0=up runtime=active usage=1
+remoteproc adsp=running cdsp=offline wpss=running
+governors=performance/performance/performance/performance/
+cpuidle=psci_idle/menu
+pm_qos_cpu=0/0/0/0/0/0/0/0/ usb_pm_qos=0x3a9b1118
+cnss_runtime_pm:
+subsystem_sleep_state:
+apss:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 1444
+Last Entered At = 103749310932
+Last Exited At = 103749302757
+Accumulated Duration = 102253171333
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+subsystem aosd stats is NULL.
+subsystem cxsd stats is NULL.
+subsystem ddr stats is NULL.
+failed_units=0 systemd=running

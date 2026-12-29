@@ -1,0 +1,220 @@
+root@yupei:/# uptime=11607.39 92474.75 vbatt=3893 ibatt=677000 rsoc=56
+power_supply: ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+--- /sys/class/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+type=USB
+online=1
+voltage_now=5000000
+current_now=0
+xm_power classes:
+battery     charger    fg_master  hw_monitor  typec
+charge_log  cp_master  fuelgauge  mca_event   wireless_master
+fg files:
+aged_flag
+avercurrent
+batt_sn
+charger_full
+chip_ok
+cutoff_vol
+cyclecount
+design_capacity
+device_name
+fast_charge
+first_usage_date
+ibatt
+manufacturing_date
+pack_vendor
+power
+resistance_id
+rm
+rsoc
+soh
+soh_aging_test
+soh_new
+subsystem
+temp
+temp_max
+uevent
+ui_soh
+vbatt
+dmesg charger/plugin around replug:
+[ 8178.655392] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8209.375384] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8240.095375] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8270.815430] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8301.535396] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8332.256184] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8362.975339] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8393.696174] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8424.416171] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8455.136186] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8485.856176] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8516.575340] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8547.296193] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8578.015433] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8608.736248] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8639.456259] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8670.175404] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8700.896222] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8731.615387] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8762.336266] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8793.056263] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8823.776275] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8854.496283] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8885.216284] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8915.936235] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8946.656314] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 8977.376312] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9008.096166] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9019.319817] [  T23723] [22:07:50.554] [NVT-ts] nvt_set_charge_state 4272: Power supply state:1
+[ 9019.319887] [  T19747] [22:07:50.554] [NVT-ts] nvt_set_charge_state 4272: Power supply state:0
+[ 9038.815350] [  T24611] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9069.535349] [  T24611] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9100.255355] [  T24611] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9130.976169] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9161.696175] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9192.416171] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9223.136169] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9253.856172] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9284.576173] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9315.296175] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9346.015347] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9376.736175] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9407.455488] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9438.175357] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9468.896175] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9499.616188] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9530.335466] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9561.056183] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9591.776172] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9622.496177] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9653.216242] [  T22482] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9666.273506] [  T25770] [22:18:37.508] [NVT-ts] nvt_set_charge_state 4272: Power supply state:0
+[ 9666.276100] [  T19747] [22:18:37.511] [NVT-ts] nvt_set_charge_state 4272: Power supply state:1
+[ 9683.935363] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9714.655361] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9745.375354] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9776.096184] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9806.816170] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9837.536178] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9868.256168] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9898.976157] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9929.696176] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9960.416178] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 9991.136181] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10021.856177] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10052.576196] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10083.296164] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10114.015487] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10144.736187] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10175.456174] [  T26088] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10206.176174] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10236.896177] [  T26891] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10267.615354] [  T26891] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10298.336179] [  T26891] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10329.056186] [  T26891] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10359.776188] [  T26891] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10390.496186] [  T26891] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10421.216179] [  T26891] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10451.936185] [  T26891] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10482.656186] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10513.376178] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10544.096182] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10574.816183] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10605.536182] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10636.256177] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10666.976182] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10697.695360] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10728.416178] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10759.136184] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10789.855474] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10820.576185] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10851.296183] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10882.015374] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10912.736194] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10943.455365] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[10974.176189] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11004.896188] [  T25586] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11015.145385] [  T27068] [22:41:06.380] [NVT-ts] nvt_set_charge_state 4272: Power supply state:0
+[11015.145565] [  T27877] [22:41:06.380] [NVT-ts] nvt_set_charge_state 4272: Power supply state:0
+[11035.615351] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11066.335347] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11097.055364] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11127.775354] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11158.496183] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11189.215359] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11219.935359] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11250.655670] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11281.375359] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11312.096915] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11342.817600] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11373.536903] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11404.255359] [  T27670] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11434.976908] [  T29430] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11465.696988] [  T29430] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11480.871455] [  T29600] [22:48:52.106] [NVT-ts] nvt_set_charge_state 4272: Power supply state:0
+[11480.874588] [  T27877] [22:48:52.109] [NVT-ts] nvt_set_charge_state 4272: Power supply state:1
+[11496.415354] [  T29430] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11527.135350] [  T29430] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11557.855362] [  T29430] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11588.575355] [  T29430] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+recent dmesg:
+[11584.794044] [  T30150] bt_regulators_pwr: vote on
+[11584.794376] [  T30150] pmxr2230_s2: unsupportable voltage range: 1330000-1256000uV
+[11584.794379] [  T30150] vreg_configure: regulator_set_voltage(qcom,bt-vdd-rfa2) failed rc=-22
+[11584.794606] [  T30150] BTON:Turn Bt OFF asserting BT_EN to low
+[11584.794607] [  T30150] bt-reset-gpio(731) value(0)
+[11584.847348] [  T30150] BTON:Turn Bt OFF post asserting BT_EN to low
+[11584.847353] [  T30150] bt-reset-gpio(731) value(0)
+[11584.847356] [  T30150] Set msm_gpio_mpm_wake_set for sw_cntrl gpio successful
+[11584.847357] [  T30150] BTON:Turn Bt OFF bt-sw-ctrl-gpio(592) value(0)
+[11584.847358] [  T30150] BTON:Turn Bt ON wl-reset-gpio(547) value(1)
+[11584.847359] [  T30150] BTON: WLAN ON Asserting BT_EN to high
+[11584.903365] [  T30150] BTON: Turn BT ON bt-reset-gpio(731) value(1)
+[11584.903368] [  T30150] BTON: Turn BT ON bt-sw-ctrl-gpio(592) value(1)
+[11584.903369] [  T30150] bt_configure_gpios: bt_gpio= 731 on: 1
+[11585.964483] [  T27068] Bluetooth: hci0: setting up wcn7850
+[11587.968156] [  T29600] Bluetooth: hci0: command 0xfc00 tx timeout
+[11587.968172] [  T27068] Bluetooth: hci0: Reading QCA version information failed (-110)
+[11587.968174] [  T27068] Bluetooth: hci0: Retry BT power ON:0
+[11588.575355] [  T29430] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[11588.575428] [  T26024] [kworke][0x33d77511be][22:50:39.810343] wcn7750: [26024:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[11589.983352] [  T29600] Bluetooth: hci0: command 0xfc00 tx timeout
+[11589.983367] [  T27068] Bluetooth: hci0: Reading QCA version information failed (-110)
+[11589.983370] [  T27068] Bluetooth: hci0: Retry BT power ON:1
+[11591.999351] [  T29600] Bluetooth: hci0: command 0xfc00 tx timeout
+[11591.999375] [  T27068] Bluetooth: hci0: Reading QCA version information failed (-110)
+[11591.999378] [  T27068] Bluetooth: hci0: Retry BT power ON:2
+[11592.927476] [  T17872] PowerDet:start 
+[11592.927490] [  T17872] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 607458 ms , active_count: 34
+[11592.927493] [  T17872] PowerDet:active wake lock: a600000.ssusb, active_since: 529197 ms , active_count: 2
+[11592.927676] [  T17872] PowerDet:dump_top5_task:2026-04-13 22:50:44.162591(android time)
+[11592.927678] [  T17872] PowerDet:Cpu usage:0% user + 7% kernel, comm:irq/240-xiaomi_, pid:8429, pcomm:irq/240-xiaomi_, ppid:8429
+[11592.927680] [  T17872] PowerDet:Cpu usage:1% user + 4% kernel, comm:yupei-touchd, pid:11133, pcomm:yupei-touchd, ppid:11133
+[11592.927681] [  T17872] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[11592.927683] [  T17872] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[11592.927684] [  T17872] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:0, pid:27068, pcomm:kworker/u17:0, ppid:27068
+[11594.015357] [  T29600] Bluetooth: hci0: command 0xfc00 tx timeout
+[11594.015372] [  T27068] Bluetooth: hci0: Reading QCA version information failed (-110)
+[11595.908489] [      C0] [soft_i][0x33dfd96d20][22:50:47.143402] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[11595.908575] [  T21557] [kworke][0x33dfd973c7][22:50:47.143490] wcn7750: [21557:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[11595.919866] [      C0] [soft_i][0x33dfdcc283][22:50:47.154780] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[11595.919926] [      C0] [soft_i][0x33dfdcc720][22:50:47.154841] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[11599.390048] [      C0] [soft_i][0x33e3d56a21][22:50:50.624961] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[11599.390149] [  T21557] [kworke][0x33e3d571cc][22:50:50.625063] wcn7750: [21557:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[11599.401323] [      C0] [soft_i][0x33e3d8b7ca][22:50:50.636237] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[11599.401391] [      C0] [soft_i][0x33e3d8bcf9][22:50:50.636306] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[11602.911468] [  T17872] PowerDet:start 
+[11602.911480] [  T17872] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 617442 ms , active_count: 34
+[11602.911483] [  T17872] PowerDet:active wake lock: a600000.ssusb, active_since: 539181 ms , active_count: 2
+[11603.701005] [      C0] [soft_i][0x33e8c463e8][22:50:54.935918] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[11603.701089] [  T21557] [kworke][0x33e8c46a4e][22:50:54.936004] wcn7750: [21557:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[11603.702273] [      C0] [soft_i][0x33e8c4c30c][22:50:54.937187] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[11603.702300] [      C0] [soft_i][0x33e8c4c522][22:50:54.937215] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[11607.011794] [  T30150] bt_regulators_pwr: vote off
+[11607.115367] [  T30150] BT-OFF:bt-reset-gpio(731) value(0)
+[11607.115372] [  T30150] BT-OFF:bt-sw-ctrl-gpio(592) value(0)
+[11607.115373] [  T30150] bt_configure_gpios: bt_gpio= 731 on: 0
+[11607.115379] [  T30150] bt_clk_disable: error - node: 00000000aecaf814, clk->is_enabled:0
+[11607.399595] [  T30263] [22:50:58:634-E][30263][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3893
+[11607.400543] [  T30264] [22:50:58:635-E][30264][qcom_battery_gauge]qbg_sysfs_show:1570 4, 677000
+[11607.401210] [  T30265] [22:50:58:636-E][30265][qcom_battery_gauge]qbg_sysfs_show:1570 5, 56

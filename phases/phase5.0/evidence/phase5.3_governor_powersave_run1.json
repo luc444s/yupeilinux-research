@@ -1,0 +1,8190 @@
+{
+ "schema": "yupei-power-report/1",
+ "version": "1.0",
+ "generated": "2026-04-13T19:59:39.245699+00:00",
+ "scenario": "phase5.3_powersave_run1_br307_120hz_usb_wifi_down",
+ "config": {
+  "duration_s": 30.0,
+  "interval_s": 5.0,
+  "once": false
+ },
+ "device": {
+  "hostname": "yupei",
+  "kernel": "6.6.118-4k"
+ },
+ "capabilities": {
+  "tool": "yupei-power-report",
+  "version": "1.0",
+  "schema": "yupei-power-report/1",
+  "kernel": "6.6.118-4k",
+  "machine": "aarch64",
+  "systemd_state": "running",
+  "failed_units": 0,
+  "battery_source": "xm_power/fg_master",
+  "battery_sign_convention": "positive = discharging (fg_master ibatt; MCA battery current_now); power_mW=V*I/1e6, positive=discharge",
+  "power_supply_classes": [
+   "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1"
+  ],
+  "cpuidle_driver": "psci_idle",
+  "cpuidle_governor": "menu",
+  "cpuidle_available_governors": "menu teo",
+  "cpufreq_governors": {
+   "policy2": "powersave",
+   "policy0": "powersave",
+   "policy7": "powersave",
+   "policy5": "powersave"
+  },
+  "cpufreq_available_governors": {
+   "policy2": "walt conservative powersave performance schedutil",
+   "policy0": "walt conservative powersave performance schedutil",
+   "policy7": "walt conservative powersave performance schedutil",
+   "policy5": "walt conservative powersave performance schedutil"
+  },
+  "cpufreq_time_in_state_available": true,
+  "cpuidle_state_identity": "index (state0/state1/state2); names are informational only",
+  "cpufreq_driver": {
+   "policy2": "qcom-cpufreq-hw",
+   "policy0": "qcom-cpufreq-hw",
+   "policy7": "qcom-cpufreq-hw",
+   "policy5": "qcom-cpufreq-hw"
+  },
+  "gpu": {
+   "model": "Adreno825",
+   "devfreq_governor": "msm-adreno-tz",
+   "available_frequencies_kHz": "1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000",
+   "runtime_status": "unsupported",
+   "note": "KGSL devfreq/clock gating is driver-managed; power/runtime_status is unsupported on this vendor KGSL"
+  },
+  "display": {
+   "modes": [
+    "3200x2136x120vid",
+    "3200x2136x144vid",
+    "3200x2136x90vid",
+    "3200x2136x60vid",
+    "3200x2136x50vid",
+    "3200x2136x48vid",
+    "3200x2136x30vid"
+   ],
+   "backlight_max": 4095,
+   "debugfs_state": true
+  },
+  "remoteproc": {
+   "remoteproc0": {
+    "name": "3000000.remoteproc-adsp",
+    "state": "running",
+    "firmware": "adsp.mdt"
+   },
+   "remoteproc1": {
+    "name": "32300000.remoteproc-cdsp",
+    "state": "offline",
+    "firmware": "cdsp.mdt"
+   },
+   "remoteproc2": {
+    "name": "97000000.remoteproc-wpss",
+    "state": "running",
+    "firmware": "wcn7750/wpss.mdt"
+   }
+  },
+  "soc_sleep_interface": {
+   "subsystem_sleep_state": true,
+   "sleep_time": true,
+   "suspend_stats": "success: 0\nfail: 0\nfailed_freeze: 0\nfailed_prepare: 0\nfailed_suspend: 0\nfailed_suspend_late: 0\nfailed_suspend_noirq: 0\nfailed_resume: 0\nfailed_resume_early: 0\nfailed_resume_noirq: 0\nfailures:\n  last_failed_dev:\t\n\t\t\t\n  last_failed_errno:\t0\n\t\t\t0\n  last_failed_step:"
+  },
+  "pm_qos_paths": [
+   "/sys/kernel/debug/a600000.ssusb/pm_qos_latency"
+  ],
+  "walt_present": true,
+  "thermal_zone_count": 48,
+  "warnings": [
+   "standard power_supply/battery is absent or zeroed; using xm_power/fg_master (ADSP battery gauge + mca_business_battery_comp loaded at runtime)",
+   "KGSL device power/runtime_status is unsupported; GPU idle is measured via gpu_busy_percentage and devfreq frequency only",
+   "no /sys/kernel/debug/rpmh debugfs; RPMh sleep statistics are not exposed"
+  ]
+ },
+ "intervals": [
+  {
+   "t_mono": 1332.895,
+   "timestamp": "2026-04-13T19:59:44.245967+00:00",
+   "dt_s": 5.0,
+   "battery": {
+    "source": "xm_power/fg_master",
+    "voltage_mV": 4047.0,
+    "current_uA": 614000.0,
+    "power_mW": 2484.858,
+    "soc_pct": 82.0,
+    "temp_C": 35.0,
+    "status": null,
+    "external_power": true,
+    "charging": false,
+    "power_valid": true,
+    "rm_uAh": 7453000,
+    "design_capacity_mAh": 9405,
+    "soh_pct": 100,
+    "cycle_count": 132,
+    "note": "power_supply/battery absent; using xm_power/fg_master"
+   },
+   "cpu_util_pct": {
+    "cpu": 1.1,
+    "cpu0": 7.14,
+    "cpu1": 0.2,
+    "cpu2": 0.0,
+    "cpu3": 0.0,
+    "cpu4": 0.0,
+    "cpu5": 0.0,
+    "cpu6": 0.0,
+    "cpu7": 1.62
+   },
+   "cpu_freq_kHz": {
+    "cpu0": 364800,
+    "cpu1": 364800,
+    "cpu2": 480000,
+    "cpu3": 480000,
+    "cpu4": 480000,
+    "cpu5": 480000,
+    "cpu6": 480000,
+    "cpu7": 480000
+   },
+   "cpufreq_governors": {
+    "policy0": "powersave",
+    "policy2": "powersave",
+    "policy5": "powersave",
+    "policy7": "powersave"
+   },
+   "frequency_residency": {
+    "policy0": {
+     "delta_total_ticks": 499,
+     "total_trans": 2760,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 364800,
+       "delta_ticks": 499,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy2": {
+     "delta_total_ticks": 500,
+     "total_trans": 33532,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy5": {
+     "delta_total_ticks": 499,
+     "total_trans": 27,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 499,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy7": {
+     "delta_total_ticks": 499,
+     "total_trans": 2708,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 499,
+       "share_pct": 100.0
+      }
+     ]
+    }
+   },
+   "cpuidle": {
+    "cpu0": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 299,
+      "delta_ms": 523.46,
+      "residency_pct": 10.47
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 757,
+      "delta_ms": 2797.08,
+      "residency_pct": 55.94
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 359,
+      "delta_ms": 1314.2,
+      "residency_pct": 26.28
+     }
+    },
+    "cpu1": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 7.88,
+      "residency_pct": 0.16
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 69,
+      "delta_ms": 4982.95,
+      "residency_pct": 99.66
+     }
+    },
+    "cpu2": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 3,
+      "delta_ms": 5999.52,
+      "residency_pct": 119.99
+     }
+    },
+    "cpu3": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 3,
+      "delta_ms": 6002.02,
+      "residency_pct": 120.04
+     }
+    },
+    "cpu4": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 3,
+      "delta_ms": 5008.21,
+      "residency_pct": 100.16
+     }
+    },
+    "cpu5": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 7999.77,
+      "residency_pct": 159.99
+     }
+    },
+    "cpu6": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 7999.77,
+      "residency_pct": 159.99
+     }
+    },
+    "cpu7": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 494,
+      "delta_ms": 1084.37,
+      "residency_pct": 21.69
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-plus-c3",
+      "latency_us": 1650,
+      "residency_us": 6230,
+      "disable": 0,
+      "delta_usage": 86,
+      "delta_ms": 608.35,
+      "residency_pct": 12.17
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-plus-clust",
+      "latency_us": 1850,
+      "residency_us": 7480,
+      "disable": 0,
+      "delta_usage": 437,
+      "delta_ms": 3143.43,
+      "residency_pct": 62.87
+     }
+    }
+   },
+   "gpu": {
+    "freq_kHz": 264000.0,
+    "busy_pct": 0,
+    "governor": "msm-adreno-tz",
+    "available_frequencies_kHz": "1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000",
+    "min_pwrlevel": 10,
+    "max_pwrlevel": 0,
+    "force_clk_on": 0,
+    "force_bus_on": 0,
+    "force_rail_on": 0,
+    "idle_timer_ms": 80,
+    "runtime_status": "unsupported",
+    "runtime_control": "auto",
+    "reset_count": 153,
+    "clock_stats": "0 0 0 0 0 0 0 0 0 0 2707589"
+   },
+   "display": {
+    "connector": "card0-DSI-1",
+    "status": "connected",
+    "enabled": "enabled",
+    "dpms": "On",
+    "active_mode": "3200x2136x120vid",
+    "refresh_hz": 120,
+    "brightness": 307,
+    "max_brightness": 4095,
+    "bl_power": 0
+   },
+   "runtime_pm": {
+    "/sys/bus/i2c/devices/i2c-11": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-15": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-16": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-17": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-2": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-3": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-5": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-6": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-8": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-9": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/platform/devices/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 186564,
+     "suspended_ms": 1108103
+    },
+    "/sys/bus/platform/devices/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1331539,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1332096
+    },
+    "/sys/bus/platform/devices/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1314708
+    },
+    "/sys/bus/platform/devices/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1297104
+    },
+    "/sys/bus/platform/devices/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1278246,
+     "suspended_ms": 18729
+    },
+    "/sys/bus/platform/devices/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1331542
+    },
+    "/sys/bus/platform/devices/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1330760
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1296984
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_lpac": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_secure": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_user": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1297798
+    },
+    "/sys/bus/platform/devices/880000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1297643
+    },
+    "/sys/bus/platform/devices/884000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1297642
+    },
+    "/sys/bus/platform/devices/888000.spi": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1297870
+    },
+    "/sys/bus/platform/devices/88c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1297642
+    },
+    "/sys/bus/platform/devices/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1282987,
+     "suspended_ms": 14905
+    },
+    "/sys/bus/platform/devices/89c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1297639
+    },
+    "/sys/bus/platform/devices/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.dwc3": {
+     "status": "active",
+     "control": "auto",
+     "usage": 11,
+     "active_ms": 1330348,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1330355,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a88000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2094,
+     "suspended_ms": 1295869
+    },
+    "/sys/bus/platform/devices/a8c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 631,
+     "suspended_ms": 1297331
+    },
+    "/sys/bus/platform/devices/a90000.spi": {
+     "status": "active",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 1278321,
+     "suspended_ms": 19554
+    },
+    "/sys/bus/platform/devices/a94000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 29362,
+     "suspended_ms": 1268600
+    },
+    "/sys/bus/platform/devices/a98000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2096,
+     "suspended_ms": 1295864
+    },
+    "/sys/bus/platform/devices/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1331546,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1282829,
+     "suspended_ms": 14576
+    },
+    "/sys/bus/platform/devices/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1331540,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1292083
+    },
+    "/sys/bus/platform/devices/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,dma-heaps:qcom,secure_cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,pmic_glink:mca,adsp_glink": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 186564,
+     "suspended_ms": 1108116
+    },
+    "platform/soc/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1331552,
+     "suspended_ms": 0
+    },
+    "platform/soc/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1332109
+    },
+    "platform/soc/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1314721
+    },
+    "platform/soc/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1297117
+    },
+    "platform/soc/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1278259,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/devfreq": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/device": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1278260,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1331555
+    },
+    "platform/soc/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1330774
+    },
+    "platform/soc/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1296998
+    },
+    "platform/soc/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1297810
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1282999,
+     "suspended_ms": 14905
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/898000.qcom,qup_uart:0": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 4749,
+     "suspended_ms": 1293162
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1330366,
+     "suspended_ms": 0
+    },
+    "platform/soc/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1331557,
+     "suspended_ms": 0
+    },
+    "platform/soc/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1282839,
+     "suspended_ms": 14576
+    },
+    "platform/soc/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1331550,
+     "suspended_ms": 0
+    },
+    "platform/soc/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1292093
+    },
+    "platform/soc/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    }
+   },
+   "wakeups": {
+    "sources": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 3,
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 58,
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 8,
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 6,
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 9,
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 2,
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 1,
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 4,
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 4992,
+      "active_count": 1,
+      "active_since_ms": 1283003
+     },
+     {
+      "name": "a600000.ssusb",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 4992,
+      "active_count": 1,
+      "active_since_ms": 1330370
+     }
+    ],
+    "total_delta_events": 0,
+    "total_delta_wakeups": 0,
+    "events_per_s": 0.0,
+    "active": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "active_since_ms": 1283003
+     },
+     {
+      "name": "a600000.ssusb",
+      "active_since_ms": 1330370
+     }
+    ]
+   },
+   "interrupts": {
+    "total_delta": 1833,
+    "per_s": 366.6,
+    "top": [
+     {
+      "irq": "11",
+      "delta": 621,
+      "desc": "GICv3 27 Level arch_timer"
+     },
+     {
+      "irq": "211",
+      "delta": 599,
+      "desc": "GICv3 311 Level gpi_dmaa00000_gpii0"
+     },
+     {
+      "irq": "240",
+      "delta": 599,
+      "desc": "msmgpio 78 Edge xiaomi_tp"
+     },
+     {
+      "irq": "304",
+      "delta": 8,
+      "desc": "ipcc 196608 Edge glink-native-2"
+     },
+     {
+      "irq": "52",
+      "delta": 6,
+      "desc": "GICv3 261 Level ipcc_0"
+     }
+    ]
+   },
+   "soc_sleep": {
+    "power_mode": "0",
+    "debug_suspend": "0x3",
+    "temp_aware": "10",
+    "sleep_time": "time (secs)        count\n------------------------------",
+    "apss": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    },
+    "adsp": {
+     "count": 722,
+     "delta_count": 7,
+     "acc_duration": 24275012860,
+     "delta_duration": 95650317,
+     "last_entered": 25862917630,
+     "last_exited": 25862909504
+    },
+    "adsp_island": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    }
+   },
+   "remoteproc": {
+    "remoteproc0": {
+     "name": "3000000.remoteproc-adsp",
+     "state": "running",
+     "firmware": "adsp.mdt"
+    },
+    "remoteproc1": {
+     "name": "32300000.remoteproc-cdsp",
+     "state": "offline",
+     "firmware": "cdsp.mdt"
+    },
+    "remoteproc2": {
+     "name": "97000000.remoteproc-wpss",
+     "state": "running",
+     "firmware": "wcn7750/wpss.mdt"
+    }
+   },
+   "thermal_max_mC": 42600,
+   "thermal_mC": {
+    "mdmss-1": 40800,
+    "gpu-2": 40600,
+    "cpu-2-0-1": 42000,
+    "cpu-1-4-1": 40200,
+    "pm7550ba-ibat-lvl1": 750,
+    "aoss-3": 42000,
+    "gpu-0": 41400,
+    "aoss-0": 40000,
+    "cpu-1-3-1": 41000,
+    "vbat": 4035,
+    "nsphmx-0": 41400,
+    "cpuss-0-0": 42600,
+    "video": 41000,
+    "cpu-1-2-1": 41400,
+    "pmxr2230-bcl-lvl1": 0,
+    "nsphvx-0": 41800,
+    "cpu-1-1-1": 41200,
+    "camera-0": 41800,
+    "cpuss-0-1": 41400,
+    "pmxr2230-bcl-lvl0": 0,
+    "gpu-5": 41000,
+    "cpu-1-0-1": 40800,
+    "aoss-2": 41000,
+    "pm7550ba-bcl-lvl2": 0,
+    "mdmss-2": 40800,
+    "gpu-3": 41800,
+    "cpu-2-0-2": 40800,
+    "cpu-0-0-0": 41400,
+    "pm7550ba-bcl-lvl0": 0,
+    "mdmss-0": 40800,
+    "gpu-1": 40600,
+    "cpu-2-0-0": 42000,
+    "cpu-1-4-0": 40600,
+    "pm7550ba-ibat-lvl0": 562,
+    "nsphmx-1": 41400,
+    "ddr-0": 42200,
+    "cpu-1-3-0": 40600,
+    "pmxr2230-bcl-lvl2": 0,
+    "nsphvx-1": 41400,
+    "aoss-1": 41400,
+    "camera-1": 40200,
+    "cpu-1-2-0": 40600,
+    "cpu-1-1-0": 41200,
+    "mdmss-3": 40800,
+    "gpu-4": 41000,
+    "cpu-1-0-0": 40800,
+    "cpu-0-1-0": 41000,
+    "pm7550ba-bcl-lvl1": 0
+   }
+  },
+  {
+   "t_mono": 1337.895,
+   "timestamp": "2026-04-13T19:59:49.246090+00:00",
+   "dt_s": 5.0,
+   "battery": {
+    "source": "xm_power/fg_master",
+    "voltage_mV": 4047.0,
+    "current_uA": 632000.0,
+    "power_mW": 2557.704,
+    "soc_pct": 82.0,
+    "temp_C": 35.0,
+    "status": null,
+    "external_power": true,
+    "charging": false,
+    "power_valid": true,
+    "rm_uAh": 7453000,
+    "design_capacity_mAh": 9405,
+    "soh_pct": 100,
+    "cycle_count": 132,
+    "note": "power_supply/battery absent; using xm_power/fg_master"
+   },
+   "cpu_util_pct": {
+    "cpu": 1.68,
+    "cpu0": 7.6,
+    "cpu1": 0.0,
+    "cpu2": 0.2,
+    "cpu3": 1.4,
+    "cpu4": 0.8,
+    "cpu5": 0.0,
+    "cpu6": 0.0,
+    "cpu7": 3.85
+   },
+   "cpu_freq_kHz": {
+    "cpu0": 364800,
+    "cpu1": 364800,
+    "cpu2": 480000,
+    "cpu3": 480000,
+    "cpu4": 480000,
+    "cpu5": 480000,
+    "cpu6": 480000,
+    "cpu7": 480000
+   },
+   "cpufreq_governors": {
+    "policy0": "powersave",
+    "policy2": "powersave",
+    "policy5": "powersave",
+    "policy7": "powersave"
+   },
+   "frequency_residency": {
+    "policy0": {
+     "delta_total_ticks": 500,
+     "total_trans": 2760,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 364800,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy2": {
+     "delta_total_ticks": 500,
+     "total_trans": 33532,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy5": {
+     "delta_total_ticks": 500,
+     "total_trans": 27,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy7": {
+     "delta_total_ticks": 500,
+     "total_trans": 2708,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    }
+   },
+   "cpuidle": {
+    "cpu0": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 420,
+      "delta_ms": 612.6,
+      "residency_pct": 12.25
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 896,
+      "delta_ms": 2645.54,
+      "residency_pct": 52.91
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 432,
+      "delta_ms": 1313.03,
+      "residency_pct": 26.26
+     }
+    },
+    "cpu1": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 58,
+      "delta_ms": 4895.77,
+      "residency_pct": 97.91
+     }
+    },
+    "cpu2": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 15,
+      "delta_ms": 4981.16,
+      "residency_pct": 99.62
+     }
+    },
+    "cpu3": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 2.9,
+      "residency_pct": 0.06
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 7,
+      "delta_ms": 4935.58,
+      "residency_pct": 98.71
+     }
+    },
+    "cpu4": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 7,
+      "delta_ms": 4970.81,
+      "residency_pct": 99.41
+     }
+    },
+    "cpu5": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 3,
+      "delta_ms": 4268.29,
+      "residency_pct": 85.36
+     }
+    },
+    "cpu6": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 3,
+      "delta_ms": 4263.79,
+      "residency_pct": 85.27
+     }
+    },
+    "cpu7": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 784,
+      "delta_ms": 1352.63,
+      "residency_pct": 27.05
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-plus-c3",
+      "latency_us": 1650,
+      "residency_us": 6230,
+      "disable": 0,
+      "delta_usage": 128,
+      "delta_ms": 572.52,
+      "residency_pct": 11.45
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-plus-clust",
+      "latency_us": 1850,
+      "residency_us": 7480,
+      "disable": 0,
+      "delta_usage": 524,
+      "delta_ms": 2797.48,
+      "residency_pct": 55.95
+     }
+    }
+   },
+   "gpu": {
+    "freq_kHz": 264000.0,
+    "busy_pct": 0,
+    "governor": "msm-adreno-tz",
+    "available_frequencies_kHz": "1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000",
+    "min_pwrlevel": 10,
+    "max_pwrlevel": 0,
+    "force_clk_on": 0,
+    "force_bus_on": 0,
+    "force_rail_on": 0,
+    "idle_timer_ms": 80,
+    "runtime_status": "unsupported",
+    "runtime_control": "auto",
+    "reset_count": 153,
+    "clock_stats": "0 0 0 0 0 0 0 0 0 0 2707589"
+   },
+   "display": {
+    "connector": "card0-DSI-1",
+    "status": "connected",
+    "enabled": "enabled",
+    "dpms": "On",
+    "active_mode": "3200x2136x120vid",
+    "refresh_hz": 120,
+    "brightness": 307,
+    "max_brightness": 4095,
+    "bl_power": 0
+   },
+   "runtime_pm": {
+    "/sys/bus/i2c/devices/i2c-11": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-15": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-16": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-17": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-2": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-3": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-5": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-6": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-8": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-9": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/platform/devices/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 190853,
+     "suspended_ms": 1108813
+    },
+    "/sys/bus/platform/devices/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1336539,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1337096
+    },
+    "/sys/bus/platform/devices/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1319708
+    },
+    "/sys/bus/platform/devices/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1302104
+    },
+    "/sys/bus/platform/devices/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1283246,
+     "suspended_ms": 18729
+    },
+    "/sys/bus/platform/devices/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1336542
+    },
+    "/sys/bus/platform/devices/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1335761
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1301984
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_lpac": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_secure": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_user": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1302798
+    },
+    "/sys/bus/platform/devices/880000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1302643
+    },
+    "/sys/bus/platform/devices/884000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1302642
+    },
+    "/sys/bus/platform/devices/888000.spi": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1302870
+    },
+    "/sys/bus/platform/devices/88c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1302642
+    },
+    "/sys/bus/platform/devices/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1287987,
+     "suspended_ms": 14905
+    },
+    "/sys/bus/platform/devices/89c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1302639
+    },
+    "/sys/bus/platform/devices/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.dwc3": {
+     "status": "active",
+     "control": "auto",
+     "usage": 11,
+     "active_ms": 1335348,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1335355,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a88000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2094,
+     "suspended_ms": 1300870
+    },
+    "/sys/bus/platform/devices/a8c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 631,
+     "suspended_ms": 1302332
+    },
+    "/sys/bus/platform/devices/a90000.spi": {
+     "status": "active",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 1283321,
+     "suspended_ms": 19554
+    },
+    "/sys/bus/platform/devices/a94000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 29362,
+     "suspended_ms": 1273600
+    },
+    "/sys/bus/platform/devices/a98000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2096,
+     "suspended_ms": 1300864
+    },
+    "/sys/bus/platform/devices/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1336547,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1287829,
+     "suspended_ms": 14576
+    },
+    "/sys/bus/platform/devices/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1336541,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1297084
+    },
+    "/sys/bus/platform/devices/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,dma-heaps:qcom,secure_cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,pmic_glink:mca,adsp_glink": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 190853,
+     "suspended_ms": 1108827
+    },
+    "platform/soc/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1336553,
+     "suspended_ms": 0
+    },
+    "platform/soc/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1337110
+    },
+    "platform/soc/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1319721
+    },
+    "platform/soc/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1302117
+    },
+    "platform/soc/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1283259,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/devfreq": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/device": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1283260,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1336556
+    },
+    "platform/soc/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1335775
+    },
+    "platform/soc/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1301998
+    },
+    "platform/soc/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1302811
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1287999,
+     "suspended_ms": 14905
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/898000.qcom,qup_uart:0": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 4749,
+     "suspended_ms": 1298162
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1335367,
+     "suspended_ms": 0
+    },
+    "platform/soc/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1336557,
+     "suspended_ms": 0
+    },
+    "platform/soc/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1287839,
+     "suspended_ms": 14576
+    },
+    "platform/soc/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1336551,
+     "suspended_ms": 0
+    },
+    "platform/soc/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1297094
+    },
+    "platform/soc/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    }
+   },
+   "wakeups": {
+    "sources": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 3,
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 58,
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 8,
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 6,
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 9,
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 2,
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 1,
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 4,
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5001,
+      "active_count": 1,
+      "active_since_ms": 1288004
+     },
+     {
+      "name": "a600000.ssusb",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5000,
+      "active_count": 1,
+      "active_since_ms": 1335370
+     }
+    ],
+    "total_delta_events": 0,
+    "total_delta_wakeups": 0,
+    "events_per_s": 0.0,
+    "active": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "active_since_ms": 1288004
+     },
+     {
+      "name": "a600000.ssusb",
+      "active_since_ms": 1335370
+     }
+    ]
+   },
+   "interrupts": {
+    "total_delta": 2629,
+    "per_s": 525.8,
+    "top": [
+     {
+      "irq": "11",
+      "delta": 789,
+      "desc": "GICv3 27 Level arch_timer"
+     },
+     {
+      "irq": "240",
+      "delta": 601,
+      "desc": "msmgpio 78 Edge xiaomi_tp"
+     },
+     {
+      "irq": "211",
+      "delta": 600,
+      "desc": "GICv3 311 Level gpi_dmaa00000_gpii0"
+     },
+     {
+      "irq": "279",
+      "delta": 430,
+      "desc": "GICv3 807 Edge WLAN_CE_7"
+     },
+     {
+      "irq": "274",
+      "delta": 189,
+      "desc": "GICv3 802 Edge WLAN_CE_2"
+     },
+     {
+      "irq": "304",
+      "delta": 8,
+      "desc": "ipcc 196608 Edge glink-native-2"
+     },
+     {
+      "irq": "52",
+      "delta": 6,
+      "desc": "GICv3 261 Level ipcc_0"
+     },
+     {
+      "irq": "275",
+      "delta": 6,
+      "desc": "GICv3 803 Edge WLAN_CE_3"
+     }
+    ]
+   },
+   "soc_sleep": {
+    "power_mode": "0",
+    "debug_suspend": "0x3",
+    "temp_aware": "10",
+    "sleep_time": "time (secs)        count\n------------------------------",
+    "apss": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    },
+    "adsp": {
+     "count": 727,
+     "delta_count": 5,
+     "acc_duration": 24370939833,
+     "delta_duration": 95926973,
+     "last_entered": 25958917939,
+     "last_exited": 25958909673
+    },
+    "adsp_island": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    }
+   },
+   "remoteproc": {
+    "remoteproc0": {
+     "name": "3000000.remoteproc-adsp",
+     "state": "running",
+     "firmware": "adsp.mdt"
+    },
+    "remoteproc1": {
+     "name": "32300000.remoteproc-cdsp",
+     "state": "offline",
+     "firmware": "cdsp.mdt"
+    },
+    "remoteproc2": {
+     "name": "97000000.remoteproc-wpss",
+     "state": "running",
+     "firmware": "wcn7750/wpss.mdt"
+    }
+   },
+   "thermal_max_mC": 43000,
+   "thermal_mC": {
+    "mdmss-1": 40800,
+    "gpu-2": 41000,
+    "cpu-2-0-1": 42400,
+    "cpu-1-4-1": 40200,
+    "pm7550ba-ibat-lvl1": 750,
+    "aoss-3": 41600,
+    "gpu-0": 41400,
+    "aoss-0": 40000,
+    "cpu-1-3-1": 41000,
+    "vbat": 4035,
+    "nsphmx-0": 41000,
+    "cpuss-0-0": 43000,
+    "video": 41000,
+    "cpu-1-2-1": 41400,
+    "pmxr2230-bcl-lvl1": 0,
+    "nsphvx-0": 41800,
+    "cpu-1-1-1": 40800,
+    "camera-0": 41400,
+    "cpuss-0-1": 41000,
+    "pmxr2230-bcl-lvl0": 0,
+    "gpu-5": 41000,
+    "cpu-1-0-1": 40800,
+    "aoss-2": 41400,
+    "pm7550ba-bcl-lvl2": 0,
+    "mdmss-2": 40800,
+    "gpu-3": 41800,
+    "cpu-2-0-2": 41200,
+    "cpu-0-0-0": 41000,
+    "pm7550ba-bcl-lvl0": 0,
+    "mdmss-0": 41200,
+    "gpu-1": 40200,
+    "cpu-2-0-0": 42000,
+    "cpu-1-4-0": 40600,
+    "pm7550ba-ibat-lvl0": 375,
+    "nsphmx-1": 41400,
+    "ddr-0": 42200,
+    "cpu-1-3-0": 40600,
+    "pmxr2230-bcl-lvl2": 0,
+    "nsphvx-1": 41800,
+    "aoss-1": 41400,
+    "camera-1": 40200,
+    "cpu-1-2-0": 40600,
+    "cpu-1-1-0": 41200,
+    "mdmss-3": 40800,
+    "gpu-4": 41000,
+    "cpu-1-0-0": 40400,
+    "cpu-0-1-0": 41000,
+    "pm7550ba-bcl-lvl1": 0
+   }
+  },
+  {
+   "t_mono": 1342.895,
+   "timestamp": "2026-04-13T19:59:54.246203+00:00",
+   "dt_s": 5.0,
+   "battery": {
+    "source": "xm_power/fg_master",
+    "voltage_mV": 4046.0,
+    "current_uA": 573000.0,
+    "power_mW": 2318.358,
+    "soc_pct": 82.0,
+    "temp_C": 35.0,
+    "status": null,
+    "external_power": true,
+    "charging": false,
+    "power_valid": true,
+    "rm_uAh": 7453000,
+    "design_capacity_mAh": 9405,
+    "soh_pct": 100,
+    "cycle_count": 132,
+    "note": "power_supply/battery absent; using xm_power/fg_master"
+   },
+   "cpu_util_pct": {
+    "cpu": 0.98,
+    "cpu0": 6.4,
+    "cpu1": 0.0,
+    "cpu2": 0.0,
+    "cpu3": 0.0,
+    "cpu4": 0.0,
+    "cpu5": 0.0,
+    "cpu6": 0.0,
+    "cpu7": 1.62
+   },
+   "cpu_freq_kHz": {
+    "cpu0": 364800,
+    "cpu1": 364800,
+    "cpu2": 480000,
+    "cpu3": 480000,
+    "cpu4": 480000,
+    "cpu5": 480000,
+    "cpu6": 480000,
+    "cpu7": 480000
+   },
+   "cpufreq_governors": {
+    "policy0": "powersave",
+    "policy2": "powersave",
+    "policy5": "powersave",
+    "policy7": "powersave"
+   },
+   "frequency_residency": {
+    "policy0": {
+     "delta_total_ticks": 500,
+     "total_trans": 2760,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 364800,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy2": {
+     "delta_total_ticks": 500,
+     "total_trans": 33532,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy5": {
+     "delta_total_ticks": 500,
+     "total_trans": 27,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy7": {
+     "delta_total_ticks": 500,
+     "total_trans": 2708,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    }
+   },
+   "cpuidle": {
+    "cpu0": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 296,
+      "delta_ms": 518.75,
+      "residency_pct": 10.37
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 736,
+      "delta_ms": 2705.87,
+      "residency_pct": 54.12
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 395,
+      "delta_ms": 1415.13,
+      "residency_pct": 28.3
+     }
+    },
+    "cpu1": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 48,
+      "delta_ms": 5096.42,
+      "residency_pct": 101.93
+     }
+    },
+    "cpu2": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 2104.05,
+      "residency_pct": 42.08
+     }
+    },
+    "cpu3": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 2103.98,
+      "residency_pct": 42.08
+     }
+    },
+    "cpu4": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 2104.09,
+      "residency_pct": 42.08
+     }
+    },
+    "cpu5": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 3728.97,
+      "residency_pct": 74.58
+     }
+    },
+    "cpu6": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 3732.83,
+      "residency_pct": 74.65
+     }
+    },
+    "cpu7": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 494,
+      "delta_ms": 1078.33,
+      "residency_pct": 21.57
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-plus-c3",
+      "latency_us": 1650,
+      "residency_us": 6230,
+      "disable": 0,
+      "delta_usage": 79,
+      "delta_ms": 574.98,
+      "residency_pct": 11.5
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-plus-clust",
+      "latency_us": 1850,
+      "residency_us": 7480,
+      "disable": 0,
+      "delta_usage": 436,
+      "delta_ms": 3192.4,
+      "residency_pct": 63.85
+     }
+    }
+   },
+   "gpu": {
+    "freq_kHz": 264000.0,
+    "busy_pct": 0,
+    "governor": "msm-adreno-tz",
+    "available_frequencies_kHz": "1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000",
+    "min_pwrlevel": 10,
+    "max_pwrlevel": 0,
+    "force_clk_on": 0,
+    "force_bus_on": 0,
+    "force_rail_on": 0,
+    "idle_timer_ms": 80,
+    "runtime_status": "unsupported",
+    "runtime_control": "auto",
+    "reset_count": 153,
+    "clock_stats": "0 0 0 0 0 0 0 0 0 0 2707589"
+   },
+   "display": {
+    "connector": "card0-DSI-1",
+    "status": "connected",
+    "enabled": "enabled",
+    "dpms": "On",
+    "active_mode": "3200x2136x120vid",
+    "refresh_hz": 120,
+    "brightness": 307,
+    "max_brightness": 4095,
+    "bl_power": 0
+   },
+   "runtime_pm": {
+    "/sys/bus/i2c/devices/i2c-11": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-15": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-16": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-17": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-2": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-3": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-5": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-6": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-8": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-9": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/platform/devices/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 190853,
+     "suspended_ms": 1113814
+    },
+    "/sys/bus/platform/devices/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1341540,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1342096
+    },
+    "/sys/bus/platform/devices/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1324708
+    },
+    "/sys/bus/platform/devices/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1307104
+    },
+    "/sys/bus/platform/devices/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1288246,
+     "suspended_ms": 18729
+    },
+    "/sys/bus/platform/devices/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1341542
+    },
+    "/sys/bus/platform/devices/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1340761
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1306985
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_lpac": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_secure": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_user": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1307798
+    },
+    "/sys/bus/platform/devices/880000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1307644
+    },
+    "/sys/bus/platform/devices/884000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1307642
+    },
+    "/sys/bus/platform/devices/888000.spi": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1307871
+    },
+    "/sys/bus/platform/devices/88c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1307643
+    },
+    "/sys/bus/platform/devices/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1292987,
+     "suspended_ms": 14905
+    },
+    "/sys/bus/platform/devices/89c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1307640
+    },
+    "/sys/bus/platform/devices/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.dwc3": {
+     "status": "active",
+     "control": "auto",
+     "usage": 11,
+     "active_ms": 1340349,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1340355,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a88000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2094,
+     "suspended_ms": 1305870
+    },
+    "/sys/bus/platform/devices/a8c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 631,
+     "suspended_ms": 1307332
+    },
+    "/sys/bus/platform/devices/a90000.spi": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1288321,
+     "suspended_ms": 19554
+    },
+    "/sys/bus/platform/devices/a94000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 29362,
+     "suspended_ms": 1278600
+    },
+    "/sys/bus/platform/devices/a98000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2096,
+     "suspended_ms": 1305865
+    },
+    "/sys/bus/platform/devices/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1341547,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1292829,
+     "suspended_ms": 14576
+    },
+    "/sys/bus/platform/devices/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1341541,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1302084
+    },
+    "/sys/bus/platform/devices/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,dma-heaps:qcom,secure_cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,pmic_glink:mca,adsp_glink": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 190853,
+     "suspended_ms": 1113827
+    },
+    "platform/soc/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1341553,
+     "suspended_ms": 0
+    },
+    "platform/soc/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1342110
+    },
+    "platform/soc/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1324722
+    },
+    "platform/soc/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1307118
+    },
+    "platform/soc/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1288259,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/devfreq": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/device": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1288260,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1341556
+    },
+    "platform/soc/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1340775
+    },
+    "platform/soc/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1306999
+    },
+    "platform/soc/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1307811
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1292999,
+     "suspended_ms": 14905
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/898000.qcom,qup_uart:0": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 4749,
+     "suspended_ms": 1303163
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1340367,
+     "suspended_ms": 0
+    },
+    "platform/soc/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1341557,
+     "suspended_ms": 0
+    },
+    "platform/soc/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1292839,
+     "suspended_ms": 14576
+    },
+    "platform/soc/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1341551,
+     "suspended_ms": 0
+    },
+    "platform/soc/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1302094
+    },
+    "platform/soc/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    }
+   },
+   "wakeups": {
+    "sources": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 3,
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 58,
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 8,
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 6,
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 9,
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 2,
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 1,
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 4,
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5000,
+      "active_count": 1,
+      "active_since_ms": 1293004
+     },
+     {
+      "name": "a600000.ssusb",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5001,
+      "active_count": 1,
+      "active_since_ms": 1340371
+     }
+    ],
+    "total_delta_events": 0,
+    "total_delta_wakeups": 0,
+    "events_per_s": 0.0,
+    "active": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "active_since_ms": 1293004
+     },
+     {
+      "name": "a600000.ssusb",
+      "active_since_ms": 1340371
+     }
+    ]
+   },
+   "interrupts": {
+    "total_delta": 1808,
+    "per_s": 361.6,
+    "top": [
+     {
+      "irq": "211",
+      "delta": 600,
+      "desc": "GICv3 311 Level gpi_dmaa00000_gpii0"
+     },
+     {
+      "irq": "240",
+      "delta": 600,
+      "desc": "msmgpio 78 Edge xiaomi_tp"
+     },
+     {
+      "irq": "11",
+      "delta": 594,
+      "desc": "GICv3 27 Level arch_timer"
+     },
+     {
+      "irq": "304",
+      "delta": 8,
+      "desc": "ipcc 196608 Edge glink-native-2"
+     },
+     {
+      "irq": "52",
+      "delta": 6,
+      "desc": "GICv3 261 Level ipcc_0"
+     }
+    ]
+   },
+   "soc_sleep": {
+    "power_mode": "0",
+    "debug_suspend": "0x3",
+    "temp_aware": "10",
+    "sleep_time": "time (secs)        count\n------------------------------",
+    "apss": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    },
+    "adsp": {
+     "count": 732,
+     "delta_count": 5,
+     "acc_duration": 24466879050,
+     "delta_duration": 95939217,
+     "last_entered": 26054803913,
+     "last_exited": 26054795656
+    },
+    "adsp_island": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    }
+   },
+   "remoteproc": {
+    "remoteproc0": {
+     "name": "3000000.remoteproc-adsp",
+     "state": "running",
+     "firmware": "adsp.mdt"
+    },
+    "remoteproc1": {
+     "name": "32300000.remoteproc-cdsp",
+     "state": "offline",
+     "firmware": "cdsp.mdt"
+    },
+    "remoteproc2": {
+     "name": "97000000.remoteproc-wpss",
+     "state": "running",
+     "firmware": "wcn7750/wpss.mdt"
+    }
+   },
+   "thermal_max_mC": 42600,
+   "thermal_mC": {
+    "mdmss-1": 40400,
+    "gpu-2": 40600,
+    "cpu-2-0-1": 42000,
+    "cpu-1-4-1": 40200,
+    "pm7550ba-ibat-lvl1": 656,
+    "aoss-3": 41600,
+    "gpu-0": 41000,
+    "aoss-0": 40000,
+    "cpu-1-3-1": 41000,
+    "vbat": 4035,
+    "nsphmx-0": 41000,
+    "cpuss-0-0": 42600,
+    "video": 41000,
+    "cpu-1-2-1": 41000,
+    "pmxr2230-bcl-lvl1": 0,
+    "nsphvx-0": 41400,
+    "cpu-1-1-1": 41200,
+    "camera-0": 41400,
+    "cpuss-0-1": 41000,
+    "pmxr2230-bcl-lvl0": 0,
+    "gpu-5": 41000,
+    "cpu-1-0-1": 40400,
+    "aoss-2": 41400,
+    "pm7550ba-bcl-lvl2": 0,
+    "mdmss-2": 40800,
+    "gpu-3": 42200,
+    "cpu-2-0-2": 41200,
+    "cpu-0-0-0": 41400,
+    "pm7550ba-bcl-lvl0": 0,
+    "mdmss-0": 40400,
+    "gpu-1": 40200,
+    "cpu-2-0-0": 42000,
+    "cpu-1-4-0": 40600,
+    "pm7550ba-ibat-lvl0": 375,
+    "nsphmx-1": 41000,
+    "ddr-0": 41800,
+    "cpu-1-3-0": 41000,
+    "pmxr2230-bcl-lvl2": 0,
+    "nsphvx-1": 41800,
+    "aoss-1": 41000,
+    "camera-1": 40200,
+    "cpu-1-2-0": 40600,
+    "cpu-1-1-0": 41200,
+    "mdmss-3": 40400,
+    "gpu-4": 41000,
+    "cpu-1-0-0": 40800,
+    "cpu-0-1-0": 40600,
+    "pm7550ba-bcl-lvl1": 0
+   }
+  },
+  {
+   "t_mono": 1347.895,
+   "timestamp": "2026-04-13T19:59:59.246318+00:00",
+   "dt_s": 5.0,
+   "battery": {
+    "source": "xm_power/fg_master",
+    "voltage_mV": 4046.0,
+    "current_uA": 660000.0,
+    "power_mW": 2670.36,
+    "soc_pct": 82.0,
+    "temp_C": 35.0,
+    "status": null,
+    "external_power": true,
+    "charging": false,
+    "power_valid": true,
+    "rm_uAh": 7453000,
+    "design_capacity_mAh": 9405,
+    "soh_pct": 100,
+    "cycle_count": 132,
+    "note": "power_supply/battery absent; using xm_power/fg_master"
+   },
+   "cpu_util_pct": {
+    "cpu": 1.1,
+    "cpu0": 6.21,
+    "cpu1": 0.0,
+    "cpu2": 0.0,
+    "cpu3": 0.0,
+    "cpu4": 0.0,
+    "cpu5": 0.0,
+    "cpu6": 0.0,
+    "cpu7": 2.43
+   },
+   "cpu_freq_kHz": {
+    "cpu0": 364800,
+    "cpu1": 364800,
+    "cpu2": 480000,
+    "cpu3": 480000,
+    "cpu4": 480000,
+    "cpu5": 480000,
+    "cpu6": 480000,
+    "cpu7": 480000
+   },
+   "cpufreq_governors": {
+    "policy0": "powersave",
+    "policy2": "powersave",
+    "policy5": "powersave",
+    "policy7": "powersave"
+   },
+   "frequency_residency": {
+    "policy0": {
+     "delta_total_ticks": 500,
+     "total_trans": 2760,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 364800,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy2": {
+     "delta_total_ticks": 500,
+     "total_trans": 33532,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy5": {
+     "delta_total_ticks": 500,
+     "total_trans": 27,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy7": {
+     "delta_total_ticks": 500,
+     "total_trans": 2708,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    }
+   },
+   "cpuidle": {
+    "cpu0": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 314,
+      "delta_ms": 545.26,
+      "residency_pct": 10.9
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 727,
+      "delta_ms": 2683.66,
+      "residency_pct": 53.67
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 391,
+      "delta_ms": 1413.58,
+      "residency_pct": 28.27
+     }
+    },
+    "cpu1": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 50,
+      "delta_ms": 4988.24,
+      "residency_pct": 99.76
+     }
+    },
+    "cpu2": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 5893.51,
+      "residency_pct": 117.87
+     }
+    },
+    "cpu3": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 3.03,
+      "residency_pct": 0.06
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 3996.37,
+      "residency_pct": 79.93
+     }
+    },
+    "cpu4": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 7012.88,
+      "residency_pct": 140.25
+     }
+    },
+    "cpu5": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 3999.89,
+      "residency_pct": 80.0
+     }
+    },
+    "cpu6": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 3999.89,
+      "residency_pct": 80.0
+     }
+    },
+    "cpu7": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 495,
+      "delta_ms": 1094.86,
+      "residency_pct": 21.9
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-plus-c3",
+      "latency_us": 1650,
+      "residency_us": 6230,
+      "disable": 0,
+      "delta_usage": 77,
+      "delta_ms": 546.43,
+      "residency_pct": 10.93
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-plus-clust",
+      "latency_us": 1850,
+      "residency_us": 7480,
+      "disable": 0,
+      "delta_usage": 432,
+      "delta_ms": 3159.0,
+      "residency_pct": 63.18
+     }
+    }
+   },
+   "gpu": {
+    "freq_kHz": 264000.0,
+    "busy_pct": 0,
+    "governor": "msm-adreno-tz",
+    "available_frequencies_kHz": "1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000",
+    "min_pwrlevel": 10,
+    "max_pwrlevel": 0,
+    "force_clk_on": 0,
+    "force_bus_on": 0,
+    "force_rail_on": 0,
+    "idle_timer_ms": 80,
+    "runtime_status": "unsupported",
+    "runtime_control": "auto",
+    "reset_count": 153,
+    "clock_stats": "0 0 0 0 0 0 0 0 0 0 2707589"
+   },
+   "display": {
+    "connector": "card0-DSI-1",
+    "status": "connected",
+    "enabled": "enabled",
+    "dpms": "On",
+    "active_mode": "3200x2136x120vid",
+    "refresh_hz": 120,
+    "brightness": 307,
+    "max_brightness": 4095,
+    "bl_power": 0
+   },
+   "runtime_pm": {
+    "/sys/bus/i2c/devices/i2c-11": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-15": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-16": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-17": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-2": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-3": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-5": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-6": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-8": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-9": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/platform/devices/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 190853,
+     "suspended_ms": 1118814
+    },
+    "/sys/bus/platform/devices/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1346540,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1347097
+    },
+    "/sys/bus/platform/devices/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1329709
+    },
+    "/sys/bus/platform/devices/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1312105
+    },
+    "/sys/bus/platform/devices/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1293246,
+     "suspended_ms": 18729
+    },
+    "/sys/bus/platform/devices/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1346542
+    },
+    "/sys/bus/platform/devices/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1345761
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1311985
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_lpac": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_secure": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_user": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1312798
+    },
+    "/sys/bus/platform/devices/880000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1312644
+    },
+    "/sys/bus/platform/devices/884000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1312643
+    },
+    "/sys/bus/platform/devices/888000.spi": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1312871
+    },
+    "/sys/bus/platform/devices/88c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1312643
+    },
+    "/sys/bus/platform/devices/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1297988,
+     "suspended_ms": 14905
+    },
+    "/sys/bus/platform/devices/89c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1312640
+    },
+    "/sys/bus/platform/devices/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.dwc3": {
+     "status": "active",
+     "control": "auto",
+     "usage": 11,
+     "active_ms": 1345349,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1345355,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a88000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2094,
+     "suspended_ms": 1310870
+    },
+    "/sys/bus/platform/devices/a8c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 631,
+     "suspended_ms": 1312332
+    },
+    "/sys/bus/platform/devices/a90000.spi": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1293322,
+     "suspended_ms": 19554
+    },
+    "/sys/bus/platform/devices/a94000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 29362,
+     "suspended_ms": 1283601
+    },
+    "/sys/bus/platform/devices/a98000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2096,
+     "suspended_ms": 1310865
+    },
+    "/sys/bus/platform/devices/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1346547,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1297829,
+     "suspended_ms": 14576
+    },
+    "/sys/bus/platform/devices/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1346541,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1307084
+    },
+    "/sys/bus/platform/devices/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,dma-heaps:qcom,secure_cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,pmic_glink:mca,adsp_glink": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 190853,
+     "suspended_ms": 1118827
+    },
+    "platform/soc/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1346553,
+     "suspended_ms": 0
+    },
+    "platform/soc/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1347110
+    },
+    "platform/soc/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1329722
+    },
+    "platform/soc/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1312118
+    },
+    "platform/soc/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1293260,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/devfreq": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/device": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1293260,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1346556
+    },
+    "platform/soc/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1345775
+    },
+    "platform/soc/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1311999
+    },
+    "platform/soc/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1312811
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1297999,
+     "suspended_ms": 14905
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/898000.qcom,qup_uart:0": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 4749,
+     "suspended_ms": 1308163
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1345367,
+     "suspended_ms": 0
+    },
+    "platform/soc/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1346557,
+     "suspended_ms": 0
+    },
+    "platform/soc/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1297840,
+     "suspended_ms": 14576
+    },
+    "platform/soc/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1346551,
+     "suspended_ms": 0
+    },
+    "platform/soc/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1307094
+    },
+    "platform/soc/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    }
+   },
+   "wakeups": {
+    "sources": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 3,
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 58,
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 8,
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 6,
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 9,
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 2,
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 1,
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 4,
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5001,
+      "active_count": 1,
+      "active_since_ms": 1298005
+     },
+     {
+      "name": "a600000.ssusb",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5000,
+      "active_count": 1,
+      "active_since_ms": 1345371
+     }
+    ],
+    "total_delta_events": 0,
+    "total_delta_wakeups": 0,
+    "events_per_s": 0.0,
+    "active": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "active_since_ms": 1298005
+     },
+     {
+      "name": "a600000.ssusb",
+      "active_since_ms": 1345371
+     }
+    ]
+   },
+   "interrupts": {
+    "total_delta": 1828,
+    "per_s": 365.6,
+    "top": [
+     {
+      "irq": "11",
+      "delta": 614,
+      "desc": "GICv3 27 Level arch_timer"
+     },
+     {
+      "irq": "211",
+      "delta": 600,
+      "desc": "GICv3 311 Level gpi_dmaa00000_gpii0"
+     },
+     {
+      "irq": "240",
+      "delta": 600,
+      "desc": "msmgpio 78 Edge xiaomi_tp"
+     },
+     {
+      "irq": "304",
+      "delta": 8,
+      "desc": "ipcc 196608 Edge glink-native-2"
+     },
+     {
+      "irq": "52",
+      "delta": 6,
+      "desc": "GICv3 261 Level ipcc_0"
+     }
+    ]
+   },
+   "soc_sleep": {
+    "power_mode": "0",
+    "debug_suspend": "0x3",
+    "temp_aware": "10",
+    "sleep_time": "time (secs)        count\n------------------------------",
+    "apss": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    },
+    "adsp": {
+     "count": 737,
+     "delta_count": 5,
+     "acc_duration": 24562807284,
+     "delta_duration": 95928234,
+     "last_entered": 26150807719,
+     "last_exited": 26150799155
+    },
+    "adsp_island": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    }
+   },
+   "remoteproc": {
+    "remoteproc0": {
+     "name": "3000000.remoteproc-adsp",
+     "state": "running",
+     "firmware": "adsp.mdt"
+    },
+    "remoteproc1": {
+     "name": "32300000.remoteproc-cdsp",
+     "state": "offline",
+     "firmware": "cdsp.mdt"
+    },
+    "remoteproc2": {
+     "name": "97000000.remoteproc-wpss",
+     "state": "running",
+     "firmware": "wcn7750/wpss.mdt"
+    }
+   },
+   "thermal_max_mC": 43000,
+   "thermal_mC": {
+    "mdmss-1": 40800,
+    "gpu-2": 41000,
+    "cpu-2-0-1": 42400,
+    "cpu-1-4-1": 40200,
+    "pm7550ba-ibat-lvl1": 656,
+    "aoss-3": 42000,
+    "gpu-0": 41000,
+    "aoss-0": 39600,
+    "cpu-1-3-1": 41000,
+    "vbat": 4035,
+    "nsphmx-0": 41000,
+    "cpuss-0-0": 43000,
+    "video": 41000,
+    "cpu-1-2-1": 41000,
+    "pmxr2230-bcl-lvl1": 0,
+    "nsphvx-0": 41400,
+    "cpu-1-1-1": 40800,
+    "camera-0": 41400,
+    "cpuss-0-1": 41000,
+    "pmxr2230-bcl-lvl0": 0,
+    "gpu-5": 40600,
+    "cpu-1-0-1": 40800,
+    "aoss-2": 41000,
+    "pm7550ba-bcl-lvl2": 0,
+    "mdmss-2": 40800,
+    "gpu-3": 41800,
+    "cpu-2-0-2": 40800,
+    "cpu-0-0-0": 41400,
+    "pm7550ba-bcl-lvl0": 0,
+    "mdmss-0": 40800,
+    "gpu-1": 40200,
+    "cpu-2-0-0": 41600,
+    "cpu-1-4-0": 40600,
+    "pm7550ba-ibat-lvl0": 468,
+    "nsphmx-1": 41400,
+    "ddr-0": 42200,
+    "cpu-1-3-0": 41000,
+    "pmxr2230-bcl-lvl2": 0,
+    "nsphvx-1": 41400,
+    "aoss-1": 41000,
+    "camera-1": 40200,
+    "cpu-1-2-0": 40600,
+    "cpu-1-1-0": 41200,
+    "mdmss-3": 40400,
+    "gpu-4": 41000,
+    "cpu-1-0-0": 40800,
+    "cpu-0-1-0": 41000,
+    "pm7550ba-bcl-lvl1": 0
+   }
+  },
+  {
+   "t_mono": 1352.896,
+   "timestamp": "2026-04-13T20:00:04.246422+00:00",
+   "dt_s": 5.0,
+   "battery": {
+    "source": "xm_power/fg_master",
+    "voltage_mV": 4046.0,
+    "current_uA": 583000.0,
+    "power_mW": 2358.818,
+    "soc_pct": 81.0,
+    "temp_C": 35.0,
+    "status": null,
+    "external_power": true,
+    "charging": false,
+    "power_valid": true,
+    "rm_uAh": 7453000,
+    "design_capacity_mAh": 9405,
+    "soh_pct": 100,
+    "cycle_count": 132,
+    "note": "power_supply/battery absent; using xm_power/fg_master"
+   },
+   "cpu_util_pct": {
+    "cpu": 1.0,
+    "cpu0": 5.27,
+    "cpu1": 0.2,
+    "cpu2": 0.0,
+    "cpu3": 0.0,
+    "cpu4": 0.0,
+    "cpu5": 0.0,
+    "cpu6": 0.0,
+    "cpu7": 2.61
+   },
+   "cpu_freq_kHz": {
+    "cpu0": 364800,
+    "cpu1": 364800,
+    "cpu2": 480000,
+    "cpu3": 480000,
+    "cpu4": 480000,
+    "cpu5": 480000,
+    "cpu6": 480000,
+    "cpu7": 480000
+   },
+   "cpufreq_governors": {
+    "policy0": "powersave",
+    "policy2": "powersave",
+    "policy5": "powersave",
+    "policy7": "powersave"
+   },
+   "frequency_residency": {
+    "policy0": {
+     "delta_total_ticks": 500,
+     "total_trans": 2760,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 364800,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy2": {
+     "delta_total_ticks": 500,
+     "total_trans": 33532,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy5": {
+     "delta_total_ticks": 500,
+     "total_trans": 27,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy7": {
+     "delta_total_ticks": 500,
+     "total_trans": 2708,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    }
+   },
+   "cpuidle": {
+    "cpu0": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 331,
+      "delta_ms": 544.08,
+      "residency_pct": 10.88
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 737,
+      "delta_ms": 2727.89,
+      "residency_pct": 54.56
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 379,
+      "delta_ms": 1365.64,
+      "residency_pct": 27.31
+     }
+    },
+    "cpu1": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 45,
+      "delta_ms": 5004.42,
+      "residency_pct": 100.09
+     }
+    },
+    "cpu2": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 6106.29,
+      "residency_pct": 122.12
+     }
+    },
+    "cpu3": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 8000.04,
+      "residency_pct": 160.0
+     }
+    },
+    "cpu4": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 3,
+      "delta_ms": 4986.7,
+      "residency_pct": 99.73
+     }
+    },
+    "cpu5": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 7999.17,
+      "residency_pct": 159.98
+     }
+    },
+    "cpu6": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 7999.78,
+      "residency_pct": 159.99
+     }
+    },
+    "cpu7": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 526,
+      "delta_ms": 1139.66,
+      "residency_pct": 22.79
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-plus-c3",
+      "latency_us": 1650,
+      "residency_us": 6230,
+      "disable": 0,
+      "delta_usage": 79,
+      "delta_ms": 575.32,
+      "residency_pct": 11.51
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-plus-clust",
+      "latency_us": 1850,
+      "residency_us": 7480,
+      "disable": 0,
+      "delta_usage": 432,
+      "delta_ms": 3114.95,
+      "residency_pct": 62.3
+     }
+    }
+   },
+   "gpu": {
+    "freq_kHz": 264000.0,
+    "busy_pct": 0,
+    "governor": "msm-adreno-tz",
+    "available_frequencies_kHz": "1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000",
+    "min_pwrlevel": 10,
+    "max_pwrlevel": 0,
+    "force_clk_on": 0,
+    "force_bus_on": 0,
+    "force_rail_on": 0,
+    "idle_timer_ms": 80,
+    "runtime_status": "unsupported",
+    "runtime_control": "auto",
+    "reset_count": 154,
+    "clock_stats": "0 0 0 0 0 0 0 0 0 0 2708020"
+   },
+   "display": {
+    "connector": "card0-DSI-1",
+    "status": "connected",
+    "enabled": "enabled",
+    "dpms": "On",
+    "active_mode": "3200x2136x120vid",
+    "refresh_hz": 120,
+    "brightness": 307,
+    "max_brightness": 4095,
+    "bl_power": 0
+   },
+   "runtime_pm": {
+    "/sys/bus/i2c/devices/i2c-11": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-15": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-16": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-17": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-2": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-3": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-5": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-6": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-8": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-9": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/platform/devices/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 190853,
+     "suspended_ms": 1123814
+    },
+    "/sys/bus/platform/devices/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1351540,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1352097
+    },
+    "/sys/bus/platform/devices/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1334709
+    },
+    "/sys/bus/platform/devices/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1317105
+    },
+    "/sys/bus/platform/devices/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1298247,
+     "suspended_ms": 18729
+    },
+    "/sys/bus/platform/devices/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1351543
+    },
+    "/sys/bus/platform/devices/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1350761
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1316985
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_lpac": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_secure": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_user": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1317799
+    },
+    "/sys/bus/platform/devices/880000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1317644
+    },
+    "/sys/bus/platform/devices/884000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1317643
+    },
+    "/sys/bus/platform/devices/888000.spi": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1317871
+    },
+    "/sys/bus/platform/devices/88c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1317643
+    },
+    "/sys/bus/platform/devices/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1302988,
+     "suspended_ms": 14905
+    },
+    "/sys/bus/platform/devices/89c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1317640
+    },
+    "/sys/bus/platform/devices/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.dwc3": {
+     "status": "active",
+     "control": "auto",
+     "usage": 11,
+     "active_ms": 1350349,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1350356,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a88000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2094,
+     "suspended_ms": 1315870
+    },
+    "/sys/bus/platform/devices/a8c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 631,
+     "suspended_ms": 1317332
+    },
+    "/sys/bus/platform/devices/a90000.spi": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1298322,
+     "suspended_ms": 19554
+    },
+    "/sys/bus/platform/devices/a94000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 29362,
+     "suspended_ms": 1288601
+    },
+    "/sys/bus/platform/devices/a98000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2096,
+     "suspended_ms": 1315865
+    },
+    "/sys/bus/platform/devices/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1351547,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1302830,
+     "suspended_ms": 14576
+    },
+    "/sys/bus/platform/devices/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1351542,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1312085
+    },
+    "/sys/bus/platform/devices/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,dma-heaps:qcom,secure_cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,pmic_glink:mca,adsp_glink": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 190853,
+     "suspended_ms": 1123828
+    },
+    "platform/soc/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1351554,
+     "suspended_ms": 0
+    },
+    "platform/soc/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1352111
+    },
+    "platform/soc/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1334723
+    },
+    "platform/soc/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1317118
+    },
+    "platform/soc/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1298260,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/devfreq": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/device": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1298261,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1351557
+    },
+    "platform/soc/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1350775
+    },
+    "platform/soc/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1316999
+    },
+    "platform/soc/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1317812
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1303000,
+     "suspended_ms": 14905
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/898000.qcom,qup_uart:0": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 4749,
+     "suspended_ms": 1313164
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1350368,
+     "suspended_ms": 0
+    },
+    "platform/soc/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1351558,
+     "suspended_ms": 0
+    },
+    "platform/soc/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1302840,
+     "suspended_ms": 14576
+    },
+    "platform/soc/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1351552,
+     "suspended_ms": 0
+    },
+    "platform/soc/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1312095
+    },
+    "platform/soc/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    }
+   },
+   "wakeups": {
+    "sources": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 3,
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 58,
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 8,
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 6,
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 9,
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 2,
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 1,
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 4,
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5000,
+      "active_count": 1,
+      "active_since_ms": 1303005
+     },
+     {
+      "name": "a600000.ssusb",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5001,
+      "active_count": 1,
+      "active_since_ms": 1350372
+     }
+    ],
+    "total_delta_events": 0,
+    "total_delta_wakeups": 0,
+    "events_per_s": 0.0,
+    "active": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "active_since_ms": 1303005
+     },
+     {
+      "name": "a600000.ssusb",
+      "active_since_ms": 1350372
+     }
+    ]
+   },
+   "interrupts": {
+    "total_delta": 1866,
+    "per_s": 373.2,
+    "top": [
+     {
+      "irq": "11",
+      "delta": 635,
+      "desc": "GICv3 27 Level arch_timer"
+     },
+     {
+      "irq": "211",
+      "delta": 600,
+      "desc": "GICv3 311 Level gpi_dmaa00000_gpii0"
+     },
+     {
+      "irq": "240",
+      "delta": 600,
+      "desc": "msmgpio 78 Edge xiaomi_tp"
+     },
+     {
+      "irq": "243",
+      "delta": 8,
+      "desc": "GICv3 336 Level hfi"
+     },
+     {
+      "irq": "304",
+      "delta": 8,
+      "desc": "ipcc 196608 Edge glink-native-2"
+     },
+     {
+      "irq": "237",
+      "delta": 7,
+      "desc": "GICv3 115 Level msm_drm"
+     },
+     {
+      "irq": "52",
+      "delta": 6,
+      "desc": "GICv3 261 Level ipcc_0"
+     },
+     {
+      "irq": "21",
+      "delta": 2,
+      "desc": "GICv3 37 Level apps_rsc-drv-2"
+     }
+    ]
+   },
+   "soc_sleep": {
+    "power_mode": "0",
+    "debug_suspend": "0x3",
+    "temp_aware": "10",
+    "sleep_time": "time (secs)        count\n------------------------------",
+    "apss": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    },
+    "adsp": {
+     "count": 744,
+     "delta_count": 7,
+     "acc_duration": 24658616193,
+     "delta_duration": 95808909,
+     "last_entered": 26246809782,
+     "last_exited": 26246801517
+    },
+    "adsp_island": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    }
+   },
+   "remoteproc": {
+    "remoteproc0": {
+     "name": "3000000.remoteproc-adsp",
+     "state": "running",
+     "firmware": "adsp.mdt"
+    },
+    "remoteproc1": {
+     "name": "32300000.remoteproc-cdsp",
+     "state": "offline",
+     "firmware": "cdsp.mdt"
+    },
+    "remoteproc2": {
+     "name": "97000000.remoteproc-wpss",
+     "state": "running",
+     "firmware": "wcn7750/wpss.mdt"
+    }
+   },
+   "thermal_max_mC": 43000,
+   "thermal_mC": {
+    "mdmss-1": 40800,
+    "gpu-2": 40600,
+    "cpu-2-0-1": 42000,
+    "cpu-1-4-1": 40600,
+    "pm7550ba-ibat-lvl1": 656,
+    "aoss-3": 41600,
+    "gpu-0": 41000,
+    "aoss-0": 40000,
+    "cpu-1-3-1": 41000,
+    "vbat": 4035,
+    "nsphmx-0": 41400,
+    "cpuss-0-0": 43000,
+    "video": 41000,
+    "cpu-1-2-1": 41000,
+    "pmxr2230-bcl-lvl1": 0,
+    "nsphvx-0": 41800,
+    "cpu-1-1-1": 40400,
+    "camera-0": 41000,
+    "cpuss-0-1": 40600,
+    "pmxr2230-bcl-lvl0": 0,
+    "gpu-5": 41000,
+    "cpu-1-0-1": 40800,
+    "aoss-2": 41000,
+    "pm7550ba-bcl-lvl2": 0,
+    "mdmss-2": 40400,
+    "gpu-3": 41800,
+    "cpu-2-0-2": 41200,
+    "cpu-0-0-0": 41000,
+    "pm7550ba-bcl-lvl0": 0,
+    "mdmss-0": 41200,
+    "gpu-1": 40600,
+    "cpu-2-0-0": 42000,
+    "cpu-1-4-0": 40600,
+    "pm7550ba-ibat-lvl0": 656,
+    "nsphmx-1": 41400,
+    "ddr-0": 42600,
+    "cpu-1-3-0": 40600,
+    "pmxr2230-bcl-lvl2": 0,
+    "nsphvx-1": 41800,
+    "aoss-1": 40600,
+    "camera-1": 40200,
+    "cpu-1-2-0": 40600,
+    "cpu-1-1-0": 41200,
+    "mdmss-3": 40400,
+    "gpu-4": 41000,
+    "cpu-1-0-0": 40800,
+    "cpu-0-1-0": 40600,
+    "pm7550ba-bcl-lvl1": 0
+   }
+  },
+  {
+   "t_mono": 1357.896,
+   "timestamp": "2026-04-13T20:00:09.246531+00:00",
+   "dt_s": 5.0,
+   "battery": {
+    "source": "xm_power/fg_master",
+    "voltage_mV": 4047.0,
+    "current_uA": 609000.0,
+    "power_mW": 2464.623,
+    "soc_pct": 81.0,
+    "temp_C": 35.0,
+    "status": null,
+    "external_power": true,
+    "charging": false,
+    "power_valid": true,
+    "rm_uAh": 7453000,
+    "design_capacity_mAh": 9405,
+    "soh_pct": 100,
+    "cycle_count": 132,
+    "note": "power_supply/battery absent; using xm_power/fg_master"
+   },
+   "cpu_util_pct": {
+    "cpu": 1.73,
+    "cpu0": 6.85,
+    "cpu1": 0.0,
+    "cpu2": 0.2,
+    "cpu3": 0.2,
+    "cpu4": 1.4,
+    "cpu5": 0.2,
+    "cpu6": 0.0,
+    "cpu7": 5.04
+   },
+   "cpu_freq_kHz": {
+    "cpu0": 364800,
+    "cpu1": 364800,
+    "cpu2": 480000,
+    "cpu3": 480000,
+    "cpu4": 480000,
+    "cpu5": 480000,
+    "cpu6": 480000,
+    "cpu7": 480000
+   },
+   "cpufreq_governors": {
+    "policy0": "powersave",
+    "policy2": "powersave",
+    "policy5": "powersave",
+    "policy7": "powersave"
+   },
+   "frequency_residency": {
+    "policy0": {
+     "delta_total_ticks": 500,
+     "total_trans": 2760,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 364800,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy2": {
+     "delta_total_ticks": 500,
+     "total_trans": 33532,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy5": {
+     "delta_total_ticks": 501,
+     "total_trans": 27,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 501,
+       "share_pct": 100.0
+      }
+     ]
+    },
+    "policy7": {
+     "delta_total_ticks": 500,
+     "total_trans": 2708,
+     "delta_trans": 0,
+     "states": [
+      {
+       "freq_kHz": 480000,
+       "delta_ticks": 500,
+       "share_pct": 100.0
+      }
+     ]
+    }
+   },
+   "cpuidle": {
+    "cpu0": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 435,
+      "delta_ms": 646.31,
+      "residency_pct": 12.93
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 895,
+      "delta_ms": 2707.56,
+      "residency_pct": 54.15
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 429,
+      "delta_ms": 1213.36,
+      "residency_pct": 24.27
+     }
+    },
+    "cpu1": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 7.43,
+      "residency_pct": 0.15
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster0-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster0-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 46,
+      "delta_ms": 4992.66,
+      "residency_pct": 99.85
+     }
+    },
+    "cpu2": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 0.04,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 24,
+      "delta_ms": 5245.88,
+      "residency_pct": 104.92
+     }
+    },
+    "cpu3": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 2.69,
+      "residency_pct": 0.05
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 23,
+      "delta_ms": 4438.66,
+      "residency_pct": 88.77
+     }
+    },
+    "cpu4": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster1-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster1-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 10,
+      "delta_ms": 4769.65,
+      "residency_pct": 95.39
+     }
+    },
+    "cpu5": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 1,
+      "delta_ms": 4000.5,
+      "residency_pct": 80.01
+     }
+    },
+    "cpu6": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-cluster2-c",
+      "latency_us": 1500,
+      "residency_us": 4011,
+      "disable": 0,
+      "delta_usage": 0,
+      "delta_ms": 0.0,
+      "residency_pct": 0.0
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-cluster2-c",
+      "latency_us": 1600,
+      "residency_us": 7951,
+      "disable": 0,
+      "delta_usage": 2,
+      "delta_ms": 4237.69,
+      "residency_pct": 84.75
+     }
+    },
+    "cpu7": {
+     "state0": {
+      "index": 0,
+      "name": "WFI",
+      "latency_us": 1,
+      "residency_us": 1,
+      "disable": 0,
+      "delta_usage": 899,
+      "delta_ms": 1339.94,
+      "residency_pct": 26.8
+     },
+     "state1": {
+      "index": 1,
+      "name": "gold-plus-c3",
+      "latency_us": 1650,
+      "residency_us": 6230,
+      "disable": 0,
+      "delta_usage": 127,
+      "delta_ms": 612.86,
+      "residency_pct": 12.26
+     },
+     "state2": {
+      "index": 2,
+      "name": "gold-plus-clust",
+      "latency_us": 1850,
+      "residency_us": 7480,
+      "disable": 0,
+      "delta_usage": 496,
+      "delta_ms": 2733.79,
+      "residency_pct": 54.67
+     }
+    }
+   },
+   "gpu": {
+    "freq_kHz": 264000.0,
+    "busy_pct": 0,
+    "governor": "msm-adreno-tz",
+    "available_frequencies_kHz": "1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000",
+    "min_pwrlevel": 10,
+    "max_pwrlevel": 0,
+    "force_clk_on": 0,
+    "force_bus_on": 0,
+    "force_rail_on": 0,
+    "idle_timer_ms": 80,
+    "runtime_status": "unsupported",
+    "runtime_control": "auto",
+    "reset_count": 154,
+    "clock_stats": "0 0 0 0 0 0 0 0 0 0 2708020"
+   },
+   "display": {
+    "connector": "card0-DSI-1",
+    "status": "connected",
+    "enabled": "enabled",
+    "dpms": "On",
+    "active_mode": "3200x2136x120vid",
+    "refresh_hz": 120,
+    "brightness": 307,
+    "max_brightness": 4095,
+    "bl_power": 0
+   },
+   "runtime_pm": {
+    "/sys/bus/i2c/devices/i2c-11": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-15": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-16": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-17": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-2": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-3": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-5": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-6": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-8": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/i2c/devices/i2c-9": {
+     "status": "suspended",
+     "control": null,
+     "usage": 0,
+     "active_ms": null,
+     "suspended_ms": null
+    },
+    "/sys/bus/platform/devices/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 195103,
+     "suspended_ms": 1124567
+    },
+    "/sys/bus/platform/devices/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1356542,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1357099
+    },
+    "/sys/bus/platform/devices/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1339711
+    },
+    "/sys/bus/platform/devices/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1322107
+    },
+    "/sys/bus/platform/devices/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1303249,
+     "suspended_ms": 18729
+    },
+    "/sys/bus/platform/devices/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1356545
+    },
+    "/sys/bus/platform/devices/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1355763
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1321988
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_lpac": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_secure": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/3da0000.qcom,kgsl-iommu:gfx3d_user": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1322801
+    },
+    "/sys/bus/platform/devices/880000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1322647
+    },
+    "/sys/bus/platform/devices/884000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1322645
+    },
+    "/sys/bus/platform/devices/888000.spi": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1322873
+    },
+    "/sys/bus/platform/devices/88c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 312,
+     "suspended_ms": 1322645
+    },
+    "/sys/bus/platform/devices/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1307990,
+     "suspended_ms": 14905
+    },
+    "/sys/bus/platform/devices/89c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 313,
+     "suspended_ms": 1322642
+    },
+    "/sys/bus/platform/devices/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.dwc3": {
+     "status": "active",
+     "control": "auto",
+     "usage": 11,
+     "active_ms": 1355352,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1355358,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/a88000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2094,
+     "suspended_ms": 1320873
+    },
+    "/sys/bus/platform/devices/a8c000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 631,
+     "suspended_ms": 1322335
+    },
+    "/sys/bus/platform/devices/a90000.spi": {
+     "status": "active",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 1303325,
+     "suspended_ms": 19554
+    },
+    "/sys/bus/platform/devices/a94000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 29362,
+     "suspended_ms": 1293603
+    },
+    "/sys/bus/platform/devices/a98000.i2c": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2096,
+     "suspended_ms": 1320868
+    },
+    "/sys/bus/platform/devices/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1356550,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1307832,
+     "suspended_ms": 14576
+    },
+    "/sys/bus/platform/devices/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1356544,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1317087
+    },
+    "/sys/bus/platform/devices/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,dma-heaps:qcom,secure_cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,pmic_glink:mca,adsp_glink": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "/sys/bus/platform/devices/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/17110040.qcom,wcn7750": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 195103,
+     "suspended_ms": 1124581
+    },
+    "platform/soc/1760000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1356556,
+     "suspended_ms": 0
+    },
+    "platform/soc/17a00000.rsc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1357113
+    },
+    "platform/soc/1d84000.ufshc": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 16334,
+     "suspended_ms": 1339725
+    },
+    "platform/soc/221c8000.qfprom": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1322121
+    },
+    "platform/soc/3000000.remoteproc-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/32300000.remoteproc-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1303263,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/devfreq": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/device": {
+     "status": "active",
+     "control": "auto",
+     "usage": 2,
+     "active_ms": 1303263,
+     "suspended_ms": 18729
+    },
+    "platform/soc/3d37000.qcom,gmu": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/3d68024.clock-controller": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 1356559
+    },
+    "platform/soc/3da0000.kgsl-smmu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 306,
+     "suspended_ms": 1355777
+    },
+    "platform/soc/3da0000.qcom,kgsl-iommu": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 2,
+     "suspended_ms": 1322002
+    },
+    "platform/soc/6c04000.bamdma": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 125,
+     "suspended_ms": 1322814
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart": {
+     "status": "active",
+     "control": "on",
+     "usage": 1,
+     "active_ms": 1308002,
+     "suspended_ms": 14905
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/898000.qcom,qup_uart:0": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 4749,
+     "suspended_ms": 1318166
+    },
+    "platform/soc/8c0000.qcom,qupv3_2_geni_se/898000.qcom,qup_uart/tty/ttyHS0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/97000000.remoteproc-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/a600000.ssusb": {
+     "status": "active",
+     "control": "auto",
+     "usage": 1,
+     "active_ms": 1355370,
+     "suspended_ms": 0
+    },
+    "platform/soc/ade0000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1356560,
+     "suspended_ms": 0
+    },
+    "platform/soc/ae00000.qcom,mdss_mdp": {
+     "status": "active",
+     "control": "auto",
+     "usage": 3,
+     "active_ms": 1307842,
+     "suspended_ms": 14576
+    },
+    "platform/soc/af00000.clock-controller": {
+     "status": "active",
+     "control": "auto",
+     "usage": 26,
+     "active_ms": 1356554,
+     "suspended_ms": 0
+    },
+    "platform/soc/af20000.qcom,sde_cesta": {
+     "status": "suspended",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 5326,
+     "suspended_ms": 1317097
+    },
+    "platform/soc/soc:adsp-sleepmon": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:ipcc-self-ping-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-loader": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsp-notify": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,msm-adsprpc-mem": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-adsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-cdsp": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:qcom,smp2p-wpss": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss-qmi": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    },
+    "platform/soc/soc:wpss_etm0": {
+     "status": "unsupported",
+     "control": "auto",
+     "usage": 0,
+     "active_ms": 0,
+     "suspended_ms": 0
+    }
+   },
+   "wakeups": {
+    "sources": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 3,
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 58,
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 8,
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 6,
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 9,
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 2,
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 1,
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 0,
+      "active_count": 4,
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5002,
+      "active_count": 1,
+      "active_since_ms": 1308007
+     },
+     {
+      "name": "a600000.ssusb",
+      "delta_event_count": 0,
+      "delta_wakeup_count": 0,
+      "delta_active_ms": 5002,
+      "active_count": 1,
+      "active_since_ms": 1355374
+     }
+    ],
+    "total_delta_events": 0,
+    "total_delta_wakeups": 0,
+    "events_per_s": 0.0,
+    "active": [
+     {
+      "name": "ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1",
+      "active_since_ms": 0
+     },
+     {
+      "name": "qrtr_ws",
+      "active_since_ms": 0
+     },
+     {
+      "name": "vdev_delete",
+      "active_since_ms": 0
+     },
+     {
+      "name": "wlan",
+      "active_since_ms": 0
+     },
+     {
+      "name": "17110040.qcom,wcn7750",
+      "active_since_ms": 0
+     },
+     {
+      "name": "5-004c",
+      "active_since_ms": 0
+     },
+     {
+      "name": "spi4.0",
+      "active_since_ms": 0
+     },
+     {
+      "name": "disp_wakelock",
+      "active_since_ms": 0
+     },
+     {
+      "name": "898000.qcom,qup_uart",
+      "active_since_ms": 1308007
+     },
+     {
+      "name": "a600000.ssusb",
+      "active_since_ms": 1355374
+     }
+    ]
+   },
+   "interrupts": {
+    "total_delta": 2703,
+    "per_s": 540.6,
+    "top": [
+     {
+      "irq": "11",
+      "delta": 811,
+      "desc": "GICv3 27 Level arch_timer"
+     },
+     {
+      "irq": "211",
+      "delta": 601,
+      "desc": "GICv3 311 Level gpi_dmaa00000_gpii0"
+     },
+     {
+      "irq": "240",
+      "delta": 600,
+      "desc": "msmgpio 78 Edge xiaomi_tp"
+     },
+     {
+      "irq": "279",
+      "delta": 430,
+      "desc": "GICv3 807 Edge WLAN_CE_7"
+     },
+     {
+      "irq": "274",
+      "delta": 241,
+      "desc": "GICv3 802 Edge WLAN_CE_2"
+     },
+     {
+      "irq": "304",
+      "delta": 8,
+      "desc": "ipcc 196608 Edge glink-native-2"
+     },
+     {
+      "irq": "52",
+      "delta": 6,
+      "desc": "GICv3 261 Level ipcc_0"
+     },
+     {
+      "irq": "275",
+      "delta": 6,
+      "desc": "GICv3 803 Edge WLAN_CE_3"
+     }
+    ]
+   },
+   "soc_sleep": {
+    "power_mode": "0",
+    "debug_suspend": "0x3",
+    "temp_aware": "10",
+    "sleep_time": "time (secs)        count\n------------------------------",
+    "apss": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    },
+    "adsp": {
+     "count": 749,
+     "delta_count": 5,
+     "acc_duration": 24754534230,
+     "delta_duration": 95918037,
+     "last_entered": 26342849843,
+     "last_exited": 26342841563
+    },
+    "adsp_island": {
+     "count": 0,
+     "delta_count": 0,
+     "acc_duration": 0,
+     "delta_duration": 0,
+     "last_entered": 0,
+     "last_exited": 0
+    }
+   },
+   "remoteproc": {
+    "remoteproc0": {
+     "name": "3000000.remoteproc-adsp",
+     "state": "running",
+     "firmware": "adsp.mdt"
+    },
+    "remoteproc1": {
+     "name": "32300000.remoteproc-cdsp",
+     "state": "offline",
+     "firmware": "cdsp.mdt"
+    },
+    "remoteproc2": {
+     "name": "97000000.remoteproc-wpss",
+     "state": "running",
+     "firmware": "wcn7750/wpss.mdt"
+    }
+   },
+   "thermal_max_mC": 42600,
+   "thermal_mC": {
+    "mdmss-1": 40800,
+    "gpu-2": 40600,
+    "cpu-2-0-1": 42000,
+    "cpu-1-4-1": 40600,
+    "pm7550ba-ibat-lvl1": 468,
+    "aoss-3": 41600,
+    "gpu-0": 41000,
+    "aoss-0": 40400,
+    "cpu-1-3-1": 41000,
+    "vbat": 4035,
+    "nsphmx-0": 41000,
+    "cpuss-0-0": 42600,
+    "video": 41000,
+    "cpu-1-2-1": 41400,
+    "pmxr2230-bcl-lvl1": 0,
+    "nsphvx-0": 41800,
+    "cpu-1-1-1": 40800,
+    "camera-0": 41400,
+    "cpuss-0-1": 41400,
+    "pmxr2230-bcl-lvl0": 0,
+    "gpu-5": 41000,
+    "cpu-1-0-1": 40800,
+    "aoss-2": 41400,
+    "pm7550ba-bcl-lvl2": 0,
+    "mdmss-2": 40400,
+    "gpu-3": 42600,
+    "cpu-2-0-2": 41200,
+    "cpu-0-0-0": 41400,
+    "pm7550ba-bcl-lvl0": 0,
+    "mdmss-0": 41200,
+    "gpu-1": 40200,
+    "cpu-2-0-0": 42000,
+    "cpu-1-4-0": 40600,
+    "pm7550ba-ibat-lvl0": 656,
+    "nsphmx-1": 41800,
+    "ddr-0": 42200,
+    "cpu-1-3-0": 40600,
+    "pmxr2230-bcl-lvl2": 0,
+    "nsphvx-1": 41400,
+    "aoss-1": 41000,
+    "camera-1": 40600,
+    "cpu-1-2-0": 40600,
+    "cpu-1-1-0": 41200,
+    "mdmss-3": 40400,
+    "gpu-4": 41400,
+    "cpu-1-0-0": 40800,
+    "cpu-0-1-0": 41400,
+    "pm7550ba-bcl-lvl1": 0
+   }
+  }
+ ],
+ "summary": {
+  "intervals": 6,
+  "total_duration_s": 30.0,
+  "battery_power_mW": {
+   "valid_samples": 6,
+   "discharge_samples": 6,
+   "mean_all_mW": 2475.79,
+   "mean_discharge_mW": 2475.79,
+   "min_discharge_mW": 2318.36,
+   "max_discharge_mW": 2670.36
+  },
+  "battery_voltage_mV_mean": 4046.5,
+  "battery_current_uA_mean": 611833.33,
+  "battery_soc_pct_mean": 81.67,
+  "battery_temp_C_mean": 35.0,
+  "cpu_util_pct_mean": 1.26,
+  "cpu_freq_kHz_mean": {
+   "cpu0": 364800.0,
+   "cpu1": 364800.0,
+   "cpu2": 480000.0,
+   "cpu3": 480000.0,
+   "cpu4": 480000.0,
+   "cpu5": 480000.0,
+   "cpu6": 480000.0,
+   "cpu7": 480000.0
+  },
+  "frequency_residency": {
+   "policy0": {
+    "delta_total_ticks": 2999,
+    "delta_trans_total": 0,
+    "states": {
+     "364800": {
+      "delta_ticks": 2999,
+      "share_pct": 100.0
+     }
+    }
+   },
+   "policy2": {
+    "delta_total_ticks": 3000,
+    "delta_trans_total": 0,
+    "states": {
+     "480000": {
+      "delta_ticks": 3000,
+      "share_pct": 100.0
+     }
+    }
+   },
+   "policy5": {
+    "delta_total_ticks": 3000,
+    "delta_trans_total": 0,
+    "states": {
+     "480000": {
+      "delta_ticks": 3000,
+      "share_pct": 100.0
+     }
+    }
+   },
+   "policy7": {
+    "delta_total_ticks": 2999,
+    "delta_trans_total": 0,
+    "states": {
+     "480000": {
+      "delta_ticks": 2999,
+      "share_pct": 100.0
+     }
+    }
+   }
+  },
+  "cpuidle_residency": {
+   "cpu0": {
+    "state0": {
+     "name": "WFI",
+     "mean_residency_pct": 11.3,
+     "max_residency_pct": 12.93,
+     "total_delta_usage": 2095
+    },
+    "state1": {
+     "name": "gold-cluster0-c",
+     "mean_residency_pct": 54.23,
+     "max_residency_pct": 55.94,
+     "total_delta_usage": 4748
+    },
+    "state2": {
+     "name": "gold-cluster0-c",
+     "mean_residency_pct": 26.78,
+     "max_residency_pct": 28.3,
+     "total_delta_usage": 2385
+    }
+   },
+   "cpu1": {
+    "state0": {
+     "name": "WFI",
+     "mean_residency_pct": 0.02,
+     "max_residency_pct": 0.15,
+     "total_delta_usage": 2
+    },
+    "state1": {
+     "name": "gold-cluster0-c",
+     "mean_residency_pct": 0.03,
+     "max_residency_pct": 0.16,
+     "total_delta_usage": 1
+    },
+    "state2": {
+     "name": "gold-cluster0-c",
+     "mean_residency_pct": 99.87,
+     "max_residency_pct": 101.93,
+     "total_delta_usage": 316
+    }
+   },
+   "cpu2": {
+    "state0": {
+     "name": "WFI",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 2
+    },
+    "state1": {
+     "name": "gold-cluster1-c",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 0
+    },
+    "state2": {
+     "name": "gold-cluster1-c",
+     "mean_residency_pct": 101.1,
+     "max_residency_pct": 122.12,
+     "total_delta_usage": 47
+    }
+   },
+   "cpu3": {
+    "state0": {
+     "name": "WFI",
+     "mean_residency_pct": 0.03,
+     "max_residency_pct": 0.06,
+     "total_delta_usage": 6
+    },
+    "state1": {
+     "name": "gold-cluster1-c",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 0
+    },
+    "state2": {
+     "name": "gold-cluster1-c",
+     "mean_residency_pct": 98.25,
+     "max_residency_pct": 160.0,
+     "total_delta_usage": 38
+    }
+   },
+   "cpu4": {
+    "state0": {
+     "name": "WFI",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 0
+    },
+    "state1": {
+     "name": "gold-cluster1-c",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 0
+    },
+    "state2": {
+     "name": "gold-cluster1-c",
+     "mean_residency_pct": 96.17,
+     "max_residency_pct": 140.25,
+     "total_delta_usage": 27
+    }
+   },
+   "cpu5": {
+    "state0": {
+     "name": "WFI",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 0
+    },
+    "state1": {
+     "name": "gold-cluster2-c",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 0
+    },
+    "state2": {
+     "name": "gold-cluster2-c",
+     "mean_residency_pct": 106.65,
+     "max_residency_pct": 159.99,
+     "total_delta_usage": 10
+    }
+   },
+   "cpu6": {
+    "state0": {
+     "name": "WFI",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 0
+    },
+    "state1": {
+     "name": "gold-cluster2-c",
+     "mean_residency_pct": 0.0,
+     "max_residency_pct": 0.0,
+     "total_delta_usage": 0
+    },
+    "state2": {
+     "name": "gold-cluster2-c",
+     "mean_residency_pct": 107.44,
+     "max_residency_pct": 159.99,
+     "total_delta_usage": 11
+    }
+   },
+   "cpu7": {
+    "state0": {
+     "name": "WFI",
+     "mean_residency_pct": 23.63,
+     "max_residency_pct": 27.05,
+     "total_delta_usage": 3692
+    },
+    "state1": {
+     "name": "gold-plus-c3",
+     "mean_residency_pct": 11.64,
+     "max_residency_pct": 12.26,
+     "total_delta_usage": 576
+    },
+    "state2": {
+     "name": "gold-plus-clust",
+     "mean_residency_pct": 60.47,
+     "max_residency_pct": 63.85,
+     "total_delta_usage": 2757
+    }
+   }
+  },
+  "wakeups_per_s_mean": 0.0,
+  "interrupts_per_s_mean": 422.23,
+  "gpu_busy_pct_mean": 0.0,
+  "gpu_freq_kHz_mean": 264000.0,
+  "display_refresh_hz": [
+   120
+  ],
+  "display_brightness": [
+   307
+  ],
+  "soc_sleep": {
+   "apss": {
+    "delta_count_total": 0,
+    "delta_duration_total": 0
+   },
+   "adsp": {
+    "delta_count_total": 34,
+    "delta_duration_total": 575171687
+   },
+   "adsp_island": {
+    "delta_count_total": 0,
+    "delta_duration_total": 0
+   }
+  },
+  "thermal_max_mC": {
+   "cpuss-0-0": 43000,
+   "gpu-3": 42600,
+   "ddr-0": 42600,
+   "cpu-2-0-1": 42400,
+   "aoss-3": 42000,
+   "cpu-2-0-0": 42000,
+   "nsphvx-0": 41800,
+   "camera-0": 41800,
+   "nsphmx-1": 41800,
+   "nsphvx-1": 41800,
+   "gpu-0": 41400,
+   "nsphmx-0": 41400
+  }
+ }
+}

@@ -1,0 +1,116 @@
+== DT nodes matching lpm/cpuidle/cpuss/sleep ==
+/sys/firmware/devicetree/base/soc/adsp-sleepmon
+/sys/firmware/devicetree/base/soc/adsp-sleepmon/qcom,wait_time_lpm
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_P82/qcom,panel-supply-entry@1/qcom,supply-post-on-sleep
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_P82/qcom,panel-supply-entry@1/qcom,supply-post-off-sleep
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_P82/qcom,panel-supply-entry@2/qcom,supply-post-on-sleep
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_P82/qcom,panel-supply-entry@2/qcom,supply-post-off-sleep
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_P82/qcom,panel-supply-entry@0/qcom,supply-post-on-sleep
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_P82/qcom,panel-supply-entry@0/qcom,supply-post-off-sleep
+/sys/firmware/devicetree/base/soc/qcom,smp2p_sleepstate
+/sys/firmware/devicetree/base/soc/qcom,smp2p-adsp/qcom,sleepstate-in
+/sys/firmware/devicetree/base/soc/qcom,smp2p-adsp/sleepstate-out
+/sys/firmware/devicetree/base/soc/thermal-zones/cpuss-0-0
+/sys/firmware/devicetree/base/soc/thermal-zones/cpuss-0-1
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid/qcom,mdss-disable-cesta-hw-sleep
+/sys/firmware/devicetree/base/soc/qcom,mdss_mdp@ae00000/qcom,mdss_dsi_p82_35_02_0b_dualdsi_dsc_vid/qcom,mdss-disable-cesta-hw-sleep
+/sys/firmware/devicetree/base/soc/clocks/sleep_clk
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_lcd/qcom,panel-supply-entry@0/qcom,supply-post-on-sleep
+/sys/firmware/devicetree/base/soc/qcom,mpm2-sleep-counter@c221000
+/sys/firmware/devicetree/base/soc/mem_dump/dynamic_mem_dump/cpuss_reg
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply/qcom,panel-supply-entry@1/qcom,supply-post-on-sleep
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply/qcom,panel-supply-entry@2/qcom,supply-post-on-sleep
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply/qcom,panel-supply-entry@0/qcom,supply-post-on-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmxr2230@1/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@6/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550ve@5/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmd802x@4/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@8/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@d/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmk8550@0/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/qcom,pm7550ba-debug@7/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmg1110@9/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8010@c/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pmr735d@a/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/qcom,spmi-debug@10b14000/pm8550vs@3/qcom,can-sleep
+/sys/firmware/devicetree/base/soc/spf_core_platform/lpi_pinctrl@07760000/lpi_dmic67_clk_sleep
+/sys/firmware/devicetree/base/soc/spf_core_platform/lpi_pinctrl@07760000/rx_swr_clk_sleep
+/sys/firmware/devicetree/base/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_clk_sleep
+/sys/firmware/devicetree/base/soc/spf_core_platform/lpi_pinctrl@07760000/tx_swr_data0_sleep
+/sys/firmware/devicetree/base/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_data_sleep
+/sys/firmware/devicetree/base/soc/spf_core_platform/lpi_pinctrl@07760000/lpi_dmic45_clk_sleep
+--- /sys/firmware/devicetree/base/soc/adsp-sleepmon/qcom,wait_time_lpm
+--- /sys/firmware/devicetree/base/soc/ssusb@a600000/dwc3@a600000/snps,has-lpm-erratum
+--- /sys/firmware/devicetree/base/soc/cpuss-sleep-stats@17800054
+compatible=qcom,cpuss-sleep-stats 
+reg=� T   � T   � T   � T   � T   � T   � T   � T   � �   �     
+== modules.dep entries ==
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/qcom_cpuss_sleep_stats.ko:
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/qcom_lpm.ko:
+/opt/yupei/mods/vendor_dlkm/modules.dep:/vendor/lib/modules/qcom_cpuss_sleep_stats_v4.ko:
+/opt/yupei/mods/vendor_boot/modules.dep:/lib/modules/qcom_cpuss_sleep_stats.ko: /lib/modules/qcom-scm.ko /lib/modules/gh_rm_drv.ko /lib/modules/gh_dbl.ko /lib/modules/gh_msgq.ko /lib/modules/gh_arm_drv.ko
+/opt/yupei/mods/vendor_boot/modules.dep:/lib/modules/qcom_lpm.ko: /lib/modules/sched-walt.ko /lib/modules/xr_qs.ko /lib/modules/mist.ko /lib/modules/qcom-dcvs.ko /lib/modules/dcvs_fp.ko /lib/modules/qcom_rpmh.ko /lib/modules/cmd-db.ko /lib/modules/qcom-pmu-lib.ko /lib/modules/qcom_llcc_pmu.ko /lib/modules/rtg.ko /lib/modules/socinfo.ko /lib/modules/clk-qcom.ko /lib/modules/gdsc-regulator.ko /lib/modules/debug-regulator.ko /lib/modules/proxy-consumer.ko /lib/modules/crm-v2.ko /lib/modules/qcom_ipc_logging.ko /lib/modules/minidump.ko /lib/modules/qcom_dma_heaps.ko /lib/modules/msm_dma_iommu_mapping.ko /lib/modules/mem_buf_dev.ko /lib/modules/secure_buffer.ko /lib/modules/debug_symbol.ko /lib/modules/smem.ko /lib/modules/qcom-scm.ko /lib/modules/gh_rm_drv.ko /lib/modules/gh_dbl.ko /lib/modules/gh_msgq.ko /lib/modules/gh_arm_drv.ko /lib/modules/xr_qi.ko /lib/modules/vip_sched.ko /lib/modules/perf_actuator.ko /lib/modules/plat_common.ko /lib/modules/cpu_phys_log_map.ko /lib/modules/qcom_scmi_client.ko
+/opt/yupei/mods/vendor_boot/modules.dep:/lib/modules/qcom_cpuss_sleep_stats_v4.ko:
+== before load ==
+menu
+menu teo 
+
+ls: cannot access '/sys/devices/system/cpu/qcom_lpm': No such file or directory
+== load qcom_lpm ==
+loaded: qcom_lpm (/opt/yupei/mods/vendor_dlkm/qcom_lpm.ko)
+qcom_lpm               65536  0
+sched_walt            618496  8 ufs_qcom,cpucp_fast,thermal_pause,qca_cld3_wcn7750,qcom_lpm,mi_game,perf_helper,msm_performance
+governor=qcom-cpu-lpm avail=menu teo qcom-cpu-lpm 
+total 0
+drwxr-xr-x  4 root root 0 Apr 13 20:02 .
+drwxr-xr-x 20 root root 0 Apr 13 19:38 ..
+drwxr-xr-x  5 root root 0 Apr 13 20:02 cluster-pd
+drwxr-xr-x  2 root root 0 Apr 13 20:02 parameters
+/sys/devices/system/cpu/qcom_lpm
+/sys/devices/system/cpu/qcom_lpm/parameters
+/sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
+/sys/devices/system/cpu/qcom_lpm/parameters/prediction_disabled
+/sys/devices/system/cpu/qcom_lpm/cluster-pd
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D1
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D1/disable
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D2
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D2/disable
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D0
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D0/disable
+/sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled=1 
+/sys/devices/system/cpu/qcom_lpm/parameters/prediction_disabled=0 
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D1/disable=0 
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D2/disable=0 
+/sys/devices/system/cpu/qcom_lpm/cluster-pd/D0/disable=0 
+== dmesg ==
+[ 1462.375040] [  T14429] [20:01:53:721-E][14429][qcom_battery_gauge]qbg_sysfs_show:1570 4, 637000
+[ 1463.008974] [    T106] PowerDet:start 
+[ 1463.008989] [    T106] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1413067 ms , active_count: 1
+[ 1463.008992] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1460433 ms , active_count: 1
+[ 1463.009114] [    T106] PowerDet:dump_top5_task:2026-04-13 20:01:54.355129(android time)
+[ 1463.009116] [    T106] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:11129, pcomm:yupei-touchd, ppid:11129
+[ 1463.009118] [    T106] PowerDet:Cpu usage:0% user + 2% kernel, comm:irq/240-xiaomi_, pid:8428, pcomm:irq/240-xiaomi_, ppid:8428
+[ 1463.009119] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[ 1463.009120] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 1463.009121] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 1472.992943] [    T106] PowerDet:start 
+[ 1472.992952] [    T106] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1423051 ms , active_count: 1
+[ 1472.992954] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1470417 ms , active_count: 1
+[ 1479.649152] [     T97] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 1482.976941] [    T106] PowerDet:start 
+[ 1482.976951] [    T106] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1433035 ms , active_count: 1
+[ 1482.976953] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1480401 ms , active_count: 1
+[ 1489.025477] [   T1788] [kworke][0x6b834ad40][20:02:20.371492] wcn7750: [1788:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 1489.044720] [  T11225] [schedu][0x6b83a506a][20:02:20.390734] wcn7750: [11225:I:OSIF] scan start scan id 41007
+[ 1492.210458] [  T11225] [schedu][0x6bbd9c6c4][20:02:23.556472] wcn7750: [11225:I:OSIF] vdev 0, scan id 41007 type COMPLETED(1) reason COMPLETED(1) scan found 35 bss
+[ 1492.960956] [    T106] PowerDet:start 
+[ 1492.960969] [    T106] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1443019 ms , active_count: 1
+[ 1492.960972] [    T106] PowerDet:active wake lock: a600000.ssusb, active_since: 1490385 ms , active_count: 1
+[ 1492.961099] [    T106] PowerDet:dump_top5_task:2026-04-13 20:02:24.307113(android time)
+[ 1492.961102] [    T106] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/240-xiaomi_, pid:8428, pcomm:irq/240-xiaomi_, ppid:8428
+[ 1492.961103] [    T106] PowerDet:Cpu usage:2% user + 4% kernel, comm:yupei-touchd, pid:11129, pcomm:yupei-touchd, ppid:11129
+[ 1492.961105] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:2, pid:12372, pcomm:kworker/u17:2, ppid:12372
+[ 1492.961106] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 1492.961107] [    T106] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 1496.721242] [  T14486] cpuidle: using governor qcom-cpu-lpm
+

@@ -1,0 +1,20 @@
+{
+ "brightness": "307",
+ "max_brightness": "4095",
+ "bl_power": "0",
+ "connector_status": "connected",
+ "wlan_operstate": "down",
+ "rfkill": "0: bt_power: Bluetooth\n\tSoft blocked: no\n\tHard blocked: no\n1: phy0: Wireless LAN\n\tSoft blocked: no\n\tHard blocked: no\n2: hci0: Bluetooth\n\tSoft blocked: no\n\tHard blocked: no\n",
+ "governors": {
+  "policy0": "performance",
+  "policy2": "performance",
+  "policy5": "performance",
+  "policy7": "performance"
+ },
+ "remoteproc0": "running",
+ "fg_vbatt": "4044",
+ "fg_ibatt": "637000",
+ "uptime": "1462.37 11566.81",
+ "systemd": "running",
+ "failed_units": 0
+}

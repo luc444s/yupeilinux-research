@@ -1,0 +1,597 @@
+=== timestamp/host ===
+2026-12-18T19:36:51Z
+=== identity ===
+yupei
+17
+OS4.0.2.0.XPZMIXM
+Xiaomi/yupei_global/yupei:17/CP2A.260605.016/OS4.0.2.0.XPZMIXM:user/release-keys
+_b
+orange
+Linux localhost 6.6.118-android15-8-g0908354dac1b-ab16143355-4k #1 SMP PREEMPT Thu Aug 20 09:40:32 UTC 2026 aarch64 Toybox
+17.65 59.73
+=== root availability ===
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+/product/bin/su
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+=== dumpsys battery ===
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 500000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +10s15ms
+  Max charging voltage: 5000000
+  Charge counter: 4999000
+  status: 2
+  health: 2
+  present: true
+  level: 58
+  scale: 100
+  voltage: 3849
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +10s15ms
+ The last voltage value sent via the battery changed broadcast: 3849
+  temperature: 320
+  technology: Li-poly
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+MiuiBatteryService first usage time:
+  mSetBatteryUsageTimeCount=0
+  mNtpTime=-1
+  mParseNtpTime=
+=== power_supply battery sysfs ===
+/sys/class/power_supply/battery/status=cat: /sys/class/power_supply/battery/status: Permission denied
+/sys/class/power_supply/battery/voltage_now=cat: /sys/class/power_supply/battery/voltage_now: Permission denied
+/sys/class/power_supply/battery/current_now=cat: /sys/class/power_supply/battery/current_now: Permission denied
+/sys/class/power_supply/battery/capacity=cat: /sys/class/power_supply/battery/capacity: Permission denied
+/sys/class/power_supply/battery/temp=cat: /sys/class/power_supply/battery/temp: Permission denied
+/sys/class/power_supply/battery/charge_counter=cat: /sys/class/power_supply/battery/charge_counter: Permission denied
+/sys/class/power_supply/battery/time_to_empty_now=cat: /sys/class/power_supply/battery/time_to_empty_now: Permission denied
+=== dumpsys power ===
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+  mDockState=0
+  mUseAutoSuspend=true
+  mHalAutoSuspendModeEnabled=false
+  mWakeLockSummary=0x25
+  mLightDeviceIdleMode=false
+  mDeviceIdleMode=false
+  mLastWakeTime=0 (17884 ms ago)
+  mLastSleepTime=0 (17884 ms ago)
+  mLastSleepReason=application
+  mLastScreenBrightnessBoostTime=0 (17884 ms ago)
+  mScreenBrightnessBoostInProgress=false
+  mHoldingWakeLockSuspendBlocker=true
+  mHoldingDisplaySuspendBlocker=true
+  mSuspendWhenScreenOffDueToProximityConfig=false
+  mDozeAfterScreenOff=true
+  mDozeScreenStateOverrideFromDreamManager=0
+  mDozeScreenBrightnessOverrideFromDreamManager=NaN
+  mUseNormalBrightnessForDoze=false
+  mScreenBrightnessMinimum=0.001709819
+  mScreenBrightnessMaximum=1.0
+  mScreenBrightnessDefault=0.074743524
+Screen off timeout: 10000 ms
+Screen dim duration: 2999 ms
+mScreenProjectionEnabled: false
+mIsPowerSaveModeEnabled: false
+mAlwaysOnEnabled: false
+  UID 1000:   ACTIVE  count=1 state=0
+  UID 1001:   ACTIVE  count=0 state=0
+  UID 1002:   ACTIVE  count=0 state=0
+  UID 1041: INACTIVE  count=1 state=20
+  UID 1073:   ACTIVE  count=33 state=0
+  UID 2000:   ACTIVE  count=0 state=19
+  UID 2918:   ACTIVE  count=0 state=0
+  UID 6102:   ACTIVE  count=0 state=10
+  UID u0a0:   ACTIVE  count=0 state=0
+  UID u0a104:   ACTIVE  count=0 state=19
+  UID u0a110:   ACTIVE  count=0 state=5
+  UID u0a111: INACTIVE  count=0 state=19
+  UID u0a113:   ACTIVE  count=0 state=19
+  UID u0a114:   ACTIVE  count=0 state=5
+  UID u0a116:   ACTIVE  count=0 state=19
+  UID u0a148:   ACTIVE  count=0 state=19
+  UID u0a155:   ACTIVE  count=0 state=19
+  UID u0a166:   ACTIVE  count=0 state=5
+  UID u0a167: INACTIVE  count=0 state=8
+  UID u0a187:   ACTIVE  count=0 state=19
+  UID u0a194:   ACTIVE  count=0 state=5
+  UID u0a205:   ACTIVE  count=0 state=5
+  UID u0a206:   ACTIVE  count=0 state=5
+  UID u0a230:   ACTIVE  count=0 state=4
+  UID u0a241:   ACTIVE  count=0 state=1
+  UID u0a261: INACTIVE  count=0 state=19
+  UID u0a267:   ACTIVE  count=0 state=10
+  UID u0a269:   ACTIVE  count=0 state=19
+  UID u0a280:   ACTIVE  count=0 state=5
+  UID u0a282:   ACTIVE  count=0 state=6
+  UID u0a283:   ACTIVE  count=0 state=0
+  UID u0a285: INACTIVE  count=0 state=19
+  UID u0a291:   ACTIVE  count=0 state=19
+Wake Locks: size=35
+  SCREEN_DIM_WAKE_LOCK              'iic_upgrade' ACQ=-7s104ms (uid=1000 isFrozen=false isAttributedUidCached=false pid=1731 pkg=android powerGroupId=0)
+Suspend Blockers: size=5
+Display Power: com.android.server.power.PowerManagerService$3@58fc4f
+ScreenTimeoutConstants: 
+  mMinimumScreenOffTimeoutConfig=6000
+  mMaximumScreenDimDurationConfig=18000
+  mMaximumScreenDimRatioConfig=0.29999995
+  mMaximumScreenOffTimeoutFromDeviceAdmin=9223372036854775807 (enforced=false)
+  mScreenOffTimeoutSetting=15000
+Battery saving stats:
+  NonDoze NonIntr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+  Deep    NonIntr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+    enable_quick_doze=true
+    enable_quick_doze=true
+    enable_quick_doze=false
+    enable_quick_doze=false
+    enable_quick_doze=false
+  mState=1
+mWakeLockSummary=0x25
+mLastSleepReason=14
+mWakefulness=1
+mScreenOffTimeout=-1
+  12-18 14:36:43.620 - 1000 (System) - ACQ iic_upgrade (screen-dim)
+  12-18 14:36:44.539 - 1000 (System) - ACQ iic_upgrade (screen-dim)
+    current screen policy: 3
+    current screen policy duration: 17893
+    previous screen policy: 3
+    past screen policy duration: 0
+ScreenTimeoutOverridePolicy:
+  mScreenTimeoutOverrideConfig=-1
+ enable_early_screen_timeout_detector:                 true (def:true)
+=== dumpsys deviceidle ===
+    light_after_inactive_to=+4m0s0ms
+    light_idle_to=+5m0s0ms
+    light_idle_to_initial_flex=+1m0s0ms
+    light_max_idle_to_flex=+15m0s0ms
+    light_idle_factor=2.0
+    light_idle_increase_linearly=true
+    light_idle_linear_increase_factor_ms=300000
+    light_idle_flex_linear_increase_factor_ms=60000
+    light_max_idle_to=+30m0s0ms
+    light_idle_maintenance_min_budget=+1m0s0ms
+    light_idle_maintenance_max_budget=+5m0s0ms
+    inactive_to=+15s0ms
+    motion_inactive_to=+30s0ms
+    motion_inactive_to_flex=+1m0s0ms
+    idle_after_inactive_to=+15s0ms
+    idle_to=+1h0m0s0ms
+    max_idle_to=+6h0m0s0ms
+  mLightEnabled=true  mDeepEnabled=true
+  mState=ACTIVE mLightState=ACTIVE
+=== dumpsys batterystats ===
+  11-18 11:26:34.005 079 status=charging health=good plug=usb temp=350 volt=4085 charge=6904 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  11-18 11:27:34.941 079 status=discharging health=good plug=none temp=360 volt=4125 charge=6859 modemRailChargemAh=0 wifiRailChargemAh=0 +running +wake_lock +sensor +wifi_multicast +screen +plugged +wifi +usb_data fg=u0a230:"com.lbe.security.miui"
+  09-07 16:28:31.835 078 status=charging health=good plug=usb temp=350 volt=4081 charge=6774 modemRailChargemAh=0 wifiRailChargemAh=0 +running +plugged +charging
+  09-07 17:30:15.683 082 status=charging health=good plug=usb temp=310 volt=4147 charge=7136 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-16 18:48:47.744 082 status=discharging health=good plug=none temp=300 volt=4183 charge=7178 modemRailChargemAh=0 wifiRailChargemAh=0 +running +plugged +wifi fg=1000:"com.miui.securitycenter"
+  12-17 10:26:00.226 100 status=charging health=good plug=usb temp=300 volt=4379 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 10:30:20.628 100 status=charging health=good plug=usb temp=320 volt=4353 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 11:37:24.631 100 status=charging health=good plug=usb temp=320 volt=4370 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 11:50:16.618 100 status=charging health=good plug=usb temp=330 volt=4377 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 11:56:48.642 100 status=charging health=good plug=usb temp=330 volt=4377 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 12:05:45.618 100 status=charging health=good plug=usb temp=330 volt=4380 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 14:56:53.641 100 status=charging health=good plug=usb temp=310 volt=4373 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 15:03:17.613 100 status=charging health=good plug=usb temp=310 volt=4377 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 15:07:22.624 100 status=charging health=good plug=usb temp=310 volt=4369 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +plugged +charging
+  12-17 15:13:00.865 100 status=charging health=good plug=usb temp=320 volt=4366 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 15:20:39.625 100 status=charging health=good plug=usb temp=320 volt=4364 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 15:32:50.608 100 status=charging health=good plug=usb temp=320 volt=4361 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 16:31:01.641 100 status=charging health=good plug=usb temp=320 volt=4368 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 16:36:11.637 100 status=charging health=good plug=usb temp=320 volt=4375 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 17:20:30.647 100 status=charging health=good plug=usb temp=330 volt=4360 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 18:26:26.626 100 status=charging health=good plug=usb temp=330 volt=4349 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 22:57:18.603 100 status=charging health=good plug=usb temp=330 volt=4291 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 23:00:57.600 100 status=charging health=good plug=usb temp=320 volt=4293 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 23:37:30.606 100 status=charging health=good plug=usb temp=320 volt=4286 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 23:58:42.618 100 status=charging health=good plug=usb temp=300 volt=4286 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 00:13:52.669 100 status=charging health=good plug=usb temp=300 volt=4284 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:31:44.614 100 status=charging health=good plug=usb temp=300 volt=4284 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:36:39.581 100 status=charging health=good plug=usb temp=310 volt=4284 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:41:14.625 100 status=charging health=good plug=usb temp=310 volt=4280 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:45:46.602 100 status=charging health=good plug=usb temp=310 volt=4277 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 00:49:31.632 100 status=charging health=good plug=usb temp=310 volt=4275 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:54:39.564 100 status=charging health=good plug=usb temp=310 volt=4278 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 00:58:33.654 100 status=charging health=good plug=usb temp=310 volt=4260 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:01:31.631 100 status=charging health=good plug=usb temp=320 volt=4271 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:03:47.688 100 status=charging health=good plug=usb temp=320 volt=4273 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:07:13.562 100 status=charging health=good plug=usb temp=320 volt=4270 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:13:59.597 100 status=charging health=good plug=usb temp=320 volt=4254 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:17:41.612 100 status=charging health=good plug=usb temp=330 volt=4252 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 01:37:20.581 100 status=charging health=good plug=usb temp=320 volt=4248 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 05:41:40.633 100 status=charging health=good plug=usb temp=320 volt=4173 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 10:31:59.881 096 status=charging health=good plug=usb temp=330 volt=4040 charge=8442 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 11:03:32.631 083 status=charging health=good plug=usb temp=340 volt=4008 charge=7213 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 14:36:42.652 058 status=charging health=good plug=usb temp=320 volt=3849 charge=4999 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 15:03:17.613 100 status=charging health=good plug=usb temp=310 volt=4377 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 15:07:22.624 100 status=charging health=good plug=usb temp=310 volt=4369 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +plugged +charging
+  12-17 15:13:00.865 100 status=charging health=good plug=usb temp=320 volt=4366 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 15:20:39.625 100 status=charging health=good plug=usb temp=320 volt=4364 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 15:32:50.608 100 status=charging health=good plug=usb temp=320 volt=4361 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 16:31:01.641 100 status=charging health=good plug=usb temp=320 volt=4368 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 16:36:11.637 100 status=charging health=good plug=usb temp=320 volt=4375 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 17:20:30.647 100 status=charging health=good plug=usb temp=330 volt=4360 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 18:26:26.626 100 status=charging health=good plug=usb temp=330 volt=4349 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 22:57:18.603 100 status=charging health=good plug=usb temp=330 volt=4291 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 23:00:57.600 100 status=charging health=good plug=usb temp=320 volt=4293 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-17 23:37:30.606 100 status=charging health=good plug=usb temp=320 volt=4286 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-17 23:58:42.618 100 status=charging health=good plug=usb temp=300 volt=4286 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 00:13:52.669 100 status=charging health=good plug=usb temp=300 volt=4284 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:31:44.614 100 status=charging health=good plug=usb temp=300 volt=4284 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:36:39.581 100 status=charging health=good plug=usb temp=310 volt=4284 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:41:14.625 100 status=charging health=good plug=usb temp=310 volt=4280 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:45:46.602 100 status=charging health=good plug=usb temp=310 volt=4277 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 00:49:31.632 100 status=charging health=good plug=usb temp=310 volt=4275 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 00:54:39.564 100 status=charging health=good plug=usb temp=310 volt=4278 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 00:58:33.654 100 status=charging health=good plug=usb temp=310 volt=4260 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:01:31.631 100 status=charging health=good plug=usb temp=320 volt=4271 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:03:47.688 100 status=charging health=good plug=usb temp=320 volt=4273 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:07:13.562 100 status=charging health=good plug=usb temp=320 volt=4270 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:13:59.597 100 status=charging health=good plug=usb temp=320 volt=4254 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 01:17:41.612 100 status=charging health=good plug=usb temp=330 volt=4252 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 01:37:20.581 100 status=charging health=good plug=usb temp=320 volt=4248 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 05:41:40.633 100 status=charging health=good plug=usb temp=320 volt=4173 charge=9062 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 10:31:59.881 096 status=charging health=good plug=usb temp=330 volt=4040 charge=8442 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x33"
+  12-18 11:03:32.631 083 status=charging health=good plug=usb temp=340 volt=4008 charge=7213 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+  12-18 14:36:42.652 058 status=charging health=good plug=usb temp=320 volt=3849 charge=4999 modemRailChargemAh=0 wifiRailChargemAh=0 +running +sensor +plugged +charging +state=1000:"sensor:0x55c"
+        Charge screen off time: 21h 45m 3s 900ms  (from 16 steps)
+        Charge screen off time: 17h 50m 55s 900ms  (from 2 steps)
+  Estimated battery capacity: 9045 mAh
+  Last learned battery capacity: 9024 mAh
+  Min learned battery capacity: 9024 mAh
+  Max learned battery capacity: 9068 mAh
+  Time on battery: 14s 388ms (0.0%) realtime, 11s 199ms (77.8%) uptime
+  Time on battery screen off: 4s 290ms (29.8%) realtime, 1s 101ms (7.7%) uptime
+  Time on battery screen doze: 0ms (0.0%)
+  Total run time: 18h 19m 48s 787ms realtime, 18h 19m 45s 597ms uptime
+  Discharge: 0 mAh
+  Screen off discharge: 0 mAh
+  Screen doze discharge: 0 mAh
+  Screen on discharge: 0 mAh
+  Device light doze discharge: 0 mAh
+  Device deep doze discharge: 0 mAh
+  Screen on: 10s 98ms (70.2%) 1x, Interactive: 10s 8ms (69.6%)
+    Amount discharged while screen on: 0
+    Amount discharged while screen off: 0
+    Amount discharged while screen doze: 0
+  Estimated power use (mAh):
+      (on battery, screen on)
+      (on battery, screen off/doze)
+      (not on battery, screen on)
+      (not on battery, screen off/doze)
+      (on battery, screen on) cpu=0.0178 cpu:bg=0.0178
+=== display ===
+50
+null
+Physical density: 440
+Physical size: 2136x3200
+  mMinimumBrightnessCurve=[(0.0, 0.0), (2000.0, 50.0), (4000.0, 90.0)]
+  DisplayDeviceInfo{"Pantalla integrada": uniqueId="local:4630946615578930067", 2136 x 3200, modeId 4, renderFrameRate 60.000004, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [144.00002, 120.00001, 90.0, 60.000004, 50.0, 48.000004, 30.000002], defaultModeId 2, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=2136, height=3200, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 90.0, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=2136, height=3200, fps=144.00002, vsync=144.00002, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 90.0, 120.00001], supportedHdrTypes=[1, 2, 3, 4]}, {id=3, parentModeId=-1, sfModeId=2, flags=, width=2136, height=3200, fps=90.0, vsync=90.0, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=4, parentModeId=-1, sfModeId=3, flags=, width=2136, height=3200, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=5, parentModeId=-1, sfModeId=4, flags=, width=2136, height=3200, fps=50.0, vsync=50.0, alternativeRefreshRates=[30.000002, 48.000004, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=6, parentModeId=-1, sfModeId=5, flags=, width=2136, height=3200, fps=48.000004, vsync=48.000004, alternativeRefreshRates=[30.000002, 50.0, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=7, parentModeId=-1, sfModeId=6, flags=, width=2136, height=3200, fps=30.000002, vsync=30.000002, alternativeRefreshRates=[48.000004, 50.0, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[1, 2, 3, 4], mMaxLuminance=1000.0, mMaxAverageLuminance=1000.0, mMinLuminance=0.7}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 440, 332.44116 x 340.5111 dpi, appVsyncOff 1000000, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=4630946615578930067, port=147}, deviceProductInfo DeviceProductInfo{name=, manufacturerPnpId=QCM, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.001709819, brightnessMaximum 1.0, brightnessDefault 0.074743524, brightnessDim 0.001709819, hdrSdrRatio 1.0, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=54, center=Point(54, 54)}, RoundedCorner{position=TopRight, radius=54, center=Point(2082, 54)}, RoundedCorner{position=BottomRight, radius=54, center=Point(2082, 3146)}, RoundedCorner{position=BottomLeft, radius=54, center=Point(54, 3146)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 3, displayShape DisplayShape{type=2, displayWidth=2136, displayHeight=3200, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}
+    mDisplayModeSpecs={baseModeId=1 allowGroupSwitching=false primary=physical: (0.0 Infinity) render:  (0.0 120.0) appRequest=physical: (0.0 Infinity) render:  (0.0 120.0) idleScreenRefreshRateConfig=null workDurationsData=null}
+    mActiveModeId=4
+    mSupportedRefreshRates=[144.00002, 120.00001, 90.0, 60.000004, 50.0, 48.000004, 30.000002]
+    mBrightnessState=0.09582155
+      DisplayMode{id=0, width=2136, height=3200, xDpi=332.44116, yDpi=340.5111, peakRefreshRate=120.00001, vsyncRate=120.00001, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=11333333, supportedHdrTypes=[4, 1, 2, 3], group=0}
+      DisplayMode{id=1, width=2136, height=3200, xDpi=332.44116, yDpi=340.5111, peakRefreshRate=144.00002, vsyncRate=144.00002, appVsyncOffsetNanos=152777, presentationDeadlineNanos=11347222, supportedHdrTypes=[4, 1, 2, 3], group=0}
+      DisplayMode{id=2, width=2136, height=3200, xDpi=332.44116, yDpi=340.5111, peakRefreshRate=90.0, vsyncRate=90.0, appVsyncOffsetNanos=6555557, presentationDeadlineNanos=14111110, supportedHdrTypes=[4, 1, 2, 3], group=0}
+      DisplayMode{id=3, width=2136, height=3200, xDpi=332.44116, yDpi=340.5111, peakRefreshRate=60.000004, vsyncRate=60.000004, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666666, supportedHdrTypes=[4, 1, 2, 3], group=0}
+      DisplayMode{id=4, width=2136, height=3200, xDpi=332.44116, yDpi=340.5111, peakRefreshRate=50.0, vsyncRate=50.0, appVsyncOffsetNanos=11333334, presentationDeadlineNanos=16000000, supportedHdrTypes=[4, 1, 2, 3], group=0}
+      DisplayMode{id=5, width=2136, height=3200, xDpi=332.44116, yDpi=340.5111, peakRefreshRate=48.000004, vsyncRate=48.000004, appVsyncOffsetNanos=12375001, presentationDeadlineNanos=16624999, supportedHdrTypes=[4, 1, 2, 3], group=0}
+      DisplayMode{id=6, width=2136, height=3200, xDpi=332.44116, yDpi=340.5111, peakRefreshRate=30.000002, vsyncRate=30.000002, appVsyncOffsetNanos=3000001, presentationDeadlineNanos=17666666, supportedHdrTypes=[4, 1, 2, 3], group=0}
+    mActiveSfDisplayMode=DisplayMode{id=3, width=2136, height=3200, xDpi=332.44116, yDpi=340.5111, peakRefreshRate=60.000004, vsyncRate=60.000004, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666666, supportedHdrTypes=[4, 1, 2, 3], group=0}
+      DisplayModeRecord{mMode={id=1, parentModeId=-1, sfModeId=0, flags=, width=2136, height=3200, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 90.0, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}}
+      DisplayModeRecord{mMode={id=2, parentModeId=-1, sfModeId=1, flags=, width=2136, height=3200, fps=144.00002, vsync=144.00002, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 90.0, 120.00001], supportedHdrTypes=[1, 2, 3, 4]}}
+      DisplayModeRecord{mMode={id=3, parentModeId=-1, sfModeId=2, flags=, width=2136, height=3200, fps=90.0, vsync=90.0, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}}
+      DisplayModeRecord{mMode={id=4, parentModeId=-1, sfModeId=3, flags=, width=2136, height=3200, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}}
+      DisplayModeRecord{mMode={id=5, parentModeId=-1, sfModeId=4, flags=, width=2136, height=3200, fps=50.0, vsync=50.0, alternativeRefreshRates=[30.000002, 48.000004, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}}
+      DisplayModeRecord{mMode={id=6, parentModeId=-1, sfModeId=5, flags=, width=2136, height=3200, fps=48.000004, vsync=48.000004, alternativeRefreshRates=[30.000002, 50.0, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}}
+      DisplayModeRecord{mMode={id=7, parentModeId=-1, sfModeId=6, flags=, width=2136, height=3200, fps=30.000002, vsync=30.000002, alternativeRefreshRates=[48.000004, 50.0, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}}
+    mBacklight=[0.001709819, 0.49975574, 1.0], mNits=[2.0, 600.0, 800.0], mRawBacklight=[0.001709819, 0.49975574, 1.0], mRawNits=[2.0, 600.0, 800.0], mInterpolationType=0mBrightness=[0.001709819, 0.49975574, 1.0]
+    mBrightnessToBacklightSpline=MonotoneCubicSpline{[(0.001709819, 0.001709819: 1.0), (0.49975574, 0.49975574: 1.0), (1.0, 1.0: 1.0)]}, mBacklightToBrightnessSpline=MonotoneCubicSpline{[(0.001709819, 0.001709819: 1.0), (0.49975574, 0.49975574: 1.0), (1.0, 1.0: 1.0)]}, mNitsToBacklightSpline=LinearSpline{[(2.0, 0.001709819: 8.3285273E-4), (600.0, 0.49975574: 0.0025012214), (800.0, 1.0)]}, mBacklightMinimum=0.001709819, mBacklightMaximum=1.0, mBrightnessDefault=0.074743524, mBrightnessDim=0.001709819, mQuirks=null
+    mLuxThrottlingData={}, mHbmData=HBM{minLux: 10500.0, transition: 0.49975574, timeWindow: 0ms, timeMax: 0ms, timeMin: 0ms, allowInLowPowerMode: true, minimumHdrPercentOfScreen: 0.0, mSdrToHdrRatioSpline=MonotoneCubicSpline{[(2.0, 2.25: 0.0), (800.0, 2.25: 0.0)]}, refreshRateLimit=null, isHighBrightnessModeEnabled=true} , mThermalThrottlingData=ThermalThrottlingData{mThermalBrightnessThrottlingDataMapByThrottlingId={}, mRefreshRateThrottlingMap={}, mThermalThrottlingWorkDurations={}}
+    mBrightnessRampFastDecrease=1.0, mBrightnessRampFastIncrease=1.0, mBrightnessRampSlowDecrease=0.9636053, mBrightnessRampSlowIncrease=0.9636053, mBrightnessRampSlowDecreaseIdle=0.9636053, mBrightnessRampSlowIncreaseIdle=0.9636053, mBrightnessRampDecreaseMaxMillis=0, mBrightnessRampIncreaseMaxMillis=0, mBrightnessRampDecreaseMaxIdleMillis=0, mBrightnessRampIncreaseMaxIdleMillis=0, mLuxDeltaToRampIncreaseMaxMillis=null, mLuxDeltaToRampDecreaseMaxMillis=null, mAutoBrightnessBrighteningRampGamma=NaN, mAutoBrightnessDarkeningRampGamma=NaN
+    mAmbientLightSensor=SensorData{type= , name= , refreshRateRange: [0.0, Infinity], supportedModes=[]}, mScreenOffBrightnessSensor=SensorData{type= null, name= null, refreshRateRange: [0.0, Infinity], supportedModes=[]}, mProximitySensor=SensorData{type= null, name= null, refreshRateRange: [0.0, Infinity], supportedModes=[]}, mTempSensor=SensorData{type= SKIN, name= null, refreshRateRange: [0.0, Infinity], supportedModes=[]}, mRefreshRateLimitations= [], mDensityMapping= null, mAutoBrightnessBrighteningLightDebounce= 1000, mAutoBrightnessDarkeningLightDebounce= 1000, mAutoBrightnessBrighteningLightDebounceIdle= 1000, mAutoBrightnessDarkeningLightDebounceIdle= 1000, mDisplayBrightnessMapping= mBrightnessLevelsNits= [3.5, 4.5, 6.0, 15.0, 21.0, 27.0, 36.0, 52.0, 71.0, 87.0, 97.0, 98.0, 98.0, 98.0, 99.0, 99.0, 100.0, 100.0, 100.0, 101.0, 101.0, 102.0, 103.0, 103.0, 103.0, 106.0, 108.0, 110.0, 112.0, 114.0, 116.0, 118.0, 119.0, 122.0, 123.0, 125.0, 128.0, 130.0, 131.0, 134.0, 136.0, 137.0, 140.0, 142.0, 144.0, 169.0, 196.0, 222.0, 248.0, 270.0, 300.0, 320.0, 335.0, 400.0, 412.5, 425.0, 437.5, 450.0, 462.5, 475.0, 487.5, 500.0, 512.5, 525.0, 537.5, 550.0, 562.5, 575.0, 587.5, 600.0, 612.5, 625.0, 637.5, 650.0, 662.5, 675.0, 687.5, 700.0, 702.2, 706.6, 711.0, 715.4, 719.8, 724.2, 728.6, 733.0, 737.4, 741.8, 746.2, 750.5, 755.0, 759.3, 763.7, 768.1, 790.1, 800.0, 800.0, 800.0, 800.0, 800.0, 800.0, 800.0, 800.0, 800.0, 800.0, 800.0, 800.0, 800.0], mBrightnessLevelsLuxMap= {default_normal=[0.0, 1.0, 2.0, 4.0, 6.0, 8.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0, 120.0, 140.0, 160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0, 300.0, 320.0, 340.0, 360.0, 380.0, 400.0, 420.0, 440.0, 460.0, 480.0, 500.0, 700.0, 900.0, 1100.0, 1300.0, 1500.0, 1700.0, 1900.0, 2000.0, 2500.0, 3000.0, 3500.0, 4000.0, 4500.0, 5000.0, 5500.0, 6000.0, 6500.0, 7000.0, 7500.0, 8000.0, 8500.0, 9000.0, 9500.0, 10000.0, 10500.0, 11000.0, 11500.0, 12000.0, 12500.0, 13000.0, 13500.0, 14000.0, 14500.0, 15000.0, 16000.0, 17000.0, 18000.0, 19000.0, 20000.0, 21000.0, 22000.0, 23000.0, 24000.0, 25000.0, 26000.0, 27000.0, 28000.0, 29000.0, 30000.0, 35000.0, 40000.0, 45000.0, 50000.0, 55000.0, 60000.0, 65000.0, 70000.0, 75000.0, 80000.0, 85000.0, 90000.0, 95000.0, 100000.0]}, mBrightnessLevelsMap= {default_normal=[0.008549097, 0.012945774, 0.015632633, 0.039570104, 0.048363462, 0.059110895, 0.06765999, 0.09159747, 0.11773327, 0.15168537, 0.16170007, 0.16365413, 0.16365413, 0.16365413, 0.16560821, 0.16560821, 0.16560821, 0.16756229, 0.16756229, 0.16976061, 0.16976061, 0.16976061, 0.16976061, 0.17171472, 0.17171472, 0.17366879, 0.17757696, 0.17977528, 0.18172936, 0.1856375, 0.1875916, 0.191744, 0.19369812, 0.19760624, 0.1998046, 0.20175865, 0.2076209, 0.20957497, 0.2117733, 0.2156815, 0.21763556, 0.221788, 0.22374207, 0.22765021, 0.23180263, 0.27381533, 0.3136297, 0.35979486, 0.40962386, 0.45163655, 0.51367855, 0.55984366, 0.5898876, 0.7379091, 0.79995114, 0.8331705, 0.8666341, 0.89985347, 0.93331707, 0.96653634, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}, mDdcAutoBrightnessAvailable= true, mAutoBrightnessAvailable= true, mIdleStylusTimeoutMillis= 0
+    mDefaultLowBlockingZoneRefreshRate= 0, mDefaultHighBlockingZoneRefreshRate= 0, mRefreshRateData= RefreshRateData {defaultRefreshRate: 0, defaultPeakRefreshRate: 60, defaultRefreshRateInHbmHdr: 0, defaultRefreshRateInHbmSunlight: 0, defaultWorkDurations=null, lowPowerSupportedModes=[], lowLightBlockingZoneSupportedModes=[], lowPowerWorkDurations=null} , mRefreshRateZoneProfiles= {}, mLowBlockingZoneThermalMapId= null, mHighBlockingZoneThermalMapId= null
+    mHdrBrightnessData= HdrBrightnessData {mMaxBrightnessLimits: {}, mBrightnessIncreaseDebounceMillis: 0, mScreenBrightnessRampIncrease: -1.0, mBrightnessDecreaseDebounceMillis: 0, mScreenBrightnessRampDecrease: -1.0, transitionPoint: 0.49975574, minimumHdrPercentOfScreenForNbm: 0.0, minimumHdrPercentOfScreenForHbm: 0.0, allowInLowPowerMode: false, sdrToHdrRatioSpline: MonotoneCubicSpline{[(2.0, 2.25: 0.0), (800.0, 2.25: 0.0)]}, highestHdrSdrRatio: 2.25} 
+    mBrightnessCapForWearBedtimeMode= 0.004640938
+  mCurrentLayout=[default_layout: [{dispId: 0(ON), displayGroupName: , addr: StablePhysical{id=4630946615578930067, port=147}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mLeadDisplayAddress: null, mThermalRefreshRateThrottlingMapId: null, mPowerThrottlingMapId: null}]]
+    mDesiredDisplayModeSpecs={baseModeId=1 allowGroupSwitching=false primary=physical: (0.0 Infinity) render:  (0.0 120.0) appRequest=physical: (0.0 Infinity) render:  (0.0 120.0) idleScreenRefreshRateConfig=null workDurationsData=null}
+    mBaseDisplayInfo=DisplayInfo{"Pantalla integrada", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, FLAG_ALLOWS_CONTENT_MODE_SWITCH, real 2136 x 3200, largest app 2136 x 3200, smallest app 2136 x 3200, appVsyncOff 1000000, presDeadline 16666666, mode 4, renderFrameRate 60.000004, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [144.00002, 120.00001, 90.0, 60.000004, 50.0, 48.000004, 30.000002], frameRateVelocityMapping [android.view.FrameRateVelocityPoint@b9003c1, android.view.FrameRateVelocityPoint@545a03c1, android.view.FrameRateVelocityPoint@5ea603c1], defaultMode 2, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=2136, height=3200, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 90.0, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=2136, height=3200, fps=144.00002, vsync=144.00002, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 90.0, 120.00001], supportedHdrTypes=[1, 2, 3, 4]}, {id=3, parentModeId=-1, sfModeId=2, flags=, width=2136, height=3200, fps=90.0, vsync=90.0, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=4, parentModeId=-1, sfModeId=3, flags=, width=2136, height=3200, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=5, parentModeId=-1, sfModeId=4, flags=, width=2136, height=3200, fps=50.0, vsync=50.0, alternativeRefreshRates=[30.000002, 48.000004, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=6, parentModeId=-1, sfModeId=5, flags=, width=2136, height=3200, fps=48.000004, vsync=48.000004, alternativeRefreshRates=[30.000002, 50.0, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=7, parentModeId=-1, sfModeId=6, flags=, width=2136, height=3200, fps=30.000002, vsync=30.000002, alternativeRefreshRates=[48.000004, 50.0, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[1, 2, 3, 4], mMaxLuminance=1000.0, mMaxAverageLuminance=1000.0, mMinLuminance=0.7}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4630946615578930067", app 2136 x 3200, density 440 (332.44116 x 340.5111) dpi, layerStack 0, colorMode 0, supportedColorModes [0, 7, 9], address StablePhysical{id=4630946615578930067, port=147}, deviceProductInfo DeviceProductInfo{name=, manufacturerPnpId=QCM, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.001709819, brightnessMaximum 1.0, brightnessDefault 0.074743524, brightnessDim 0.001709819, installOrientation ROTATION_270, layoutLimitedRefreshRate null, hdrSdrRatio 1.0, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}
+    mOverrideDisplayInfo=DisplayInfo{"Pantalla integrada", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, FLAG_ALLOWS_CONTENT_MODE_SWITCH, real 3200 x 2136, largest app 3200 x 3200, smallest app 2136 x 2136, appVsyncOff 152777, presDeadline 11347222, mode 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [144.00002, 120.00001, 90.0, 60.000004, 50.0, 48.000004, 30.000002], frameRateVelocityMapping [android.view.FrameRateVelocityPoint@b9003c1, android.view.FrameRateVelocityPoint@545a03c1, android.view.FrameRateVelocityPoint@5ea603c1], defaultMode 2, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=2136, height=3200, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 90.0, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=2136, height=3200, fps=144.00002, vsync=144.00002, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 90.0, 120.00001], supportedHdrTypes=[1, 2, 3, 4]}, {id=3, parentModeId=-1, sfModeId=2, flags=, width=2136, height=3200, fps=90.0, vsync=90.0, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 60.000004, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=4, parentModeId=-1, sfModeId=3, flags=, width=2136, height=3200, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[30.000002, 48.000004, 50.0, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=5, parentModeId=-1, sfModeId=4, flags=, width=2136, height=3200, fps=50.0, vsync=50.0, alternativeRefreshRates=[30.000002, 48.000004, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=6, parentModeId=-1, sfModeId=5, flags=, width=2136, height=3200, fps=48.000004, vsync=48.000004, alternativeRefreshRates=[30.000002, 50.0, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}, {id=7, parentModeId=-1, sfModeId=6, flags=, width=2136, height=3200, fps=30.000002, vsync=30.000002, alternativeRefreshRates=[48.000004, 50.0, 60.000004, 90.0, 120.00001, 144.00002], supportedHdrTypes=[1, 2, 3, 4]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[1, 2, 3, 4], mMaxLuminance=1000.0, mMaxAverageLuminance=1000.0, mMinLuminance=0.7}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 1, state ON, committedState ON, type INTERNAL, uniqueId "local:4630946615578930067", app 3200 x 2136, density 440 (332.44116 x 340.5111) dpi, layerStack 0, colorMode 0, supportedColorModes [0, 7, 9], address StablePhysical{id=4630946615578930067, port=147}, deviceProductInfo DeviceProductInfo{name=, manufacturerPnpId=QCM, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.001709819, brightnessMaximum 1.0, brightnessDefault 0.074743524, brightnessDim 0.001709819, installOrientation ROTATION_270, layoutLimitedRefreshRate null, hdrSdrRatio 1.0, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}
+    mLayoutLimitedRefreshRate=null
+    mThermalRefreshRateThrottling={}
+    state(-1): [default_layout: [{dispId: 0(ON), displayGroupName: , addr: StablePhysical{id=4630946615578930067, port=147}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mLeadDisplayAddress: null, mThermalRefreshRateThrottlingMapId: null, mPowerThrottlingMapId: null}]]
+      RefreshRate=0.0
+  mBrightnessNitsForDefaultDisplay=-1.0
+  mBrightnessRampRateFast=0.41590282
+  mBrightnessRampRateSlow=0.23228346
+Build configuration: [sf PRESENT_TIME_OFFSET=0 FORCE_HWC_FOR_RBG_TO_YUV=1 MAX_VIRT_DISPLAY_DIM=4096 RUNNING_WITHOUT_SYNC_FRAMEWORK=0 NUM_FRAMEBUFFER_SURFACE_BUFFERS=3]
+Display identification data:
+Display 4630946615578930067 (HWC display 0): port=147 pnpId=QCM screenPartStatus=UNSUPPORTED displayName=""
+DisplayColorSetting: Unknown 257
+Display 4630946615578930067 color modes:
+    ColorMode::DISPLAY_P3 (9)
+    Current color mode: ColorMode::DISPLAY_P3 (9)
+HDR events for display 4630946615578930067
+    pacesetterDisplayId=4630946615578930067
+    forcedPacesetterDisplayId=nullopt
+	displayArea=6835200
+Pacesetter Display 4630946615578930067
+    displayModes=
+    displayManagerPolicy={defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+    mPrimaryFrameRates[0]=fps=30.00 Hz mode={id=6, hwcId=6, resolution=3200x2136, vsyncRate=30.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mPrimaryFrameRates[1]=fps=48.00 Hz mode={id=5, hwcId=5, resolution=3200x2136, vsyncRate=48.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mPrimaryFrameRates[2]=fps=50.00 Hz mode={id=4, hwcId=4, resolution=3200x2136, vsyncRate=50.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mPrimaryFrameRates[3]=fps=60.00 Hz mode={id=3, hwcId=3, resolution=3200x2136, vsyncRate=60.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mPrimaryFrameRates[4]=fps=90.00 Hz mode={id=2, hwcId=2, resolution=3200x2136, vsyncRate=90.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mPrimaryFrameRates[5]=fps=120.00 Hz mode={id=0, hwcId=0, resolution=3200x2136, vsyncRate=120.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mAppRequestFrameRates[0]=fps=30.00 Hz mode={id=6, hwcId=6, resolution=3200x2136, vsyncRate=30.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mAppRequestFrameRates[1]=fps=48.00 Hz mode={id=5, hwcId=5, resolution=3200x2136, vsyncRate=48.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mAppRequestFrameRates[2]=fps=50.00 Hz mode={id=4, hwcId=4, resolution=3200x2136, vsyncRate=50.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mAppRequestFrameRates[3]=fps=60.00 Hz mode={id=3, hwcId=3, resolution=3200x2136, vsyncRate=60.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mAppRequestFrameRates[4]=fps=90.00 Hz mode={id=2, hwcId=2, resolution=3200x2136, vsyncRate=90.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    mAppRequestFrameRates[5]=fps=120.00 Hz mode={id=0, hwcId=0, resolution=3200x2136, vsyncRate=120.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+    displayPowerTimer=nullopt
+debugDisplayModeSetByDebugEnhance=false
+app: state=Idle VSyncState={displayId=4630946615578930067, count=568}
+	mDisplayModePtr={id=4, hwcId=4, resolution=3200x2136, vsyncRate=50.00 Hz, dpi=340.51x332.44, group=0, {normal} vrrConfig=N/A, hdrOutputType=INVALID}
+[writeDump] write ERROR: Broken pipe
+=== wifi ===
+1
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+dummy0           UNKNOWN        fe80::ec67:6ff:feab:6701/64 
+ifb0             DOWN           
+ifb1             DOWN           
+tunl0@NONE       DOWN           
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+ip_vti0@NONE     DOWN           
+ip6_vti0@NONE    DOWN           
+sit0@NONE        DOWN           
+ip6tnl0@NONE     DOWN           
+ip6gre0@NONE     DOWN           
+wlan0            UP             fe80::bca7:d4ff:fed3:eb43/64 
+p2p0             DOWN           
+wifi-aware0      DOWN           
+SupportedFeatures: [WIFI_FEATURE_INFRA, WIFI_FEATURE_PASSPOINT, WIFI_FEATURE_P2P, WIFI_FEATURE_MOBILE_HOTSPOT, WIFI_FEATURE_AWARE, WIFI_FEATURE_PNO, WIFI_FEATURE_TDLS, WIFI_FEATURE_AP_STA, WIFI_FEATURE_LINK_LAYER_STATS, WIFI_FEATURE_RSSI_MONITOR, WIFI_FEATURE_CONFIG_NDO, WIFI_FEATURE_CONTROL_ROAMING, WIFI_FEATURE_TX_POWER_LIMIT, WIFI_FEATURE_WPA3_SAE, WIFI_FEATURE_WPA3_SUITE_B, WIFI_FEATURE_OWE, WIFI_FEATURE_LOW_LATENCY, WIFI_FEATURE_DPP, WIFI_FEATURE_CONNECTED_RAND_MAC, WIFI_FEATURE_AP_RAND_MAC, WIFI_FEATURE_MBO, WIFI_FEATURE_OCE, WIFI_FEATURE_WAPI, WIFI_FEATURE_FILS_SHA256, WIFI_FEATURE_FILS_SHA384, WIFI_FEATURE_SAE_PK, WIFI_FEATURE_DPP_ENROLLEE_RESPONDER, WIFI_FEATURE_PASSPOINT_TERMS_AND_CONDITIONS, WIFI_FEATURE_SAE_H2E, WIFI_FEATURE_WFD_R2, WIFI_FEATURE_DECORATED_IDENTITY, WIFI_FEATURE_TRUST_ON_FIRST_USE, WIFI_FEATURE_SET_TLS_MINIMUM_VERSION, WIFI_FEATURE_TLS_V1_3, WIFI_FEATURE_WEP, WIFI_FEATURE_WPA_PERSONAL, WIFI_FEATURE_AGGRESSIVE_ROAMING_MODE_SUPPORT]
+mLastActiveScreenStateQuery: 
+mLastScreenOn: true
+Wi-Fi is enabled
+  rec[0]: time=12-18 14:36:51.302 processed=DefaultState org=EnabledState dest=<null> what=CMD_UPDATE_AP_CONFIG 0 0 num ClientModeManagers:1 num SoftApManagers:0 ssid = "AndroidAP_4608" 
+ HiddenSsid = false 
+ rec[0]: time=12-18 14:36:51.413 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_IPCLIENT_CREATED screen=on 1 0
+ rec[1]: time=12-18 14:36:51.426 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_SCREEN_STATE_CHANGED screen=on 1 0
+ rec[2]: time=12-18 14:36:51.426 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_ENABLE_RSSI_POLL screen=on 1 0
+ rec[3]: time=12-18 14:36:51.426 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_SET_SUSPEND_OPT_ENABLED screen=on 0 0
+ rec[4]: time=12-18 14:36:51.455 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_ENABLE_RSSI_POLL screen=on 1 0
+ rec[5]: time=12-18 14:36:51.455 processed=ConnectableState org=DisconnectedState dest=<null> what=CMD_SET_SUSPEND_OPT_ENABLED screen=on 0 0
+ rec[6]: time=12-18 14:36:51.649 processed=ConnectableState org=DisconnectedState dest=L2ConnectingState what=CMD_START_CONNECT screen=on 0 1010 targetConfigKey="Pollos-5g"WPA_PSK BSSID=null targetBssid=any roam=false
+ rec[7]: time=12-18 14:36:51.655 processed=ConnectingOrConnectedState org=L2ConnectingState dest=<null> what=SUPPLICANT_STATE_CHANGE_EVENT screen=on 0 0 ssid: "Pollos-5g" bssid: ea:a3:4e:2a:8f:68 nid: 0 frequencyMhz: 0 state: ASSOCIATING
+ rec[8]: time=12-18 14:36:51.963 processed=ConnectingOrConnectedState org=L2ConnectingState dest=<null> what=SUPPLICANT_STATE_CHANGE_EVENT screen=on 0 0 ssid: "Pollos-5g" bssid: ea:a3:4e:2a:8f:68 nid: 0 frequencyMhz: 5180 state: ASSOCIATED
+ rec[9]: time=12-18 14:36:51.963 processed=ConnectableState org=L2ConnectingState dest=<null> what=ASSOCIATED_BSSID_EVENT screen=on 0 0 BSSID=ea:a3:4e:2a:8f:68 Target Bssid=any Last Bssid=ea:a3:4e:2a:8f:68 roam=false
+ rec[10]: time=12-18 14:36:51.965 processed=ConnectingOrConnectedState org=L2ConnectingState dest=<null> what=SUPPLICANT_STATE_CHANGE_EVENT screen=on 0 0 ssid: "Pollos-5g" bssid: ea:a3:4e:2a:8f:68 nid: 0 frequencyMhz: 5180 state: FOUR_WAY_HANDSHAKE
+ rec[11]: time=12-18 14:36:51.971 processed=ConnectingOrConnectedState org=L2ConnectingState dest=<null> what=SUPPLICANT_STATE_CHANGE_EVENT screen=on 0 0 ssid: "Pollos-5g" bssid: ea:a3:4e:2a:8f:68 nid: 0 frequencyMhz: 5180 state: GROUP_HANDSHAKE
+ rec[12]: time=12-18 14:36:51.975 processed=ConnectingOrConnectedState org=L2ConnectingState dest=L3ProvisioningState what=NETWORK_CONNECTION_EVENT screen=on 0 false ea:a3:4e:2a:8f:68 nid=0 "Pollos-5g"WPA_PSK last=
+ rec[13]: time=12-18 14:36:52.002 processed=ConnectingOrConnectedState org=L3ProvisioningState dest=<null> what=SUPPLICANT_STATE_CHANGE_EVENT screen=on 0 0 ssid: "Pollos-5g" bssid: ea:a3:4e:2a:8f:68 nid: 0 frequencyMhz: 5180 state: COMPLETED
+ rec[14]: time=12-18 14:36:52.011 processed=ConnectableState org=L3ProvisioningState dest=<null> what=CMD_CONFIG_ND_OFFLOAD screen=on 1 1
+ rec[15]: time=12-18 14:36:52.012 processed=ConnectableState org=L3ProvisioningState dest=<null> what=CMD_INSTALL_PACKET_FILTER screen=on len=2048
+ rec[16]: time=12-18 14:36:52.012 processed=ConnectableState org=L3ProvisioningState dest=<null> what=CMD_INSTALL_PACKET_FILTER screen=on len=310
+ rec[17]: time=12-18 14:36:52.019 processed=ConnectableState org=L3ProvisioningState dest=<null> what=CMD_CONFIG_ND_OFFLOAD screen=on 1 0
+ rec[18]: time=12-18 14:36:52.045 processed=ConnectableState org=L3ProvisioningState dest=<null> what=CMD_INSTALL_PACKET_FILTER screen=on len=310
+ rec[19]: time=12-18 14:36:52.049 processed=ConnectableState org=L3ProvisioningState dest=<null> what=CMD_INSTALL_PACKET_FILTER screen=on len=445
+ rec[20]: time=12-18 14:36:52.049 processed=ConnectableState org=L3ProvisioningState dest=<null> what=CMD_UPDATE_LINKPROPERTIES screen=on 1 0 
+ rec[21]: time=12-18 14:36:52.051 processed=ConnectableState org=L3ProvisioningState dest=<null> what=CMD_SET_MAX_DTIM_MULTIPLIER screen=on maximum multiplier=1
+ rec[22]: time=12-18 14:36:52.054 processed=L2ConnectedState org=L3ProvisioningState dest=<null> what=CMD_PRE_DHCP_ACTION screen=on 1 0 txpkts=3,0,18
+ rec[23]: time=12-18 14:36:52.054 processed=L2ConnectedState org=L3ProvisioningState dest=<null> what=CMD_PRE_DHCP_ACTION_COMPLETE screen=on 0 0
+mWifiInfo SSID: "Pollos-5g", BSSID: ea:a3:4e:2a:8f:68, MAC: be:a7:d4:d3:eb:43, IP: null, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: 11ax, RSSI: -59, Link speed: 1297Mbps, Tx Link speed: 1297Mbps, Max Supported Tx Link speed: 2401Mbps, Calculated Tx : 1083Mbps, Rx Link speed: 1297Mbps, Max Supported Rx Link speed: 2401Mbps, Calculated Rx : 1083Mbps, Frequency: 5180MHz, Net ID: 0, Metered hint: false, score: 0, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"Pollos-5g"wpa2-pskMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+mLastBssid ea:a3:4e:2a:8f:68
+time,session,netid,rssi,filtered_rssi,rssi_threshold,freq,txLinkSpeed,rxLinkSpeed,txTput,rxTput,calculatedTx,calculatedRx,bcnCnt,tx_good,tx_retry,tx_bad,rx_pps,nudrq,nuds,internalScorerType, internalScore, internalAdjustedScore, internalIsUsable, externalScore,{linkId,linkRssi,linkFreq,txLinkSpeed,rxLinkSpeed,linkBcnCnt,linkTxGood,linkTxRetry,linkTxBad,linkRxGood,linkMloState,linkUsageState}
+Connection state: STA=false, P2P=false, Aware=false
+Screen state: true
+startTime=12-18 14:36:51.581, SSID="Pollos-5g", BSSID=ea:a3:4e:2a:8f:68, durationMillis=0, roamType=ROAM_UNRELATED, connectionResult=0, level2FailureCode=UNKNOWN, connectivityLevelFailureCode=UNKNOWN, signalStrength=-59, wifiState=WIFI_DISCONNECTED, screenOn=true, mRouterFingerprint=mConnectionEvent.roamType=0, mChannelInfo=5180, mDtim=0, mAuthentication=2, mHidden=false, mRouterTechnology=7, mSupportsIpv6=false, mEapMethod=0, mAuthPhase2Method=0, mOcspType=0, mPmkCache=false, mMaxSupportedTxLinkSpeedMbps=2401, mMaxSupportedRxLinkSpeedMbps=2401, mIsFrameworkInitiatedRoaming=false, mIsIncorrectlyConfiguredAsHidden=false, mWifiStandard=6, mIs11bSupported=false, mIsMboSupported=false, mIsOceSupported=false, mIsFilsSupported=false, mIsIndividualTwtSupported=false, mIsBroadcastTwtSupported=false, mIsRestrictedTwtSupported=false, mIsTwtRequired=false, mIs11mcSupported=false, mIs11azSupported=false, mApType6Ghz=AP_TYPE_6GHZ_UNKNOWN, mIsEcpsPriorityAccessSupported=false, mHsRelease=null, mChannelWidth3falsefalsefalsetrue, useRandomizedMac=true, useAggressiveMac=false, connectionNominator=NOMINATOR_SAVED, networkSelectorExperimentId=42330058, numBssidInBlocklist=0, level2FailureReason=FAILURE_REASON_UNKNOWN, networkType=TYPE_WPA2, networkCreator=CREATOR_USER, numConsecutiveConnectionFailure=0, isOsuProvisioned=false interfaceName=wlan0 interfaceRole=ROLE_CLIENT_PRIMARY, isFirstConnectionAfterBoot=true, isCarrierWifi=false, isOobPseudonymEnabled=false, uid=1010 CURRENTLY OPEN EVENT
+mSystemStateEntries: <state><screenOn> : <scansInitiated>
+mWifiLogProto.rssiPollCount: {"5180":[{"-59":1}]}
+mWifiLogProto.rssiPollDeltaCount: Printing counts for [-127, 127]
+mWifiLogProto.numBssidFilteredDueToMboAssocDisallowInd=0
+12-18 14:36:51.413 WIFI_ENABLED screenOn=true cellularData=false adaptiveConnectivity=true totalTxBytes=112 interfaceName=wlan0 interfaceRole=ROLE_CLIENT_PRIMARY
+12-18 14:36:51.573 MAC_CHANGE screenOn=true cellularData=false adaptiveConnectivity=true, ConfigInfo: allowed_key_management=2 allowed_protocols=3 allowed_auth_algorithms=0 allowed_pairwise_ciphers=6 allowed_group_ciphers=15 hidden_ssid=false is_passpoint=false is_ephemeral=false has_ever_connected=true scan_rssi=-59 scan_freq=5180 totalTxBytes=112 interfaceName=wlan0 interfaceRole=ROLE_CLIENT_PRIMARY
+12-18 14:36:51.648 CMD_START_CONNECT screenOn=true cellularData=false adaptiveConnectivity=true, ConfigInfo: allowed_key_management=2 allowed_protocols=3 allowed_auth_algorithms=0 allowed_pairwise_ciphers=6 allowed_group_ciphers=15 hidden_ssid=false is_passpoint=false is_ephemeral=false has_ever_connected=true scan_rssi=-59 scan_freq=5180 totalTxBytes=112 interfaceName=wlan0 interfaceRole=ROLE_CLIENT_PRIMARY
+12-18 14:36:51.963 CMD_ASSOCIATED_BSSID screenOn=true cellularData=false adaptiveConnectivity=true, supplicantStateChangeEvents: { ASSOCIATING ASSOCIATED } totalTxBytes=112 interfaceName=wlan0 interfaceRole=ROLE_CLIENT_PRIMARY
+12-18 14:36:51.974 NETWORK_CONNECTION_EVENT screenOn=true cellularData=false adaptiveConnectivity=true, supplicantStateChangeEvents: { FOUR_WAY_HANDSHAKE GROUP_HANDSHAKE } totalTxBytes=112 interfaceName=wlan0 interfaceRole=ROLE_CLIENT_PRIMARY
+mTotalSsidsInScanHistogram:{}
+mTotalBssidsInScanHistogram:{}
+mAvailableOpenSsidsInScanHistogram:{}
+mAvailableOpenBssidsInScanHistogram:{}
+mAvailableSavedSsidsInScanHistogram:{}
+[writeDump] write ERROR: Broken pipe
+Directory:
+  /data/misc/apexdata/com.android.tethering/netstats
+Configs:
+  netstats_combine_subtype_enabled=false 
+  netstats_store_files_in_apexdata=true 
+=== bluetooth ===
+1
+  State:         ON
+  Address:       XX:XX:XX:XX:05:E5
+  BluetoothHalfOnState: false
+  Name:          Xiaomi Pad 8
+  Name: Xiaomi Pad 8
+  Address: XX:XX:XX:XX:05:E5
+  ConnectionState: STATE_DISCONNECTED
+  MaxConnectedAudioDevices: 5
+  A2dpOffloadEnabled: true
+BluetoothRemoteDevices
+  Bonded devices: 1
+  Other devices: 0
+BluetoothActiveDeviceManager
+  Pending active device: NULL
+  Pending classic active device: NULL
+  Classic device to be activated: NULL
+  Classic device not to be activated: NULL
+    Connected count: 0
+    Connected count: 0
+    Connected count: 0
+    Connected count: 0
+    Connected count: 0
+BluetoothActiveDeviceManager event log:
+  12-18 14:36:45.678 processProfileServiceStateChanged: SCAN_MODE_CONNECTABLE
+Enabled Profile Services:
+  HID_DEVICE
+BluetoothAdapterState:
+ curState=On
+SilenceDeviceManager:
+  Address            | Is silenced?
+  active_a2dp_devices: []
+  active_hfp_devices: []
+  Device: XX:XX:XX:XX:02:BC [Disk] {
+  mActiveDevice: null
+  mMaxConnectedAudioDevices: 5
+  mA2dpOffloadEnabled: true
+    {codecName:LHDCV5,mCodecType:19,mCodecPriority:0,mSampleRate:0x0(NONE),mBitsPerSample:0x0(NONE),mChannelMode:0x0(NONE),mPeerMaxQuality:7,mCodecSpecific1:0,mCodecSpecific2:0,mCodecSpecific3:0,mCodecSpecific4:0}
+    {codecName:aptX Adaptive,mCodecType:7,mCodecPriority:0,mSampleRate:0x0(NONE),mBitsPerSample:0x0(NONE),mChannelMode:0x0(NONE),mPeerMaxQuality:-1,mCodecSpecific1:0,mCodecSpecific2:0,mCodecSpecific3:0,mCodecSpecific4:0}
+    {codecName:LDAC,mCodecType:4,mCodecPriority:0,mSampleRate:0x0(NONE),mBitsPerSample:0x0(NONE),mChannelMode:0x0(NONE),mPeerMaxQuality:-1,mCodecSpecific1:0,mCodecSpecific2:0,mCodecSpecific3:0,mCodecSpecific4:0}
+    {codecName:AptX HD,mCodecType:3,mCodecPriority:0,mSampleRate:0x0(NONE),mBitsPerSample:0x0(NONE),mChannelMode:0x0(NONE),mPeerMaxQuality:-1,mCodecSpecific1:0,mCodecSpecific2:0,mCodecSpecific3:0,mCodecSpecific4:0}
+    {codecName:AptX,mCodecType:2,mCodecPriority:0,mSampleRate:0x0(NONE),mBitsPerSample:0x0(NONE),mChannelMode:0x0(NONE),mPeerMaxQuality:-1,mCodecSpecific1:0,mCodecSpecific2:0,mCodecSpecific3:0,mCodecSpecific4:0}
+    {codecName:AAC,mCodecType:1,mCodecPriority:0,mSampleRate:0x0(NONE),mBitsPerSample:0x0(NONE),mChannelMode:0x0(NONE),mPeerMaxQuality:-1,mCodecSpecific1:0,mCodecSpecific2:0,mCodecSpecific3:0,mCodecSpecific4:0}
+    {codecName:SBC,mCodecType:0,mCodecPriority:0,mSampleRate:0x0(NONE),mBitsPerSample:0x0(NONE),mChannelMode:0x0(NONE),mPeerMaxQuality:-1,mCodecSpecific1:0,mCodecSpecific2:0,mCodecSpecific3:0,mCodecSpecific4:0}
+  BTAudio Audio Playback State Events:
+    mCurrentDevice: null
+    Device Absolute Volume Map:
+  mActiveDevice: null
+  isInbandRingingEnabled: true
+  HeadsetService active devices change event log:
+Profile: HidDeviceService
+  mInputDevices:
+ XX:XX:XX:XX:02:BC : Selected transport=2 HID connection state=0 HOGP connection state=0
+  mRemoteDevice: null
+  mState: 0
+  mEnabledAccounts:
+  mMaxPanDevices: 5
+  mPanIfName: null
+  mPanDevices:
+  bt_device_type_info:
+    carkit_name: [benz, audi, volkswagen, bmw, opel, porsche, fiat, lancia, alfaromeo, lamborghini, maserati, ferrari, mclaren, astonmartin, vauxhall, bentley, rollsroyce, landrover, chrysler, dodge, jeep, chevrolet, buick, cadillac, lincoln, ford, tesla, acura, honda, toyota, suzuki, lexus, infiniti, mazda, mitsubishi, nissan, hyundai, kia, geely, chery, hongqi, brilliance, byd, haval, volvo, qashqai, skoda, chevy, elantra, vw radio]
+=== cpu idle/freq/walt/lpm (may be restricted) ===
+psci_idle
+qcom-cpu-lpm
+menu teo qcom-cpu-lpm 
+/sys/devices/system/cpu/cpufreq/policy0 gov=walt cur=1785600 min=441600 max=1785600
+/sys/devices/system/cpu/cpufreq/policy2 gov=walt cur=787200 min=633600 max=2438400
+/sys/devices/system/cpu/cpufreq/policy5 gov=walt cur=787200 min=480000 max=2073600
+/sys/devices/system/cpu/cpufreq/policy7 gov=walt cur=633600 min=633600 max=2515200
+mem_sleep=cat: /sys/power/mem_sleep: Permission denied
+state=cat: /sys/power/state: Permission denied
+sleep_disabled=0
+prediction_disabled=0
+/sys/devices/system/cpu/cpu0/cpuidle/state0 name=WFI disable=0 usage=16847 time=9729562
+/sys/devices/system/cpu/cpu0/cpuidle/state1 name=gold-cluster0-c disable=0 usage=123 time=342296
+/sys/devices/system/cpu/cpu0/cpuidle/state2 name=gold-cluster0-c disable=0 usage=247 time=1011565
+=== cpu/irq/wakeup/thermal/remoteproc ===
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+ 11:       3194       3081       5974       5508       5787       4232       4079       8964     GICv3  27 Level     arch_timer
+ 13:          0          0          0          0          0          0          0          0     GICv3  38 Level     arch_mem_timer
+2.96 0.64 0.21 8/3744 7444
+/sys/class/remoteproc/remoteproc0 3000000.remoteproc-adsp cat: /sys/class/remoteproc/remoteproc0/state: Permission denied
+/sys/class/remoteproc/remoteproc1 32300000.remoteproc-cdsp cat: /sys/class/remoteproc/remoteproc1/state: Permission denied
+/sys/class/remoteproc/remoteproc2 97000000.remoteproc-wpss cat: /sys/class/remoteproc/remoteproc2/state: Permission denied
+Thermal Status: 0
+Cached temperatures:
+	Temperature{mValue=32.0, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=70.8, mType=0, mName=CPU0, mStatus=0}
+	Temperature{mValue=69.6, mType=0, mName=CPU1, mStatus=0}
+	Temperature{mValue=71.6, mType=0, mName=CPU2, mStatus=0}
+	Temperature{mValue=73.2, mType=0, mName=CPU3, mStatus=0}
+	Temperature{mValue=69.2, mType=0, mName=CPU4, mStatus=0}
+	Temperature{mValue=72.4, mType=0, mName=CPU5, mStatus=0}
+	Temperature{mValue=73.2, mType=0, mName=CPU6, mStatus=0}
+	Temperature{mValue=82.8, mType=0, mName=CPU7, mStatus=0}
+	Temperature{mValue=52.5, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=50.1, mType=1, mName=GPU1, mStatus=0}
+	Temperature{mValue=53.7, mType=1, mName=GPU2, mStatus=0}
+	Temperature{mValue=56.5, mType=1, mName=GPU3, mStatus=0}
+	Temperature{mValue=54.5, mType=1, mName=GPU4, mStatus=0}
+	Temperature{mValue=52.9, mType=1, mName=GPU5, mStatus=0}
+	Temperature{mValue=2.062, mType=7, mName=ibat, mStatus=0}
+	Temperature{mValue=64.5, mType=9, mName=nsp0, mStatus=0}
+	Temperature{mValue=65.7, mType=9, mName=nsp1, mStatus=0}
+	Temperature{mValue=57.7, mType=9, mName=nsp3, mStatus=0}
+	Temperature{mValue=58.1, mType=9, mName=nsp4, mStatus=0}
+	Temperature{mValue=40.131, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=42.0, mType=8, mName=socd, mStatus=0}
+	Temperature{mValue=3.836, mType=6, mName=vbat, mStatus=0}
+Current temperatures from HAL:
+	Temperature{mValue=3.836, mType=6, mName=vbat, mStatus=0}
+	Temperature{mValue=33.0, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=0.656, mType=7, mName=ibat, mStatus=0}
+	Temperature{mValue=55.3, mType=9, mName=nsp4, mStatus=0}
+	Temperature{mValue=55.3, mType=9, mName=nsp3, mStatus=0}
+	Temperature{mValue=58.9, mType=9, mName=nsp1, mStatus=0}
+	Temperature{mValue=58.9, mType=9, mName=nsp0, mStatus=0}
+	Temperature{mValue=53.7, mType=1, mName=GPU4, mStatus=0}
+	Temperature{mValue=42.0, mType=8, mName=socd, mStatus=0}
+	Temperature{mValue=52.1, mType=1, mName=GPU1, mStatus=0}
+	Temperature{mValue=64.4, mType=0, mName=CPU7, mStatus=0}
+	Temperature{mValue=53.3, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=60.9, mType=0, mName=CPU5, mStatus=0}
+	Temperature{mValue=58.9, mType=0, mName=CPU4, mStatus=0}
+aoss-0
+56000
+=== qcom_stats / adsp_sleepmon / cpuss debugfs (may be restricted) ===
+ls: /sys/kernel/debug/qcom_stats: No such file or directory
+ls: /sys/kernel/debug/adspsleepmon: No such file or directory
+ls: /sys/kernel/debug/qcom_cpuss_sleep_stats: No such file or directory
+--- /sys/kernel/debug/qcom_stats/apss
+cat: /sys/kernel/debug/qcom_stats/apss: No such file or directory
+--- /sys/kernel/debug/qcom_stats/adsp
+cat: /sys/kernel/debug/qcom_stats/adsp: No such file or directory
+--- /sys/kernel/debug/qcom_stats/wpss
+cat: /sys/kernel/debug/qcom_stats/wpss: No such file or directory
+--- /sys/kernel/debug/qcom_stats/cdsp
+cat: /sys/kernel/debug/qcom_stats/cdsp: No such file or directory
+--- /sys/kernel/debug/qcom_stats/ddr
+cat: /sys/kernel/debug/qcom_stats/ddr: No such file or directory
+=== modules relevant ===
+qca_cld3_wcn7750 12533760 0 - Live 0x0000000000000000 (O)
+msm_kgsl 2068480 10 - Live 0x0000000000000000 (O)
+synx_driver 139264 4 msm_drm,camera,msm_kgsl,msm_eva, Live 0x0000000000000000 (O)
+icnss2 229376 1 qca_cld3_wcn7750, Live 0x0000000000000000 (O)
+cfg80211 1351680 2 qca_cld3_wcn7750,mac80211, Live 0x0000000000000000
+cnss_utils 28672 2 qca_cld3_wcn7750,btpower, Live 0x0000000000000000 (O)
+perfmgr 65536 1 msm_kgsl,[permanent], Live 0x0000000000000000
+qcom_cpuss_sleep_stats_v4 16384 0 - Live 0x0000000000000000
+adsp_sleepmon 40960 1 - Live 0x0000000000000000
+cnss_nl 24576 1 qca_cld3_wcn7750, Live 0x0000000000000000 (O)
+cnss_prealloc 20480 2 qca_cld3_wcn7750,icnss2, Live 0x0000000000000000 (O)
+coresight 98304 16 msm_kgsl,coresight_tmc_sec,coresight_tmc,coresight_uetm,coresight_remote_etm,coresight_dummy,coresight_tpdm,coresight_stm,coresight_tgu,coresight_funnel,coresight_cti,coresight_qmi,coresight_tpda,coresight_replicator,coresight_trace_noc,coresight_csr, Live 0x0000000000000000
+qcom_va_minidump 24576 6 msm_drm,qca_cld3_wcn7750,camera,msm_kgsl,ipam,gsim, Live 0x0000000000000000
+qcom_cpuss_sleep_stats 24576 0 - Live 0x0000000000000000
+qcom_lpm 65536 0 [permanent], Live 0x0000000000000000
+qcom_q6v5_pas 65536 7 msm_kgsl,msm_hw_fence,adsp_sleepmon, Live 0x0000000000000000
+qcom_pil_info 16384 1 qcom_q6v5_pas, Live 0x0000000000000000
+qcom_q6v5 98304 1 qcom_q6v5_pas, Live 0x0000000000000000
+qcom_sysmon 32768 3 qcom_spss,qcom_q6v5_pas,qcom_q6v5, Live 0x0000000000000000
+qcom_ramdump 20480 3 ipam,icnss2,qcom_q6v5_pas, Live 0x0000000000000000
+qmi_helpers 32768 15 qca_cld3_wcn7750,rmnet_core,ipam,icnss2,slim_qcom_ngd_ctrl,qti_qmi_sensor_v2,cnss_plat_ipc_qmi_svc,wlan_firmware_service,coresight_qmi,snd_usb_audio_qmi,qti_qmi_cdev,msm_memshare,qcom_sysmon,pdr_interface,heap_mem_ext_v01, Live 0x0000000000000000
+qcom_stats 36864 1 sys_pm_vx, Live 0x0000000000000000
+rproc_qcom_common 45056 23 qca_cld3_wcn7750,ipam,icnss2,qcom_hv_haptics,swr_haptics_dlkm,synx_driver,spss_utils,slim_qcom_ngd_ctrl,btfmcodec,q6_notifier_dlkm,glink_probe,msm_hw_fence,qcom_spss,adsp_sleepmon,qcom_q6v5_pas,qsee_ipc_irq_bridge,qcom_q6v5,qti_pmic_glink,msm_memshare,pci_msm_drv,qcom_sysmon,pdr_interface,gpio_mi_t1, Live 0x0000000000000000
+msm_sysstats 32768 1 msm_kgsl, Live 0x0000000000000000
+mi_power 45056 2 qcom_stats,qcom_spmi_pmic, Live 0x0000000000000000
+qcom_iommu_util 86016 9 msm_drm,qca_cld3_wcn7750,camera,msm_kgsl,ipam,icnss2,coresight_tmc,qcom_iommu_debug,arm_smmu,[permanent], Live 0x0000000000000000
+mdt_loader 16384 8 camera,msm_kgsl,ipam,msm_eva,msm_video,qcom_spss,qcom_q6v5_pas,gunyah_loader, Live 0x0000000000000000
+hwid 20480 14 machine_dlkm,msm_drm,qca_cld3_wcn7750,icnss2,dwc3_msm,charger_partition,stm_st54se_gpio,snd_usb_audio_qmi,mca_hwid,phy_msm_ssusb_qmp,xiaomi_wifi_gpio,repeater_qti_pmic_eusb2,wcd_usbss_i2c,ufs_qcom, Live 0x0000000000000000
+qcom_aoss 24576 114 msm_kgsl,icnss2,btpower,qcom_spss,qcom_q6v5,sys_pm_vx,mem_offline,qcom_stats,msm_qmp, Live 0x0000000000000000
+msm_performance 45056 1 msm_kgsl,[permanent], Live 0x0000000000000000
+sched_walt 618496 14 qca_cld3_wcn7750,rmnet_shs,qcom_lpm,bwmon,ufs_qcom,cpucp_fast,mi_game,perf_helper,thermal_pause,msm_performance,[permanent], Live 0x0000000000000000
+xr_qs 102400 1 sched_walt,[permanent], Live 0x0000000000000000
+mist 106496 6 msm_kgsl,governor_msm_adreno_tz,memlat,bwmon,mi_game,sched_walt, Live 0x0000000000000000
+qcom_dcvs 77824 5 msm_kgsl,perfmgr,memlat,bwmon,mist, Live 0x0000000000000000
+rtg 20480 1 sched_walt,[permanent], Live 0x0000000000000000
+socinfo 53248 7 machine_dlkm,camera,msm_kgsl,icnss2,icc_rpmh,hwid,sched_walt, Live 0x0000000000000000
+clk_qcom 249856 35 msm_drm,camera,msm_kgsl,dwc3_msm,msm_video,msm_mmrm,pci_msm_drv,evacc_tuna,debugcc_tuna,videocc_tuna,debugcc_kera,debugcc_sun,ufs_qcom,mi_power,sdhci_msm,camcc_sun,cambistmclkcc_tuna,cambistmclkcc_sun,camcc_kera,camcc_tuna,clk_rpmh,clk_dummy,gcc_kera,dispcc_sun,dispcc_tuna,gcc_sun,evacc_sun,gcc_tuna,gpucc_kera,gpucc_sun,gpucc_tuna,tcsrcc_tuna,tcsrcc_sun,videocc_sun,mist, Live 0x0000000000000000
+minidump 1134592 16 msm_kgsl,hangdetect,mitee_dlkm,hardwareinfo,mi_trace,qcom_va_minidump,swinfo,dmesg_dumper,ufs_qcom,dcc_v2,qcom_wdt_core,memory_dump_v2,qcom_dload_mode,qcom_logbuf_boot_log,qcom_logbuf_vendor_hooks,qcom_ipc_logging, Live 0x0000000000000000
+mem_buf_dev 114688 12 msm_drm,camera,msm_kgsl,smmu_proxy_dlkm,msm_eva,mem_object,qcedev_mod_dlkm,msm_video,frpc_adsprpc,mem_buf,mem_buf_msgq,qcom_dma_heaps, Live 0x0000000000000000
+secure_buffer 40960 5 msm_kgsl,mitee_dlkm,gunyah_loader,qcom_dma_heaps,mem_buf_dev, Live 0x0000000000000000

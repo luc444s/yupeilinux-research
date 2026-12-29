@@ -1,0 +1,14 @@
+=== rollback ===
+driver=psci_idle governor=menu avail=menu teo qcom-cpu-lpm 
+sleep_disabled=1 prediction_disabled=0
+D0/disable=0
+D1/disable=0
+D2/disable=0
+params:
+policy0=performance
+policy2=performance
+policy5=performance
+policy7=performance
+dmesg:
+[11181.432264] [  T29079] cpuidle: using governor qcom-cpu-lpm
+[11466.114017] [  T28815] cpuidle: using governor menu

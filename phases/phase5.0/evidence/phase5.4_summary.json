@@ -1,0 +1,148 @@
+{
+ "conditions": {
+  "brightness": "307/4095",
+  "governor": "performance (all 4 policies)",
+  "cpuidle_governor": "menu",
+  "wlan": "down/unassociated",
+  "bluetooth": "hci0 unblocked, no peripheral",
+  "usb": "connected USB-NCM",
+  "telemetry": "ADSP running + minimal gauge closure",
+  "runs_per_mode": 3,
+  "duration_s": 30,
+  "interval_s": 5
+ },
+ "refresh60": {
+  "power_mW_runs": [
+   2040.68,
+   2099.15,
+   2016.9
+  ],
+  "power_mW_mean": 2052.24,
+  "power_mW_sd": 42.33,
+  "display_refresh_hz": [
+   60
+  ],
+  "cpu_util_pct_mean": 0.257,
+  "irq_per_s_runs": [
+   495.67,
+   366.1,
+   362.27
+  ],
+  "gpu_busy_pct_runs": [
+   7.0,
+   0.0,
+   0.0
+  ],
+  "gpu_freq_kHz_mean": 264000.0,
+  "thermal_max_mC_top": [
+   [
+    "cpu-2-0-1",
+    65600
+   ],
+   [
+    "cpu-2-0-0",
+    53600
+   ],
+   [
+    "cpu-2-0-2",
+    52800
+   ],
+   [
+    "cpuss-0-0",
+    48100
+   ]
+  ]
+ },
+ "refresh120": {
+  "power_mW_runs": [
+   2663.47,
+   2565.41,
+   2654.87
+  ],
+  "power_mW_mean": 2627.92,
+  "power_mW_sd": 54.3,
+  "display_refresh_hz": [
+   120
+  ],
+  "cpu_util_pct_mean": 0.267,
+  "irq_per_s_runs": [
+   380.0,
+   362.97,
+   357.53
+  ],
+  "gpu_busy_pct_runs": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gpu_freq_kHz_mean": 264000.0,
+  "thermal_max_mC_top": [
+   [
+    "cpu-2-0-1",
+    66400
+   ],
+   [
+    "cpu-2-0-0",
+    54000
+   ],
+   [
+    "cpu-2-0-2",
+    53600
+   ],
+   [
+    "cpuss-0-0",
+    48500
+   ]
+  ]
+ },
+ "blanked_awake": {
+  "power_mW_runs": [
+   703.74,
+   323.56
+  ],
+  "power_mW_mean": 513.65,
+  "sd": 268.83,
+  "interval_power_mW_run1": [
+   953,
+   780,
+   586,
+   586,
+   1030,
+   287
+  ],
+  "interval_power_mW_run2": [
+   235,
+   275,
+   546,
+   291,
+   247,
+   348
+  ],
+  "display_state": {
+   "connector": "card0-DSI-1",
+   "status": "connected",
+   "enabled": "disabled",
+   "dpms": "Off",
+   "active_mode": null,
+   "refresh_hz": null,
+   "brightness": 307,
+   "max_brightness": 4095,
+   "bl_power": 4
+  },
+  "irq_per_s_runs": [
+   145.7,
+   72.3
+  ],
+  "cpu_util_pct_runs": [
+   0.24,
+   0.1
+  ]
+ },
+ "blank_cycles": {
+  "cycles": 5,
+  "gnome_shell_pid_unchanged": true,
+  "failed_units": 0,
+  "systemd": "running",
+  "final_refresh_hz": 120
+ }
+}

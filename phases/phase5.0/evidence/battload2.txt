@@ -1,0 +1,61 @@
+<odload.sh mca_business_battery_comp 2>&1 | tail -25
+already loaded: mca_common
+already loaded: mca_strategy_fg_class
+already loaded: mca_platform_buckchg_class
+already loaded: mca_parse_dts
+already loaded: mca_log
+already loaded: mca_event
+already loaded: mca_sysfs
+loaded: mca_business_battery_comp (/opt/yupei/mods/vendor_dlkm/mca_business_battery_comp.ko)
+sleep 2
+echo '== power_supply =='; ls /sys/class/power_supply/ 2>&1
+== power_supply ==
+battery  ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+<] && echo "$f=$(cat $p/$f 2>/dev/null)"; done; done
+--- battery
+type=Battery
+status=Unknown
+capacity=0
+voltage_now=0
+current_now=0
+temp=0
+--- ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+type=USB
+voltage_now=5000000
+current_now=0
+online=1
+<siness_battery|psy|power_supply|battery' | tail -30
+== dmesg ==
+[16714.719251] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16719.891786] [  T22479] [00:16:11:263-E][22479][qcom_battery_gauge]qbg_sysfs_show:1570 31, 1
+[16719.893607] [  T22484] [00:16:11:265-E][22484][qcom_battery_gauge]qbg_sysfs_show:1570 57, 0
+[16719.898090] [  T22494] [00:16:11:269-E][22494][qcom_battery_gauge]qbg_sysfs_show:1570 11, 9068000
+[16719.899830] [  T22499] [00:16:11:271-E][22499][qcom_battery_gauge]qbg_sysfs_show:1570 0, 0
+[16719.902175] [  T22504] [00:16:11:274-E][22504][qcom_battery_gauge]qbg_sysfs_show:1570 43, 3300
+[16719.905447] [  T22509] [00:16:11:277-E][22509][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[16719.905451] [  T22509] [00:16:11:277-E][22509][qcom_battery_gauge]qbg_sysfs_show:1570 8, 132
+[16719.909033] [  T22514] [00:16:11:280-E][22514][qcom_battery_gauge]qbg_sysfs_show:1570 29, 9405
+[16719.911386] [  T22519] [00:16:11:283-E][22519][qcom_battery_gauge]qbg_sysfs_show:1570 44, 0
+[16719.913760] [  T22524] [00:16:11:285-E][22524][qcom_battery_gauge]qbg_sysfs_show:1570 14, 0
+[16719.916099] [  T22529] [00:16:11:287-E][22529][qcom_battery_gauge]qbg_get_first_usage_date:867 read ow first_usage_date fail
+[16719.916105] [  T22529] [00:16:11:287-E][22529][qcom_battery_gauge]qbg_sysfs_show:1570 35, 0
+[16719.918757] [  T22534] [00:16:11:290-E][22534][qcom_battery_gauge]qbg_sysfs_show:1570 4, 1945000
+[16719.920789] [  T22539] [00:16:11:292-E][22539][qcom_battery_gauge]qbg_get_manufacturing_date:634 read ow manufacturing date fail, ret = -95
+[16719.922493] [  T22544] [00:16:11:294-E][22544][qcom_battery_gauge]qbg_sysfs_show:1570 26, 0
+[16719.924425] [  T22549] [00:16:11:296-E][22549][qcom_battery_gauge]qbg_sysfs_show:1570 15, 0
+[16719.927005] [  T22554] [00:16:11:298-E][22554][qcom_battery_gauge]qbg_sysfs_show:1570 10, 9063000
+[16719.929642] [  T22559] [00:16:11:301-E][22559][qcom_battery_gauge]qbg_sysfs_show:1570 5, 99
+[16719.932293] [  T22564] [00:16:11:304-E][22564][qcom_battery_gauge]qbg_sysfs_show:1570 12, 100
+[16719.934042] [  T22569] [00:16:11:305-E][22569][qcom_battery_gauge]qbg_get_soh_aging_test:905 data is NULL
+[16719.934048] [  T22569] [00:16:11:305-E][22569][qcom_battery_gauge]qbg_sysfs_show:1570 110, 0
+[16719.936076] [  T22573] [00:16:11:307-E][22573][qcom_battery_gauge]qbg_sysfs_show:1570 37, 0
+[16719.940442] [  T22579] [00:16:11:312-E][22579][qcom_battery_gauge]qbg_sysfs_show:1570 6, 340
+[16719.942199] [  T22584] [00:16:11:314-E][22584][qcom_battery_gauge]qbg_sysfs_show:1570 49, 500
+[16719.948319] [  T22599] [00:16:11:320-E][22599][qcom_battery_gauge]qbg_sysfs_show:1570 1, 4066
+[16745.439250] [    T112] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[16752.418364] [  T23125] [00:16:43:790-E][23125][mca_dts]mca_parse_dts_u32:57 prop battery-core-test read fail, set default 0
+[16752.418673] [  T23125] [00:16:43:790-E][23125][mca_battery_psy]business_battery_psy_init:473 get usb psy fail
+[16752.418676] [  T23125] [00:16:43:790-E][23125][mca_battery_psy]business_battery_psy_init:477 get wls psy fail
+
+echo __YUPEI_DONE_1797607271611__
+

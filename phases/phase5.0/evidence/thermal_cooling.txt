@@ -1,0 +1,40 @@
+<ev/null) max=$(cat $c/max_state 2>/dev/null)"; done
+cooling_device0 type=cpu-hotplug0 cur=0 max=1
+cooling_device1 type=cpu-hotplug1 cur=0 max=1
+cooling_device10 type=pause-cpu2 cur=0 max=1
+cooling_device11 type=pause-cpu3 cur=0 max=1
+cooling_device12 type=pause-cpu4 cur=0 max=1
+cooling_device13 type=pause-cpu5 cur=0 max=1
+cooling_device14 type=pause-cpu6 cur=0 max=1
+cooling_device15 type=pause-cpu7 cur=0 max=1
+cooling_device16 type=thermal-pause-1 cur=0 max=1
+cooling_device17 type=thermal-pause-3C cur=0 max=1
+cooling_device18 type=thermal-pause-2 cur=0 max=1
+cooling_device19 type=thermal-pause-8 cur=0 max=1
+cooling_device2 type=cpu-hotplug2 cur=0 max=1
+cooling_device20 type=thermal-pause-80 cur=0 max=1
+cooling_device21 type=thermal-pause-10 cur=0 max=1
+cooling_device22 type=thermal-pause-20 cur=0 max=1
+cooling_device23 type=thermal-pause-4 cur=0 max=1
+cooling_device24 type=thermal-pause-C0 cur=0 max=1
+cooling_device25 type=thermal-pause-40 cur=0 max=1
+cooling_device26 type=cpufreq-cpu0 cur=0 max=14
+cooling_device27 type=cpufreq-cpu2 cur=0 max=22
+cooling_device28 type=cpufreq-cpu5 cur=0 max=20
+cooling_device29 type=cpufreq-cpu7 cur=0 max=22
+cooling_device3 type=cpu-hotplug3 cur=0 max=1
+cooling_device30 type=ufs cur=0 max=2
+cooling_device31 type=panel0-backlight cur=255 max=255
+cooling_device32 type=kgsl cur=0 max=10
+cooling_device33 type=icnss_cdev1 cur=0 max=5
+cooling_device34 type=icnss_cdev2 cur=0 max=1
+cooling_device35 type=battery cur=0 max=16
+cooling_device4 type=cpu-hotplug4 cur=0 max=1
+cooling_device5 type=cpu-hotplug5 cur=0 max=1
+cooling_device6 type=cpu-hotplug6 cur=0 max=1
+cooling_device7 type=cpu-hotplug7 cur=0 max=1
+cooling_device8 type=pause-cpu0 cur=0 max=1
+cooling_device9 type=pause-cpu1 cur=0 max=1
+
+echo __YUPEI_DONE_1797607673674__
+

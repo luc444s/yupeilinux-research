@@ -1,0 +1,212 @@
+root@yupei:/# === before ===
+qcom_stats not loaded
+ls: cannot access '/sys/kernel/debug/qcom_stats': No such file or directory
+--- /sys/class/power_debug/cxvt_state before
+--- /sys/class/power_debug/ddrvt_state before
+--- /sys/class/power_debug/llcvt_state before
+--- /sys/class/power_debug/subsystem_sleep_state before
+apss:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 1667
+Last Entered At = 109933562528
+Last Exited At = 109933446242
+Accumulated Duration = 108770228405
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+subsystem aosd stats is NULL.
+subsystem cxsd stats is NULL.
+subsystem ddr stats is NULL.
+=== load qcom_stats ===
+loaded: qcom_stats (/opt/yupei/mods/vendor_dlkm/qcom_stats.ko)
+qcom_stats 36864 0 - Live 0xffffffd3ad676000
+mi_power 45056 2 qcom_stats,qcom_spmi_pmic, Live 0xffffffd3a93e2000
+qcom_aoss 24576 6 qcom_stats,icnss2,btpower,msm_kgsl,qcom_q6v5,msm_qmp, Live 0xffffffd3a92c1000
+smem 24576 13 qcom_stats,mca_qcom_smem,smem_mailbox,smp2p,msm_drm,qcom_q6v5,rproc_qcom_common,qcom_glink_smem,qcom_smd,msm_qmp,mi_power,socinfo,minidump, Live 0xffffffd3a8d71000
+=== dmesg ===
+[ 5632.994419] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5632.994421] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5632.994424] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5632.994498] [  T19521] [xiaomi_power] cxvt_stats_sysfs_print:  mi_cx_stats_get_ss_vote_info is NULL!
+[ 5632.994508] [  T19521] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 5632.994517] [  T19521] [xiaomi_power] llcvt_stats_sysfs_print:  mi_llc_stats_get_ss_vote_info is NULL!
+[ 5637.994445] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5637.994447] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5637.994450] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5637.994517] [  T19521] [xiaomi_power] cxvt_stats_sysfs_print:  mi_cx_stats_get_ss_vote_info is NULL!
+[ 5637.994527] [  T19521] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 5637.994536] [  T19521] [xiaomi_power] llcvt_stats_sysfs_print:  mi_llc_stats_get_ss_vote_info is NULL!
+[ 5642.994282] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5642.994283] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5642.994286] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5642.994354] [  T19521] [xiaomi_power] cxvt_stats_sysfs_print:  mi_cx_stats_get_ss_vote_info is NULL!
+[ 5642.994364] [  T19521] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 5642.994372] [  T19521] [xiaomi_power] llcvt_stats_sysfs_print:  mi_llc_stats_get_ss_vote_info is NULL!
+[ 5647.996327] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5647.996329] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5647.996331] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5647.996400] [  T19521] [xiaomi_power] cxvt_stats_sysfs_print:  mi_cx_stats_get_ss_vote_info is NULL!
+[ 5647.996409] [  T19521] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 5647.996418] [  T19521] [xiaomi_power] llcvt_stats_sysfs_print:  mi_llc_stats_get_ss_vote_info is NULL!
+[ 5652.996717] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5652.996719] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5652.996721] [  T19521] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5652.996799] [  T19521] [xiaomi_power] cxvt_stats_sysfs_print:  mi_cx_stats_get_ss_vote_info is NULL!
+[ 5652.996810] [  T19521] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 5652.996819] [  T19521] [xiaomi_power] llcvt_stats_sysfs_print:  mi_llc_stats_get_ss_vote_info is NULL!
+[ 5658.042291] [  T19607] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5658.042294] [  T19607] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5658.042297] [  T19607] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5735.039381] [  T19924] [xiaomi_power] cxvt_stats_sysfs_print:  mi_cx_stats_get_ss_vote_info is NULL!
+[ 5735.040130] [  T19926] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 5735.040919] [  T19928] [xiaomi_power] llcvt_stats_sysfs_print:  mi_llc_stats_get_ss_vote_info is NULL!
+[ 5735.041770] [  T19930] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5735.041773] [  T19930] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5735.041775] [  T19930] [xiaomi_power] subsystem_sleep_stats_sysfs_print:  ss_data is null.
+[ 5735.055426] [  T19952] [xiaomi_power] subsystem_sleep_stats_dbg_register:  entry.
+=== debugfs tree ===
+d /sys/kernel/debug/qcom_stats
+f /sys/kernel/debug/qcom_stats/adsp
+f /sys/kernel/debug/qcom_stats/adsp_island
+f /sys/kernel/debug/qcom_stats/aosd
+f /sys/kernel/debug/qcom_stats/apss
+f /sys/kernel/debug/qcom_stats/cdsp
+f /sys/kernel/debug/qcom_stats/cxsd
+f /sys/kernel/debug/qcom_stats/ddr
+f /sys/kernel/debug/qcom_stats/ddr_stats
+f /sys/kernel/debug/qcom_stats/island_stats
+f /sys/kernel/debug/qcom_stats/modem
+f /sys/kernel/debug/qcom_stats/wpss
+=== /sys/kernel/debug/qcom_stats/adsp ===
+Count: 1667
+Last Entered At: 109933562528
+Last Exited At: 109933446242
+Accumulated Duration: 108809847516
+=== /sys/kernel/debug/qcom_stats/adsp_island ===
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+=== /sys/kernel/debug/qcom_stats/aosd ===
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+=== /sys/kernel/debug/qcom_stats/apss ===
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+=== /sys/kernel/debug/qcom_stats/cdsp ===
+=== /sys/kernel/debug/qcom_stats/cxsd ===
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+=== /sys/kernel/debug/qcom_stats/ddr ===
+Count: 0
+Last Entered At: 0
+Last Exited At: 0
+Accumulated Duration: 0
+=== /sys/kernel/debug/qcom_stats/ddr_stats ===
+LPM 1:  Name:0xd4       count:0 Duration (ticks):0 (~0%)
+LPM 2:  Name:0xd3       count:0 Duration (ticks):0 (~0%)
+LPM 3:  Name:0x11       count:0 Duration (ticks):0 (~0%)
+LPM 4:  Name:0xd0       count:0 Duration (ticks):0 (~0%)
+ddr_stats: Freq update failed.
+=== /sys/kernel/debug/qcom_stats/island_stats ===
+=== /sys/kernel/debug/qcom_stats/modem ===
+=== /sys/kernel/debug/qcom_stats/wpss ===
+Count: 1233
+Last Entered At: 110309868762
+Last Exited At: 110281577892
+Accumulated Duration: 83162402836
+=== power_debug after ===
+--- /sys/class/power_debug/cxvt_state after
+owen DRV: 0, vote: 2 
+owen DRV: 1, vote: 0 
+owen DRV: 2, vote: 7 
+owen DRV: 3, vote: 0 
+owen DRV: 4, vote: 1 
+owen DRV: 5, vote: 0 
+owen DRV: 6, vote: 0 
+owen DRV: 7, vote: 1 
+owen DRV: 8, vote: 0 
+owen DRV: 9, vote: 1 
+owen DRV: 10, vote: 0 
+owen DRV: 11, vote: 0 
+owen DRV: 12, vote: 254 
+owen DRV: 13, vote: 254 
+owen DRV: 14, vote: 254 
+owen DRV: 15, vote: 254 
+owen DRV: 16, vote: 254 
+owen DRV: 17, vote: 0 
+owen DRV: 18, vote: 0 
+owen DRV: 19, vote: 0 
+owen DRV: 20, vote: 0 
+owen DRV: 21, vote: 0 
+owen DRV: 22, vote: 0 
+owen DRV: 23, vote: 0 
+owen DRV: 24, vote: 127 
+owen DRV: 25, vote: 127 
+owen DRV: 26, vote: 127 
+owen DRV: 27, vote: 127 
+owen DRV: 28, vote: 9 
+--- /sys/class/power_debug/ddrvt_state after
+--- /sys/class/power_debug/llcvt_state after
+status: 0x0 
+--- /sys/class/power_debug/subsystem_sleep_state after
+apss:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 1667
+Last Entered At = 109933562528
+Last Exited At = 109933446242
+Accumulated Duration = 108810066809
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+aosd:aosd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+cxsd:cxsd
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+ddr:ddr 
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+=== unload qcom_stats ===
+unloaded
+=== after unload ===
+ls: cannot access '/sys/kernel/debug/qcom_stats': No such file or directory

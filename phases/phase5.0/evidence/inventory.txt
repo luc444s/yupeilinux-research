@@ -1,0 +1,710 @@
+===== IDENTITY =====
+Linux yupei 6.6.118-4k #20 SMP PREEMPT Thu Dec 17 15:06:36 -05 2026 aarch64 GNU/Linux
+console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard android_arch_task_struct_size=512 cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 pcie_ports=compat irqaffinity=0-1 firmware_class.path=/odm/firmware/o10u printk.console_no_auto_verbose=0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kernel.panic_on_rcu_stall=1 disable_dma32=on cgroup_disable=pressure fw_devlink.strict=1 can.stats_timer=0 ftrace_dump_on_oops cpufreq.default_governor=performance cgroup.memory=nokmem,nosocket pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 video=vfb:640x400,bpp=32,memsize=3072000 erofs.reserved_pages=64 swinfo.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user mtdoops.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootmonitor.fingerprint=yupei:15/OS4.0.1.1.XPZMI:user bootconfig rdinit=/deb-init loglevel=7 printk.always_kmsg_dump=1 yupeilinux.marker=phase3.0.native yupei.root=ram root=/dev/nbd0 rw msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff firmware_class.path=/lib/firmware log_buf_len=4M panic=20 systemd.log_target=kmsg systemd.log_level=info debug_ext.initrd_size=39167 bootinfo.pureason=0x40011 bootinfo.pdreason=0x2 hwid.hwid_value=1638400 hwid.project=10 hwid.build_adc=51323 hwid.project_adc=13172 msm_drm.dsi_display0=qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid: msm_drm.debugpolicy=0x20 msm_drm.oled_wp=777e7d msm_drm.panel_build_id=Pff log_buf_len=2M loglevel=6 console=ttynull block2mtd.block2mtd=/dev/block/by-name/oops,2097152,0 mtdoops.mtddev=0 mtdoops.record_size=2097152 mtdoops.dump_oops=1 printk.always_kmsg_dump=1 mtdoops.boot_mode=0 mtdoops.boot_index=233 mca_log.charge_boot_mode=0 bootmonitor.devname=/dev/block/by-name/blackbox bootmonitor.bootmode=normal bootmonitor.blackbox=1001 
+
+ 00:16:10 up  4:38,  1 user,  load average: 1.37, 1.37, 1.36
+Qualcomm Technologies, Inc. Yupei based on SM8735
+Linux version 6.6.118-4k (lucas@lucas-ThinkPad-E570) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #20 SMP PREEMPT Thu Dec 17 15:06:36 -05 2026
+systemd: running failed=0
+slot: 
+
+===== CPUIDLE =====
+driver=psci_idle governor=menu available=menu teo 
+--- cpu0
+state0 name=WFI disable=0 lat=1 res=1 usage=307787 time=342763428 power=4294967295
+state1 name=gold-cluster0-c disable=0 lat=1500 res=4011 usage=325394 time=1181282508 power=0
+state2 name=gold-cluster0-c disable=0 lat=1600 res=7951 usage=4028605 time=15015538476 power=0
+--- cpu1
+state0 name=WFI disable=0 lat=1 res=1 usage=23443 time=183142867 power=4294967295
+state1 name=gold-cluster0-c disable=0 lat=1500 res=4011 usage=656 time=9951582 power=0
+state2 name=gold-cluster0-c disable=0 lat=1600 res=7951 usage=5647 time=16522004987 power=0
+--- cpu2
+state0 name=WFI disable=0 lat=1 res=1 usage=814164 time=1417838454 power=4294967295
+state1 name=gold-cluster1-c disable=0 lat=1500 res=4011 usage=2630631 time=9894236425 power=0
+state2 name=gold-cluster1-c disable=0 lat=1600 res=7951 usage=1291110 time=5162757266 power=0
+--- cpu3
+state0 name=WFI disable=0 lat=1 res=1 usage=17926 time=33537663 power=4294967295
+state1 name=gold-cluster1-c disable=0 lat=1500 res=4011 usage=8207 time=40873452 power=0
+state2 name=gold-cluster1-c disable=0 lat=1600 res=7951 usage=28904 time=16636863106 power=0
+--- cpu4
+state0 name=WFI disable=0 lat=1 res=1 usage=53312 time=88793094 power=4294967295
+state1 name=gold-cluster1-c disable=0 lat=1500 res=4011 usage=30551 time=117870620 power=0
+state2 name=gold-cluster1-c disable=0 lat=1600 res=7951 usage=67412 time=16500391557 power=0
+--- cpu5
+state0 name=WFI disable=0 lat=1 res=1 usage=2561 time=24786319 power=4294967295
+state1 name=gold-cluster2-c disable=0 lat=1500 res=4011 usage=918 time=2629544 power=0
+state2 name=gold-cluster2-c disable=0 lat=1600 res=7951 usage=7065 time=16686912317 power=0
+--- cpu6
+state0 name=WFI disable=0 lat=1 res=1 usage=2020 time=23391421 power=4294967295
+state1 name=gold-cluster2-c disable=0 lat=1500 res=4011 usage=850 time=1963620 power=0
+state2 name=gold-cluster2-c disable=0 lat=1600 res=7951 usage=6941 time=16688920270 power=0
+--- cpu7
+state0 name=WFI disable=0 lat=1 res=1 usage=2776904 time=4689901219 power=4294967295
+state1 name=gold-plus-c3 disable=0 lat=1650 res=6230 usage=345261 time=1977485896 power=0
+state2 name=gold-plus-clust disable=0 lat=1850 res=7480 usage=1515145 time=9864390181 power=0
+
+===== CPUFREQ =====
+--- policy0
+affected=0 1 related=0 1 driver=qcom-cpufreq-hw governor=performance avail_gov=walt conservative powersave performance schedutil 
+avail_freq=364800 441600 614400 748800 883200 979200 1075200 1190400 1286400 1401600 1516800 1632000 1785600 1900800 2016000 
+cur=2016000 cpuinfo=2016000 min=364800 max=2016000 max_hw=2016000 min_hw=364800
+stats=364800 0;441600 0;614400 0;748800 0;883200 0;979200 0;1075200 0;1190400 0;1286400 0;1401600 0;1516800 0;1632000 0;1785600 0;1900800 0;2016000 1671773;
+--- policy2
+affected=2 3 4 related=2 3 4 driver=qcom-cpufreq-hw governor=performance avail_gov=walt conservative powersave performance schedutil 
+avail_freq=480000 633600 787200 940800 1056000 1190400 1286400 1401600 1516800 1632000 1728000 1824000 1920000 2073600 2208000 2323200 2438400 2515200 2611200 2707200 2803200 2918400 3014400 
+cur=3014400 cpuinfo=3014400 min=480000 max=3014400 max_hw=3014400 min_hw=480000
+stats=480000 0;633600 0;787200 0;940800 0;1056000 0;1190400 0;1286400 0;1401600 0;1516800 0;1632000 0;1728000 0;1824000 0;1920000 0;2073600 0;2208000 0;2323200 0;2438400 0;2515200 0;2611200 0;2707200 0;2803200 0;2918400 0;3014400 1671773;
+--- policy5
+affected=5 6 related=5 6 driver=qcom-cpufreq-hw governor=performance avail_gov=walt conservative powersave performance schedutil 
+avail_freq=480000 633600 787200 940800 1056000 1190400 1286400 1401600 1516800 1632000 1728000 1824000 1920000 2073600 2208000 2323200 2438400 2515200 2611200 2707200 2803200 
+cur=2803200 cpuinfo=2803200 min=480000 max=2803200 max_hw=2803200 min_hw=480000
+stats=480000 0;633600 0;787200 0;940800 0;1056000 0;1190400 0;1286400 0;1401600 0;1516800 0;1632000 0;1728000 0;1824000 0;1920000 0;2073600 0;2208000 0;2323200 0;2438400 0;2515200 0;2611200 0;2707200 0;2803200 1671774;
+--- policy7
+affected=7 related=7 driver=qcom-cpufreq-hw governor=performance avail_gov=walt conservative powersave performance schedutil 
+avail_freq=480000 633600 787200 960000 1094400 1228800 1363200 1478400 1670400 1785600 1920000 2054400 2169600 2284800 2400000 2515200 2630400 2745600 2841600 2956800 
+cur=3206400 cpuinfo=3206400 min=480000 max=3206400 max_hw=3206400 min_hw=480000
+stats=480000 0;633600 0;787200 0;960000 0;1094400 0;1228800 0;1363200 0;1478400 0;1670400 0;1785600 0;1920000 0;2054400 0;2169600 0;2284800 0;2400000 0;2515200 0;2630400 0;2745600 0;2841600 0;2956800 0;3014400 0;3168000 0;3206400 1671773;
+
+===== CPU TOPOLOGY / CAPACITY =====
+cpu0 core=0 cluster=0 capacity=569 cpuidle_driver=psci_idle
+cpu1 core=1 cluster=0 capacity=569 cpuidle_driver=psci_idle
+cpu2 core=0 cluster=1 capacity=852 cpuidle_driver=psci_idle
+cpu3 core=1 cluster=1 capacity=852 cpuidle_driver=psci_idle
+cpu4 core=2 cluster=1 capacity=852 cpuidle_driver=psci_idle
+cpu5 core=0 cluster=2 capacity=792 cpuidle_driver=psci_idle
+cpu6 core=1 cluster=2 capacity=792 cpuidle_driver=psci_idle
+cpu7 core=0 cluster=3 capacity=1024 cpuidle_driver=psci_idle
+
+===== QCOM LPM / POWER DOMAINS =====
+domain                          status          children                           performance
+    /device                                             runtime status
+----------------------------------------------------------------------------------------------
+disp_cc_mdss_core_int2_gdsc     off-0                                              0
+disp_cc_mdss_core_gdsc          off-0                                              0
+    /devices/platform/soc/af20000.qcom,sde_cesta        suspended                  0
+gx_clkctl_gx_gdsc               off-0                                              0
+    /devices/genpd:2:3d37000.qcom,gmu                   suspended                  0
+gpu_cc_cx_gmu_gdsc              off-0                                              0
+    /devices/genpd:1:3d37000.qcom,gmu                   suspended                  0
+gpu_cc_cx_smmu_gdsc             off-0                                              0
+    /devices/platform/soc/3da0000.kgsl-smmu             suspended                  0
+gpu_cc_cx_gdsc                  off-0                                              0
+                                                gpu_cc_cx_smmu_gdsc, gpu_cc_cx_gmu_gdsc, gx_clkctl_gx_gdsc
+    /devices/platform/soc/3d68024.clock-controller      suspended                  0
+    /devices/platform/soc/3da0000.qcom,kgsl-iommu       suspended                  0
+    /devices/genpd:0:3d37000.qcom,gmu                   suspended                  0
+cluster-pd                      on                                                 0
+                                                cpu-pd0, cpu-pd1, cpu-pd2, cpu-pd3, cpu-pd4, cpu-pd5, cpu-pd6, cpu-pd7
+    /devices/platform/soc/17a00000.rsc                  suspended                  0
+cpu-pd7                         on                                                 0
+    /devices/genpd:0:cpu7                               active                     0
+cpu-pd6                         off-0                                              0
+    /devices/genpd:0:cpu6                               suspended                  0
+cpu-pd5                         off-0                                              0
+    /devices/genpd:0:cpu5                               suspended                  0
+cpu-pd4                         off-0                                              0
+    /devices/genpd:0:cpu4                               suspended                  0
+cpu-pd3                         on                                                 0
+    /devices/genpd:0:cpu3                               active                     0
+cpu-pd2                         off-0                                              0
+    /devices/genpd:0:cpu2                               suspended                  0
+cpu-pd1                         off-0                                              0
+    /devices/genpd:0:cpu1                               suspended                  0
+cpu-pd0                         on                                                 0
+    /devices/genpd:0:cpu0                               active                     0
+
+===== PSCI / SLEEP / POWER_DEBUG =====
+PSCIv1.1
+SMC Calling Convention v1.3
+OSI is supported
+Extended StateID format is used
+CPU_DEFAULT_SUSPEND is supported
+SYSTEM_SUSPEND is supported
+SET_SUSPEND_MODE is supported
+SYSTEM_RESET2 is supported
+state=freeze mem disk mem_sleep=s2idle [deep] suspend_stats_file=success: 0|fail: 0|failed_freeze: 0|failed_prepare: 0|failed_suspend: 0|failed_suspend_late: 0|failed_suspend_noirq: 0|failed_resume: 0|failed_resume_early: 0|failed_resume_noirq: 0|failures:|  last_failed_dev:     |                       |  last_failed_errno:   0|                      0|  last_failed_step:   |                       |
+      time (secs)        count
+------------------------------
+--- cxvt_state
+--- ddrvt_state
+--- debug_suspend
+0x3
+--- llcvt_state
+--- power_mode
+0
+--- subsystem_sleep_state
+apss:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 32
+Last Entered At = 320879950637
+Last Exited At = 320879835178
+Accumulated Duration = 1531629113
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+subsystem aosd stats is NULL.
+subsystem cxsd stats is NULL.
+subsystem ddr stats is NULL.
+--- temp_aware
+10
+--- wakeup_device_list
+
+
+===== REMOTEPROC =====
+remoteproc0 name=3000000.remoteproc-adsp state=running firmware=adsp.mdt
+remoteproc1 name=32300000.remoteproc-cdsp state=offline firmware=cdsp.mdt
+remoteproc2 name=97000000.remoteproc-wpss state=running firmware=wcn7750/wpss.mdt
+
+===== DEVFREQ =====
+--- 3d00000.qcom,kgsl-3d0
+cur_freq=264000000 
+min_freq=264000000 
+max_freq=1150000000 
+governor=msm-adreno-tz 
+available_governors=msm-adreno-tz 
+available_frequencies=1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000 
+--- kgsl-busmon
+cur_freq=0 
+min_freq=264000000 
+max_freq=1150000000 
+governor=gpubw_mon 
+available_governors=gpubw_mon 
+available_frequencies=1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000 
+
+===== KGSL =====
+gpu_model=Adreno825
+gpu_busy_percentage=5 % 
+gpu_available_frequencies=1150000000 1100000000 1050000000 937000000 873000000 763000000 688000000 644000000 510000000 362000000 264000000  
+force_clk_on=0 
+force_bus_on=0 
+force_rail_on=0 
+idle_timer=80 
+thermal_pwrlevel=0 
+min_pwrlevel=10 
+max_pwrlevel=0 
+default_pwrlevel=10 
+num_pwrlevels=11 
+reset_count=566 
+power: status=unsupported control=auto usage=0 active_ms=0 suspended_ms=0
+/sys/kernel/debug/kgsl
+/sys/kernel/debug/kgsl/snapshot
+/sys/kernel/debug/kgsl/snapshot/dump_all_ibs
+/sys/kernel/debug/kgsl/snapshot/gpu_client_pf
+/sys/kernel/debug/kgsl/snapshot/ctxt_record_size
+/sys/kernel/debug/kgsl/snapshot/coop_reset
+/sys/kernel/debug/kgsl/snapshot/break_isdb
+/sys/kernel/debug/kgsl/kgsl-3d0
+/sys/kernel/debug/kgsl/kgsl-3d0/nc_override
+/sys/kernel/debug/kgsl/kgsl-3d0/acd_calibrate
+/sys/kernel/debug/kgsl/kgsl-3d0/preemption
+/sys/kernel/debug/kgsl/kgsl-3d0/bcl
+/sys/kernel/debug/kgsl/kgsl-3d0/warmboot
+/sys/kernel/debug/kgsl/kgsl-3d0/gmu_fault_policy
+/sys/kernel/debug/kgsl/kgsl-3d0/ifpc_hyst
+/sys/kernel/debug/kgsl/kgsl-3d0/ctx
+/sys/kernel/debug/kgsl/kgsl-3d0/active_cnt
+/sys/kernel/debug/kgsl/kgsl-3d0/events
+/sys/kernel/debug/kgsl/kgsl-3d0/globals
+/sys/kernel/debug/kgsl/mempools
+/sys/kernel/debug/kgsl/mempools/8_order
+/sys/kernel/debug/kgsl/mempools/6_order
+/sys/kernel/debug/kgsl/mempools/5_order
+/sys/kernel/debug/kgsl/mempools/4_order
+/sys/kernel/debug/kgsl/mempools/1_order
+/sys/kernel/debug/kgsl/mempools/0_order
+/sys/kernel/debug/kgsl/mempools/pool_size
+/sys/kernel/debug/kgsl/proc
+/sys/kernel/debug/kgsl/proc/13930
+/sys/kernel/debug/kgsl/proc/12474
+
+===== DISPLAY / DRM / BACKLIGHT =====
+card0-DP-1 status=disconnected enabled=disabled dpms=On modes=
+card0-DSI-1 status=connected enabled=enabled dpms=On modes=3200x2136x120vid 3200x2136x144vid 3200x2136x90vid 3200x2136x60vid 3200x2136x50vid 3200x2136x48vid 3200x2136x30vid 
+card0-Virtual-1 status=disconnected enabled=disabled dpms=On modes=
+card0-Virtual-2 status=disconnected enabled=disabled dpms=On modes=
+bl_brightness=307
+bl_max_brightness=4095
+bl_bl_power=0
+bl_type=raw
+bl_actual_brightness=0
+/sys/kernel/debug/mi_display
+/sys/kernel/debug/mi_display/register_log
+/sys/kernel/debug/mi_display/mafr_debug_prim
+/sys/kernel/debug/mi_display/param_debug_prim
+/sys/kernel/debug/mi_display/esd_sw_prim
+/sys/kernel/debug/mi_display/backlight_log
+/sys/kernel/debug/mi_display/debug_log
+/sys/kernel/debug/mi_display/disp_log
+
+===== ENERGY MODEL / WALT / PM_QOS =====
+/sys/kernel/debug/energy_model
+/sys/kernel/debug/energy_model/cpu7
+/sys/kernel/debug/energy_model/cpu7/ps:3206400
+/sys/kernel/debug/energy_model/cpu7/ps:3168000
+/sys/kernel/debug/energy_model/cpu7/ps:3014400
+/sys/kernel/debug/energy_model/cpu7/ps:2956800
+/sys/kernel/debug/energy_model/cpu7/ps:2841600
+/sys/kernel/debug/energy_model/cpu7/ps:2745600
+/sys/kernel/debug/energy_model/cpu7/ps:2630400
+/sys/kernel/debug/energy_model/cpu7/ps:2515200
+/sys/kernel/debug/energy_model/cpu7/ps:2400000
+/sys/kernel/debug/energy_model/cpu7/ps:2284800
+/sys/kernel/debug/energy_model/cpu7/ps:2169600
+/sys/kernel/debug/energy_model/cpu7/ps:2054400
+/sys/kernel/debug/energy_model/cpu7/ps:1920000
+/sys/kernel/debug/energy_model/cpu7/ps:1785600
+/sys/kernel/debug/energy_model/cpu7/ps:1670400
+/sys/kernel/debug/energy_model/cpu7/ps:1478400
+/sys/kernel/debug/energy_model/cpu7/ps:1363200
+/sys/kernel/debug/energy_model/cpu7/ps:1228800
+/sys/kernel/debug/energy_model/cpu7/ps:1094400
+/sys/kernel/debug/energy_model/cpu7/ps:960000
+/sys/kernel/debug/energy_model/cpu7/ps:787200
+/sys/kernel/debug/energy_model/cpu7/ps:633600
+/sys/kernel/debug/energy_model/cpu7/ps:480000
+/sys/kernel/debug/energy_model/cpu7/flags
+/sys/kernel/debug/energy_model/cpu7/cpus
+/sys/kernel/debug/energy_model/cpu5
+/sys/kernel/debug/energy_model/cpu5/ps:2803200
+/sys/kernel/debug/energy_model/cpu5/ps:2707200
+/sys/kernel/debug/energy_model/cpu5/ps:2611200
+/sys/kernel/debug/energy_model/cpu5/ps:2515200
+/sys/kernel/debug/energy_model/cpu5/ps:2438400
+/sys/kernel/debug/energy_model/cpu5/ps:2323200
+/sys/kernel/debug/energy_model/cpu5/ps:2208000
+/sys/kernel/debug/energy_model/cpu5/ps:2073600
+/sys/kernel/debug/energy_model/cpu5/ps:1920000
+/sys/kernel/debug/energy_model/cpu5/ps:1824000
+/sys/kernel/debug/energy_model/cpu5/ps:1728000
+/sys/kernel/debug/energy_model/cpu5/ps:1632000
+--- /proc/sys/walt values ---
+mpam_part_id=1  0 
+panic_on_walt_bug=1162141211 
+sched_asymcap_boost=0 
+sched_auto_penalty=0 
+sched_boost=1 
+sched_busy_hyst_ns=0 
+sched_busy_hysteresis_enable_cpus=0 
+sched_cluster_util_thres_pct=40 
+sched_cluster_util_thres_pct_clust=40   40      40      40 
+sched_coloc_busy_hyst_cpu_busy_pct=10   10      10      10      10      10      10      10 
+sched_coloc_busy_hyst_cpu_ns=39000000   39000000        39000000        39000000        39000000        39000000        39000000        39000000 
+sched_coloc_busy_hyst_max_ms=5000 
+sched_coloc_busy_hysteresis_enable_cpus=112 
+sched_coloc_downmigrate_ns=0 
+sched_conservative_pl=0 
+sched_disable_minfreq_pause=0 
+sched_disable_mvp_thres=60000 
+sched_downmigrate=85    85      85 
+sched_early_downmigrate=1204    1204    1204 
+sched_early_upmigrate=1077      1077    1077 
+sched_ed_boost=0 
+sched_em_inflate_pct=100 
+sched_em_inflate_thres=1024 
+sched_enable_tp=0 
+sched_force_frequent_yielder=0 
+sched_force_lb_enable=1 
+sched_group_downmigrate=95 
+sched_group_id=1        0 
+sched_group_upmigrate=100 
+sched_heavy_nr=0 
+sched_high_perf_cluster_freq_cap=2147483647     2147483647      2147483647      2147483647 
+sched_hyst_min_coloc_ns=80000000 
+sched_idle_enough=30 
+sched_idle_enough_clust=30      30      30      30 
+sched_init_task_load=1  0 
+sched_lib_mask_force=0 
+sched_lib_name= 
+sched_lib_task= 
+sched_long_running_rt_task_ms=0 
+sched_low_latency=1     0 
+sched_lrpb_active_ms=7  11      15 
+sched_many_wakeup_threshold=1000 
+sched_max_freq_partial_halt=2147483647 
+sched_min_task_util_for_boost=51 
+sched_min_task_util_for_colocation=35 
+sched_min_task_util_for_uclamp=51 
+sched_per_task_boost=1  0 
+sched_per_task_boost_period_ms=1        0 
+sched_pipeline=1        0 
+sched_pipeline_busy_boost_pct=0 
+sched_pipeline_cpus=0 
+sched_pipeline_non_special_task_util_thres=200 
+sched_pipeline_pin_thres_high_pct=60 
+sched_pipeline_pin_thres_low_pct=50 
+sched_pipeline_rearrange_delay_ms=100   4 
+sched_pipeline_special=0 
+sched_pipeline_special_task_util_thres=100 
+sched_pipeline_swap_util_th=100 
+sched_pipeline_util_thres=0 
+sched_ravg_window_nr_ticks=4 
+sched_sbt_delay_windows=0 
+sched_sbt_enable=1 
+sched_sbt_pause_cpus=0 
+sched_sibling_cluster=-1        -1      -1      -1 
+sched_single_thread_pipeline=0 
+sched_skip_sp_newly_idle_lb=1 
+sched_storage_boost_disable=0 
+sched_suppress_region2=1 
+sched_sync_hint_enable=1 
+sched_task_read_pid=1 
+sched_task_unfilter_period=100000000 
+sched_upmigrate=95      95      95 
+sched_user_hint=0 
+sched_util_busy_hyst_cpu_ns=5000000     5000000 5000000 5000000 5000000 5000000 5000000 5000000 
+sched_util_busy_hyst_cpu_util=15        15      15      15      15      15      15      15 
+sched_util_busy_hysteresis_enable_cpus=255 
+sched_wake_up_idle=1    0 
+sched_walt_core_util=0  0       15      2       8       0       0       63 
+sched_walt_rotate_big_tasks=0 
+sched_window_stats_policy=2 
+sys_miui_power_enhance=0 
+task_load_boost=1       0 
+task_reduce_affinity=1  -1 
+walt_low_latency_task_threshold=0 
+walt_rtg_cfs_boost_prio=99 
+--- walt debugfs ---
+/sys/kernel/debug/walt
+/sys/kernel/debug/walt/debug_counters
+/sys/kernel/debug/walt/walt_features
+--- pm_qos paths ---
+/sys/kernel/debug/a600000.ssusb/pm_qos_latency
+
+===== WIFI / BLUETOOTH =====
+--- icnss ---
+/sys/kernel/debug/icnss
+/sys/kernel/debug/icnss/stats
+--- qca_cld3 ---
+/sys/kernel/debug/qca_cld3_wcn7750
+/sys/kernel/debug/qca_cld3_wcn7750/ini_config
+/sys/kernel/debug/qca_cld3_wcn7750/mws_coex_antenna_sharing
+/sys/kernel/debug/qca_cld3_wcn7750/mws_coex_idrx
+/sys/kernel/debug/qca_cld3_wcn7750/mws_coex_tdm_state
+/sys/kernel/debug/qca_cld3_wcn7750/mws_coex_dpwb_state
+/sys/kernel/debug/qca_cld3_wcn7750/mws_coex_state
+/sys/kernel/debug/qca_cld3_wcn7750/cnss_runtime_pm
+/sys/kernel/debug/qca_cld3_wcn7750/cldwcn7750
+/sys/kernel/debug/qca_cld3_wcn7750/cldwcn7750/dbglog_block
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_log_size
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_enable
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_mgmt_event_log
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_mgmt_command_tx_cmp_log
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_mgmt_command_log
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_rx_event_log
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_event_log
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_command_tx_cmp_log
+/sys/kernel/debug/qca_cld3_wcn7750/WMI_SOC0_PDEV0/wmi_command_log
+/sys/kernel/debug/qca_cld3_wcn7750/wbuff
+/sys/kernel/debug/qca_cld3_wcn7750/wbuff/wbuff_stats
+/sys/kernel/debug/qca_cld3_wcn7750/mem
+/sys/kernel/debug/qca_cld3_wcn7750/mem/skb
+/sys/kernel/debug/qca_cld3_wcn7750/mem/dma
+/sys/kernel/debug/qca_cld3_wcn7750/mem/kmalloc
+--- cnss_utils ---
+/sys/kernel/debug/cnss_utils
+/sys/kernel/debug/cnss_utils/mac_address
+--- wlan0 ---
+dummy0   gre0     ifb0  ip6_vti0  ip6tnl0  lo    sit0   usb0         wlan0
+erspan0  gretap0  ifb1  ip6gre0   ip_vti0  p2p0  tunl0  wifi-aware0
+Not connected.
+down
+wifi_power=suspended control=auto
+--- bluetooth ---
+hci0  hci0:4
+0: bt_power: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+2: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+ttyHS0: active control=on usage=1
+/sys/kernel/debug/bluetooth
+/sys/kernel/debug/bluetooth/hci0
+/sys/kernel/debug/bluetooth/hci0/4
+/sys/kernel/debug/bluetooth/hci0/quirk_simultaneous_discovery
+/sys/kernel/debug/bluetooth/hci0/quirk_strict_duplicate_filter
+/sys/kernel/debug/bluetooth/hci0/force_no_mitm
+/sys/kernel/debug/bluetooth/hci0/auth_payload_timeout
+/sys/kernel/debug/bluetooth/hci0/max_key_size
+/sys/kernel/debug/bluetooth/hci0/min_key_size
+/sys/kernel/debug/bluetooth/hci0/discov_interleaved_timeout
+/sys/kernel/debug/bluetooth/hci0/adv_max_interval
+/sys/kernel/debug/bluetooth/hci0/adv_min_interval
+/sys/kernel/debug/bluetooth/hci0/adv_channel_map
+/sys/kernel/debug/bluetooth/hci0/supervision_timeout
+/sys/kernel/debug/bluetooth/hci0/conn_latency
+/sys/kernel/debug/bluetooth/hci0/conn_max_interval
+/sys/kernel/debug/bluetooth/hci0/conn_min_interval
+/sys/kernel/debug/bluetooth/hci0/long_term_keys
+/sys/kernel/debug/bluetooth/hci0/identity_resolving_keys
+/sys/kernel/debug/bluetooth/hci0/resolv_list
+
+===== STORAGE / USB / PERIPHERALS =====
+--- ufs ---
+/sys/devices/platform/soc/1d84000.ufshc
+/sys/devices/platform/soc/1d84000.ufshc/power/runtime_status=suspended
+dump_device_desc
+dump_health_desc
+dump_string_desc_serial
+err_reason
+err_state
+hr
+show_hba
+--- usb ---
+/sys/devices/platform/soc/a600000.ssusb/power/runtime_status=active
+--- touch/keyboard/audio/sensors ---
+/sys/devices/platform/soc/soc:qcom,smp2p-adsp | DRIVER=qcom_smp2p | pm=unsupported ctl=auto
+/sys/devices/platform/soc/soc:qcom,smp2p-adsp/consumer:platform:3000000.remoteproc-adsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mca,adsp_glink | DRIVER=mca_adsp_glink | pm=unsupported ctl=auto
+/sys/devices/platform/soc/soc:qcom,dma-heaps/soc:qcom,dma-heaps:qcom,secure_cdsp | OF_NAME=qcom,secure_cdsp | pm=unsupported ctl=auto
+/sys/devices/platform/soc/soc:qcom,smp2p-cdsp | DRIVER=qcom_smp2p | pm=unsupported ctl=auto
+/sys/devices/platform/soc/soc:qcom,smp2p-cdsp/consumer:platform:32300000.remoteproc-cdsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:ipclite/soc:cdsp |  | pm=unsupported ctl=auto
+/sys/devices/platform/soc/soc:adsp-sleepmon | OF_NAME=adsp-sleepmon | pm=unsupported ctl=auto
+/sys/devices/platform/soc/7420000.interconnect/consumer:platform:3000000.remoteproc-adsp |  | pm= ctl=
+/sys/devices/platform/soc/3000000.remoteproc-adsp | DRIVER=qcom_q6v5_pas | pm=unsupported ctl=auto
+/sys/devices/platform/soc/3000000.remoteproc-adsp/supplier:platform:soc:qcom,smp2p-adsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:qcom,msm-adsp-notify | OF_NAME=qcom,msm-adsp-notify | pm=unsupported ctl=auto
+/sys/devices/platform/soc/soc:xiaomi_touch | DRIVER=xiaomi-touch | pm=unsupported ctl=auto
+/sys/devices/platform/soc/soc:interconnect@1/consumer:platform:32300000.remoteproc-cdsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:interconnect@1/consumer:platform:3000000.remoteproc-adsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:qcom,smp2p_interrupt_rdbg_5_in/supplier:platform:soc:qcom,smp2p-cdsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:ipcc-self-ping-adsp | OF_NAME=ipcc-self-ping-adsp | pm=unsupported ctl=auto
+/sys/devices/platform/soc/soc:qcom,smp2p_interrupt_rdbg_2_in/supplier:platform:soc:qcom,smp2p-adsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:qcom,msm-adsprpc-mem | OF_NAME=qcom,msm-adsprpc-mem | pm=unsupported ctl=auto
+/sys/devices/platform/soc/1700000.interconnect/consumer:platform:32300000.remoteproc-cdsp |  | pm= ctl=
+/sys/devices/platform/soc/1700000.interconnect/consumer:platform:3000000.remoteproc-adsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:xiaomi_hall/supplier:platform:soc:qcom,smp2p-adsp |  | pm= ctl=
+/sys/devices/platform/soc/32300000.remoteproc-cdsp | DRIVER=qcom_q6v5_pas | pm=unsupported ctl=auto
+/sys/devices/platform/soc/32300000.remoteproc-cdsp/supplier:platform:soc:qcom,smp2p-cdsp |  | pm= ctl=
+/sys/devices/platform/soc/320c0000.interconnect/consumer:platform:32300000.remoteproc-cdsp |  | pm= ctl=
+/sys/devices/platform/soc/406000.qcom,ipcc/consumer:platform:soc:ipcc-self-ping-cdsp |  | pm= ctl=
+/sys/devices/platform/soc/406000.qcom,ipcc/consumer:platform:soc:qcom,smp2p-adsp |  | pm= ctl=
+/sys/devices/platform/soc/406000.qcom,ipcc/consumer:platform:soc:qcom,smp2p-cdsp |  | pm= ctl=
+/sys/devices/platform/soc/406000.qcom,ipcc/consumer:platform:soc:ipcc-self-ping-adsp |  | pm= ctl=
+/sys/devices/platform/soc/soc:qcom,smp2p_sleepstate/supplier:platform:soc:qcom,smp2p-adsp |  | pm= ctl=
+--- dma ---
+dma0chan0
+dma0chan1
+dma0chan2
+dma0chan3
+dma0chan4
+dma0chan5
+dma0chan6
+dma0chan7
+dma0chan8
+dma0chan9
+
+===== BATTERY / CHARGER / FUEL GAUGE =====
+total 0
+drwxr-xr-x   2 root root 0 Apr 14 00:14 .
+drwxr-xr-x 103 root root 0 Apr 14 00:14 ..
+lrwxrwxrwx   1 root root 0 Apr 14 00:14 ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1 -> ../../devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+aged_flag=1 
+avercurrent=
+batt_sn=
+charger_full=9068000 
+chip_ok=0 
+cutoff_vol=3300 
+cyclecount=132 
+design_capacity=9405 
+device_name=QBGdev 
+fast_charge=0 
+first_usage_date=99999999 
+ibatt=1945000 
+manufacturing_date=
+pack_vendor=2 
+resistance_id=100000 
+rm=9063000 
+rsoc=99 
+soh=100 
+soh_aging_test=0 
+soh_new=100 
+temp=340 
+temp_max=500 
+uevent=
+ui_soh=
+vbatt=4066 
+cp_batt_present=0 
+cp_batt_temp=0 
+cp_chip_ok=0 
+cp_fsw=0 
+cp_ibus=0 
+cp_ovpgate=0 
+cp_tdie=0 
+cp_uevent=
+cp_vbus=0 
+cp_vpack=0 
+cp_vusb=0 
+charger_debug:
+total 0
+drwxr-xr-x  2 root root 0 Sep  9  1970 .
+drwx------ 80 root root 0 Jan  1  1970 ..
+/sys/kernel/debug/charger_debug
+
+===== THERMAL (summary) =====
+thermal_zone0 type=aoss-0 temp=46800
+thermal_zone1 type=cpu-2-0-0 temp=67200
+thermal_zone10 type=cpuss-0-1 temp=52100
+thermal_zone11 type=cpu-1-2-0 temp=49300
+thermal_zone12 type=cpu-1-2-1 temp=52100
+thermal_zone13 type=cpu-1-3-0 temp=50500
+thermal_zone14 type=cpu-1-3-1 temp=51300
+thermal_zone15 type=cpu-1-4-0 temp=50100
+thermal_zone16 type=cpu-1-4-1 temp=50100
+thermal_zone17 type=cpu-0-0-0 temp=50100
+thermal_zone18 type=cpu-0-1-0 temp=49300
+thermal_zone19 type=aoss-2 temp=47700
+thermal_zone2 type=cpu-2-0-1 temp=74400
+thermal_zone20 type=camera-0 temp=48100
+thermal_zone21 type=camera-1 temp=44600
+thermal_zone22 type=video temp=44600
+thermal_zone23 type=ddr-0 temp=45300
+thermal_zone24 type=gpu-0 temp=42600
+thermal_zone25 type=gpu-1 temp=41800
+thermal_zone26 type=gpu-2 temp=43000
+thermal_zone27 type=gpu-3 temp=45000
+thermal_zone28 type=gpu-4 temp=43400
+thermal_zone29 type=gpu-5 temp=42600
+thermal_zone3 type=cpu-2-0-2 temp=61600
+thermal_zone30 type=nsphvx-0 temp=50100
+thermal_zone31 type=nsphvx-1 temp=50900
+thermal_zone32 type=nsphmx-0 temp=45300
+thermal_zone33 type=nsphmx-1 temp=45700
+thermal_zone34 type=aoss-3 temp=48000
+thermal_zone35 type=mdmss-0 temp=42800
+thermal_zone36 type=mdmss-1 temp=42400
+thermal_zone37 type=mdmss-2 temp=43200
+thermal_zone38 type=mdmss-3 temp=42400
+thermal_zone39 type=pmxr2230-bcl-lvl0 temp=0
+thermal_zone4 type=cpu-1-0-0 temp=50800
+thermal_zone40 type=pmxr2230-bcl-lvl1 temp=0
+thermal_zone41 type=pmxr2230-bcl-lvl2 temp=0
+thermal_zone42 type=vbat temp=4035
+thermal_zone43 type=pm7550ba-ibat-lvl0 temp=1687
+thermal_zone44 type=pm7550ba-ibat-lvl1 temp=1593
+thermal_zone45 type=pm7550ba-bcl-lvl0 temp=0
+thermal_zone46 type=pm7550ba-bcl-lvl1 temp=0
+thermal_zone47 type=pm7550ba-bcl-lvl2 temp=0
+thermal_zone5 type=cpu-1-0-1 temp=51600
+thermal_zone6 type=cpu-1-1-0 temp=53200
+thermal_zone7 type=cpu-1-1-1 temp=55600
+thermal_zone8 type=aoss-1 temp=47700
+thermal_zone9 type=cpuss-0-0 temp=60500
+cooling:
+cooling_device0 type=cpu-hotplug0 cur=0 max=1
+cooling_device1 type=cpu-hotplug1 cur=0 max=1
+cooling_device10 type=pause-cpu2 cur=0 max=1
+cooling_device11 type=pause-cpu3 cur=0 max=1
+cooling_device12 type=pause-cpu4 cur=0 max=1
+cooling_device13 type=pause-cpu5 cur=0 max=1
+cooling_device14 type=pause-cpu6 cur=0 max=1
+cooling_device15 type=pause-cpu7 cur=0 max=1
+cooling_device16 type=thermal-pause-1 cur=0 max=1
+cooling_device17 type=thermal-pause-3C cur=0 max=1
+cooling_device18 type=thermal-pause-2 cur=0 max=1
+cooling_device19 type=thermal-pause-8 cur=0 max=1
+cooling_device2 type=cpu-hotplug2 cur=0 max=1
+cooling_device20 type=thermal-pause-80 cur=0 max=1
+cooling_device21 type=thermal-pause-10 cur=0 max=1
+cooling_device22 type=thermal-pause-20 cur=0 max=1
+cooling_device23 type=thermal-pause-4 cur=0 max=1
+cooling_device24 type=thermal-pause-C0 cur=0 max=1
+cooling_device25 type=thermal-pause-40 cur=0 max=1
+cooling_device26 type=cpufreq-cpu0 cur=0 max=14
+cooling_device27 type=cpufreq-cpu2 cur=0 max=22
+cooling_device28 type=cpufreq-cpu5 cur=0 max=20
+cooling_device29 type=cpufreq-cpu7 cur=0 max=22
+cooling_device3 type=cpu-hotplug3 cur=0 max=1
+cooling_device30 type=ufs cur=0 max=2
+cooling_device31 type=panel0-backlight cur=255 max=255
+cooling_device32 type=kgsl cur=0 max=10
+cooling_device33 type=icnss_cdev1 cur=0 max=5
+cooling_device34 type=icnss_cdev2 cur=0 max=1
+cooling_device4 type=cpu-hotplug4 cur=0 max=1
+cooling_device5 type=cpu-hotplug5 cur=0 max=1
+cooling_device6 type=cpu-hotplug6 cur=0 max=1
+cooling_device7 type=cpu-hotplug7 cur=0 max=1
+cooling_device8 type=pause-cpu0 cur=0 max=1
+cooling_device9 type=pause-cpu1 cur=0 max=1
+
+===== WAKEUP / INTERRUPTS (summary) =====
+wakeup devices: 55
+name            active_count    event_count     wakeup_count    expire_count    active_since    total_time      max_time        last_change     prevent_suspend_time
+peer_set_key    0               0               0               0               0               0               0               0               0
+bss_color_change_wakelock       0               0               0               0               0               0               0               0               0
+peer_set_key    0               0               0               0               0               0               0               0               0
+bss_color_change_wakelock       0               0               0               0               0               0               0               0               0
+ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1  3               4               0               0               0               0               0               16638944                0
+soc:mca_qcom_battery_gauge      0               0               0               0               0               0               0               0               0
+qrtr_ws         13              13              0               0               0               0               0               16636363                0
+scan_wake_lock  0               0               0               0               0               0               0               0               0
+mgmt_txrx tx_cmp        0               0               0               0               0               0               0               0               0
+wlan_pno_wl     0               0               0               0               0               0               0               0               0
+wlan_fw_rsp_wakelock    0               0               0               0               0               0               0               0               0
+vdev_delete     82              82              0               0               0               2034            113             16641049                0
+vdev_stop       0               0               0               0               0               0               0               0               0
+vdev_start      0               0               0               0               0               0               0               0               0
+wlan_go_d3_wow_wake_lock        0               0               0               0               0               0               0               0               0
+wlan_sap_d3_wow_wake_lock       0               0               0               0               0               0               0               0               0
+wlan_probe_req_wps_wl   0               0               0               0               0               0               0               0               0
+wlan_roam_preauth_wl    0               0               0               0               0               0               0               0               0
+wlan_roam_ho_wl 0               0               0               0               0               0               0               0               0
+wlan_auto_shutdown_wl   0               0               0               0               0               0               0               0               0
+wlan_ap_assoc_lost_wl   0               0               0               0               0               0               0               0               0
+wlan_disassoc_rec_wl    0               0               0               0               0               0               0               0               0
+wlan_deauth_rec_wl      0               0               0               0               0               0               0               0               0
+wlan_assoc_req_wl       0               0               0               0               0               0               0               0               0
+wlan_auth_req_wl        0               0               0               0               0               0               0               0               0
+wlan_wow_wl     0               0               0               0               0               0               0               0               0
+qcom_rx_wakelock        0               0               0               0               0               0               0               0               0
+wlan_tdls       0               0               0               0               0               0               0               0               0
+monitor_mode_wakelock   0               0               0               0               0               0               0               0               0
+qcom_sap_wakelock       0               0               0               0               0               0               0               0               0
+sap_dfs_wakelock        0               0               0               0               0               0               0               0               0
+pmo_wow_wl      0               0               0               0               0               0               0               0               0
+miracast_opt    0               0               0               0               0               0               0               0               0
+wlan            43              43              0               0               0               40              9               16641050                0
+qrtr_ws         58              58              0               0               0               0               0               16636251                0
+17110040.qcom,wcn7750   9               10              0               0               0               2202            1195            49756           0
+smp2p-sleepstate        0               0               0               0               0               0               0               0               0
+97000000.remoteproc-wpss        0               0               0               0               0               0               0               0               0
+32300000.remoteproc-cdsp        0               0               0               0               0               0               0               0               0
+interrupts lines: 189
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+ 11:      66072       4438     636585      12028      32964       5928       4913    1492483     GICv3  27 Level     arch_timer
+ 13:          0          0          0          0          0          0          0          0     GICv3  38 Level     arch_mem_timer
+ 15:          0          0          0          0          0          0          0          0     GICv3 960 Edge      gunyah_rm_tx
+ 16:          6          0          0          0          0          0          0          0     GICv3 961 Edge      gunyah_rm_rx
+ 17:          0          0          0          0          0          0          0          0     GICv3  23 Level     arm-pmu
+ 18:          7          0          0          0          0          0          0          0     GICv3  94 Level     qcom_cpucp
+ 19:          0          0          0          0          0          0          0          0     GICv3 962 Edge      qcom-scm
+ 20:          0          0          0          0          0          0          0          0     GICv3 672 Edge      pcie_crm_sw_drv_0
+ 21:       3123          0          0          0          0          0          0          0     GICv3  37 Level     apps_rsc-drv-2
+ 24:          0          0          0          0          0          0          0          0     GICv3 153 Edge      cam_crm_sw_drv_0
+ 25:          0          0          0          0          0          0          0          0     GICv3 400 Level     cam_rsc-drv-0
+ 26:          0          0          0          0          0          0          0          0     GICv3 401 Level     cam_rsc-drv-1
+ 27:          0          0          0          0          0          0          0          0     GICv3 402 Level     cam_rsc-drv-2
+ 28:          0          0          0          0          0          0          0          0     GICv3 161 Level     disp_rsc-drv-0
+ 29:         19          0          0          0          0          0          0          0     GICv3 734 Edge      disp_crm_sw_drv_0
+ 30:          0          0          0          0          0          0          0          0     GICv3 739 Edge      disp_crm_sw_drv_1
+ 31:          6          0          0          0          0          0          0          0     GICv3 745 Edge      disp_crm_sw_drv_2
+ 32:          0          0          0          0          0          0          0          0     GICv3 100 Edge      disp_crm_sw_drv_3
+ 33:          0          0          0          0          0          0          0          0     GICv3 128 Edge      disp_crm_sw_drv_4

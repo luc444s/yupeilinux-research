@@ -1,0 +1,129 @@
+=== cycle 1 ===
+root@yupei:/# {"powersave_mode": 3}
+dri_active=
+dri_mode=
+bl_power=4 brightness=307
+--- unblank ---
+root@yupei:/# {"powersave_mode": 0}
+dri_active=
+dri_mode=
+bl_power=0 brightness=307
+=== cycle 2 ===
+root@yupei:/# {"powersave_mode": 3}
+dri_active=
+dri_mode=
+bl_power=4 brightness=307
+--- unblank ---
+root@yupei:/# {"powersave_mode": 0}
+dri_active=
+dri_mode=
+bl_power=0 brightness=307
+=== cycle 3 ===
+root@yupei:/# {"powersave_mode": 3}
+dri_active=
+dri_mode=
+bl_power=4 brightness=307
+--- unblank ---
+root@yupei:/# {"powersave_mode": 0}
+dri_active=
+dri_mode=
+bl_power=0 brightness=307
+=== cycle 4 ===
+root@yupei:/# {"powersave_mode": 3}
+dri_active=
+dri_mode=
+bl_power=4 brightness=307
+--- unblank ---
+root@yupei:/# {"powersave_mode": 0}
+dri_active=
+dri_mode=
+bl_power=0 brightness=307
+=== cycle 5 ===
+root@yupei:/# {"powersave_mode": 3}
+dri_active=
+dri_mode=
+bl_power=4 brightness=307
+--- unblank ---
+root@yupei:/# {"powersave_mode": 0}
+dri_active=
+dri_mode=
+bl_power=0 brightness=307
+=== final ===
+root@yupei:/# {
+ "serial": 2,
+ "powersave_mode": 0,
+ "monitors": [
+  {
+   "connector": "DSI-1",
+   "vendor": "QCM",
+   "product": "0x0001",
+   "serial": "0x00000001",
+   "current": {
+    "id": "3200x2136@120.000",
+    "w": 3200,
+    "h": 2136,
+    "refresh": 120.0,
+    "current": true
+   },
+   "modes": [
+    {
+     "id": "3200x2136@144.000",
+     "refresh": 144.0,
+     "current": false
+    },
+    {
+     "id": "3200x2136@120.000",
+     "refresh": 120.0,
+     "current": true
+    },
+    {
+     "id": "3200x2136@90.000",
+     "refresh": 90.0,
+     "current": false
+    },
+    {
+     "id": "3200x2136@60.000",
+     "refresh": 60.0,
+     "current": false
+    },
+    {
+     "id": "3200x2136@50.000",
+     "refresh": 50.0,
+     "current": false
+    },
+    {
+     "id": "3200x2136@48.000",
+     "refresh": 48.0,
+     "current": false
+    },
+    {
+     "id": "3200x2136@30.000",
+     "refresh": 30.0,
+     "current": false
+    }
+   ]
+  }
+ ],
+ "logical_monitors": [
+  [
+   0,
+   0,
+   2.0,
+   0,
+   true,
+   [
+    [
+     "DSI-1",
+     "QCM",
+     "0x0001",
+     "0x00000001"
+    ]
+   ],
+   {}
+  ]
+ ]
+}
+gnome_shell_pid=12513 
+gpu_reset_count=32
+failed_units=0
+systemd=running

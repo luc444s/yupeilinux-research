@@ -1,0 +1,80 @@
+[ 7388.664179] [  T22416] [21:40:39:899-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3950
+[ 7388.665186] [  T22416] [21:40:39:900-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 4, 55000
+[ 7388.666335] [  T22416] [21:40:39:901-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 5, 62
+[ 7388.668877] [  T22416] [21:40:39:903-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 6, 320
+[ 7388.677047] [  T22416] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 7389.920227] [  T16126] [kworke][0x21127a4ea4][21:40:41.155156] wcn7750: [16126:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 7392.992121] [  T21143] PowerDet:start 
+[ 7392.992129] [  T21143] PowerDet:active wake lock: a600000.ssusb, active_since: 7390357 ms , active_count: 1
+[ 7393.664993] [  T22416] [21:40:44:899-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3948
+[ 7393.666021] [  T22416] [21:40:44:900-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 4, 60000
+[ 7393.667175] [  T22416] [21:40:44:902-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 5, 62
+[ 7393.669885] [  T22416] [21:40:44:904-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 6, 320
+[ 7393.677878] [  T22416] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 7398.665168] [  T22416] [21:40:49:900-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3950
+[ 7398.666182] [  T22416] [21:40:49:901-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 4, 58000
+[ 7398.667307] [  T22416] [21:40:49:902-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 5, 62
+[ 7398.670018] [  T22416] [21:40:49:904-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 6, 320
+[ 7398.677662] [  T22416] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 7400.096164] [  T20565] page_pool_release_retry() stalled pool shutdown 2 inflight 2839 sec
+[ 7400.471442] [      C0] [soft_i][0x211e8d7baa][21:40:51.706370] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 7400.471515] [  T21120] [kworke][0x211e8d8141][21:40:51.706445] wcn7750: [21120:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 7400.472643] [      C0] [soft_i][0x211e8dd5c6][21:40:51.707571] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 7400.472672] [      C0] [soft_i][0x211e8dd7fb][21:40:51.707601] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 7402.976142] [  T21143] PowerDet:start 
+[ 7402.976150] [  T21143] PowerDet:active wake lock: a600000.ssusb, active_since: 7400341 ms , active_count: 1
+[ 7402.976280] [  T21143] PowerDet:dump_top5_task:2026-04-13 21:40:54.211209(android time)
+[ 7402.976282] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 7402.976283] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 7402.976285] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:python3, pid:22416, pcomm:python3, ppid:22416
+[ 7402.976286] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:1, pid:21598, pcomm:kworker/u17:1, ppid:21598
+[ 7402.976287] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[ 7403.666808] [  T22416] [21:40:54:901-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3949
+[ 7403.667642] [  T22416] [21:40:54:902-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 4, 58000
+[ 7403.668488] [  T22416] [21:40:54:903-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 5, 62
+[ 7403.671190] [  T22416] [21:40:54:906-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 6, 320
+[ 7403.678957] [  T22416] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 7408.667734] [  T22416] [21:40:59:902-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3950
+[ 7408.668756] [  T22416] [21:40:59:903-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 4, 65000
+[ 7408.669902] [  T22416] [21:40:59:904-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 5, 62
+[ 7408.672642] [  T22416] [21:40:59:907-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 6, 320
+[ 7408.680922] [  T22416] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 7410.656171] [  T20565] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 7412.960122] [  T21143] PowerDet:start 
+[ 7412.960133] [  T21143] PowerDet:active wake lock: a600000.ssusb, active_since: 7410325 ms , active_count: 1
+[ 7413.667770] [  T22416] [21:41:04:902-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3948
+[ 7413.668800] [  T22416] [21:41:04:903-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 4, 53000
+[ 7413.669916] [  T22416] [21:41:04:904-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 5, 62
+[ 7413.672654] [  T22416] [21:41:04:907-E][22416][qcom_battery_gauge]qbg_sysfs_show:1570 6, 320
+[ 7413.680847] [  T22416] [xiaomi_power] ddrvt_state_show:  mi_ddr_stats_get_ss_vote_info is NULL!
+[ 7414.090947] [      C0] [soft_i][0x212e23926d][21:41:05.325874] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 7414.091050] [  T21120] [kworke][0x212e239a55][21:41:05.325979] wcn7750: [21120:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 7414.093041] [      C0] [soft_i][0x212e242f7a][21:41:05.327968] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 7414.093097] [      C0] [soft_i][0x212e2433e7][21:41:05.328026] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 7418.709864] [  T22216] remoteproc remoteproc1: powering up 32300000.remoteproc-cdsp
+[ 7418.713791] [  T22216] remoteproc remoteproc1: Booting fw image cdsp.mdt, size 4844
+[ 7418.735429] [  T22216] qcom_q6v5_pas 3000000.remoteproc-adsp: subsystem event accepted
+[ 7418.737120] [  T22216] qcom_q6v5_pas 97000000.remoteproc-wpss: subsystem event accepted
+[ 7418.799061] [  T22216] qcom_q6v5_pas 3000000.remoteproc-adsp: subsystem event accepted
+[ 7418.799323] [  T22216] qcom_q6v5_pas 97000000.remoteproc-wpss: subsystem event accepted
+[ 7418.799532] [  T22216] qcom_q6v5_pas 32300000.remoteproc-cdsp: subsystem event accepted
+[ 7418.799761] [  T22216] qcom_q6v5_pas 32300000.remoteproc-cdsp: subsystem event accepted
+[ 7418.799766] [  T22216] remoteproc remoteproc1: remote processor 32300000.remoteproc-cdsp is now up
+[ 7422.944134] [  T21143] PowerDet:start 
+[ 7422.944147] [  T21143] PowerDet:active wake lock: a600000.ssusb, active_since: 7420309 ms , active_count: 1
+[ 7429.962766] [      C0] [soft_i][0x21404d84e9][21:41:21.197693] wcn7750: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[ 7429.962849] [  T21120] [kworke][0x21404d8b3e][21:41:21.197778] wcn7750: [21120:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 7429.964371] [      C0] [soft_i][0x21404dfd50][21:41:21.199299] wcn7750: [0:I:WMA] WLAN triggered wakeup: PATTERN_MATCH_FOUND (9), vdev: 0 (STA)
+[ 7429.964421] [      C0] [soft_i][0x21404e012f][21:41:21.199350] wcn7750: [0:I:WMA] wma_wake_event_packet: Wake event packet:
+[ 7432.928891] [  T21143] PowerDet:start 
+[ 7432.928901] [  T21143] PowerDet:active wake lock: a600000.ssusb, active_since: 7430294 ms , active_count: 1
+[ 7432.929035] [  T21143] PowerDet:dump_top5_task:2026-04-13 21:41:24.163964(android time)
+[ 7432.929037] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 7432.929039] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 7432.929040] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:sh, pid:22216, pcomm:sh, ppid:22216
+[ 7432.929041] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuop/7, pid:74, pcomm:rcuop/7, ppid:74
+[ 7432.929042] [  T21143] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:1, pid:21598, pcomm:kworker/u17:1, ppid:21598
+[ 7438.810789] [  T22501] [21:41:30:045-E][22501][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3950
+[ 7438.812418] [  T22502] [21:41:30:047-E][22502][qcom_battery_gauge]qbg_sysfs_show:1570 4, 59000
+[ 7438.813559] [  T22503] [21:41:30:048-E][22503][qcom_battery_gauge]qbg_sysfs_show:1570 5, 62
+[ 7438.816280] [  T22504] [21:41:30:051-E][22504][qcom_battery_gauge]qbg_sysfs_show:1570 6, 320

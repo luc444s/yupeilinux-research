@@ -1,0 +1,80 @@
+<omp mca_qcom_sysfs mca_smart_charge 2>&1 | tail -35
+already loaded: mca_parse_dts
+already loaded: mca_log
+already loaded: mca_event
+already loaded: mca_sysfs
+loaded: mca_platform_loadsw_class (/opt/yupei/mods/vendor_dlkm/mca_platform_loadsw_class.ko)
+already loaded: mca_strategy_class
+already loaded: mca_hwid
+already loaded: mca_qcom_smem
+loaded: charger_partition (/opt/yupei/mods/vendor_dlkm/charger_partition.ko)
+already loaded: mca_common
+already loaded: mca_charge_mievent
+already loaded: mca_strategy_fg_class
+loaded: mca_smart_charge (/opt/yupei/mods/vendor_dlkm/mca_smart_charge.ko)
+already loaded: mca_protocol_class
+loaded: mca_protocol_pd_class (/opt/yupei/mods/vendor_dlkm/mca_protocol_pd_class.ko)
+loaded: mca_workqueue (/opt/yupei/mods/vendor_dlkm/mca_workqueue.ko)
+already loaded: mca_platform_buckchg_class
+already loaded: mca_platform_fg_ic_ops
+already loaded: mca_onewire_auth_core
+loaded: mca_strategy_fg_comp (/opt/yupei/mods/vendor_dlkm/mca_strategy_fg_comp.ko)
+loaded: mca_charger_thermal (/opt/yupei/mods/vendor_dlkm/mca_charger_thermal.ko)
+loaded: mca_charge_interface (/opt/yupei/mods/vendor_dlkm/mca_charge_interface.ko)
+already loaded: mca_wireless_revchg
+already loaded: mca_platform_cp_class
+already loaded: mca_platform_wireless_class
+loaded: mca_basic_wireless (/opt/yupei/mods/vendor_dlkm/mca_basic_wireless.ko)
+loaded: mca_qcom_sysfs (/opt/yupei/mods/vendor_dlkm/mca_qcom_sysfs.ko)
+sleep 2
+<] && echo "$f=$(cat $p/$f 2>/dev/null)"; done; done
+== power_supply ==
+type=Battery
+status=Unknown
+capacity=0
+voltage_now=0
+current_now=0
+temp=0
+charge_counter=0
+<sys/class/xm_power/fg_master/$f 2>/dev/null)"; done
+== fg ==
+vbatt=4088
+ibatt=698000
+rsoc=99
+temp=340
+rm=9047000
+<y_psy|mca_battery|smart_charge|PowerDet' | tail -30
+== dmesg ==
+[16751.839156] [   T7084] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[16751.839157] [   T7084] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[16752.418673] [  T23125] [00:16:43:790-E][23125][mca_battery_psy]business_battery_psy_init:473 get usb psy fail
+[16752.418676] [  T23125] [00:16:43:790-E][23125][mca_battery_psy]business_battery_psy_init:477 get wls psy fail
+[16752.418678] [  T23125] [00:16:43:790-E][23125][mca_business_battery]business_battery_probe:129 probe ok
+[16761.484447] [  T23278] [00:16:52:856-E][23278][mca_smart_charge]smart_charge_parse_dt:1665 cell_type 1, enable_fv_dec_by_cc 1, support_csd_2p0 0
+[16761.484450] [  T23278] [00:16:52:856-E][23278][mca_smart_charge]smart_charge_parse_dt:1687 800, 100
+[16761.484452] [  T23278] [00:16:52:856-E][23278][mca_smart_charge]smart_charge_parse_dt:1687 65536, 200
+[16761.484459] [  T23278] creat charger/smart_charge success
+[16761.525149] [  T23336] [00:16:52:896-E][23336][mca_strategy_fg]strategy_fg_parse_dt:3828 strategy fg parse dt failed, ret=-22
+[16761.525152] [  T23336] [00:16:52:896-E][23336][mca_battery_shutdown]mca_battery_shutdown_parse_dt:184 is nvt unique scheme 0
+[16761.525161] [  T23336] [00:16:52:896-E][23336][mca_strategy_fg]strategy_fg_parse_extreme_cold_dt:3654 extreme_cold_para[0]: 100, 50, 50
+[16761.525163] [  T23336] [00:16:52:896-E][23336][mca_strategy_fg]strategy_fg_parse_extreme_cold_dt:3654 extreme_cold_para[1]: 100, 150, 65
+[16761.525165] [  T23336] [00:16:52:896-E][23336][mca_strategy_fg]strategy_fg_parse_extreme_cold_dt:3654 extreme_cold_para[2]: 350, 150, 80
+[16761.525167] [  T23336] [00:16:52:896-E][23336][mca_strategy_fg]strategy_fg_parse_extreme_cold_dt:3654 extreme_cold_para[3]: 2147483647, 150, 100
+[16761.525200] [  T23336] creat fuelgauge/strategy_fg success
+[16761.525231] [  T19123] [00:16:52:897-E][19123][mca_strategy_fg]strategy_fg_monitor_workfunc:2890 master flag: 0
+[16761.525233] [  T19123] [00:16:52:897-E][19123][mca_strategy_fg]strategy_fg_monitor_workfunc:2900 onewire init flag: 0
+[16761.525235] [  T19123] [00:16:52:897-E][19123][mca_strategy_fg]strategy_fg_monitor_workfunc:2902 master and slave flag: 0
+[16761.538840] [  T19123] [00:16:52:910-E][19123][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[16761.538842] [  T19123] [00:16:52:910-E][19123][mca_strategy_fg]strategy_fg_report_battery_status_changed:1197 ui_soc: 0 => 100, temp: 0 => 34
+[16761.538892] [  T19123] [00:16:52:910-E][19123][mca_strategy_fg]fg_update_status:2707 UISOC:100 CURRENT:680000 RSOC:99 VOLTAGE:4088 TEMP:340 PVBAT:0 PIBAT:0 PTBAT:0 HEALTH:1
+[16761.538897] [  T19123] [00:16:52:910-E][19123][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[16761.543388] [  T19123] [00:16:52:915-E][19123][mca_strategy_fg]strategy_fg_monitor_workfunc:2981 RM/FCC abnormal: rm=9047000, fcc=9068000, dc=9200000, enable_fcc_default=0, batt_auth=0, fg_error=0
+[16761.543393] [  T19123] [00:16:52:915-E][19123][mca_strategy_fg]fg_check_batt_auth:2610 check batt_auth: 0, time_now: 16761
+[16761.543445] [  T19123] [00:16:52:915-E][19123][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:0, soc:100, rm:0
+[16761.543448] [  T19123] [00:16:52:915-E][19123][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:0 plugin:0
+[16761.822992] [   T7084] PowerDet:start 
+[16761.823004] [   T7084] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 16711947 ms , active_count: 1
+[16761.823006] [   T7084] PowerDet:active wake lock: a600000.ssusb, active_since: 16759230 ms , active_count: 1
+
+echo __YUPEI_DONE_1797607280623__
+

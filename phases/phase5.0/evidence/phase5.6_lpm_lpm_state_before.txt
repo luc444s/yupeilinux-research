@@ -1,0 +1,9 @@
+=== before ===
+driver=psci_idle governor=menu avail=menu teo 
+sleep_disabled= prediction_disabled=
+params:
+policy0=performance
+policy2=performance
+policy5=performance
+policy7=performance
+dmesg:
