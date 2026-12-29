@@ -74,9 +74,10 @@ installer/          Planificador GPT y orquestador Python del instalador host-si
 `install.sh` es el instalador/planificador **host-side** para una Xiaomi Pad 8 (`yupei`) conectada por USB. Por defecto solo planifica (`--dry-run`):
 
 1. Detecta el dispositivo vía `adb`/`fastboot` y comprueba `product=yupei` y que el bootloader esté **desbloqueado** (`unlocked=yes` / `verifiedbootstate=orange`). Si está bloqueado, aborta.
-2. Pregunta si quieres **dual boot Android + YupeiLinux** o **solo Linux**, y el espacio en GiB para Android y Linux (si no indicas tamaño de Linux, usa todo el espacio restante).
-3. Calcula una GPT nueva a partir de la GPT real del dispositivo (LBA 4096, conserva las 32 parejas A/B de Qualcomm) y muestra el plan.
-4. Con `--apply` y confirmación explícita (`INSTALAR`): hace backup de bordes GPT y particiones críticas en el host, construye el rootfs ext4, flashea la cadena de arranque del slot A, escribe GPT y rootfs, recrea `userdata` Android (solo dual boot), instala `yupei-boot` y deja el slot A activo para arrancar YupeiLinux.
+2. Verifica que sea la **ROM global** (`yupei_global`, `ro.boot.hwc=GL`, `ro.boot.ptcountrycode=global`, build terminada en `MIXM` como `OS4.0.2.0.XPZMIXM`). Si detecta **ROM china** (`ro.boot.hwc=CN`, `XPZCNXM`, fingerprint `yupei`) o no puede confirmar que sea global, **bloquea la instalación**.
+3. Pregunta si quieres **dual boot Android + YupeiLinux** o **solo Linux**, y el espacio en GiB para Android y Linux (si no indicas tamaño de Linux, usa todo el espacio restante).
+4. Calcula una GPT nueva a partir de la GPT real del dispositivo (LBA 4096, conserva las 32 parejas A/B de Qualcomm) y muestra el plan.
+5. Con `--apply` y confirmación explícita (`INSTALAR`): hace backup de bordes GPT y particiones críticas en el host, construye el rootfs ext4, flashea la cadena de arranque del slot A, escribe GPT y rootfs, recrea `userdata` Android (solo dual boot), instala `yupei-boot` y deja el slot A activo para arrancar YupeiLinux.
 
 ```bash
 # 1) Planificación (no escribe nada en la tablet)

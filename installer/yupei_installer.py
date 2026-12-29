@@ -133,12 +133,59 @@ def check_sha(path: Path, expected: str):
     log(f"sha256 OK: {path.name} {got[:16]}...")
 
 
+
+def classify_rom(props: dict) -> tuple[str, str]:
+    """Return (region, reason) where region is 'global', 'china' or 'unknown'."""
+    hwc = (props.get("ro.boot.hwc") or "").strip().upper()
+    country = (props.get("ro.boot.ptcountrycode") or "").strip().lower()
+    fp = (props.get("ro.build.fingerprint") or "").strip()
+    inc = (props.get("ro.build.version.incremental") or "").strip().upper()
+    name = (props.get("ro.product.name") or "").strip().lower()
+    model = (props.get("ro.product.model") or "").strip().upper()
+    fp_product = ""
+    m = re.match(r"^[^/]+/([^/]+)/[^/]+:", fp)
+    if m:
+        fp_product = m.group(1).lower()
+    china_hits = []
+    if hwc in ("CN", "CHINA"):
+        china_hits.append(f"ro.boot.hwc={hwc}")
+    if country in ("cn", "china"):
+        china_hits.append(f"ro.boot.ptcountrycode={country}")
+    if "CNXM" in inc:
+        china_hits.append(f"incremental={inc}")
+    if fp_product == "yupei":
+        china_hits.append("fingerprint_product=yupei")
+    if model.endswith("C"):
+        china_hits.append(f"model={model}")
+    global_hits = []
+    if hwc in ("GL", "GLOBAL", "ROW", "EU", "IN"):
+        global_hits.append(f"ro.boot.hwc={hwc}")
+    if country == "global":
+        global_hits.append(f"ro.boot.ptcountrycode={country}")
+    if fp_product == "yupei_global" or name == "yupei_global" or "yupei_global" in fp:
+        global_hits.append("product=yupei_global")
+    if inc.endswith("MIXM") or "MIXM" in inc:
+        global_hits.append(f"incremental={inc}")
+    if china_hits and not global_hits:
+        return "china", "Chinese ROM signals: " + ", ".join(china_hits)
+    if global_hits and not china_hits:
+        return "global", "Global ROM signals: " + ", ".join(global_hits)
+    if china_hits and global_hits:
+        # Conflicting metadata is treated as unsafe/unknown.
+        return "unknown", ("conflicting region signals (global: " + ", ".join(global_hits) +
+                           "; china: " + ", ".join(china_hits) + ")")
+    return "unknown", "no clear global ROM signals"
+
+
 class Device:
     def __init__(self, serial: str | None):
         self.serial = serial
         self.mode = None
         self.product = None
         self.unlocked = False
+        self.region = "unknown"
+        self.region_reason = ""
+        self.rom_props = {}
 
     def _pick_serial(self):
         if self.serial:
@@ -205,14 +252,18 @@ class Device:
             self.unlocked = unlocked == "yes"
         elif self.in_adb():
             self.mode = "adb"
-            props = self.adb_shell(
-                "getprop ro.product.device; getprop ro.boot.flash.locked; "
-                "getprop ro.boot.verifiedbootstate; getprop ro.build.version.release")
-            lines = [x.strip() for x in props.splitlines() if x.strip()]
-            self.product = lines[0] if lines else "unknown"
-            locked = lines[1] if len(lines) > 1 else "1"
-            verified = lines[2] if len(lines) > 2 else ""
+            keys = [
+                "ro.product.device", "ro.product.name", "ro.product.model",
+                "ro.build.version.incremental", "ro.build.fingerprint",
+                "ro.boot.hwc", "ro.boot.ptcountrycode",
+                "ro.boot.flash.locked", "ro.boot.verifiedbootstate",
+            ]
+            self.rom_props = {k: self.adb_shell(f"getprop {k}").strip() for k in keys}
+            self.product = self.rom_props.get("ro.product.device") or "unknown"
+            locked = self.rom_props.get("ro.boot.flash.locked", "1")
+            verified = self.rom_props.get("ro.boot.verifiedbootstate", "")
             self.unlocked = (locked == "0" or verified == "orange")
+            self.region, self.region_reason = classify_rom(self.rom_props)
             if need_root:
                 if not self.has_root():
                     die("adb device has no root. Enable Magisk/root for shell (adb shell su -c id) "
@@ -226,6 +277,23 @@ class Device:
         if not self.unlocked:
             die("bootloader is LOCKED. Unlock it officially (Xiaomi Mi Unlock) before installing; "
                 "this installer refuses locked devices.")
+        if self.mode == "adb":
+            log(f"ROM region: {self.region} ({self.region_reason})")
+            log(f"Android build: {self.rom_props.get('ro.build.version.incremental','?')} "
+                f"model={self.rom_props.get('ro.product.model','?')}")
+            if self.region == "china":
+                die("CHINESE ROM DETECTED (" + self.region_reason + "). This installer only "
+                    "supports the Xiaomi Pad 8 GLOBAL ROM (yupei_global / ro.boot.hwc=GL / "
+                    "build ending MIXM, e.g. OS4.0.2.0.XPZMIXM). Flash the global ROM first; "
+                    "refusing to continue.")
+            if self.region != "global":
+                die("cannot confirm a GLOBAL ROM (" + self.region_reason + "). For safety the "
+                    "installer only proceeds on a verified global ROM (yupei_global / "
+                    "ro.boot.hwc=GL / build ending MIXM). Refusing to continue.")
+        else:
+            log("WARNING: device is in fastboot; cannot read Android ROM region props. "
+                "Global ROM verification will be enforced when adb/Android is available "
+                "(--apply always requires adb root).")
 
     def has_root(self) -> bool:
         try:
