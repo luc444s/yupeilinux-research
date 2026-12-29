@@ -1,0 +1,15 @@
+[Unit]
+Description=Early Yupei stock MCA charger/battery/CP/auth module closure
+After=yupei-firmware.service yupei-vendor-modules.service systemd-modules-load.service
+Wants=yupei-firmware.service yupei-vendor-modules.service
+Before=yupei-pd-mapper.service yupei-audiopd.service yupei-dsp.service yupei-battery-telemetry.service graphical.target
+ConditionPathExists=/opt/yupei/mods/vendor_dlkm/mca_qcom_battery_gauge.ko
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/yupei-charger-modules
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,59 @@
+root@yupei:/# === dmesg 976-996 charger/battery relevant
+[  976.036458] [  T11013] [19:53:46:935-E][11013][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 100
+[  976.036484] [  T11013] [19:53:46:935-E][11013][mca_quick_charge]mca_quick_charge_div4_single_voter_cb:5865 target thermal effective_result :8000
+[  976.036501] [  T20174] [19:53:46:935-E][20174][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[  976.048860] [  T20285] [19:53:46:947-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [0][online], chg_type: 0, vbat: 3779, vbus: 5135000, ibus: 362000
+[  976.048866] [  T20285] [19:53:46:947-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  976.065862] [  T20285] [19:53:46:964-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [1][online], chg_type: 0, vbat: 3779, vbus: 5144000, ibus: 362000
+[  976.065865] [  T20285] [19:53:46:964-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  976.771658] [  T11013] [19:53:47:670-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 0 => 3
+[  976.771673] [  T11013] [19:53:47:670-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  976.772271] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  976.794591] [  T20174] [19:53:47:693-E][20174][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1500
+[  976.795564] [  T20174] [19:53:47:694-E][20174][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 2000
+[  976.807438] [  T20174] [19:53:47:706-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 3, vbat: 3779, vbus: 5043000, ibus: 453000
+[  976.807441] [  T20174] [19:53:47:706-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][1500], adsp_icl[1500], ichg:[volt_thermal_limit][2000], input_suspend:[(null)][0]
+[  976.810424] [  T20174] [19:53:47:709-E][20174][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1500
+[  977.065384] [   T2348] [19:53:47:964-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -630000, volt: 3802, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  977.071491] [   T2348] [19:53:47:970-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 2000
+[  981.107868] [  T11013] [19:53:52:006-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 3 => 6
+[  981.107892] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=1
+[  981.966819] [  T20285] [19:53:52:865-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1600
+[  981.966991] [  T20285] [19:53:52:865-E][20285][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 3600
+[  981.971311] [  T20285] [19:53:52:870-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 6, vbat: 3795, vbus: 8210000, ibus: 453000
+[  981.971314] [  T20285] [19:53:52:870-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][1600], adsp_icl[1600], ichg:[volt_thermal_limit][3600], input_suspend:[(null)][0]
+[  982.249839] [   T2348] [19:53:53:148-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -1537000, volt: 3820, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  982.254310] [   T2348] [19:53:53:153-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 3600
+[  987.369618] [     T11] [19:53:58:268-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -1578000, volt: 3825, temp: 360, rsoc: 30, rm: 2778000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  987.373115] [     T11] [19:53:58:272-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 3600
+[  992.482052] [   T2348] [19:54:03:380-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -1615000, volt: 3828, temp: 360, rsoc: 30, rm: 2778000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  992.484196] [   T2348] [19:54:03:383-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 3600
+[  992.511554] [  T20285] [19:54:03:410-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1000
+[  992.512395] [  T20285] [19:54:03:411-E][20285][mca_strategy_buckchg]strategy_buckchg_check_charge_volt:2167 hvdcp_9v vbus_ovp decrease input current limit
+[  992.520985] [  T20285] [19:54:03:419-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 6, vbat: 3828, vbus: 10120000, ibus: 503000
+[  992.520989] [  T20285] [19:54:03:419-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][1000], adsp_icl[1000], ichg:[volt_thermal_limit][3600], input_suspend:[(null)][0]
+[  995.210308] [  T11013] [19:54:06:109-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 6 => 0
+[  995.210552] [  T11013] [19:54:06:109-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1000
+[  995.212821] [      T7] [19:54:06:111-E][    7][cp_bq25960]bq25960_abnormal_charging_judge:1497  VIN have problem
+[  995.215243] [  T11013] [19:54:06:114-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  995.215682] [  T11013] [19:54:06:114-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  995.215810] [  T11013] [19:54:06:114-E][11013][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 100
+[  995.216552] [  T11013] [19:54:06:115-E][11013][mca_quick_charge]mca_quick_charge_exit_charging:4008 exit quick charge
+[  995.216561] [  T20174] [19:54:06:115-E][20174][mca_quick_charge]mca_quick_charge_delay_enable_pmic_work:3848 30s after cp quick charger done, rerun enable pmic
+[  995.216564] [  T20174] [19:54:06:115-E][20174][mca_quick_charge]mca_quick_charge_msleep:99 sleep fast return, online: 0, force_stop: 0, cap_change: 0, buck_online: 0, sysfs_chg_enable 1
+[  995.216567] [  T11013] [19:54:06:115-E][11013][mca_quick_charge]mca_quick_charge_stop_charging:554 stop charge
+[  995.216864] [  T11013] [19:54:06:115-E][11013][cp_bq25960]bq25960_enable_charge:226 bq25960 charger disable
+[  995.218264] [  T11013] [19:54:06:117-E][11013][mca_quick_charge]mca_quick_charge_stop_charging:633 charge_flag = 0
+[  995.219648] [  T11013] [19:54:06:118-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  995.219774] [  T11013] [19:54:06:118-E][11013][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 0
+[  995.219781] [  T11013] [19:54:06:118-E][11013][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[  995.219830] [  T11013] [19:54:06:118-E][11013][mca_quick_charge]mca_quick_charge_div4_single_voter_cb:5865 target thermal effective_result :0
+[  995.219839] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+=== quick sysfs/dmesg now
+/sys/class/power_supply/battery/status=Charging
+/sys/class/power_supply/battery/capacity=31
+/sys/class/power_supply/battery/current_now=250000
+/sys/class/power_supply/battery/temp=360
+/sys/class/xm_power/fuelgauge/strategy_fg/authentic=1
+/sys/class/xm_power/charger/charger_common/real_type=SDP
+/sys/class/xm_power/charger/quick_charge/quick_charge_type=0

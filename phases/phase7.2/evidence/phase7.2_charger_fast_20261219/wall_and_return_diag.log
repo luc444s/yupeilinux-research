@@ -1,0 +1,665 @@
+root@yupei:/# up=1025.64 profile=profile=phase7.2-charger-fast-v1
+=== current values
+/sys/class/xm_power/charger/charger_common/real_type=SDP|
+/sys/class/xm_power/charger/charger_common/quick_charge_type=0|
+/sys/class/xm_power/charger/charger_common/power_max=0|
+/sys/class/xm_power/charger/quick_charge/quick_charge_type=0|
+/sys/class/xm_power/charger/quick_charge/power_max=0|
+/sys/class/xm_power/charger/quick_charge/charging_stage=0|
+/sys/class/xm_power/charger/quick_charge/current_limit=div4_s=0 div4_m=0 div2_s=0 div2_m=0 div1_s=0 div1_m=0|
+/sys/class/xm_power/charger/charge_interface/iin_limit=buck eff_client:volt_limit 500|
+/sys/class/xm_power/charger/charge_interface/ichg_limit=buck eff_client:volt_thermal_limit 500|
+/sys/class/xm_power/charger/charge_interface/charge_enable=buck eff_client:online 1|
+/sys/class/xm_power/typec/strategy_pd_auth/is_pd_adapter=false|
+/sys/class/xm_power/typec/strategy_pd_auth/verified=0|
+/sys/class/xm_power/typec/strategy_pd_auth/verify_process=0|
+/sys/class/xm_power/typec/strategy_pd_auth/adapter_id=00000000|
+/sys/class/xm_power/fuelgauge/strategy_fg/authentic=1|
+/sys/class/power_supply/battery/status=Charging|
+/sys/class/power_supply/battery/capacity=31|
+/sys/class/power_supply/battery/voltage_now=3789000|
+/sys/class/power_supply/battery/current_now=347000|
+/sys/class/power_supply/battery/temp=360|
+/sys/class/power_supply/usb/voltage_now=4878000|
+/sys/class/power_supply/usb/current_now=453000|
+/sys/class/xm_power/cp_master/chip_ok=1|
+/sys/class/xm_power/cp_master/ibus=66|
+/sys/class/xm_power/cp_master/vbus=4882|
+/sys/class/xm_power/cp_master/vpack=3784|
+/sys/class/xm_power/cp_master/tdie=42|
+=== upower
+    state:               charging
+    energy:              10.6107 Wh
+    time to full:        31.9 hours
+    percentage:          31%
+    temperature:         36 degrees C
+    icon-name:          'battery-good-charging-symbolic'
+    icon-name:          'ac-adapter-symbolic'
+    icon-name:          'ac-adapter-symbolic'
+    state:               charging
+    energy:              10.6107 Wh
+    time to full:        31.9 hours
+    percentage:          31%
+    icon-name:          'battery-good-charging-symbolic'
+=== dmesg wall/quick events after 40s
+[  822.507655] [   T7290] [19:51:13:406-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  823.785395] [   T2348] [19:51:14:684-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 216000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  823.785409] [   T2348] [19:51:14:684-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  823.785411] [   T2348] [19:51:14:684-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  823.789950] [   T2348] [19:51:14:688-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:216000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:216 PTBAT:36 HEALTH:1
+[  823.789958] [   T2348] [19:51:14:688-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  826.915759] [   T7160] [19:51:17:814-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  826.916558] [   T7160] [19:51:17:815-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  828.904926] [   T2348] [19:51:19:803-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 222000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  828.904939] [   T2348] [19:51:19:803-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  828.904942] [   T2348] [19:51:19:803-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  828.909349] [   T2348] [19:51:19:808-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:222000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:222 PTBAT:36 HEALTH:1
+[  828.909357] [   T2348] [19:51:19:808-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  831.967395] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 781315 ms , active_count: 1
+[  832.756166] [   T7290] [19:51:23:655-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4878000, ibus: 456000
+[  832.756178] [   T7290] [19:51:23:655-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  832.924632] [   T7160] [19:51:23:823-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  832.925520] [   T7160] [19:51:23:824-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  834.024013] [   T2348] [19:51:24:922-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 242000, volt: 3790, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  834.024026] [   T2348] [19:51:24:922-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  834.024029] [   T2348] [19:51:24:922-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  834.028691] [   T2348] [19:51:24:927-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:242000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:242 PTBAT:36 HEALTH:1
+[  834.028699] [   T2348] [19:51:24:927-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  838.935675] [   T7160] [19:51:29:834-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3790
+[  838.936505] [   T7160] [19:51:29:835-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  839.144303] [   T2348] [19:51:30:043-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 189000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  839.144314] [   T2348] [19:51:30:043-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  839.144316] [   T2348] [19:51:30:043-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  839.148547] [   T2348] [19:51:30:047-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:189000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:189 PTBAT:36 HEALTH:1
+[  839.148555] [   T2348] [19:51:30:047-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  841.952270] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 791300 ms , active_count: 1
+[  842.987213] [   T7290] [19:51:33:886-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4874000, ibus: 453000
+[  842.987223] [   T7290] [19:51:33:886-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  844.264007] [   T2348] [19:51:35:162-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 246000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  844.264019] [   T2348] [19:51:35:162-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  844.264021] [   T2348] [19:51:35:162-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  844.268868] [   T2348] [19:51:35:167-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:246000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:246 PTBAT:36 HEALTH:1
+[  844.268876] [   T2348] [19:51:35:167-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  844.946306] [   T7160] [19:51:35:845-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  844.947215] [   T7160] [19:51:35:846-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  846.815172] [     T77]  __scm_smc_call+0x27c/0x58c [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  846.815188] [     T77]  qcom_scm_invoke_smc+0xac/0x130 [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  849.385478] [   T2348] [19:51:40:284-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 251000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  849.385491] [   T2348] [19:51:40:284-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  849.385493] [   T2348] [19:51:40:284-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  849.389516] [   T2348] [19:51:40:288-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:251000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:251 PTBAT:36 HEALTH:1
+[  849.389524] [   T2348] [19:51:40:288-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  850.957407] [   T7160] [19:51:41:856-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  850.958339] [   T7160] [19:51:41:857-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  851.935377] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 801283 ms , active_count: 1
+[  853.228020] [   T7290] [19:51:44:126-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3790, vbus: 4875000, ibus: 456000
+[  853.228031] [   T7290] [19:51:44:126-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  854.506396] [   T2348] [19:51:45:405-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 209000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  854.506411] [   T2348] [19:51:45:405-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  854.506413] [   T2348] [19:51:45:405-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  854.510579] [   T2348] [19:51:45:409-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:209000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:209 PTBAT:36 HEALTH:1
+[  854.510587] [   T2348] [19:51:45:409-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  856.968822] [   T7160] [19:51:47:867-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  856.969648] [   T7160] [19:51:47:868-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  859.623936] [   T2348] [19:51:50:522-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 221000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  859.623974] [   T2348] [19:51:50:522-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  859.623976] [   T2348] [19:51:50:522-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  859.628121] [   T2348] [19:51:50:527-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:221000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:221 PTBAT:36 HEALTH:1
+[  859.628130] [   T2348] [19:51:50:527-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  861.919570] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 811267 ms , active_count: 1
+[  862.978884] [   T7160] [19:51:53:877-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  862.979967] [   T7160] [19:51:53:878-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  863.468157] [   T7290] [19:51:54:367-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4877000, ibus: 456000
+[  863.468168] [   T7290] [19:51:54:367-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  864.746940] [   T2348] [19:51:55:645-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 219000, volt: 3790, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  864.746955] [   T2348] [19:51:55:645-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  864.746958] [   T2348] [19:51:55:645-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  864.752808] [   T2348] [19:51:55:651-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:219000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:219 PTBAT:36 HEALTH:1
+[  864.752822] [   T2348] [19:51:55:651-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  868.988385] [   T7160] [19:51:59:887-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3790
+[  868.989195] [   T7160] [19:51:59:888-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  869.863891] [   T2348] [19:52:00:762-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 236000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  869.863903] [   T2348] [19:52:00:762-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  869.863905] [   T2348] [19:52:00:762-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  869.868438] [   T2348] [19:52:00:767-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:236000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:236 PTBAT:36 HEALTH:1
+[  869.868446] [   T2348] [19:52:00:767-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  871.903376] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 821251 ms , active_count: 1
+[  873.707383] [   T7290] [19:52:04:606-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4874000, ibus: 456000
+[  873.707394] [   T7290] [19:52:04:606-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  874.985621] [     T11] [19:52:05:884-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 210000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  874.985661] [     T11] [19:52:05:884-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  874.985663] [     T11] [19:52:05:884-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  874.989670] [     T11] [19:52:05:888-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:210000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:210 PTBAT:36 HEALTH:1
+[  874.989678] [     T11] [19:52:05:888-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  874.997206] [   T7160] [19:52:05:896-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  874.997826] [   T7160] [19:52:05:896-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  880.104555] [   T2348] [19:52:11:003-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 238000, volt: 3790, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  880.104567] [   T2348] [19:52:11:003-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  880.104570] [   T2348] [19:52:11:003-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  880.108723] [   T2348] [19:52:11:007-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:238000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:238 PTBAT:36 HEALTH:1
+[  880.108730] [   T2348] [19:52:11:007-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  881.006997] [   T7160] [19:52:11:905-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3789
+[  881.007903] [   T7160] [19:52:11:906-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  881.888108] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 831235 ms , active_count: 1
+[  883.954513] [   T7290] [19:52:14:853-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3789, vbus: 4876000, ibus: 456000
+[  883.954524] [   T7290] [19:52:14:853-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  885.224543] [   T2348] [19:52:16:123-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 235000, volt: 3790, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  885.224555] [   T2348] [19:52:16:123-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  885.224558] [   T2348] [19:52:16:123-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  885.228391] [   T2348] [19:52:16:127-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:235000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:235 PTBAT:36 HEALTH:1
+[  885.228399] [   T2348] [19:52:16:127-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  887.019346] [   T7160] [19:52:17:918-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3789
+[  887.020373] [   T7160] [19:52:17:919-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  890.343495] [     T11] [19:52:21:242-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 315000, volt: 3789, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  890.343508] [     T11] [19:52:21:242-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  890.343510] [     T11] [19:52:21:242-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  890.347828] [     T11] [19:52:21:246-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:315000 RSOC:30 VOLTAGE:3789 TEMP:360 PVBAT:3789 PIBAT:315 PTBAT:36 HEALTH:1
+[  890.347856] [     T11] [19:52:21:246-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  891.871379] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 841219 ms , active_count: 1
+[  893.029247] [   T7160] [19:52:23:928-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3790
+[  893.030281] [   T7160] [19:52:23:929-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  894.189420] [   T7290] [19:52:25:088-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4875000, ibus: 453000
+[  894.189431] [   T7290] [19:52:25:088-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  895.464992] [   T2348] [19:52:26:363-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 218000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  895.465005] [   T2348] [19:52:26:363-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  895.465007] [   T2348] [19:52:26:363-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  895.469060] [   T2348] [19:52:26:367-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:218000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:218 PTBAT:36 HEALTH:1
+[  895.469068] [   T2348] [19:52:26:368-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  899.040907] [   T7160] [19:52:29:939-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3789
+[  899.041938] [   T7160] [19:52:29:940-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  900.585760] [     T11] [19:52:31:484-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 179000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  900.585773] [     T11] [19:52:31:484-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  900.585775] [     T11] [19:52:31:484-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  900.589755] [     T11] [19:52:31:488-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:179000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:179 PTBAT:36 HEALTH:1
+[  900.589763] [     T11] [19:52:31:488-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  901.856063] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 851203 ms , active_count: 1
+[  904.427577] [   T7290] [19:52:35:326-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4875000, ibus: 453000
+[  904.427589] [   T7290] [19:52:35:326-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  905.052480] [   T7160] [19:52:35:951-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  905.053301] [   T7160] [19:52:35:952-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  905.705052] [   T2348] [19:52:36:603-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 185000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  905.705065] [   T2348] [19:52:36:603-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  905.705068] [   T2348] [19:52:36:604-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  905.709987] [   T2348] [19:52:36:608-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:185000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:185 PTBAT:36 HEALTH:1
+[  905.710020] [   T2348] [19:52:36:608-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  910.824295] [     T11] [19:52:41:723-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 254000, volt: 3790, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  910.824307] [     T11] [19:52:41:723-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  910.824310] [     T11] [19:52:41:723-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  910.827944] [     T11] [19:52:41:726-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:254000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:254 PTBAT:36 HEALTH:1
+[  910.827952] [     T11] [19:52:41:726-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  911.063221] [   T7160] [19:52:41:962-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  911.064026] [   T7160] [19:52:41:962-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  911.839385] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 861187 ms , active_count: 1
+[  914.666732] [   T7290] [19:52:45:565-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4878000, ibus: 456000
+[  914.666743] [   T7290] [19:52:45:565-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  915.944974] [   T2348] [19:52:46:843-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 223000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  915.944987] [   T2348] [19:52:46:843-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  915.944989] [   T2348] [19:52:46:843-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  915.948654] [   T2348] [19:52:46:847-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:223000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:223 PTBAT:36 HEALTH:1
+[  915.948661] [   T2348] [19:52:46:847-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  917.074119] [   T7160] [19:52:47:973-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  917.074981] [   T7160] [19:52:47:973-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  921.064959] [     T11] [19:52:51:963-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 344000, volt: 3788, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  921.064970] [     T11] [19:52:51:963-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  921.064972] [     T11] [19:52:51:963-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  921.072592] [     T11] [19:52:51:971-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:344000 RSOC:30 VOLTAGE:3788 TEMP:360 PVBAT:3788 PIBAT:344 PTBAT:36 HEALTH:1
+[  921.072599] [     T11] [19:52:51:971-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  921.072602] [     T11] [19:52:51:971-E][   11][mca_strategy_fg]strategy_fg_monitor_workfunc:2981 RM/FCC abnormal: rm=2779000, fcc=9024000, dc=9200000, enable_fcc_default=0, batt_auth=1, fg_error=0
+[  921.823409] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 871171 ms , active_count: 1
+[  923.084478] [   T7160] [19:52:53:983-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3788
+[  923.085579] [   T7160] [19:52:53:984-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  924.908897] [   T7290] [19:52:55:807-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4873000, ibus: 456000
+[  924.908908] [   T7290] [19:52:55:807-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  926.185164] [   T2348] [19:52:57:084-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 216000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  926.185176] [   T2348] [19:52:57:084-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  926.185178] [   T2348] [19:52:57:084-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  926.189122] [   T2348] [19:52:57:088-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:216000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:216 PTBAT:36 HEALTH:1
+[  926.189130] [   T2348] [19:52:57:088-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  929.095780] [   T7160] [19:52:59:994-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  929.096806] [   T7160] [19:52:59:995-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  931.304466] [     T11] [19:53:02:203-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 208000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  931.304479] [     T11] [19:53:02:203-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  931.304482] [     T11] [19:53:02:203-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  931.309355] [     T11] [19:53:02:208-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:208000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:208 PTBAT:36 HEALTH:1
+[  931.309363] [     T11] [19:53:02:208-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  931.807404] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 881155 ms , active_count: 1
+[  935.106884] [   T7160] [19:53:06:005-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3790
+[  935.107425] [   T7160] [19:53:06:006-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  935.147771] [   T7290] [19:53:06:046-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4876000, ibus: 453000
+[  935.147778] [   T7290] [19:53:06:046-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  936.424639] [   T2348] [19:53:07:323-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 194000, volt: 3789, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  936.424652] [   T2348] [19:53:07:323-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  936.424655] [   T2348] [19:53:07:323-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  936.428892] [   T2348] [19:53:07:327-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:194000 RSOC:30 VOLTAGE:3789 TEMP:360 PVBAT:3789 PIBAT:194 PTBAT:36 HEALTH:1
+[  936.428901] [   T2348] [19:53:07:327-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  941.118237] [   T7160] [19:53:12:017-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3787
+[  941.119208] [   T7160] [19:53:12:018-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  941.544232] [   T2348] [19:53:12:443-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 254000, volt: 3788, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  941.544243] [   T2348] [19:53:12:443-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  941.544245] [   T2348] [19:53:12:443-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  941.548245] [   T2348] [19:53:12:447-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:254000 RSOC:30 VOLTAGE:3788 TEMP:360 PVBAT:3788 PIBAT:254 PTBAT:36 HEALTH:1
+[  941.548253] [   T2348] [19:53:12:447-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  941.791392] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 891139 ms , active_count: 1
+[  945.389144] [   T7290] [19:53:16:288-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4876000, ibus: 456000
+[  945.389154] [   T7290] [19:53:16:288-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  946.665106] [     T11] [19:53:17:564-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 199000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  946.665119] [     T11] [19:53:17:564-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  946.665122] [     T11] [19:53:17:564-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  946.668781] [     T11] [19:53:17:567-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:199000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:199 PTBAT:36 HEALTH:1
+[  946.668789] [     T11] [19:53:17:567-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  947.129439] [   T7160] [19:53:18:028-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  947.130437] [   T7160] [19:53:18:029-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  951.775382] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 901123 ms , active_count: 1
+[  951.786075] [   T2348] [19:53:22:685-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 212000, volt: 3790, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  951.786085] [   T2348] [19:53:22:685-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  951.786089] [   T2348] [19:53:22:685-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  951.791424] [   T2348] [19:53:22:690-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:212000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:212 PTBAT:36 HEALTH:1
+[  951.791432] [   T2348] [19:53:22:690-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  953.140821] [   T7160] [19:53:24:039-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3790
+[  953.141916] [   T7160] [19:53:24:040-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  955.628407] [   T7290] [19:53:26:527-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3790, vbus: 4870000, ibus: 453000
+[  955.628418] [   T7290] [19:53:26:527-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  956.905101] [     T11] [19:53:27:804-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 223000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  956.905114] [     T11] [19:53:27:804-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  956.905117] [     T11] [19:53:27:804-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  956.909040] [     T11] [19:53:27:807-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:223000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:223 PTBAT:36 HEALTH:1
+[  956.909049] [     T11] [19:53:27:807-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  959.151991] [   T7160] [19:53:30:050-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  959.152994] [   T7160] [19:53:30:051-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  961.759461] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 911107 ms , active_count: 1
+[  962.024423] [   T2348] [19:53:32:923-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 189000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  962.024434] [   T2348] [19:53:32:923-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  962.024437] [   T2348] [19:53:32:923-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  962.028759] [   T2348] [19:53:32:927-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:189000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:189 PTBAT:36 HEALTH:1
+[  962.028768] [   T2348] [19:53:32:927-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  965.162548] [   T7160] [19:53:36:061-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[  965.163438] [   T7160] [19:53:36:062-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  965.875535] [   T7290] [19:53:36:774-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4875000, ibus: 456000
+[  965.875546] [   T7290] [19:53:36:774-E][ 7290][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  967.144368] [     T11] [19:53:38:043-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 222000, volt: 3791, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  967.144381] [     T11] [19:53:38:043-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  967.144385] [     T11] [19:53:38:043-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  967.148698] [     T11] [19:53:38:047-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:222000 RSOC:30 VOLTAGE:3791 TEMP:360 PVBAT:3791 PIBAT:222 PTBAT:36 HEALTH:1
+[  967.148706] [     T11] [19:53:38:047-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[  967.647174] [     T77]  __scm_smc_call+0x27c/0x58c [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  967.647190] [     T77]  qcom_scm_invoke_smc+0xac/0x130 [qcom_scm ca36c3d75fd84af4f7687d9e1a112ec52134a46a]
+[  968.671798] [      C0] [19:53:39:570-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  968.671844] [      T7] [19:53:39:570-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  968.672292] [  T20174] [19:53:39:571-E][20174][qcom_subpmic]qcom_subpmic_update_usb_type_work:170 usb online: 0
+[  968.672388] [  T20174] [19:53:39:571-E][20174][qcom_subpmic]qcom_subpmic_update_usb_type_work:193 usb real_type: 0
+[  968.672514] [  T11013] [19:53:39:571-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 1 => 0
+[  968.676235] [      T7] [19:53:39:575-E][    7][cp_bq25960]bq25960_abnormal_charging_judge:1497  VIN have problem
+[  968.676819] [  T11013] [19:53:39:575-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 500
+[  968.677258] [  T11013] [19:53:39:576-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  968.677416] [  T11013] [19:53:39:576-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  968.677835] [  T11013] [19:53:39:576-E][11013][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 100
+[  968.678511] [  T11013] [19:53:39:577-E][11013][mca_quick_charge]mca_quick_charge_exit_charging:4008 exit quick charge
+[  968.678519] [  T20058] [19:53:39:577-E][20058][mca_quick_charge]mca_quick_charge_delay_enable_pmic_work:3848 30s after cp quick charger done, rerun enable pmic
+[  968.678522] [  T20058] [19:53:39:577-E][20058][mca_quick_charge]mca_quick_charge_msleep:99 sleep fast return, online: 0, force_stop: 0, cap_change: 0, buck_online: 0, sysfs_chg_enable 1
+[  968.678552] [  T11013] [19:53:39:577-E][11013][mca_quick_charge]mca_quick_charge_stop_charging:554 stop charge
+[  968.678727] [      C0] [19:53:39:577-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  968.678751] [      T7] [19:53:39:577-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  968.678863] [  T11013] [19:53:39:577-E][11013][cp_bq25960]bq25960_enable_charge:226 bq25960 charger disable
+[  968.680771] [  T11013] [19:53:39:579-E][11013][mca_quick_charge]mca_quick_charge_stop_charging:633 charge_flag = 0
+[  968.681648] [  T11013] [19:53:39:580-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  968.681649] [      C0] [19:53:39:580-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  968.681770] [  T11013] [19:53:39:580-E][11013][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 0
+[  968.681778] [  T11013] [19:53:39:580-E][11013][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[  968.681806] [  T11013] [19:53:39:580-E][11013][mca_quick_charge]mca_quick_charge_div4_single_voter_cb:5865 target thermal effective_result :0
+[  968.681853] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  968.688945] [      T7] [19:53:39:587-E][    7][cp_bq25960]bq25960_abnormal_charging_judge:1492 VOUT UVLO
+[  968.688981] [      T7] [19:53:39:587-E][    7][cp_bq25960]bq25960_abnormal_charging_judge:1497  VIN have problem
+[  968.688986] [      T7] [19:53:39:587-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  968.692997] [      T7] [19:53:39:591-E][    7][cp_bq25960]bq25960_abnormal_charging_judge:1492 VOUT UVLO
+[  968.693019] [      T7] [19:53:39:591-E][    7][cp_bq25960]bq25960_abnormal_charging_judge:1497  VIN have problem
+[  970.730688] [      C0] [19:53:41:629-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  970.730734] [      T7] [19:53:41:629-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  970.731701] [      C0] [19:53:41:630-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  970.732394] [      C0] [19:53:41:631-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  970.735200] [      T7] [19:53:41:634-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  970.741932] [      C0] [19:53:41:640-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  970.741960] [      T7] [19:53:41:640-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  970.761191] [  T20174] [19:53:41:660-E][20174][qcom_subpmic]qcom_subpmic_update_usb_type_work:170 usb online: 1
+[  970.763634] [  T11013] [19:53:41:662-E][11013][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 100
+[  970.763659] [  T11013] [19:53:41:662-E][11013][mca_quick_charge]mca_quick_charge_div4_single_voter_cb:5865 target thermal effective_result :8000
+[  970.763678] [  T20285] [19:53:41:662-E][20285][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[  970.775828] [  T20174] [19:53:41:674-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [0][vbat_ovp], chg_type: 0, vbat: 3779, vbus: 5143000, ibus: 359000
+[  970.775832] [  T20174] [19:53:41:674-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  970.790571] [  T20174] [19:53:41:689-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [1][online], chg_type: 0, vbat: 3773, vbus: 5144000, ibus: 359000
+[  970.790576] [  T20174] [19:53:41:689-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  971.185834] [   T7160] [19:53:42:084-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3778
+[  971.185984] [   T7160] [19:53:42:084-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  971.511525] [  T20174] [19:53:42:410-E][20174][qcom_subpmic]qcom_subpmic_update_usb_type_work:193 usb real_type: 3
+[  971.513408] [  T11013] [19:53:42:412-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 0 => 3
+[  971.513460] [  T11013] [19:53:42:412-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  971.521903] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  971.530509] [  T20285] [19:53:42:429-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1500
+[  971.531508] [  T20285] [19:53:42:430-E][20285][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 2000
+[  971.543503] [  T20285] [19:53:42:442-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 3, vbat: 3778, vbus: 3760000, ibus: 447000
+[  971.543506] [  T20285] [19:53:42:442-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][1500], adsp_icl[1500], ichg:[volt_thermal_limit][2000], input_suspend:[(null)][0]
+[  971.546130] [  T20285] [19:53:42:445-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1500
+[  971.572771] [      C0] [19:53:42:471-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  971.572829] [      T7] [19:53:42:471-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  971.574227] [  T20285] [19:53:42:473-E][20285][qcom_subpmic]qcom_subpmic_update_usb_type_work:170 usb online: 0
+[  971.574290] [  T20285] [19:53:42:473-E][20285][qcom_subpmic]qcom_subpmic_update_usb_type_work:193 usb real_type: 0
+[  971.574409] [  T11013] [19:53:42:473-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 3 => 0
+[  971.577183] [      T7] [19:53:42:476-E][    7][cp_bq25960]bq25960_abnormal_charging_judge:1497  VIN have problem
+[  971.577631] [  T11013] [19:53:42:476-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1500
+[  971.578102] [  T11013] [19:53:42:477-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  971.578266] [  T11013] [19:53:42:477-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  971.578570] [  T11013] [19:53:42:477-E][11013][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 100
+[  971.578937] [  T11013] [19:53:42:477-E][11013][mca_quick_charge]mca_quick_charge_exit_charging:4008 exit quick charge
+[  971.578942] [  T11013] [19:53:42:477-E][11013][mca_quick_charge]mca_quick_charge_stop_charging:554 stop charge
+[  971.578959] [  T20174] [19:53:42:477-E][20174][mca_quick_charge]mca_quick_charge_delay_enable_pmic_work:3848 30s after cp quick charger done, rerun enable pmic
+[  971.578963] [  T20174] [19:53:42:477-E][20174][mca_quick_charge]mca_quick_charge_msleep:99 sleep fast return, online: 0, force_stop: 0, cap_change: 0, buck_online: 0, sysfs_chg_enable 1
+[  971.579234] [  T11013] [19:53:42:478-E][11013][cp_bq25960]bq25960_enable_charge:226 bq25960 charger disable
+[  971.580490] [  T11013] [19:53:42:479-E][11013][mca_quick_charge]mca_quick_charge_stop_charging:633 charge_flag = 0
+[  971.581770] [  T11013] [19:53:42:480-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  971.582156] [  T11013] [19:53:42:481-E][11013][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 0
+[  971.582162] [  T11013] [19:53:42:481-E][11013][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[  971.582182] [  T11013] [19:53:42:481-E][11013][mca_quick_charge]mca_quick_charge_div4_single_voter_cb:5865 target thermal effective_result :0
+[  971.582196] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  971.784012] [     T11] [19:53:42:682-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 922000, volt: 3778, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  971.784020] [     T11] [19:53:42:682-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  971.784022] [     T11] [19:53:42:682-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  971.788269] [     T11] [19:53:42:687-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:922000 RSOC:30 VOLTAGE:3778 TEMP:360 PVBAT:3778 PIBAT:922 PTBAT:36 HEALTH:1
+[  971.789575] [     T11] [19:53:42:688-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 2, chrg_fcc: 100
+[  971.999411] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 921347 ms , active_count: 1
+[  975.996326] [      C0] [19:53:46:895-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  975.996370] [      T7] [19:53:46:895-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  975.997335] [      C0] [19:53:46:896-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  975.997859] [      C0] [19:53:46:896-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  976.000656] [      T7] [19:53:46:899-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  976.007405] [      C0] [19:53:46:906-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  976.007430] [      T7] [19:53:46:906-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  976.027925] [  T20174] [19:53:46:926-E][20174][qcom_subpmic]qcom_subpmic_update_usb_type_work:170 usb online: 1
+[  976.036458] [  T11013] [19:53:46:935-E][11013][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 100
+[  976.036484] [  T11013] [19:53:46:935-E][11013][mca_quick_charge]mca_quick_charge_div4_single_voter_cb:5865 target thermal effective_result :8000
+[  976.036501] [  T20174] [19:53:46:935-E][20174][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[  976.048860] [  T20285] [19:53:46:947-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [0][online], chg_type: 0, vbat: 3779, vbus: 5135000, ibus: 362000
+[  976.048866] [  T20285] [19:53:46:947-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  976.065862] [  T20285] [19:53:46:964-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [1][online], chg_type: 0, vbat: 3779, vbus: 5144000, ibus: 362000
+[  976.065865] [  T20285] [19:53:46:964-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  976.769679] [  T20285] [19:53:47:668-E][20285][qcom_subpmic]qcom_subpmic_update_usb_type_work:193 usb real_type: 3
+[  976.771658] [  T11013] [19:53:47:670-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 0 => 3
+[  976.771673] [  T11013] [19:53:47:670-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  976.772271] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  976.794591] [  T20174] [19:53:47:693-E][20174][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1500
+[  976.795564] [  T20174] [19:53:47:694-E][20174][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 2000
+[  976.807438] [  T20174] [19:53:47:706-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 3, vbat: 3779, vbus: 5043000, ibus: 453000
+[  976.807441] [  T20174] [19:53:47:706-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][1500], adsp_icl[1500], ichg:[volt_thermal_limit][2000], input_suspend:[(null)][0]
+[  976.810424] [  T20174] [19:53:47:709-E][20174][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1500
+[  977.065384] [   T2348] [19:53:47:964-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -630000, volt: 3802, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  977.065398] [   T2348] [19:53:47:964-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  977.065400] [   T2348] [19:53:47:964-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  977.069701] [   T2348] [19:53:47:968-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:-630000 RSOC:30 VOLTAGE:3802 TEMP:360 PVBAT:3802 PIBAT:-630 PTBAT:36 HEALTH:1
+[  977.071491] [   T2348] [19:53:47:970-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 2000
+[  977.216219] [   T7160] [19:53:48:115-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3809
+[  977.216949] [   T7160] [19:53:48:115-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  978.806138] [      C0] [19:53:49:705-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  978.806191] [      T7] [19:53:49:705-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  981.106876] [      C0] [19:53:52:005-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  981.106924] [      T7] [19:53:52:005-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  981.107730] [  T20174] [19:53:52:006-E][20174][qcom_subpmic]qcom_subpmic_update_usb_type_work:193 usb real_type: 6
+[  981.107868] [  T11013] [19:53:52:006-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 3 => 6
+[  981.107892] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=1
+[  981.966819] [  T20285] [19:53:52:865-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1600
+[  981.966991] [  T20285] [19:53:52:865-E][20285][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 3600
+[  981.971311] [  T20285] [19:53:52:870-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 6, vbat: 3795, vbus: 8210000, ibus: 453000
+[  981.971314] [  T20285] [19:53:52:870-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][1600], adsp_icl[1600], ichg:[volt_thermal_limit][3600], input_suspend:[(null)][0]
+[  981.983381] [   T1982] PowerDet:active wake lock: soc:mca_qcom_subpmic_proxy, active_since: 875 ms , active_count: 4
+[  981.983388] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 931331 ms , active_count: 1
+[  982.153261] [      C0] [19:53:53:052-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  982.153308] [      T7] [19:53:53:052-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  982.249839] [   T2348] [19:53:53:148-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -1537000, volt: 3820, temp: 360, rsoc: 30, rm: 2779000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  982.249848] [   T2348] [19:53:53:148-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  982.249851] [   T2348] [19:53:53:148-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  982.253335] [   T2348] [19:53:53:152-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:-1537000 RSOC:30 VOLTAGE:3820 TEMP:360 PVBAT:3820 PIBAT:-1537 PTBAT:36 HEALTH:1
+[  982.254310] [   T2348] [19:53:53:153-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 3600
+[  982.395256] [      C0] [19:53:53:294-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  982.395300] [      T7] [19:53:53:294-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  983.221825] [   T7160] [19:53:54:120-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3824
+[  983.222856] [   T7160] [19:53:54:121-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  987.369618] [     T11] [19:53:58:268-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -1578000, volt: 3825, temp: 360, rsoc: 30, rm: 2778000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  987.369633] [     T11] [19:53:58:268-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  987.369635] [     T11] [19:53:58:268-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  987.373107] [     T11] [19:53:58:272-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:-1578000 RSOC:30 VOLTAGE:3825 TEMP:360 PVBAT:3825 PIBAT:-1578 PTBAT:36 HEALTH:1
+[  987.373115] [     T11] [19:53:58:272-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 3600
+[  989.232228] [   T7160] [19:54:00:131-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3827
+[  989.233127] [   T7160] [19:54:00:132-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  991.967402] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 941315 ms , active_count: 1
+[  992.482052] [   T2348] [19:54:03:380-E][ 2348][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -1615000, volt: 3828, temp: 360, rsoc: 30, rm: 2778000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  992.482065] [   T2348] [19:54:03:380-E][ 2348][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  992.482067] [   T2348] [19:54:03:381-E][ 2348][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  992.484188] [   T2348] [19:54:03:383-E][ 2348][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:-1615000 RSOC:30 VOLTAGE:3828 TEMP:360 PVBAT:3828 PIBAT:-1615 PTBAT:36 HEALTH:1
+[  992.484196] [   T2348] [19:54:03:383-E][ 2348][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 3600
+[  992.511554] [  T20285] [19:54:03:410-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1000
+[  992.512395] [  T20285] [19:54:03:411-E][20285][mca_strategy_buckchg]strategy_buckchg_check_charge_volt:2167 hvdcp_9v vbus_ovp decrease input current limit
+[  992.520985] [  T20285] [19:54:03:419-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 6, vbat: 3828, vbus: 10120000, ibus: 503000
+[  992.520989] [  T20285] [19:54:03:419-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][1000], adsp_icl[1000], ichg:[volt_thermal_limit][3600], input_suspend:[(null)][0]
+[  995.148855] [      C0] [19:54:06:047-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  995.148904] [      T7] [19:54:06:047-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  995.208707] [      C0] [19:54:06:107-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  995.208752] [      T7] [19:54:06:107-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  995.210185] [  T20285] [19:54:06:109-E][20285][qcom_subpmic]qcom_subpmic_update_usb_type_work:170 usb online: 0
+[  995.210308] [  T11013] [19:54:06:109-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 6 => 0
+[  995.210471] [  T20285] [19:54:06:109-E][20285][qcom_subpmic]qcom_subpmic_update_usb_type_work:193 usb real_type: 0
+[  995.210552] [  T11013] [19:54:06:109-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 1000
+[  995.212821] [      T7] [19:54:06:111-E][    7][cp_bq25960]bq25960_abnormal_charging_judge:1497  VIN have problem
+[  995.215243] [  T11013] [19:54:06:114-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  995.215682] [  T11013] [19:54:06:114-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  995.215810] [  T11013] [19:54:06:114-E][11013][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 100
+[  995.216552] [  T11013] [19:54:06:115-E][11013][mca_quick_charge]mca_quick_charge_exit_charging:4008 exit quick charge
+[  995.216561] [  T20174] [19:54:06:115-E][20174][mca_quick_charge]mca_quick_charge_delay_enable_pmic_work:3848 30s after cp quick charger done, rerun enable pmic
+[  995.216564] [  T20174] [19:54:06:115-E][20174][mca_quick_charge]mca_quick_charge_msleep:99 sleep fast return, online: 0, force_stop: 0, cap_change: 0, buck_online: 0, sysfs_chg_enable 1
+[  995.216567] [  T11013] [19:54:06:115-E][11013][mca_quick_charge]mca_quick_charge_stop_charging:554 stop charge
+[  995.216864] [  T11013] [19:54:06:115-E][11013][cp_bq25960]bq25960_enable_charge:226 bq25960 charger disable
+[  995.218264] [  T11013] [19:54:06:117-E][11013][mca_quick_charge]mca_quick_charge_stop_charging:633 charge_flag = 0
+[  995.219648] [  T11013] [19:54:06:118-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  995.219774] [  T11013] [19:54:06:118-E][11013][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 0
+[  995.219781] [  T11013] [19:54:06:118-E][11013][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[  995.219830] [  T11013] [19:54:06:118-E][11013][mca_quick_charge]mca_quick_charge_div4_single_voter_cb:5865 target thermal effective_result :0
+[  995.219839] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  995.248628] [   T7160] [19:54:06:147-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3820
+[  995.248961] [   T7160] [19:54:06:147-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  997.611610] [     T11] [19:54:08:510-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 808000, volt: 3786, temp: 360, rsoc: 30, rm: 2778000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[  997.611625] [     T11] [19:54:08:510-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  997.611627] [     T11] [19:54:08:510-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[  997.617219] [     T11] [19:54:08:516-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:808000 RSOC:30 VOLTAGE:3786 TEMP:360 PVBAT:3786 PIBAT:808 PTBAT:36 HEALTH:1
+[  997.618937] [     T11] [19:54:08:517-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 2, chrg_fcc: 100
+[  999.006244] [      C0] [19:54:09:905-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  999.006289] [      T7] [19:54:09:905-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  999.007253] [      C0] [19:54:09:906-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  999.007943] [      C0] [19:54:09:906-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  999.010643] [      T7] [19:54:09:909-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  999.017481] [      C0] [19:54:09:916-E][    0][cp_bq25960]bq25960_charger_interrupt:1989 INT OCCURRED
+[  999.017503] [      T7] [19:54:09:916-E][    7][cp_bq25960]bq25960_irq_handler:1978  hanler bq25960_irq_handler
+[  999.037661] [  T20174] [19:54:09:936-E][20174][qcom_subpmic]qcom_subpmic_update_usb_type_work:170 usb online: 1
+[  999.040675] [  T11013] [19:54:09:939-E][11013][mca_quick_charge]strategy_quickchg_smartchg_delta_ichg_callback:6255 effective_result: 100
+[  999.040686] [  T20285] [19:54:09:939-E][20285][mca_quick_charge]strategy_quickchg_smartchg_soc_limit_callback:6282 effective_result: 0
+[  999.040736] [  T11013] [19:54:09:939-E][11013][mca_quick_charge]mca_quick_charge_div4_single_voter_cb:5865 target thermal effective_result :8000
+[  999.054605] [  T20174] [19:54:09:953-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [0][online], chg_type: 0, vbat: 3783, vbus: 5010000, ibus: 362000
+[  999.054608] [  T20174] [19:54:09:953-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  999.071371] [  T20174] [19:54:09:970-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [1][online], chg_type: 0, vbat: 3783, vbus: 5012000, ibus: 359000
+[  999.071373] [  T20174] [19:54:09:970-E][20174][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  999.788074] [  T20297] [19:54:10:687-E][20297][qcom_subpmic]qcom_subpmic_update_usb_type_work:193 usb real_type: 1
+[  999.790063] [  T11013] [19:54:10:688-E][11013][mca_business_charger]update_usb_pd_type:117 real_type changed: 0 => 1
+[  999.790079] [  T11013] [19:54:10:689-E][11013][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  999.790744] [  T11013] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  999.791810] [     T11] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[  999.791955] [     T11] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[  999.791990] [     T11] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: eUSB2 repeater status:OK
+[  999.807616] [  T20285] [19:54:10:706-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 500
+[  999.808706] [  T20285] [19:54:10:707-E][20285][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 500
+[  999.820438] [  T20285] [19:54:10:719-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3784, vbus: 4880000, ibus: 456000
+[  999.820454] [  T20285] [19:54:10:719-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  999.823364] [  T20285] [19:54:10:722-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 500
+[ 1000.073352] [     T11] [19:54:10:972-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 261000, volt: 3793, temp: 360, rsoc: 30, rm: 2778000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1000.073365] [     T11] [19:54:10:972-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1000.073367] [     T11] [19:54:10:972-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1000.077155] [     T11] [19:54:10:976-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:261000 RSOC:30 VOLTAGE:3793 TEMP:360 PVBAT:3793 PIBAT:261 PTBAT:36 HEALTH:1
+[ 1000.079334] [     T11] [19:54:10:978-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1001.266801] [   T7160] [19:54:12:165-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3794
+[ 1001.266910] [   T7160] [19:54:12:165-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1001.951404] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 951299 ms , active_count: 1
+[ 1005.289884] [     T11] [19:54:16:188-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 212000, volt: 3793, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1005.289896] [     T11] [19:54:16:188-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1005.289898] [     T11] [19:54:16:188-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1005.294292] [     T11] [19:54:16:193-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:212000 RSOC:30 VOLTAGE:3793 TEMP:360 PVBAT:3793 PIBAT:212 PTBAT:36 HEALTH:1
+[ 1005.294300] [     T11] [19:54:16:193-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1007.276184] [   T7160] [19:54:18:175-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3793
+[ 1007.277096] [   T7160] [19:54:18:176-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1009.898287] [  T20285] [19:54:20:797-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4878000, ibus: 453000
+[ 1009.898296] [  T20285] [19:54:20:797-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 1010.409181] [  T20095] [19:54:21:308-E][20095][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 201000, volt: 3793, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1010.409194] [  T20095] [19:54:21:308-E][20095][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1010.409196] [  T20095] [19:54:21:308-E][20095][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1010.414326] [  T20095] [19:54:21:313-E][20095][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:201000 RSOC:30 VOLTAGE:3793 TEMP:360 PVBAT:3793 PIBAT:201 PTBAT:36 HEALTH:1
+[ 1010.414333] [  T20095] [19:54:21:313-E][20095][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1011.935389] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 961283 ms , active_count: 1
+[ 1013.287831] [   T7160] [19:54:24:186-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3789
+[ 1013.288958] [   T7160] [19:54:24:187-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1015.530219] [  T20095] [19:54:26:429-E][20095][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 271000, volt: 3790, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1015.530231] [  T20095] [19:54:26:429-E][20095][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1015.530234] [  T20095] [19:54:26:429-E][20095][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1015.534295] [  T20095] [19:54:26:433-E][20095][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:271000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:271 PTBAT:36 HEALTH:1
+[ 1015.534303] [  T20095] [19:54:26:433-E][20095][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1019.299619] [   T7160] [19:54:30:198-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3792
+[ 1019.300202] [   T7160] [19:54:30:199-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1020.140670] [  T20285] [19:54:31:039-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3792, vbus: 4879000, ibus: 453000
+[ 1020.140679] [  T20285] [19:54:31:039-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 1020.649724] [  T20095] [19:54:31:548-E][20095][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 290000, volt: 3790, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1020.649737] [  T20095] [19:54:31:548-E][20095][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1020.649739] [  T20095] [19:54:31:548-E][20095][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1020.653583] [  T20095] [19:54:31:552-E][20095][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:290000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:290 PTBAT:36 HEALTH:1
+[ 1020.653591] [  T20095] [19:54:31:552-E][20095][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1021.919392] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 971267 ms , active_count: 1
+[ 1025.310202] [   T7160] [19:54:36:209-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[ 1025.311345] [   T7160] [19:54:36:210-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1025.769660] [  T20095] [19:54:36:668-E][20095][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 347000, volt: 3789, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1025.769670] [  T20095] [19:54:36:668-E][20095][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1025.769672] [  T20095] [19:54:36:668-E][20095][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1025.773210] [  T20095] [19:54:36:672-E][20095][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:347000 RSOC:30 VOLTAGE:3789 TEMP:360 PVBAT:3789 PIBAT:347 PTBAT:36 HEALTH:1
+[ 1025.773217] [  T20095] [19:54:36:672-E][20095][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1025.773220] [  T20095] [19:54:36:672-E][20095][mca_strategy_fg]strategy_fg_monitor_workfunc:2981 RM/FCC abnormal: rm=2780000, fcc=9024000, dc=9200000, enable_fcc_default=0, batt_auth=1, fg_error=0
+=== dmesg last 120
+[  999.820454] [  T20285] [19:54:10:719-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  999.823362] [  T20285] [19:54:10:722-E][20285][mca_voter]mca_vote_override:645 cleared ovrried vote -22
+[  999.823364] [  T20285] [19:54:10:722-E][20285][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 500
+[  999.824457] [  T20285] [19:54:10:723-E][20285][mca_voter]mca_vote_override:645 cleared ovrried vote -22
+[  999.840383] [     T11] msm-dwc3 a600000.ssusb: DWC3_GSI_EVT_BUF_SETUP received
+[  999.840399] [     T11] dwc3 a600000.dwc3: Set IRQ thread:irq/210-dwc3 pid:4061 to SCHED_NORMAL prio
+[  999.842035] [     T11] msm-dwc3 a600000.ssusb: DWC3_GSI_EVT_BUF_SETUP received
+[  999.843244] [     T11] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 3
+[  999.955833] [      T7] msm_eusb2_phy 88e3000.hsphy: Avail curr from USB = 2
+[  999.962116] [   T4061] msm-dwc3 a600000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB received
+[ 1000.019543] [   T4061] msm-dwc3 a600000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[ 1000.020384] [     T11] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 13
+[ 1000.073352] [     T11] [19:54:10:972-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 261000, volt: 3793, temp: 360, rsoc: 30, rm: 2778000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1000.073365] [     T11] [19:54:10:972-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1000.073367] [     T11] [19:54:10:972-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1000.077155] [     T11] [19:54:10:976-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:261000 RSOC:30 VOLTAGE:3793 TEMP:360 PVBAT:3793 PIBAT:261 PTBAT:36 HEALTH:1
+[ 1000.079334] [     T11] [19:54:10:978-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1000.080513] [     T11] [19:54:10:979-E][   11][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1000.080515] [     T11] [19:54:10:979-E][   11][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[ 1000.080517] [     T11] [19:54:10:979-E][   11][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:997 plugin:999
+[ 1000.226896] [   T4061] msm-dwc3 a600000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB received
+[ 1000.227962] [      T7] msm_eusb2_phy 88e3000.hsphy: Avail curr from USB = 100
+[ 1000.280344] [   T4061] msm-dwc3 a600000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[ 1000.280367] [   T2348] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 13
+[ 1000.335572] [      T7]  USB_STATE=CONNECTED
+[ 1000.339194] [   T4061] msm-dwc3 a600000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB received
+[ 1000.340219] [      T7] msm_eusb2_phy 88e3000.hsphy: Avail curr from USB = 100
+[ 1000.340240] [      T7] USB_STATE=DISCONNECTED
+[ 1000.385384] [  T20285] fsa4480-driver 3-0042: fsa4480_usbc_event_changed: USB change event received, supply mode 0, usbc mode 0, expected 1
+[ 1000.386491] [   T2348] cur_role:DEVICE new_role:DEVICE refcnt:0
+[ 1000.393016] [   T4061] msm-dwc3 a600000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[ 1000.393036] [   T2348] msm-dwc3 a600000.ssusb: peripheral state, mdwc->inputs is 13
+[ 1000.459370] [      T7]  USB_STATE=CONNECTED
+[ 1000.460930] [      T7] msm_eusb2_phy 88e3000.hsphy: Avail curr from USB = 2
+[ 1000.461037] [      T7] USB_STATE=CONFIGURED
+[ 1001.266801] [   T7160] [19:54:12:165-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3794
+[ 1001.266910] [   T7160] [19:54:12:165-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1001.951388] [   T1982] PowerDet:start 
+[ 1001.951399] [   T1982] PowerDet:active wake lock: charger_wakelock, active_since: 2913 ms , active_count: 4
+[ 1001.951404] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 951299 ms , active_count: 1
+[ 1001.951405] [   T1982] PowerDet:active wake lock: a600000.ssusb, active_since: 2161 ms , active_count: 2
+[ 1005.289884] [     T11] [19:54:16:188-E][   11][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 212000, volt: 3793, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1005.289896] [     T11] [19:54:16:188-E][   11][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1005.289898] [     T11] [19:54:16:188-E][   11][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1005.294292] [     T11] [19:54:16:193-E][   11][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:212000 RSOC:30 VOLTAGE:3793 TEMP:360 PVBAT:3793 PIBAT:212 PTBAT:36 HEALTH:1
+[ 1005.294300] [     T11] [19:54:16:193-E][   11][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1005.295180] [     T11] [19:54:16:194-E][   11][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1005.295184] [     T11] [19:54:16:194-E][   11][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[ 1005.295186] [     T11] [19:54:16:194-E][   11][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1000 plugin:999
+[ 1007.276184] [   T7160] [19:54:18:175-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3793
+[ 1007.277096] [   T7160] [19:54:18:176-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1007.793704] [      T1] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[ 1009.898287] [  T20285] [19:54:20:797-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3791, vbus: 4878000, ibus: 453000
+[ 1009.898296] [  T20285] [19:54:20:797-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 1010.409181] [  T20095] [19:54:21:308-E][20095][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 201000, volt: 3793, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1010.409194] [  T20095] [19:54:21:308-E][20095][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1010.409196] [  T20095] [19:54:21:308-E][20095][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1010.414326] [  T20095] [19:54:21:313-E][20095][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:201000 RSOC:30 VOLTAGE:3793 TEMP:360 PVBAT:3793 PIBAT:201 PTBAT:36 HEALTH:1
+[ 1010.414333] [  T20095] [19:54:21:313-E][20095][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1010.415059] [  T20095] [19:54:21:313-E][20095][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1010.415061] [  T20095] [19:54:21:313-E][20095][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[ 1010.415064] [  T20095] receive uevent_buf 18,MCA_LOG_FULL_EVENT
+[ 1010.415180] [  T20095] [19:54:21:314-E][20095][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1005 plugin:999
+[ 1011.935371] [   T1982] PowerDet:start 
+[ 1011.935384] [   T1982] PowerDet:active wake lock: charger_wakelock, active_since: 12897 ms , active_count: 4
+[ 1011.935389] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 961283 ms , active_count: 1
+[ 1011.935391] [   T1982] PowerDet:active wake lock: a600000.ssusb, active_since: 12145 ms , active_count: 2
+[ 1011.935547] [   T1982] PowerDet:dump_top5_task:2026-04-13 19:54:22.834480(android time)
+[ 1011.935549] [   T1982] PowerDet:Cpu usage:0% user + 9% kernel, comm:irq/240-xiaomi_, pid:8640, pcomm:irq/240-xiaomi_, ppid:8640
+[ 1011.935551] [   T1982] PowerDet:Cpu usage:1% user + 6% kernel, comm:yupei-touchd, pid:12172, pcomm:yupei-touchd, ppid:12172
+[ 1011.935553] [   T1982] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:20311, pcomm:gnome-control-c, ppid:20311
+[ 1011.935554] [   T1982] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:19684, pcomm:gnome-shell, ppid:19684
+[ 1011.935555] [   T1982] PowerDet:Cpu usage:0% user + 0% kernel, comm:gdbus, pid:20315, pcomm:gnome-control-c, ppid:20311
+[ 1012.007762] [  T20285] [kworke][0x4935c33b2][19:54:22.906695] wcn7750: [20285:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 1012.026856] [  T18019] [schedu][0x49361cbba][19:54:22.925788] wcn7750: [18019:I:OSIF] scan start scan id 40993
+[ 1013.287831] [   T7160] [19:54:24:186-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3789
+[ 1013.288958] [   T7160] [19:54:24:187-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1015.530219] [  T20095] [19:54:26:429-E][20095][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 271000, volt: 3790, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1015.530231] [  T20095] [19:54:26:429-E][20095][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1015.530234] [  T20095] [19:54:26:429-E][20095][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1015.534295] [  T20095] [19:54:26:433-E][20095][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:271000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:271 PTBAT:36 HEALTH:1
+[ 1015.534303] [  T20095] [19:54:26:433-E][20095][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1015.535246] [  T20095] [19:54:26:434-E][20095][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1015.535249] [  T20095] [19:54:26:434-E][20095][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[ 1015.535251] [  T20095] [19:54:26:434-E][20095][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1010 plugin:999
+[ 1015.657562] [  T18019] [schedu][0x497897ab4][19:54:26.556495] wcn7750: [18019:I:OSIF] vdev 0, scan id 40993 type COMPLETED(1) reason COMPLETED(1) scan found 24 bss
+[ 1018.848931] [  T20268] [xiaomi_power] pm_get_batt_current_now:  battery current: 209mA 
+[ 1019.299619] [   T7160] [19:54:30:198-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3792
+[ 1019.300202] [   T7160] [19:54:30:199-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1020.140670] [  T20285] [19:54:31:039-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3792, vbus: 4879000, ibus: 453000
+[ 1020.140679] [  T20285] [19:54:31:039-E][20285][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 1020.649724] [  T20095] [19:54:31:548-E][20095][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 290000, volt: 3790, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1020.649737] [  T20095] [19:54:31:548-E][20095][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1020.649739] [  T20095] [19:54:31:548-E][20095][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1020.653583] [  T20095] [19:54:31:552-E][20095][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:290000 RSOC:30 VOLTAGE:3790 TEMP:360 PVBAT:3790 PIBAT:290 PTBAT:36 HEALTH:1
+[ 1020.653591] [  T20095] [19:54:31:552-E][20095][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1020.654684] [  T20095] [19:54:31:553-E][20095][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1020.654686] [  T20095] [19:54:31:553-E][20095][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[ 1020.654688] [  T20095] [19:54:31:553-E][20095][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1015 plugin:999
+[ 1021.919372] [   T1982] PowerDet:start 
+[ 1021.919386] [   T1982] PowerDet:active wake lock: charger_wakelock, active_since: 22881 ms , active_count: 4
+[ 1021.919392] [   T1982] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 971267 ms , active_count: 1
+[ 1021.919394] [   T1982] PowerDet:active wake lock: a600000.ssusb, active_since: 22129 ms , active_count: 2
+[ 1025.310202] [   T7160] [19:54:36:209-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3791
+[ 1025.311345] [   T7160] [19:54:36:210-E][ 7160][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[ 1025.681037] [  T20466] [19:54:36:579-E][20466][cp_class]cp_sysfs_show:799 cp_sysfs_show dev_driverdata is 0
+[ 1025.682048] [  T20469] [19:54:36:580-E][20469][cp_class]cp_sysfs_show:799 cp_sysfs_show dev_driverdata is 0
+[ 1025.683869] [  T20472] [19:54:36:582-E][20472][cp_class]cp_sysfs_show:799 cp_sysfs_show dev_driverdata is 0
+[ 1025.685413] [  T20475] [19:54:36:584-E][20475][cp_class]cp_sysfs_show:799 cp_sysfs_show dev_driverdata is 0
+[ 1025.769660] [  T20095] [19:54:36:668-E][20095][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 347000, volt: 3789, temp: 360, rsoc: 30, rm: 2780000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[ 1025.769670] [  T20095] [19:54:36:668-E][20095][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[ 1025.769672] [  T20095] [19:54:36:668-E][20095][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[ 1025.769675] [  T20095] receive uevent_buf 18,MCA_LOG_FULL_EVENT
+[ 1025.773210] [  T20095] [19:54:36:672-E][20095][mca_strategy_fg]fg_update_status:2707 UISOC:32 CURRENT:347000 RSOC:30 VOLTAGE:3789 TEMP:360 PVBAT:3789 PIBAT:347 PTBAT:36 HEALTH:1
+[ 1025.773217] [  T20095] [19:54:36:672-E][20095][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[ 1025.773220] [  T20095] [19:54:36:672-E][20095][mca_strategy_fg]strategy_fg_monitor_workfunc:2981 RM/FCC abnormal: rm=2780000, fcc=9024000, dc=9200000, enable_fcc_default=0, batt_auth=1, fg_error=0
+[ 1025.773810] [  T20095] [19:54:36:672-E][20095][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[ 1025.773812] [  T20095] [19:54:36:672-E][20095][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[ 1025.773814] [  T20095] [19:54:36:672-E][20095][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1020 plugin:999
+[ 1025.824857] [  T20478] [19:54:36:723-E][20478][cp_class]cp_sysfs_show:799 cp_sysfs_show dev_driverdata is 0

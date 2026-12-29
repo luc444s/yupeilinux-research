@@ -1,0 +1,15 @@
+[Unit]
+Description=Late Yupei quick-charge closure after ADSP/gauge bring-up
+After=yupei-dsp.service yupei-charger-modules.service
+Wants=yupei-dsp.service
+Before=yupei-battery-telemetry.service
+ConditionPathExists=/opt/yupei/mods/vendor_dlkm/mca_strategy_quickchg.ko
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/yupei-charger-quickchg
+TimeoutStartSec=90
+
+[Install]
+WantedBy=graphical.target

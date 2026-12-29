@@ -1,0 +1,21 @@
+#!/bin/sh
+# Phase 7.2: early stock Xiaomi MCA charger/battery/CP/auth closure.
+# Loaded before ADSP bring-up (like Android/archpad full vendor_dlkm order) so
+# one-wire battery authentication can run with its providers present, the
+# bq25960 charge pump is probed, and mca_strategy_quickchg + qcom_adsp_pd_protocol
+# are registered before the ADSP charger/PD manager starts.
+# Stock modules only; no sysfs/DT/regulator/MMIO writes and no forced votes.
+set -u
+/usr/local/sbin/yupei-modload.sh \
+    mca_business_battery_comp mca_business_charger_comp mca_business_misc_comp \
+    mca_qcom_battery_gauge mca_strategy_fg_comp \
+    mca_buckchg_jeita mca_basic_wireless mca_quick_wireless mca_wireless_revchg \
+    mca_charge_interface mca_protocol_pd_class mca_protocol_qc_class \
+    qcom_adsp_pd_protocol \
+    bq25960h bq25960 sc8581_sy6541 sc8541 bq27z561 \
+    mca_strategy_buckchg mca_soc_limit mca_pd_auth mca_smart_charge \
+    mca_connector_antiburn mca_bmd mca_path_control mca_lpd_detect \
+    mca_vbat_ovp_monitor mca_ibat_ocp_monitor mca_pwm_fan \
+    mca_onewire_auth_core maxim_ds28e30 acl16_slg2 sc7601 hl7603 \
+    charger_partition qcom-spmi-temp-alarm thermal_config mi_thermal_interface \
+    bcl_soc qti_qmi_sensor_v2 qti_qmi_cdev qti_userspace_cdev ddr_cdev 2>&1 | tail -80

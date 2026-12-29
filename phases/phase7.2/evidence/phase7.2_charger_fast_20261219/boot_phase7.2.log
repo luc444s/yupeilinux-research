@@ -1,0 +1,179 @@
+root@yupei:/# up=81.25 profile=profile=phase7.2-charger-fast-v1 state=running failed=0
+=== units
+active
+active
+active
+inactive
+active
+active
+active
+=== late service
+● yupei-charger-quickchg.service - Late Yupei quick-charge closure after ADSP/gauge bring-up
+     Loaded: loaded (/etc/systemd/system/yupei-charger-quickchg.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-04-13 19:38:15 UTC; 36s ago
+ Invocation: fbec473896f846e1ad71c60c9d5e2203
+    Process: 17869 ExecStart=/usr/local/sbin/yupei-charger-quickchg (code=exited, status=0/SUCCESS)
+   Main PID: 17869 (code=exited, status=0/SUCCESS)
+   Mem peak: 2M
+        CPU: 88ms
+
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_event
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_sysfs
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: loaded: mca_strategy_quickchg (/opt/yupei/mods/vendor_dlkm/mca_strategy_quickchg.ko)
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: loaded: mca_charger_thermal (/opt/yupei/mods/vendor_dlkm/mca_charger_thermal.ko)
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_basic_wireless
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_workqueue
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_wireless_revchg
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_platform_wireless_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: loaded: mca_qcom_sysfs (/opt/yupei/mods/vendor_dlkm/mca_qcom_sysfs.ko)
+Apr 13 19:38:15 yupei yupei-charger-quickchg[17869]: yupei-charger-quickchg: auth=1 quick_type= iin=buck eff_client:volt_limit 500
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_protocol_qc_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_platform_loadsw_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_smart_charge
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_charge_interface
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_protocol_pd_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: charger_partition
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_protocol_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_common
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_strategy_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_charge_mievent
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_platform_cp_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_strategy_fg_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_platform_buckchg_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_parse_dts
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_hwid
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_platform_fg_ic_ops
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_qcom_smem
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_log
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_event
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_sysfs
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: loaded: mca_strategy_quickchg (/opt/yupei/mods/vendor_dlkm/mca_strategy_quickchg.ko)
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: loaded: mca_charger_thermal (/opt/yupei/mods/vendor_dlkm/mca_charger_thermal.ko)
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_basic_wireless
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_workqueue
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_wireless_revchg
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: already loaded: mca_platform_wireless_class
+Apr 13 19:38:14 yupei yupei-charger-quickchg[17871]: loaded: mca_qcom_sysfs (/opt/yupei/mods/vendor_dlkm/mca_qcom_sysfs.ko)
+Apr 13 19:38:15 yupei yupei-charger-quickchg[17869]: yupei-charger-quickchg: auth=1 quick_type= iin=buck eff_client:volt_limit 500
+=== logs quick/auth/thermal
+[    0.000000] [      T0] CPU features: detected: Address authentication (architected QARMA3 algorithm)
+[    0.014165] [      T1] CPU features: detected: Generic authentication (architected QARMA3 algorithm)
+[   39.821211] [  T12185] [19:38:10:725-E][12185][qcom_adsp_pd]adsp_pd_protocol_probe:593 probe ok
+[   39.866178] [  T12241] [19:38:10:770-E][12241][cp_bq25960]bq25960_charger_probe:2569 bq25960 probe start!
+[   39.876636] [  T12241] [19:38:10:781-E][12241][cp_bq25960]bq25960_charger_probe:2651 bq25960 probe successfully, Part Num:0
+[   39.954660] [  T12362] [19:38:10:859-E][12362][mca_strategy_buckchg]strategy_buckchg_class_probe:3509 androidboot.mode=0
+[   39.954662] [  T12362] [19:38:10:859-E][12362][mca_strategy_buckchg]strategy_buckchg_class_probe:3512 probe success
+[   40.062800] [   T2321] [19:38:10:967-E][ 2321][onewire_auth_core]onewire_battery_authentication_work:314 acl16_slg2 driver is not ready
+[   40.062806] [   T2321] [19:38:10:967-E][ 2321][onewire_auth_core]onewire_battery_authentication_work:314 maxim_ds28e30 driver is not ready
+[   40.062808] [   T2321] [19:38:10:967-E][ 2321][onewire_auth_core]onewire_battery_authentication_work:351 No valid onewire device found, retry: 1
+[   41.086841] [   T2321] [19:38:11:991-E][ 2321][onewire_auth_core]onewire_battery_authentication_work:317 acl16_slg2 driver load, ops is registered
+[   41.240139] [   T2321] [19:38:12:144-E][ 2321][onewire_auth_core]onewire_battery_authentication_work:317 maxim_ds28e30 driver load, ops is registered
+[   41.294544] [   T2321] [19:38:12:199-E][ 2321][onewire_auth_core]onewire_battery_authentication_work:323 maxim_ds28e30 device communication OK, authentication required
+[   41.352770] [   T2321] [19:38:12:257-E][ 2321][onewire_auth_core]onewire_battery_authentication_work:335 onewire battery authentication passed in UFEI, re-verification skipped.
+[   43.136173] [  T11036] [19:38:14:040-E][11036][mca_business_charger]update_usb_pd_type:117 real_type changed: 0 => 1
+[   43.981848] [  T17943] [19:38:14:886-E][17943][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   43.984631] [  T17943] [19:38:14:889-E][17943][mca_thermal]mca_charger_thermal_probe:1305 probe end
+[   44.283075] [   T2327] [19:38:15:187-E][ 2327][onewire_auth_core]onewire_check_auth_pass:267 result: 1
+[   44.283092] [   T2327] [19:38:15:187-E][ 2327][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2811 onewire batt auth pass
+[   44.992321] [   T2321] [19:38:15:897-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   46.016322] [   T2321] [19:38:16:921-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   47.040320] [   T2321] [19:38:17:945-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   48.062774] [   T2321] [19:38:18:967-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   49.088322] [   T2321] [19:38:19:993-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   50.110797] [   T2321] [19:38:21:015-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   51.134780] [   T2321] [19:38:22:039-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   52.158773] [   T2321] [19:38:23:063-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   53.183374] [   T2321] [19:38:24:088-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   54.206781] [   T2321] [19:38:25:111-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   55.231945] [   T2321] [19:38:26:136-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   56.256319] [   T2321] [19:38:27:161-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   57.278788] [   T2322] [19:38:28:183-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   58.302791] [   T2321] [19:38:29:207-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   59.326788] [   T2321] [19:38:30:231-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   60.350780] [   T2321] [19:38:31:255-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   61.374786] [   T2321] [19:38:32:279-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   62.398782] [   T2321] [19:38:33:303-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   63.422793] [   T2321] [19:38:34:327-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   64.446794] [   T2321] [19:38:35:351-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   65.470786] [   T2321] [19:38:36:375-E][ 2321][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   66.494781] [   T2322] [19:38:37:399-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   67.518783] [   T2322] [19:38:38:423-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   68.542789] [   T2322] [19:38:39:447-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   69.566773] [   T2322] [19:38:40:471-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   70.590787] [   T2322] [19:38:41:495-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   71.614781] [   T2322] [19:38:42:519-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   72.638791] [   T2322] [19:38:43:543-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   73.662774] [   T2322] [19:38:44:567-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   74.686789] [   T2322] [19:38:45:591-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   75.710795] [   T2322] [19:38:46:615-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   76.734785] [   T2322] [19:38:47:639-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   77.758790] [   T2322] [19:38:48:663-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   78.782787] [   T2322] [19:38:49:687-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   79.806786] [   T2322] [19:38:50:711-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   80.830793] [   T2322] [19:38:51:735-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+=== counts thermal fail
+37
+20
+=== current
+/sys/class/xm_power/charger/charger_common/real_type=SDP|
+/sys/class/xm_power/charger/charger_common/quick_charge_type=0|
+/sys/class/xm_power/charger/charger_common/power_max=0|
+/sys/class/xm_power/charger/charge_interface/iin_limit=buck eff_client:volt_limit 500|
+/sys/class/xm_power/charger/charge_interface/ichg_limit=buck eff_client:volt_thermal_limit 500|
+/sys/class/xm_power/cp_master/chip_ok=1|
+/sys/class/xm_power/fuelgauge/strategy_fg/authentic=1|
+/sys/class/power_supply/battery/status=Charging|
+/sys/class/power_supply/battery/capacity=31|
+/sys/class/power_supply/battery/voltage_now=3794000|
+/sys/class/power_supply/battery/current_now=237000|
+/sys/class/power_supply/battery/temp=360|
+=== upower
+    state:               charging
+    percentage:          31%
+    temperature:         36 degrees C
+    icon-name:          'battery-good-charging-symbolic'
+    icon-name:          'ac-adapter-symbolic'
+    icon-name:          'ac-adapter-symbolic'
+    state:               charging
+    percentage:          31%
+=== dmesg tail 40
+[   71.139823] [     T10] [19:38:42:044-E][   10][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[   71.139825] [     T10] [19:38:42:044-E][   10][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[   71.141956] [     T10] [19:38:42:046-E][   10][mca_strategy_fg]fg_update_status:2707 UISOC:33 CURRENT:216000 RSOC:31 VOLTAGE:3794 TEMP:360 PVBAT:3794 PIBAT:216 PTBAT:36 HEALTH:1
+[   71.141963] [     T10] [19:38:42:046-E][   10][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[   71.142055] [     T10] [19:38:42:046-E][   10][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[   71.142057] [     T10] [19:38:42:046-E][   10][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:33, rm:0
+[   71.142059] [     T10] [19:38:42:046-E][   10][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:66 plugin:43
+[   71.614781] [   T2322] [19:38:42:519-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   71.902783] [   T4804] PowerDet:start 
+[   71.902794] [   T4804] PowerDet:active wake lock: charger_wakelock, active_since: 28766 ms , active_count: 1
+[   71.902799] [   T4804] PowerDet:active wake lock: 5-004c, active_since: 33322 ms , active_count: 1
+[   71.902801] [   T4804] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 21251 ms , active_count: 1
+[   71.902802] [   T4804] PowerDet:active wake lock: a600000.ssusb, active_since: 69229 ms , active_count: 1
+[   72.638791] [   T2322] [19:38:43:543-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   73.662774] [   T2322] [19:38:44:567-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   74.686789] [   T2322] [19:38:45:591-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   74.989643] [   T4804] [19:38:45:894-E][ 4804][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3794, vbus: 4873000, ibus: 456000
+[   74.989654] [   T4804] [19:38:45:894-E][ 4804][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[   75.547355] [   T7176] [19:38:46:452-E][ 7176][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3794
+[   75.547448] [   T7176] [19:38:46:452-E][ 7176][qcom_battery_gauge]qbg_sysfs_show:1570 5, 31
+[   75.710795] [   T2322] [19:38:46:615-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   76.005512] [   T2322] [kworke][0x638a5251][19:38:46.910234] wcn7750: [2322:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[   76.025234] [  T17993] [schedu][0x6390197e][19:38:46.929956] wcn7750: [17993:I:OSIF] scan start scan id 40965
+[   76.263146] [     T10] [19:38:47:167-E][   10][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 304000, volt: 3793, temp: 360, rsoc: 31, rm: 2818000, fcc: 9024000, cc: 133, soh: 100, pack: 2
+[   76.263169] [     T10] [19:38:47:167-E][   10][mca_smem]get_smem_battery_info:65 zero_speed_start_mode: 0
+[   76.263173] [     T10] [19:38:47:167-E][   10][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[   76.263176] [     T10] [19:38:47:167-E][   10][mca_strategy_fg]strategy_fg_update_vcuttoff_voltage:760 vcutoff_reg:3300, vcutoff_fw 3250
+[   76.265280] [     T10] [19:38:47:170-E][   10][mca_strategy_fg]fg_update_status:2707 UISOC:33 CURRENT:304000 RSOC:31 VOLTAGE:3793 TEMP:360 PVBAT:3793 PIBAT:304 PTBAT:36 HEALTH:1
+[   76.265286] [     T10] [19:38:47:170-E][   10][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4455, chrg_state: 1, chrg_fcc: 500
+[   76.265386] [     T10] [19:38:47:170-E][   10][mca_strategy_fg]mca_strategy_check_batt_emerg:2022 get batt sn failed, try again
+[   76.265388] [     T10] [19:38:47:170-E][   10][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:33, rm:0
+[   76.265390] [     T10] [19:38:47:170-E][   10][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:71 plugin:43
+[   76.734785] [   T2322] [19:38:47:639-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   77.758790] [   T2322] [19:38:48:663-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   78.782787] [   T2322] [19:38:49:687-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   78.814774] [      C7] [19:38:49.719] <5> [nanodev] Nanosic_GPIO_sleep 261: set gpio sleep pin 0
+[   79.673568] [  T17993] [schedu][0x67bcf28f][19:38:50.578290] wcn7750: [17993:I:OSIF] vdev 0, scan id 40965 type COMPLETED(1) reason COMPLETED(1) scan found 27 bss
+[   79.806786] [   T2322] [19:38:50:711-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   80.830793] [   T2322] [19:38:51:735-E][ 2322][mca_thermal]mca_charger_thermal_init_wired_voter:884 init wire voter failed
+[   81.331220] [  T19976] [19:38:52:235-E][19976][cp_class]cp_sysfs_show:799 cp_sysfs_show dev_driverdata is 0

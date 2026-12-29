@@ -1,0 +1,27 @@
+#!/bin/sh
+# Phase 7.2: late quick-charge closure after ADSP/gauge is operational.
+# mca_strategy_quickchg needs FG init + buckchg voters + bq25960 CP ready.
+# If its first probe is deferred, retry the stock platform driver bind until
+# FG is initialized; only then load charger_thermal/sysfs so the div voters exist.
+# Stock modules only; no sysfs/DT/regulator/MMIO writes and no forced votes.
+set -u
+# Wait until the ADSP gauge has exposed the battery (bounded).
+i=0
+while [ $i -lt 80 ]; do
+    [ -r /sys/class/power_supply/battery/status ] && [ -s /sys/class/xm_power/fg_master/vbatt ] && break
+    sleep 0.5
+    i=$((i + 1))
+done
+/usr/local/sbin/yupei-modload.sh mca_strategy_quickchg 2>&1 | tail -30
+# Retry stock driver bind (normal Linux driver-model bind, no power votes)
+# until quick_charge sysfs exists (FG init may still be in progress).
+i=0
+while [ $i -lt 60 ]; do
+    [ -r /sys/class/xm_power/charger/quick_charge/quick_charge_type ] && break
+    echo soc:mca_strategy_quick_charge > /sys/bus/platform/drivers/strtategy-quick-charge/bind 2>/dev/null || true
+    sleep 0.5
+    i=$((i + 1))
+done
+/usr/local/sbin/yupei-modload.sh mca_charger_thermal mca_qcom_sysfs 2>&1 | tail -30
+sleep 1
+echo "yupei-charger-quickchg: auth=$(cat /sys/class/xm_power/fuelgauge/strategy_fg/authentic 2>/dev/null) quick_type=$(cat /sys/class/xm_power/charger/quick_charge/quick_charge_type 2>/dev/null) iin=$(cat /sys/class/xm_power/charger/charge_interface/iin_limit 2>/dev/null) thermal_fail=$(dmesg | grep -c mca_charger_thermal_init_wired_voter)"

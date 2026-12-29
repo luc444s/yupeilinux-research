@@ -1,0 +1,7 @@
+path=/home/lucas/yupei-phase7-work/phase7.2-charger-fast-v1/rootfs-phase7.2-charger-fast-v1.tar.gz
+bytes=635804905
+sha256=97b6dfbe0e348aa2ed42a58579cd7a1acad202ae20ec50162ec43a1f2a3cf731
+built_utc=2026-12-19T17:51:39Z
+parent_profile_sha256=8826f0bc156fe7c0242c21362b4dd2494d39ff5e40b59c250e2b747fd16b32ad
+baseline_v22_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+stable_boot_image_sha256=d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc
