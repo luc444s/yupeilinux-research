@@ -1,0 +1,39 @@
+#!/bin/sh
+# Native GNOME Shell Wayland session on Yupei, using the patched Mutter/Zink stack.
+set -eu
+
+export XDG_RUNTIME_DIR=/run/yupei-desktop
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=gnome
+export XDG_CURRENT_DESKTOP=GNOME
+export LD_LIBRARY_PATH=/opt/yupei/graphics/mutter/lib:/opt/yupei/graphics/mesa/lib
+export PATH=/opt/yupei/graphics/mutter/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export GI_TYPELIB_PATH=/usr/lib/aarch64-linux-gnu/mutter-16:/usr/lib/aarch64-linux-gnu/girepository-1.0
+export GALLIUM_DRIVER=zink
+export MESA_LOADER_DRIVER_OVERRIDE=zink
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+export GSETTINGS_SCHEMA_DIR=/usr/share/glib-2.0/schemas
+export GLYCIN_DISABLE_SANDBOX=1
+export MESA_SHADER_CACHE_DIR="${HOME:-/tmp}/.cache/yupei-mesa"
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+# PipeWire/PipeWire-Pulse live in the systemd user runtime dir; give GNOME
+# Shell and gsd-media-keys the PulseAudio-compatible socket explicitly.
+export PULSE_SERVER="unix:/run/user/1000/pulse/native"
+export PULSE_COOKIE="/home/yupei/.config/pulse/cookie"
+mkdir -p "$MESA_SHADER_CACHE_DIR" "${HOME:-/tmp}/.cache/dconf"
+
+exec >>/tmp/yupei-gnome.log 2>&1
+
+exec dbus-run-session -- sh -c '
+    # Minimal session manager for GNOME Shell power menu + gsd-media-keys.
+    ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &
+    sleep 1
+    # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.
+    ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &
+    /usr/libexec/gsd-rfkill &
+    gsd_pid=$!
+    trap "kill $gsd_pid 2>/dev/null || true" EXIT
+    gnome-shell --wayland --mode=user
+'

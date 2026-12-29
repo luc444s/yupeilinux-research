@@ -1,0 +1,24 @@
+Diagnóstico y verificación de brillo (2026-12-21 ~14:54-14:58 UTC):
+
+Antes:
+- /sys/class/backlight/panel0-backlight: brightness=307 max=4095 actual=0 bl_power=0 type=raw scale=unknown
+- Procesos gsd: solo gsd-media-keys y gsd-rfkill; ausente gsd-power.
+- D-Bus de sesión sin org.gnome.SettingsDaemon.Power.
+- Intento de lanzar gsd-power fuera de la sesión:
+  power-plugin-WARNING: No logind found: Unknown object '/org/freedesktop/login1/session/auto'
+  power-plugin-CRITICAL: gsd_power_backlight_abs_to_percentage: assertion 'value >= min' failed
+  power-plugin-WARNING: Error executing backlight helper: Failed to execute child process "pkexec"
+- /usr/libexec/gsd-power existe; /usr/libexec/gsd-backlight-helper existe; pkexec no.
+- /usr/local/bin/yupei-gnome-shell no lanzaba gsd-power.
+
+Corrección:
+- /usr/local/bin/yupei-gnome-shell actualizado (sha256 57e43df75309d9e996c461be03d2d8f4950d0b1bb7c4bbb18ef061349d5c3205),
+  backup en /usr/local/bin/yupei-gnome-shell.bak-20261221-brightness.
+- gsd-power lanzado dentro de user.slice/user-0.slice/session-4.scope (cgroup de la sesión).
+
+Después:
+- gsd-power PID 103205, cgroup 0::/user.slice/user-0.slice/session-4.scope, sin avisos de logind/pkexec.
+- org.gnome.SettingsDaemon.Power presente; org.gnome.SettingsDaemon.Power.Screen Brightness = 7.
+- Set Brightness=10 -> sysfs brightness 307 -> 446 (verificado).
+- Set Brightness=7 -> sysfs brightness 324; restaurado manualmente a 307 (valor original).
+- Yupei-zramd sigue enabled+active; sin cambios en zram/DAMON.
