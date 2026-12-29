@@ -1,0 +1,66 @@
+root@yupei:/# profile=profile=phase7.1-battery-exposure-v1 up=117.44 state=running failed=0
+upower.service active=active result=success
+yupei-battery-guard.service active=active result=success
+yupei-battery-telemetry.timer active=active result=success
+yupei-battery-telemetry.service active=active result=success
+yupei-gnome-shell.service active=active result=success
+=== upower -d
+Device: /org/freedesktop/UPower/devices/battery_battery
+  native-path:          battery
+    state:               charging
+    warning-level:       none
+    energy-rate:         0.94875 W
+    percentage:          30%
+    temperature:         35 degrees C
+    capacity:            98.087%
+    icon-name:          'battery-good-charging-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_wireless
+  native-path:          wireless
+    warning-level:       none
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_usb
+  native-path:          usb
+    warning-level:       none
+    online:              yes
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+    state:               charging
+    warning-level:       none
+    energy-rate:         0.94875 W
+    percentage:          30%
+    icon-name:          'battery-good-charging-symbolic'
+=== battery
+status=Charging capacity=30% level=Normal present=1
+voltage=3796000 uV current=182000 uA temp=350 0.1C health=Good tech=Li-poly
+charge_full=9024000 uAh design=9200000 cycles=132
+usb_present=1 usb_online=1 usb_V=4877000 usb_I=456000
+fg vbatt=3796 ibatt=182000 rsoc=30 temp=350 rm=2728000
+=== guard
+     Active: active (running) since Mon 2026-04-13 19:38:06 UTC; 1min 21s ago
+ Invocation: 9c03dfa7f68e478298f83e5f873eebf4
+    Process: 7077 ExecStartPre=/bin/sh -c mkdir -p /run/yupei/battery && echo 0 > /run/yupei/battery/current_now (code=exited, status=0/SUCCESS)
+   Main PID: 7093 (battery-guard)
+     Memory: 328K (peak: 1.7M)
+        CPU: 26ms
+     CGroup: /system.slice/yupei-battery-guard.service
+             └─7093 /bin/bash /usr/lib/yupei/battery-guard
+=== upower journal
+Apr 13 19:38:14 yupei upowerd[7099]: g_dbus_interface_skeleton_export: assertion 'g_variant_is_object_path (object_path)' failed
+Apr 13 19:39:01 yupei upowerd[7099]: did not recognize type Wireless, please report
+Apr 13 19:39:01 yupei upowerd[7099]: did not recognize type Unknown, please report
+=== fake_soc
+3023
+
+30
+
+=== gnome shell sees UPower? journal
+Apr 13 19:38:06 yupei systemd[1]: Starting yupei-battery-guard.service - Battery: real percentage, charging sign for UPower, over-discharge power-off...
+Apr 13 19:38:06 yupei systemd[1]: Started yupei-battery-guard.service - Battery: real percentage, charging sign for UPower, over-discharge power-off.
+Apr 13 19:38:06 yupei systemd[1]: Starting upower.service - Daemon for power management...
+Apr 13 19:38:06 yupei systemd[1]: Started upower.service - Daemon for power management.
+Apr 13 19:38:14 yupei upowerd[7099]: g_dbus_interface_skeleton_export: assertion 'g_variant_is_object_path (object_path)' failed
+Apr 13 19:39:01 yupei upowerd[7099]: did not recognize type Wireless, please report
+Apr 13 19:39:01 yupei upowerd[7099]: did not recognize type Unknown, please report
+=== display
+bl=0 drm=       active=1

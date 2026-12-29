@@ -1,0 +1,53 @@
+root@yupei:/# profile=profile=phase7.1-battery-exposure-v1 up=115.55 state=degraded failed=1
+● upower.service loaded failed failed Daemon for power management
+upower.service active=failed result=exit-code
+yupei-battery-guard.service active=active result=success
+yupei-battery-telemetry.timer active=active result=success
+yupei-battery-telemetry.service active=active result=success
+yupei-gnome-shell.service active=active result=success
+=== upower status
+× upower.service - Daemon for power management
+     Loaded: loaded (/usr/lib/systemd/system/upower.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/upower.service.d
+             └─yupei.conf
+     Active: failed (Result: exit-code) since Mon 2026-04-13 19:38:53 UTC; 32s ago
+ Invocation: 9df98aa4d205454bb2e86b77f6f0cf9d
+       Docs: man:upowerd(8)
+    Process: 18736 ExecStart=/usr/libexec/upowerd (code=exited, status=226/NAMESPACE)
+   Main PID: 18736 (code=exited, status=226/NAMESPACE)
+=== upower -d
+Device: /org/freedesktop/UPower/devices/battery_battery
+  native-path:          battery
+    state:               charging
+    warning-level:       none
+    energy-rate:         0.82782 W
+    percentage:          30%
+    icon-name:          'battery-good-charging-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_usb
+  native-path:          usb
+    warning-level:       none
+    online:              yes
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_wireless
+  native-path:          wireless
+    warning-level:       none
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+    state:               charging
+    warning-level:       none
+    energy-rate:         0.82782 W
+    percentage:          30%
+    icon-name:          'battery-good-charging-symbolic'
+=== battery
+status=Charging capacity=30% level=Normal present=1
+voltage=3780000 uV current=1220000 uA temp=360 0.1C health=Good tech=Li-poly
+charge_full=9024000 uAh design=9200000 cycles=132
+usb_present=1 usb_online=1 usb_V=4875000 usb_I=459000
+fg vbatt=3780 ibatt=1220000 rsoc=29 temp=360 rm=2669000
+=== battery guard logs
+-- No entries --
+=== upower service journal
+Apr 13 19:39:26 yupei upowerd[19375]: USB power supply /sys/devices/platform/soc/soc:mca_business_charger/power_supply/usb without usb_type property, please report
+Apr 13 19:39:26 yupei upowerd[19375]: did not recognize type Wireless, please report
+Apr 13 19:39:26 yupei upowerd[19375]: g_dbus_interface_skeleton_export: assertion 'g_variant_is_object_path (object_path)' failed

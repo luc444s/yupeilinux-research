@@ -1,0 +1,49 @@
+root@yupei:/# profile=profile=phase7.1-battery-exposure-v1 up=114.20 state=running failed=0
+timer=active svc=active
+display bl=4 drm=       active=0
+status=Charging capacity=32% level=Normal present=1
+voltage=3823000 uV current=-442000 uA temp=340 0.1C health=Good tech=Li-poly
+charge_full=9024000 uAh design=9200000 cycles=132
+usb_present=1 usb_online=1 usb_V=4873000 usb_I=453000
+fg vbatt=3823 ibatt=-442000 rsoc=30 temp=340 rm=2760000
+wc0_thermal=0 subpmic0=61 retry0=1
+APSS_residency_pct=84 irq_rate=75/s wake_delta=0
+after10_thermal=0 subpmic=61 retry=1
+status=Charging capacity=32% level=Normal present=1
+voltage=3825000 uV current=-452000 uA temp=340 0.1C health=Good tech=Li-poly
+charge_full=9024000 uAh design=9200000 cycles=132
+usb_present=1 usb_online=1 usb_V=4874000 usb_I=456000
+fg vbatt=3825 ibatt=-452000 rsoc=30 temp=340 rm=2765000
+recent dmesg errors:
+[  121.327574] [     T90] [19:39:32:397-E][   90][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  121.825533] [     T36] PowerDet:active wake lock: charger_wakelock, active_since: 31232 ms , active_count: 1
+[  121.832982] [   T2335] [19:39:32:902-E][ 2335][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[  121.832987] [   T2335] [19:39:32:902-E][ 2335][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[  121.834927] [   T2335] [19:39:32:904-E][ 2335][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -447000, volt: 3825, temp: 340, rsoc: 30, rm: 2760000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[  121.834934] [   T2335] [19:39:32:904-E][ 2335][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  121.838924] [   T2335] [19:39:32:908-E][ 2335][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[  121.839762] [   T2335] [19:39:32:909-E][ 2335][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 1, chrg_fcc: 500
+[  121.839765] [   T2335] [19:39:32:909-E][ 2335][mca_strategy_fg]strategy_fg_monitor_workfunc:2981 RM/FCC abnormal: rm=2760000, fcc=9024000, dc=9200000, enable_fcc_default=0, batt_auth=0, fg_error=0
+[  121.839769] [   T2335] [19:39:32:909-E][ 2335][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:0, soc:32, rm:0
+[  121.839771] [   T2335] [19:39:32:909-E][ 2335][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:91 plugin:90
+[  125.920800] [     T58] [xiaomi_power] pm_get_batt_current_now:  battery current: -443mA 
+[  126.953002] [     T84] [19:39:38:022-E][   84][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[  126.953011] [     T84] [19:39:38:022-E][   84][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[  126.954952] [     T84] [19:39:38:024-E][   84][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -453000, volt: 3825, temp: 340, rsoc: 30, rm: 2765000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[  126.954959] [     T84] [19:39:38:024-E][   84][qcom_battery_gauge]qbg_set_one_cutoff_voltage:1111 not support this function (want set:3250)
+[  126.959943] [     T84] [19:39:38:029-E][   84][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[  126.959949] [     T84] [19:39:38:029-E][   84][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 1, chrg_fcc: 500
+[  126.959953] [     T84] [19:39:38:029-E][   84][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:0, soc:32, rm:0
+[  126.959955] [     T84] [19:39:38:029-E][   84][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:121 plugin:90
+[  128.606106] [  T19357] [19:39:39:675-E][19357][qcom_battery_gauge]qbg_sysfs_show:1570 1, 3825
+[  128.606957] [  T19358] [19:39:39:676-E][19358][qcom_battery_gauge]qbg_sysfs_show:1570 4, -452000
+[  128.608187] [  T19359] [19:39:39:678-E][19359][qcom_battery_gauge]qbg_sysfs_show:1570 5, 30
+[  128.610390] [  T19360] [19:39:39:680-E][19360][qcom_battery_gauge]qbg_sysfs_show:1570 6, 340
+[  128.610991] [  T19361] [19:39:39:680-E][19361][qcom_battery_gauge]qbg_sysfs_show:1570 10, 2765000
+service journal:
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18619]: loaded: mca_strategy_buckchg (/opt/yupei/mods/vendor_dlkm/mca_strategy_buckchg.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18619]: loaded: mca_soc_limit (/opt/yupei/mods/vendor_dlkm/mca_soc_limit.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18619]: loaded: mca_pd_auth (/opt/yupei/mods/vendor_dlkm/mca_pd_auth.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18619]: loaded: mca_vbat_ovp_monitor (/opt/yupei/mods/vendor_dlkm/mca_vbat_ovp_monitor.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18619]: loaded: mca_ibat_ocp_monitor (/opt/yupei/mods/vendor_dlkm/mca_ibat_ocp_monitor.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18614]: yupei-battery-telemetry: adsp=running fg=3773/1973000/30 ps_status=Charging ps_cap=32 ps_I=1973000 ps_temp=340

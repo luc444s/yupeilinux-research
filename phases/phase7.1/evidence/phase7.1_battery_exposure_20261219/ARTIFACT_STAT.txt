@@ -1,0 +1,7 @@
+path=/home/lucas/yupei-phase7-work/phase7.1-battery-exposure-v1/rootfs-phase7.1-battery-exposure-v1.tar.gz
+bytes=635802832
+sha256=8826f0bc156fe7c0242c21362b4dd2494d39ff5e40b59c250e2b747fd16b32ad
+built_utc=2026-12-19T16:41:43Z
+parent_profile_sha256=422950d99211e9fe03799d85c7d92f0c9968b9db1be6e0e8f3efae572d3d393e
+baseline_v22_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+stable_boot_image_sha256=d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc

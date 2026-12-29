@@ -1,0 +1,41 @@
+root@yupei:/# profile=profile=phase7.1-battery-exposure-v1 up=116.58 state=running failed=0
+upower.service active=active result=success
+yupei-battery-guard.service active=active result=success
+yupei-battery-telemetry.timer active=active result=success
+yupei-battery-telemetry.service active=active result=success
+yupei-gnome-shell.service active=active result=success
+sys_i=184000 guard_i=248000 status=Charging cap=31 temp=350
+=== upower -d
+Device: /org/freedesktop/UPower/devices/battery_battery
+    state:               charging
+    energy-rate:         1.013 W
+    time to full:        23.3 hours
+    percentage:          31%
+    icon-name:          'battery-good-charging-symbolic'
+    icon-name:          'ac-adapter-symbolic'
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+    state:               charging
+    energy-rate:         1.013 W
+    time to full:        23.3 hours
+    percentage:          31%
+    icon-name:          'battery-good-charging-symbolic'
+=== guard
+   Main PID: 7146 (battery-guard)
+     Memory: 328K (peak: 1.5M)
+        CPU: 29ms
+     CGroup: /system.slice/yupei-battery-guard.service
+             └─7146 /bin/bash /usr/lib/yupei/battery-guard
+=== upower journal
+Apr 13 19:39:01 yupei upowerd[19190]: USB power supply /sys/devices/platform/soc/soc:mca_business_charger/power_supply/usb without usb_type property, please report
+Apr 13 19:39:01 yupei upowerd[19190]: did not recognize type Wireless, please report
+Apr 13 19:39:01 yupei upowerd[19190]: g_dbus_interface_skeleton_export: assertion 'g_variant_is_object_path (object_path)' failed
+=== battery service journal
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18603]: loaded: mca_strategy_buckchg (/opt/yupei/mods/vendor_dlkm/mca_strategy_buckchg.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18603]: loaded: mca_soc_limit (/opt/yupei/mods/vendor_dlkm/mca_soc_limit.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18603]: loaded: mca_pd_auth (/opt/yupei/mods/vendor_dlkm/mca_pd_auth.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18603]: loaded: mca_vbat_ovp_monitor (/opt/yupei/mods/vendor_dlkm/mca_vbat_ovp_monitor.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18603]: loaded: mca_ibat_ocp_monitor (/opt/yupei/mods/vendor_dlkm/mca_ibat_ocp_monitor.ko)
+Apr 13 19:39:01 yupei yupei-battery-telemetry[18598]: yupei-battery-telemetry: adsp=running fg=3764/1794000/31 ps_status=Charging ps_cap=33 ps_I=1794000 ps_temp=350
+=== display
+bl=0 drm=       active=1

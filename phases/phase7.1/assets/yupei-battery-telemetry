@@ -1,0 +1,27 @@
+#!/bin/sh
+# Phase 7.1: persist Xiaomi MCA battery/charger closure so Debian exposes the
+# standard /sys/class/power_supply/battery interface and safe stock charging
+# (JEITA + OVP/OCP + charge thermal + SoC limit) with USB attached.
+# Reversible module load only; no partition/DT/regulator/clock writes.
+set -u
+for i in $(seq 1 40); do
+    st=$(cat /sys/class/remoteproc/remoteproc0/state 2>/dev/null || true)
+    [ "$st" = "running" ] && break
+    sleep 0.5
+done
+# Ordered after ADSP/audio bring-up by yupei-battery-telemetry.timer (90 s).
+# 1) gauge + standard battery + charger core (needed for power_supply/battery)
+# 2) JEITA/buck charger strategy (completes PMIC init; enables USB charging)
+# 3) safety monitors (thermal/SoC/OVP/OCP/PD auth) + sysfs diagnostics
+/usr/local/sbin/yupei-modload.sh \
+    mca_qcom_battery_gauge mca_strategy_fg_comp mca_business_battery_comp \
+    mca_business_charger_comp mca_buckchg_jeita mca_basic_wireless \
+    mca_strategy_buckchg mca_soc_limit mca_pd_auth \
+    mca_vbat_ovp_monitor mca_ibat_ocp_monitor 2>&1 | tail -60
+i=0
+while [ $i -lt 40 ]; do
+    [ -s /sys/class/xm_power/fg_master/vbatt ] && [ -r /sys/class/power_supply/battery/capacity ] && \
+        [ "$(cat /sys/class/power_supply/battery/capacity 2>/dev/null)" != "0" ] && break
+    sleep 0.5; i=$((i+1))
+done
+echo "yupei-battery-telemetry: adsp=$(cat /sys/class/remoteproc/remoteproc0/state 2>/dev/null) fg=$(cat /sys/class/xm_power/fg_master/vbatt 2>/dev/null)/$(cat /sys/class/xm_power/fg_master/ibatt 2>/dev/null)/$(cat /sys/class/xm_power/fg_master/rsoc 2>/dev/null) ps_status=$(cat /sys/class/power_supply/battery/status 2>/dev/null) ps_cap=$(cat /sys/class/power_supply/battery/capacity 2>/dev/null) ps_I=$(cat /sys/class/power_supply/battery/current_now 2>/dev/null) ps_temp=$(cat /sys/class/power_supply/battery/temp 2>/dev/null)"

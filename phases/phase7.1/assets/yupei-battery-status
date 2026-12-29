@@ -1,0 +1,8 @@
+#!/bin/sh
+# Read-only battery/charger summary from standard power_supply + Xiaomi gauge.
+p=/sys/class/power_supply/battery
+echo "status=$(cat $p/status 2>/dev/null) capacity=$(cat $p/capacity 2>/dev/null)% level=$(cat $p/capacity_level 2>/dev/null) present=$(cat $p/present 2>/dev/null)"
+echo "voltage=$(cat $p/voltage_now 2>/dev/null) uV current=$(cat $p/current_now 2>/dev/null) uA temp=$(cat $p/temp 2>/dev/null) 0.1C health=$(cat $p/health 2>/dev/null) tech=$(cat $p/technology 2>/dev/null)"
+echo "charge_full=$(cat $p/charge_full 2>/dev/null) uAh design=$(cat $p/charge_full_design 2>/dev/null) cycles=$(cat $p/cycle_count 2>/dev/null)"
+echo "usb_present=$(cat /sys/class/power_supply/usb/present 2>/dev/null) usb_online=$(cat /sys/class/power_supply/usb/online 2>/dev/null) usb_V=$(cat /sys/class/power_supply/usb/voltage_now 2>/dev/null) usb_I=$(cat /sys/class/power_supply/usb/current_now 2>/dev/null)"
+echo "fg vbatt=$(cat /sys/class/xm_power/fg_master/vbatt 2>/dev/null) ibatt=$(cat /sys/class/xm_power/fg_master/ibatt 2>/dev/null) rsoc=$(cat /sys/class/xm_power/fg_master/rsoc 2>/dev/null) temp=$(cat /sys/class/xm_power/fg_master/temp 2>/dev/null) rm=$(cat /sys/class/xm_power/fg_master/rm 2>/dev/null)"

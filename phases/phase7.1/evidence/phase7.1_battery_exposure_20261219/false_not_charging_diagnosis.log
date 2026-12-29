@@ -1,0 +1,144 @@
+root@yupei:/# profile=profile=phase7.1-battery-exposure-v1 up=1010.41 state=running failed=0
+display bl=4 drm=       active=0
+=== sysfs battery
+status=Charging
+capacity=31
+capacity_level=Normal
+present=1
+voltage_now=3809000
+current_now=-264000
+temp=340
+health=Good
+charge_full=9024000
+charge_full_design=9200000
+cycle_count=132
+=== sysfs usb
+present=1
+online=1
+voltage_now=4876000
+current_now=453000
+usb_type=
+=== ucsi
+ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1: online=1 usb_type=[C] PD PD_PPS voltage=5000000
+=== fg
+vbatt=3809 ibatt=-264000 rsoc=30 temp=340 rm=2789000 
+=== upower
+Device: /org/freedesktop/UPower/devices/battery_battery
+  native-path:          battery
+    state:               discharging
+    warning-level:       none
+    energy-rate:         1.60527 W
+    percentage:          31%
+    icon-name:          'battery-good-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_wireless
+  native-path:          wireless
+    warning-level:       none
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/line_power_usb
+  native-path:          usb
+    warning-level:       none
+    online:              yes
+    icon-name:          'ac-adapter-symbolic'
+Device: /org/freedesktop/UPower/devices/DisplayDevice
+    state:               discharging
+    warning-level:       none
+    energy-rate:         1.60527 W
+    percentage:          31%
+    icon-name:          'battery-good-symbolic'
+=== upower status
+active
+7099 /usr/libexec/upowerd
+=== battery guard
+active
+440000
+
+3090
+
+31
+
+=== dmesg recent charger
+[  969.255709] [   T8215] [drm:_disp_cache_state_set:4982] [sde error]llcc disp slice state = 0
+[  969.256756] [   T8215] [sde_cesta:_sde_cesta_check_mode2_entry_status:136]: [sde error cesta]cesata:0 mode2 entry failed, trial:10, status:0x0
+[  969.256816] [   T8215] [sde_cesta:sde_cesta_resource_disable:867]: [sde error cesta]mode2 entry failed ret:-16
+[  969.441823] [     T83] [19:53:40:035-E][   83][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[  969.441827] [     T83] [19:53:40:035-E][   83][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[  969.441988] [     T83] [19:53:40:035-E][   83][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -425000, volt: 3811, temp: 340, rsoc: 30, rm: 2783000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[  969.444594] [     T83] [19:53:40:037-E][   83][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[  969.444599] [     T83] [19:53:40:037-E][   83][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 1, chrg_fcc: 2000
+[  969.444603] [     T83] [19:53:40:037-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:3, soc:32, rm:0
+[  969.444605] [     T83] [19:53:40:037-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:964 plugin:729
+[  971.743852] [   T1423] PowerDet:active wake lock: charger_wakelock, active_since: 242035 ms , active_count: 7
+[  974.564166] [     T84] [19:53:45:157-E][   84][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[  974.564174] [     T84] [19:53:45:157-E][   84][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[  974.564343] [     T84] [19:53:45:157-E][   84][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -444000, volt: 3813, temp: 340, rsoc: 30, rm: 2783000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[  974.566469] [     T84] [19:53:45:159-E][   84][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[  974.566475] [     T84] [19:53:45:159-E][   84][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 1, chrg_fcc: 2000
+[  974.566478] [     T84] [19:53:45:159-E][   84][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:3, soc:32, rm:0
+[  974.566480] [     T84] [19:53:45:159-E][   84][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:969 plugin:729
+[  976.107054] [  T10742] [19:53:46:700-E][10742][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 3, vbat: 3814, vbus: 5054000, ibus: 453000
+[  976.107062] [  T10742] [19:53:46:700-E][10742][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[batt_auth][2000], input_suspend:[(null)][0]
+[  979.682760] [     T83] [19:53:50:275-E][   83][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[  979.682766] [     T83] [19:53:50:275-E][   83][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[  979.682978] [     T83] [19:53:50:276-E][   83][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -427000, volt: 3813, temp: 340, rsoc: 30, rm: 2783000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[  979.685103] [     T83] [19:53:50:278-E][   83][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[  979.685109] [     T83] [19:53:50:278-E][   83][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 1, chrg_fcc: 2000
+[  979.685112] [     T83] [19:53:50:278-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:3, soc:32, rm:0
+[  979.685114] [     T83] [19:53:50:278-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:974 plugin:729
+[  981.078392] [  T18934] [19:53:51:671-E][18934][mca_business_charger]update_usb_pd_type:117 real_type changed: 3 => 0
+[  981.078398] [  T18934] [19:53:51:671-E][18934][mca_business_charger]business_charger_process_usb_sns_func:657 usb_resent: 0, fw_update: 0
+[  981.078406] [  T18934] [19:53:51:671-E][18934][mca_strategy_buckchg]strategy_buckchg_sw_cv_stop:2597 chg_status: 1, stop sw_cv_work
+[  981.078494] [  T18934] [19:53:51:671-E][18934][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 500
+[  981.084177] [  T18934] [19:53:51:677-E][18934][mca_strategy_buckchg]strategy_buckchg_enable:398 0
+[  981.084396] [  T18934] [19:53:51:677-E][18934][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  981.084982] [  T18934] [19:53:51:678-E][18934][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 100
+[  981.086380] [  T18934] [19:53:51:679-E][18934][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 0
+[  981.086386] [  T18934] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  984.804683] [     T84] [19:53:55:397-E][   84][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[  984.804690] [     T84] [19:53:55:397-E][   84][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[  984.804862] [     T84] [19:53:55:398-E][   84][qcom_battery_gauge]qbg_get_batt_info:1043 curr: 167000, volt: 3803, temp: 340, rsoc: 30, rm: 2788000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[  984.806990] [     T84] [19:53:55:400-E][   84][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[  984.807172] [     T84] [19:53:55:400-E][   84][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 2, chrg_fcc: 100
+[  984.807175] [     T84] [19:53:55:400-E][   84][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:0, soc:32, rm:0
+[  984.807177] [     T84] [19:53:55:400-E][   84][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:979 plugin:729
+[  995.010798] [  T18934] [19:54:05:603-E][18934][mca_business_charger]business_charger_process_usb_sns_func:657 usb_resent: 1, fw_update: 0
+[  995.010926] [  T18934] [19:54:05:604-E][18934][mca_smart_charge]smart_charge_ichg_control:1153 smartchg_delta_ichg 100
+[  995.014585] [  T10739] [19:54:05:607-E][10739][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 100
+[  995.019133] [  T10739] [19:54:05:612-E][10739][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [0][online], chg_type: 0, vbat: 3802, vbus: 5013000, ibus: 359000
+[  995.019136] [  T10739] [19:54:05:612-E][10739][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  995.019333] [  T10739] [19:54:05:612-E][10739][mca_strategy_buckchg]strategy_buckchg_enable:398 1
+[  995.020448] [  T10739] [19:54:05:613-E][10739][mca_strategy_buckchg]strategy_buckchg_monitor_workfunc:2554 recover buck charging
+[  995.028248] [  T10739] [19:54:05:621-E][10739][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 7, chg_status: 0, chg_en: [1][online], chg_type: 0, vbat: 3802, vbus: 5012000, ibus: 362000
+[  995.028250] [  T10739] [19:54:05:621-E][10739][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[icl_limit][100], adsp_icl[100], ichg:[volt_thermal_limit][100], input_suspend:[(null)][0]
+[  995.029191] [  T10739] [19:54:05:622-E][10739][mca_strategy_buckchg]strategy_buckchg_monitor_workfunc:2554 recover buck charging
+[  995.746447] [  T18934] [19:54:06:339-E][18934][mca_business_charger]update_usb_pd_type:117 real_type changed: 0 => 1
+[  995.746485] [  T18934] [19:54:06:339-E][18934][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 500
+[  995.750754] [  T18934] receive uevent_buf 32,POWER_SUPPLY_QUICK_CHARGE_TYPE=0
+[  995.755692] [  T19785] [19:54:06:348-E][19785][mca_strategy_buckchg]strategy_buckchg_charge_limit:486 set chg current 500
+[  995.761100] [  T19785] [19:54:06:354-E][19785][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3800, vbus: 4874000, ibus: 456000
+[  995.761104] [  T19785] [19:54:06:354-E][19785][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[  995.761652] [  T19785] [19:54:06:354-E][19785][mca_strategy_buckchg]strategy_buckchg_input_limit:464 set input current 500
+[  996.034390] [     T83] [19:54:06:627-E][   83][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[  996.034394] [     T83] [19:54:06:627-E][   83][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[  996.034552] [     T83] [19:54:06:627-E][   83][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -428000, volt: 3811, temp: 340, rsoc: 30, rm: 2788000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[  996.037485] [     T83] [19:54:06:630-E][   83][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[  996.037885] [     T83] [19:54:06:631-E][   83][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 1, chrg_fcc: 500
+[  996.037889] [     T83] [19:54:06:631-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[  996.037891] [     T83] [19:54:06:631-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:984 plugin:995
+[ 1001.187155] [     T83] [19:54:11:780-E][   83][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[ 1001.187162] [     T83] [19:54:11:780-E][   83][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[ 1001.187338] [     T83] [19:54:11:780-E][   83][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -421000, volt: 3812, temp: 340, rsoc: 30, rm: 2788000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[ 1001.189933] [     T83] [19:54:11:783-E][   83][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[ 1001.189939] [     T83] [19:54:11:783-E][   83][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 1, chrg_fcc: 500
+[ 1001.189942] [     T83] [19:54:11:783-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[ 1001.189944] [     T83] [19:54:11:783-E][   83][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:996 plugin:995
+[ 1001.951169] [   T1423] PowerDet:active wake lock: charger_wakelock, active_since: 6940 ms , active_count: 8
+[ 1005.801447] [  T19785] [19:54:16:394-E][19785][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2278 pmic_chg_status: 3, chg_status: 1, chg_en: [1][online], chg_type: 1, vbat: 3813, vbus: 4878000, ibus: 456000
+[ 1005.801456] [  T19785] [19:54:16:394-E][19785][mca_strategy_buckchg]strategy_buckchg_update_charge_status:2282 ap_icl:[volt_limit][500], adsp_icl[500], ichg:[volt_thermal_limit][500], input_suspend:[(null)][0]
+[ 1006.307876] [     T84] [19:54:16:901-E][   84][qcom_battery_gauge]qbg_read_cyclecount:438 INIT get ow cycle count failed, ret: -95
+[ 1006.307882] [     T84] [19:54:16:901-E][   84][qcom_battery_gauge]qbg_get_batt_info:1017 Failed to get data 6
+[ 1006.308044] [     T84] [19:54:16:901-E][   84][qcom_battery_gauge]qbg_get_batt_info:1043 curr: -419000, volt: 3812, temp: 340, rsoc: 30, rm: 2789000, fcc: 9024000, cc: 132, soh: 100, pack: 2
+[ 1006.310145] [     T84] [19:54:16:903-E][   84][mca_strategy_fg]mca_strategy_check_onewire_batt_auth:2813 onewire batt auth fail
+[ 1006.310151] [     T84] [19:54:16:903-E][   84][qcom_battery_gauge]qbg_send_chg_data:1350 quick_chg: 0, ibatt_full: 815, vbatt_full: 4175, chrg_state: 1, chrg_fcc: 500
+[ 1006.310155] [     T84] [19:54:16:903-E][   84][mca_strategy_fg]charge_slowly_monitor_func:4809 realtype:1, soc:32, rm:0
+[ 1006.310157] [     T84] [19:54:16:903-E][   84][mca_strategy_fg]charge_slowly_monitor_func:4810 time:0, timeplugin:1001 plugin:995

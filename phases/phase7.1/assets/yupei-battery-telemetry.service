@@ -1,0 +1,16 @@
+[Unit]
+Description=Yupei battery gauge + standard power_supply battery/charger closure
+After=yupei-firmware.service yupei-vendor-modules.service yupei-dsp.service
+Wants=yupei-firmware.service yupei-vendor-modules.service
+Before=yupei-gnome-shell.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/yupei-battery-telemetry
+# Battery/charger sysfs exists now: start UPower with its corrected bind mount.
+ExecStartPost=/usr/bin/systemctl start --no-block upower.service
+TimeoutStartSec=45
+
+[Install]
+WantedBy=graphical.target
