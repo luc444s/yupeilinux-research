@@ -179,4 +179,4 @@ sudo ./install-userland.sh install boot|brightness|session|limiter|autosuspend|z
 
 ## Créditos y estado legal
 
-Proyecto de investigación personal sobre un dispositivo con bootloader desbloqueado. Reutiliza componentes open source de Qualcomm/Android (AudioReach, FastRPC, pd-mapper), código vendor de Xiaomi/Qualcomm y referencias de la comunidad (archpad, Linux mainline/msm, Mesa/Turnip, Mutter). Las licencias de cada componente upstream aplican a sus fuentes; no se incluye ninguna licencia propia todavía.
+Proyecto de investigación personal sobre un dispositivo con bootloader desbloqueado. El código y la documentación propios de YupeiLinux se publican bajo licencia **MIT** (ver [`LICENSE`](LICENSE)). Reutiliza componentes open source de Qualcomm/Android (AudioReach, FastRPC, pd-mapper), código vendor de Xiaomi/Qualcomm y referencias de la comunidad (archpad, Linux mainline/msm, Mesa/Turnip, Mutter); las licencias de cada componente upstream aplican a sus fuentes. El kernel GKI del repositorio separado `yupei-kernel-gki` se distribuye bajo GPL-2.0.
