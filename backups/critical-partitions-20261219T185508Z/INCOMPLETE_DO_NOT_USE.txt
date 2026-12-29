@@ -1,0 +1,8 @@
+This backup set is incomplete and MUST NOT be used for recovery.
+
+The Telnet transport closed long-running streams early. Several files are
+shorter than their source partitions. SHA256SUMS only identifies the truncated
+host files; it does not validate them against full partition sizes.
+
+Retained as evidence of the failed capture attempt. A new chunked, exact-size
+verified backup must supersede this set.

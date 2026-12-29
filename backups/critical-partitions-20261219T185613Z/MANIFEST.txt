@@ -1,0 +1,5 @@
+phase=8.1
+captured_utc=20261219T185613Z
+source=172.16.42.1
+receiver=172.16.42.2
+mode=read-only critical partition backup

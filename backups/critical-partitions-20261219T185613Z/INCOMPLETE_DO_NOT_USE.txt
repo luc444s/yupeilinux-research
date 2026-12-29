@@ -1,0 +1,5 @@
+This backup set is incomplete and MUST NOT be used for recovery.
+
+The 8 MiB chunk transfer was still interrupted while reading vendor_boot_a.
+Files are retained only as failure evidence. The collector now uses 1 MiB
+chunks and validates the cumulative byte count after every chunk.
