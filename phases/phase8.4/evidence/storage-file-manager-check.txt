@@ -1,0 +1,59 @@
+Trying 172.16.42.1...
+Connected to 172.16.42.1.
+Escape character is '^]'.
+
+Debian GNU/Linux 13
+root@yupei:/# <us|org.gnome.Nautilus" | grep -v grep || true; exit
+===DF===
+Filesystem     Type   Size  Used Avail Use% Mounted on
+/dev/sda35     ext4   187G  2.2G  183G   2% /
+/dev/sda35     ext4   187G  2.2G  183G   2% /
+tmpfs          tmpfs  3.7G   32K  3.7G   1% /tmp
+tmpfs          tmpfs  3.7G  3.9M  3.7G   1% /run
+===LSBLK===
+├─sde50     2M part                                                                                              uefisecapp_b
+├─sde51    48M part                                                                                              imagefv_b
+├─sde52   256K part                                                                                              shrm_b
+├─sde53     1M part                                                                                              cpucp_b
+├─sde54   128K part                                                                                              featenabler_b
+├─sde55    96M part                                                                                              vendor_boot_b
+├─sde56   256K part                                                                                              qweslicstore_b
+├─sde57   100M part                                                                                              recovery_b
+├─sde58     2M part                                                                                              xbl_ramdump_b
+├─sde59     8M part                                                                                              init_boot_b
+├─sde60    64K part                                                                                              cpucp_dtb_b
+├─sde61     1M part                                                                                              pvmfw_b
+├─sde62   512K part                                                                                              soccp_debug_b
+├─sde63    24K part                                                                                              soccp_dcd_b
+├─sde64     1M part                                                                                              toolsfv
+├─sde65    16M part                                                                                              gsort
+├─sde66   128K part                                                                                              storsec
+├─sde67   512K part                                                                                              uefivarstore
+├─sde68    32K part                                                                                              secdata
+├─sde69    20M part                                                                                              mdcompress
+├─sde70   128K part                                                                                              connsec
+├─sde71   128K part                                                                                              tzsc
+├─sde72    32M part vfat                                                    94C3-07B2                            spunvm
+├─sde73    64K part                                                                                              xbl_sc_test_mode
+├─sde74   128K part                                                                                              xbl_sc_logs
+└─sde75     8K part                                                                                              dpm
+sdf        64M disk                                                                                              
+├─sdf1    104K part                                                                                              ALIGN_TO_128K_2
+├─sdf2    896K part                                                                                              bk51
+├─sdf3      8M part                                                                                              modemst1
+├─sdf4      8M part                                                                                              modemst2
+├─sdf5      8M part                                                                                              fsg
+├─sdf6      1M part                                                                                              fsc
+└─sdf7     32M part ext4   /mnt/vendor/persist                              30329e45-bb1b-45ab-bb9c-2e44d6f090b6 persist
+zram0       0B disk                                                                                              
+===BLOCK===
+/dev/sda35 ext4 rw,noatime,errors=remount-ro
+===DATA_MOUNTS===
+/dev/sdf7 on /mnt/vendor/persist type ext4 (ro,nosuid,nodev,noexec,relatime)
+/dev/sda32 on /media/root/57f8f4bc-abf4-655f-bf67-946fc0f9f25b type ext4 (rw,nosuid,nodev,relatime,uhelper=udisks2)
+/dev/sda14 on /media/root/LOGFS type vfat (rw,nosuid,nodev,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,showexec,utf8,flush,errors=remount-ro,uhelper=udisks2)
+/dev/sda17 on /media/root/metadata type f2fs (rw,nosuid,nodev,relatime,lazytime,background_gc=on,nogc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,barrier,extent_cache,mode=adaptive,active_logs=6,alloc_mode=reuse,checkpoint_merge,fsync_mode=posix,memory=normal,errors=continue,lookup_mode=perf,uhelper=udisks2)
+/dev/sde10 on /media/root/dsp type ext4 (rw,nosuid,nodev,relatime,uhelper=udisks2)
+===NAUTILUS===
+root       20057 nautilus        /usr/bin/nautilus --gapplication-service
+exit
