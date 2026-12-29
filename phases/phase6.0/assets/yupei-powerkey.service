@@ -1,0 +1,17 @@
+[Unit]
+Description=Power key handler (short: panel off/on, long: power dialog)
+After=yupei-vendor-modules.service systemd-udev-settle.service
+Requires=yupei-vendor-modules.service
+Before=yupei-gnome-shell.service
+
+[Service]
+Type=simple
+# qcom-pon creates the pmic_pwrkey/pmic_resin input devices via pm8941-pwrkey;
+# pm8941-pwrkey is already loaded by the early module bootstrap.
+ExecStartPre=/usr/local/sbin/yupei-modload.sh qcom-pon
+ExecStart=/usr/local/bin/yupei-powerkey
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

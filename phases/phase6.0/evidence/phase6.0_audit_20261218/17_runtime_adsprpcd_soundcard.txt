@@ -1,0 +1,311 @@
+root@yupei:/# === date
+2026-04-13T21:20:43Z
+=== boot_id
+7a3081b2-dc74-4043-a25f-cb7a50f61d2d
+=== remoteproc
+remoteproc0 name=3000000.remoteproc-adsp state=running fw=adsp.mdt
+remoteproc1 name=32300000.remoteproc-cdsp state=offline fw=cdsp.mdt
+remoteproc2 name=97000000.remoteproc-wpss state=running fw=wcn7750/wpss.mdt
+=== listeners
+  22614 adsprpcd        /usr/local/sbin/adsprpcd audiopd adsp
+  24962 pd-mapper       /usr/local/bin/pd-mapper
+=== card
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+=== pcm count
+54
+00-00: CODEC_DMA-LPAIF_RXTX-RX-0 rx_macro_rx1-0 :  : playback 1
+00-01: CODEC_DMA-LPAIF_RXTX-RX-1 rx_macro_rx2-1 :  : playback 1
+00-02: CODEC_DMA-LPAIF_RXTX-RX-2 rx_macro_rx3-2 :  : playback 1
+00-03: CODEC_DMA-LPAIF_RXTX-RX-3 rx_macro_rx4-3 :  : playback 1
+00-04: CODEC_DMA-LPAIF_RXTX-RX-5 rx_macro_rx5-4 :  : playback 1
+00-05: PCM_RT_PROXY-TX-1 snd-soc-dummy-dai-5 :  : capture 1
+00-06: PCM_RT_PROXY-TX-2 snd-soc-dummy-dai-6 :  : capture 1
+00-07: PCM_RT_PROXY-RX-1 snd-soc-dummy-dai-7 :  : playback 1
+00-08: USB_AUDIO-RX snd-soc-dummy-dai-8 :  : playback 1
+00-09: PCM_RT_PROXY-RX-2 snd-soc-dummy-dai-9 :  : playback 1
+00-10: USB_AUDIO-TX snd-soc-dummy-dai-10 :  : capture 1
+00-11: PCM_DUMMY-TX-0 snd-soc-dummy-dai-11 :  : capture 1
+00-12: PCM_DUMMY-RX-0 snd-soc-dummy-dai-12 :  : playback 1
+00-13: PCM_DUMMY-TX-1 snd-soc-dummy-dai-13 :  : capture 1
+00-14: MI2S-LPAIF-RX-PRIMARY msm-stub-rx-14 :  : playback 1
+00-15: MI2S-LPAIF-TX-PRIMARY msm-stub-tx-15 :  : capture 1
+00-16: MI2S-LPAIF-RX-SECONDARY msm-stub-rx-16 :  : playback 1
+00-17: MI2S-LPAIF-TX-SECONDARY msm-stub-tx-17 :  : capture 1
+00-18: MI2S-LPAIF_AUD-RX-SECONDARY msm-stub-rx-18 :  : playback 1
+00-19: MI2S-LPAIF_AUD-TX-SECONDARY msm-stub-tx-19 :  : capture 1
+00-20: MI2S-LPAIF_RXTX-RX-PRIMARY msm-stub-rx-20 :  : playback 1
+00-21: MI2S-LPAIF_RXTX-TX-PRIMARY msm-stub-tx-21 :  : capture 1
+00-22: MI2S-LPAIF_VA-RX-PRIMARY msm-stub-rx-22 :  : playback 1
+00-23: MI2S-LPAIF_VA-TX-PRIMARY msm-stub-tx-23 :  : capture 1
+00-24: MI2S-LPAIF_WSA-RX-PRIMARY msm-stub-rx-24 :  : playback 1
+00-25: MI2S-LPAIF_WSA-TX-PRIMARY msm-stub-tx-25 :  : capture 1
+00-26: MI2S-LPAIF_AUD-RX-PRIMARY msm-stub-rx-26 :  : playback 1
+00-27: MI2S-LPAIF_AUD-TX-PRIMARY msm-stub-tx-27 :  : capture 1
+00-28: TDM-LPAIF-RX-PRIMARY multicodec-28 :  : playback 1
+00-29: TDM-LPAIF-RX-PRIMARY-VIRT-2 msm-stub-rx-29 :  : playback 1
+00-30: TDM-LPAIF-TX-PRIMARY multicodec-30 :  : capture 1
+00-31: TDM-LPAIF-RX-SECONDARY msm-stub-rx-31 :  : playback 1
+00-32: TDM-LPAIF-TX-SECONDARY msm-stub-tx-32 :  : capture 1
+00-33: TDM-LPAIF_AUD-RX-SECONDARY msm-stub-rx-33 :  : playback 1
+00-34: TDM-LPAIF-RX-SECONDARY-VIRT-2 msm-stub-rx-34 :  : playback 1
+00-35: TDM-LPAIF_AUD-TX-SECONDARY msm-stub-tx-35 :  : capture 1
+00-36: TDM-LPAIF_RXTX-RX-PRIMARY msm-stub-rx-36 :  : playback 1
+00-37: TDM-LPAIF_RXTX-TX-PRIMARY msm-stub-tx-37 :  : capture 1
+00-38: TDM-LPAIF_VA-RX-PRIMARY msm-stub-rx-38 :  : playback 1
+00-39: TDM-LPAIF_VA-RX-PRIMARY-VIRT-2 msm-stub-rx-39 :  : playback 1
+00-40: TDM-LPAIF_VA-TX-PRIMARY msm-stub-tx-40 :  : capture 1
+00-41: TDM-LPAIF_WSA-RX-PRIMARY msm-stub-rx-41 :  : playback 1
+00-42: TDM-LPAIF_WSA-TX-PRIMARY msm-stub-tx-42 :  : capture 1
+00-43: TDM-LPAIF_AUD-RX-PRIMARY msm-stub-rx-43 :  : playback 1
+00-44: TDM-LPAIF_AUD-TX-PRIMARY msm-stub-tx-44 :  : capture 1
+00-45: DISPLAY_PORT-RX-0 msm_dp_audio_codec_rx_dai-45 :  : playback 1
+00-46: DISPLAY_PORT-RX-1 msm_dp_audio_codec_rx1_dai-46 :  : playback 1
+00-47: BTFM_PROXY-RX-0 btaudio_rx-47 :  : playback 1
+00-48: BTFM_PROXY-TX-0 btaudio_tx-48 :  : capture 1
+00-49: CODEC_DMA-LPAIF_RXTX-TX-3 tx_macro_tx1-49 :  : capture 1
+00-50: CODEC_DMA-LPAIF_VA-TX-0 va_macro_tx1-50 :  : capture 1
+00-51: CODEC_DMA-LPAIF_RXTX-TX-4 tx_macro_tx2-51 :  : capture 1
+00-52: CODEC_DMA-LPAIF_VA-TX-1 va_macro_tx2-52 :  : capture 1
+00-53: CODEC_DMA-LPAIF_VA-TX-2 va_macro_tx3-53 :  : capture 1
+=== devices
+  2: [ 0- 0]: digital audio playback
+  3: [ 0- 1]: digital audio playback
+  4: [ 0- 2]: digital audio playback
+  5: [ 0- 3]: digital audio playback
+  6: [ 0- 4]: digital audio playback
+  7: [ 0- 5]: digital audio capture
+  8: [ 0- 6]: digital audio capture
+  9: [ 0- 7]: digital audio playback
+ 10: [ 0- 8]: digital audio playback
+ 11: [ 0- 9]: digital audio playback
+ 12: [ 0-10]: digital audio capture
+ 13: [ 0-11]: digital audio capture
+ 14: [ 0-12]: digital audio playback
+ 15: [ 0-13]: digital audio capture
+ 16: [ 0-14]: digital audio playback
+ 17: [ 0-15]: digital audio capture
+ 18: [ 0-16]: digital audio playback
+ 19: [ 0-17]: digital audio capture
+ 20: [ 0-18]: digital audio playback
+ 21: [ 0-19]: digital audio capture
+ 22: [ 0-20]: digital audio playback
+ 23: [ 0-21]: digital audio capture
+ 24: [ 0-22]: digital audio playback
+ 25: [ 0-23]: digital audio capture
+ 26: [ 0-24]: digital audio playback
+ 27: [ 0-25]: digital audio capture
+ 28: [ 0-26]: digital audio playback
+ 29: [ 0-27]: digital audio capture
+ 30: [ 0-28]: digital audio playback
+ 31: [ 0-29]: digital audio playback
+ 33:        : timer
+ 34: [ 0-30]: digital audio capture
+ 35: [ 0-31]: digital audio playback
+ 36: [ 0-32]: digital audio capture
+ 37: [ 0-33]: digital audio playback
+ 38: [ 0-34]: digital audio playback
+ 39: [ 0-35]: digital audio capture
+ 40: [ 0-36]: digital audio playback
+ 41: [ 0-37]: digital audio capture
+ 42: [ 0-38]: digital audio playback
+ 43: [ 0-39]: digital audio playback
+ 44: [ 0-40]: digital audio capture
+ 45: [ 0-41]: digital audio playback
+ 46: [ 0-42]: digital audio capture
+ 47: [ 0-43]: digital audio playback
+ 48: [ 0-44]: digital audio capture
+ 49: [ 0-45]: digital audio playback
+ 50: [ 0-46]: digital audio playback
+ 51: [ 0-47]: digital audio playback
+ 52: [ 0-48]: digital audio capture
+ 53: [ 0-49]: digital audio capture
+ 54: [ 0-50]: digital audio capture
+ 55: [ 0-51]: digital audio capture
+ 56: [ 0-52]: digital audio capture
+ 57: [ 0-53]: digital audio capture
+ 58: [ 0]   : control
+=== dev snd
+total 0
+drwxr-xr-x  3 root root     1180 Apr 13 21:20 .
+drwxr-xr-x 16 root root     5140 Apr 13 21:20 ..
+drwxr-xr-x  2 root root       60 Apr 13 21:20 by-path
+crw-rw----  1 root audio 116, 58 Apr 13 21:20 controlC0
+crw-rw----  1 root audio 116,  2 Apr 13 21:20 pcmC0D0p
+crw-rw----  1 root audio 116, 12 Apr 13 21:20 pcmC0D10c
+crw-rw----  1 root audio 116, 13 Apr 13 21:20 pcmC0D11c
+crw-rw----  1 root audio 116, 14 Apr 13 21:20 pcmC0D12p
+crw-rw----  1 root audio 116, 15 Apr 13 21:20 pcmC0D13c
+crw-rw----  1 root audio 116, 16 Apr 13 21:20 pcmC0D14p
+crw-rw----  1 root audio 116, 17 Apr 13 21:20 pcmC0D15c
+crw-rw----  1 root audio 116, 18 Apr 13 21:20 pcmC0D16p
+crw-rw----  1 root audio 116, 19 Apr 13 21:20 pcmC0D17c
+crw-rw----  1 root audio 116, 20 Apr 13 21:20 pcmC0D18p
+crw-rw----  1 root audio 116, 21 Apr 13 21:20 pcmC0D19c
+crw-rw----  1 root audio 116,  3 Apr 13 21:20 pcmC0D1p
+crw-rw----  1 root audio 116, 22 Apr 13 21:20 pcmC0D20p
+crw-rw----  1 root audio 116, 23 Apr 13 21:20 pcmC0D21c
+crw-rw----  1 root audio 116, 24 Apr 13 21:20 pcmC0D22p
+crw-rw----  1 root audio 116, 25 Apr 13 21:20 pcmC0D23c
+crw-rw----  1 root audio 116, 26 Apr 13 21:20 pcmC0D24p
+crw-rw----  1 root audio 116, 27 Apr 13 21:20 pcmC0D25c
+crw-rw----  1 root audio 116, 28 Apr 13 21:20 pcmC0D26p
+crw-rw----  1 root audio 116, 29 Apr 13 21:20 pcmC0D27c
+crw-rw----  1 root audio 116, 30 Apr 13 21:20 pcmC0D28p
+crw-rw----  1 root audio 116, 31 Apr 13 21:20 pcmC0D29p
+crw-rw----  1 root audio 116,  4 Apr 13 21:20 pcmC0D2p
+crw-rw----  1 root audio 116, 34 Apr 13 21:20 pcmC0D30c
+crw-rw----  1 root audio 116, 35 Apr 13 21:20 pcmC0D31p
+crw-rw----  1 root audio 116, 36 Apr 13 21:20 pcmC0D32c
+crw-rw----  1 root audio 116, 37 Apr 13 21:20 pcmC0D33p
+crw-rw----  1 root audio 116, 38 Apr 13 21:20 pcmC0D34p
+crw-rw----  1 root audio 116, 39 Apr 13 21:20 pcmC0D35c
+crw-rw----  1 root audio 116, 40 Apr 13 21:20 pcmC0D36p
+crw-rw----  1 root audio 116, 41 Apr 13 21:20 pcmC0D37c
+crw-rw----  1 root audio 116, 42 Apr 13 21:20 pcmC0D38p
+crw-rw----  1 root audio 116, 43 Apr 13 21:20 pcmC0D39p
+crw-rw----  1 root audio 116,  5 Apr 13 21:20 pcmC0D3p
+crw-rw----  1 root audio 116, 44 Apr 13 21:20 pcmC0D40c
+crw-rw----  1 root audio 116, 45 Apr 13 21:20 pcmC0D41p
+crw-rw----  1 root audio 116, 46 Apr 13 21:20 pcmC0D42c
+crw-rw----  1 root audio 116, 47 Apr 13 21:20 pcmC0D43p
+crw-rw----  1 root audio 116, 48 Apr 13 21:20 pcmC0D44c
+crw-rw----  1 root audio 116, 49 Apr 13 21:20 pcmC0D45p
+crw-rw----  1 root audio 116, 50 Apr 13 21:20 pcmC0D46p
+crw-rw----  1 root audio 116, 51 Apr 13 21:20 pcmC0D47p
+crw-rw----  1 root audio 116, 52 Apr 13 21:20 pcmC0D48c
+crw-rw----  1 root audio 116, 53 Apr 13 21:20 pcmC0D49c
+crw-rw----  1 root audio 116,  6 Apr 13 21:20 pcmC0D4p
+crw-rw----  1 root audio 116, 54 Apr 13 21:20 pcmC0D50c
+crw-rw----  1 root audio 116, 55 Apr 13 21:20 pcmC0D51c
+crw-rw----  1 root audio 116, 56 Apr 13 21:20 pcmC0D52c
+crw-rw----  1 root audio 116, 57 Apr 13 21:20 pcmC0D53c
+crw-rw----  1 root audio 116,  7 Apr 13 21:20 pcmC0D5c
+crw-rw----  1 root audio 116,  8 Apr 13 21:20 pcmC0D6c
+crw-rw----  1 root audio 116,  9 Apr 13 21:20 pcmC0D7p
+crw-rw----  1 root audio 116, 10 Apr 13 21:20 pcmC0D8p
+crw-rw----  1 root audio 116, 11 Apr 13 21:20 pcmC0D9p
+crw-rw----  1 root audio 116, 33 Apr 13 19:38 timer
+=== dev audio/fastrpc
+ls: cannot access '/dev/apr_apps2': No such file or directory
+crw-rw---- 1 root audio 480,   0 Apr 13 20:35 /dev/aud_pasthru_adsp
+crw-rw---- 1 root audio  10, 274 Apr 13 21:19 /dev/fastrpc-adsp-secure
+crw-rw---- 1 root audio 478,   0 Apr 13 21:20 /dev/msm_audio_ion
+crw-rw---- 1 root audio 477,   0 Apr 13 21:20 /dev/msm_audio_ion_cma
+=== nodes sysfs char
+10:274 fastrpc-adsp-secure
+116:10 snd/pcmC0D8p
+116:11 snd/pcmC0D9p
+116:12 snd/pcmC0D10c
+116:13 snd/pcmC0D11c
+116:14 snd/pcmC0D12p
+116:15 snd/pcmC0D13c
+116:16 snd/pcmC0D14p
+116:17 snd/pcmC0D15c
+116:18 snd/pcmC0D16p
+116:19 snd/pcmC0D17c
+116:2 snd/pcmC0D0p
+116:20 snd/pcmC0D18p
+116:21 snd/pcmC0D19c
+116:22 snd/pcmC0D20p
+116:23 snd/pcmC0D21c
+116:24 snd/pcmC0D22p
+116:25 snd/pcmC0D23c
+116:26 snd/pcmC0D24p
+116:27 snd/pcmC0D25c
+116:28 snd/pcmC0D26p
+116:29 snd/pcmC0D27c
+116:3 snd/pcmC0D1p
+116:30 snd/pcmC0D28p
+116:31 snd/pcmC0D29p
+116:33 snd/timer
+116:34 snd/pcmC0D30c
+116:35 snd/pcmC0D31p
+116:36 snd/pcmC0D32c
+116:37 snd/pcmC0D33p
+116:38 snd/pcmC0D34p
+116:39 snd/pcmC0D35c
+116:4 snd/pcmC0D2p
+116:40 snd/pcmC0D36p
+116:41 snd/pcmC0D37c
+116:42 snd/pcmC0D38p
+116:43 snd/pcmC0D39p
+116:44 snd/pcmC0D40c
+116:45 snd/pcmC0D41p
+116:46 snd/pcmC0D42c
+116:47 snd/pcmC0D43p
+116:48 snd/pcmC0D44c
+116:49 snd/pcmC0D45p
+116:5 snd/pcmC0D3p
+116:50 snd/pcmC0D46p
+116:51 snd/pcmC0D47p
+116:52 snd/pcmC0D48c
+116:53 snd/pcmC0D49c
+116:54 snd/pcmC0D50c
+116:55 snd/pcmC0D51c
+116:56 snd/pcmC0D52c
+116:57 snd/pcmC0D53c
+116:58 snd/controlC0
+116:6 snd/pcmC0D4p
+116:7 snd/pcmC0D5c
+116:8 snd/pcmC0D6c
+116:9 snd/pcmC0D7p
+477:0 msm_audio_ion_cma
+478:0 msm_audio_ion
+480:0 aud_pasthru_adsp
+485:0 remoteproc-adsp-md
+=== modules audio
+frpc_adsprpc 180224 0 - Live 0xffffffd462213000 (O)
+sia91xx_tuning_dlkm 20480 0 - Live 0xffffffd462088000 (O)
+tas25xx_dlkm 102400 0 - Live 0xffffffd462038000 (O)
+sia91xx_dlkm 94208 4 - Live 0xffffffd46200b000 (O)
+aw882xx_dlkm 176128 0 - Live 0xffffffd461fdd000 (O)
+machine_dlkm 135168 4 tfa98xx_dlkm,fs19xx_dlkm,sia91xx_dlkm,aw882xx_dlkm, Live 0xffffffd461fb9000 (O)
+wsa884x_dlkm 106496 1 machine_dlkm, Live 0xffffffd461ec4000 (O)
+lpass_cdc_dlkm 77824 7 lpass_cdc_va_macro_dlkm,lpass_cdc_wsa_macro_dlkm,lpass_cdc_wsa2_macro_dlkm,machine_dlkm,lpass_cdc_rx_macro_dlkm,lpass_cdc_tx_macro_dlkm, Live 0xffffffd461e20000 (O)
+audio_prm_dlkm 20480 2 machine_dlkm,wcd9xxx_dlkm, Live 0xffffffd461dd7000 (O)
+adsp_loader_dlkm 16384 0 - Live 0xffffffd461dd0000 (O)
+q6_dlkm 20480 0 - Live 0xffffffd461dc8000 (O)
+audio_pkt_dlkm 24576 0 - Live 0xffffffd461dbf000 (O)
+audpkt_ion_dlkm 24576 1 audio_pkt_dlkm, Live 0xffffffd461db6000 (O)
+spf_core_dlkm 24576 8 lpass_bt_swr_dlkm,machine_dlkm,lpass_cdc_dlkm,swr_ctrl_dlkm,pinctrl_lpi_dlkm,audio_prm_dlkm,adsp_loader_dlkm,audio_pkt_dlkm, Live 0xffffffd461dad000 (O)
+gpr_dlkm 28672 3 audio_prm_dlkm,audio_pkt_dlkm,spf_core_dlkm, Live 0xffffffd461da3000 (O)
+q6_pdr_dlkm 16384 1 q6_notifier_dlkm, Live 0xffffffd461d8a000 (O)
+=== dmesg card lines
+[ 6101.365703] [      T7] spf_core_probe
+[ 6101.365899] [  T23723] spf_core_add_child_devices:enumarate machine driver
+[ 6155.197393] [  T23723] spf-core-platform soc:spf_core_platform: spf_core_add_child_devices: apm is up
+[ 6155.201568] [  T23723] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.202854] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.203365] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.204117] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.204836] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.205404] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.205906] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.206459] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.212669] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.217363] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.220106] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.220993] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.221416] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.232677] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.233489] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks: Unexpected number of WSAs, wsa_max_devs: 0
+[ 6155.235918] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: ASoC: driver name too long 'tuna-mtp-snd-card' -> 'tuna-mtp-snd-ca'
+[ 6155.236588] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: msm_asoc_machine_probe: Sound card tuna-mtp-snd-card registered
+[ 6155.237091] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: num_links 54 
+[ 6155.301623] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6c, substream:subdevice #0, startup, stream = 0 
+[ 6155.310711] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6d, substream:subdevice #0, startup, stream = 0 
+[ 6155.319534] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6e, substream:subdevice #0, startup, stream = 0 
+[ 6155.328322] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6f, substream:subdevice #0, startup, stream = 0 
+[ 6155.348259] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6c, substream:subdevice #0, startup, stream = 0 
+[ 6155.363042] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6d, substream:subdevice #0, startup, stream = 0 
+[ 6155.371875] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6e, substream:subdevice #0, startup, stream = 0 
+[ 6155.380637] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6f, substream:subdevice #0, startup, stream = 0 
+[ 6155.394992] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6c, substream:subdevice #0, startup, stream = 0 
+[ 6155.404632] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6d, substream:subdevice #0, startup, stream = 0 
+[ 6155.412636] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6e, substream:subdevice #0, startup, stream = 0 
+[ 6155.420636] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6f, substream:subdevice #0, startup, stream = 0 
+[ 6155.435065] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6c, substream:subdevice #0, startup, stream = 0 
+[ 6155.444665] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6d, substream:subdevice #0, startup, stream = 0 
+[ 6155.452642] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6e, substream:subdevice #0, startup, stream = 0 
+[ 6155.460505] [  T12507] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6f, substream:subdevice #0, startup, stream = 0 

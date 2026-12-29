@@ -1,0 +1,16 @@
+[Unit]
+Description=Start the ADSP remoteproc and wait for the ALSA sound card
+After=yupei-vendor-modules.service yupei-pd-mapper.service yupei-audiopd.service yupei-audio-modules.service
+Wants=yupei-pd-mapper.service yupei-audiopd.service yupei-audio-modules.service
+Before=yupei-gnome-shell.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yupei/start-adsp
+ExecStartPost=/usr/lib/yupei/wait-audio-card
+ExecStartPost=/usr/local/sbin/yupei-devnode scan
+TimeoutStartSec=90
+
+[Install]
+WantedBy=graphical.target

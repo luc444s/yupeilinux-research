@@ -1,0 +1,28 @@
+Phase 6.0 hardware/audio validation summary (2026-12-19 UTC; device serial 33449f2c)
+
+Immutable baselines verified unchanged:
+- phase 5.8 rootfs: 01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556
+- rootfs-v22: d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+- boot-p30-ram4.img: d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc
+
+Final profile artifact (SSD): /home/lucas/yupei-phase6-work/phase6.0-hardware-audio-v1/rootfs-phase6.0-hardware-audio-v1.tar.gz
+SHA256: e97a3da0a79a0049984b3aa9d1b39be0d55057145250e781733abb889e48ec60
+
+Two independent boots:
+- boot 1: boot_id 09062974-e9aa-4706-aa8f-79a4faaaea61 (first boot of final fixed profile; systemd running, 0 failed units; all 7 Phase 6 units active; ADSP running, CDSP offline; card tuna-mtp-snd-card with 54 PCMs; 267 mixer controls including 4 SIPA amp control blocks)
+- boot 2: boot_id 85550b58-9c15-4ccd-90f5-bf98588d2a18 (systemd running, 0 failed units; same audio/card/buttons/LPM state)
+
+Physical tests:
+- Speaker: user confirmed F4 (349.23 Hz) short tone audible on speakers on boot 1 after corrected load order; second attempt at 100% confirmed ("Sí, se ha oído", "SONO"). Boot 2 acoustic loopback captured the 349 Hz note with mic RMS ~1537 vs ambient ~21.
+- Microphone: pw-record (48 kHz, S16, 2ch) captured the speaker F4 note; waveform analysis nonzero and aligned with playback; user also confirmed "hasta el mic funciona".
+- Buttons (boot 1 final profile): user confirmed volume up/down OSD, short power off/on, long power GNOME dialog then cancelled; journal yupei-powerkey shows power-short on, power-short off, power-long; PipeWire sink volume changed 0.20 -> 1.00 via volume keys.
+- LPM: sleep_disabled=0, prediction_disabled=0, current_driver=psci_idle, current_governor=qcom-cpu-lpm on both boots.
+- No suspend/hibernate tested or enabled; full system suspend remains explicitly unvalidated.
+
+Scenario A power measurement (partial, user stopped early after 3 full runs):
+- 3 valid 300 s runs completed physically unplugged, external_power=False, display off, Wi-Fi/BT off, USB runtime suspended, qcom_lpm sleep_disabled=0:
+  run1 584.90 mW, run2 582.18 mW, run3 593.33 mW -> mean 586.80 mW (median 584.90 mW).
+- Reference Phase 5.8 Scenario A: 377.8 +/- 8.4 mW. Difference ~ +209 mW (+55%) -> OUT OF TOLERANCE / power regression.
+- Conditions stats: CPU util 0.04%, wakeups 0/s, interrupts ~52/s, cpuidle state2 ~99%, active runtime_pm list same 11 devices.
+- Key anomalous stat vs Phase 5.8: APSS sleep delta count ~166 and duration ~35e6 vs baseline ~4853 / 4.94e9; suggests the audio stack/ADSP audio PD keeps hardware out of real low-power idle even with no audio stream.
+- Caveat: battery SoC 13% (3.71 V) vs baseline 51% (3.87 V); repeat at similar SoC and/or test unloading audio stack on idle before final conclusion. 4th run was interrupted when USB was reconnected and is discarded.

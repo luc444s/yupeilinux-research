@@ -1,0 +1,84 @@
+root@yupei:/#   19536 sh /tmp/phase60_scenario_a_measure.sh
+=== tail log
+[19:41:15] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[19:41:15] wifi_off oper=down link=0
+[19:41:15] READY_UNPLUG wait_timeout=600s (Phase 6 Scenario A: unplug USB cable physically; no blind UDC unbind)
+[19:41:15] USB_BEFORE_UNPLUG udc=[a600000.dwc3] state=configured carrier=1 dwc3_pm=active/auto/11 ssusb_pm=active/auto/1
+[19:44:12] UNPLUG_DETECTED after=177s udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+[19:44:12] USB_AFTER_UNPLUG udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+[19:44:12] SCENARIO A begin
+[19:44:14] display_off bl_power=4 drm=  active=0
+[19:44:14] wifi_off oper=down link=0
+[19:44:14] bt_off hci=0 ttyhs=suspended/auto rfkill=1
+[19:46:14] RUN_BEGIN A_lpm_usb_off_run1 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase60_A_lpm_usb_off_run1 807295
+[19:51:14] RUN_END A_lpm_usb_off_run1
+[19:51:24] RUN_BEGIN A_lpm_usb_off_run2 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase60_A_lpm_usb_off_run2 807871
+[19:56:24] RUN_END A_lpm_usb_off_run2
+[19:56:34] RUN_BEGIN A_lpm_usb_off_run3 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+REPORT_DONE phase60_A_lpm_usb_off_run3 808977
+[20:01:35] RUN_END A_lpm_usb_off_run3
+[20:01:45] RUN_BEGIN A_lpm_usb_off_run4 scenario=A usb=udc=[a600000.dwc3] state=not attached carrier=0 dwc3_pm=suspended/auto/0 ssusb_pm=suspended/auto/0
+=== display
+0
+
+FILE /var/tmp/phase60_scenario_a/phase60_A_lpm_usb_off_run1.json
+  summary_keys ['intervals', 'total_duration_s', 'battery_power_mW', 'battery_voltage_mV_mean', 'battery_current_uA_mean', 'battery_soc_pct_mean', 'battery_temp_C_mean', 'cpu_util_pct_mean', 'cpu_freq_kHz_mean', 'frequency_residency', 'cpuidle_residency', 'wakeups_per_s_mean', 'interrupts_per_s_mean', 'gpu_busy_pct_mean', 'gpu_freq_kHz_mean', 'display_refresh_hz', 'display_brightness', 'soc_sleep', 'pm_qos', 'remoteproc', 'thermal_max_mC']
+  battery_power_mW {'valid_samples': 30, 'discharge_samples': 30, 'mean_all_mW': 584.9, 'mean_discharge_mW': 584.9, 'min_discharge_mW': 560.06, 'max_discharge_mW': 656.49}
+  cpu_util_pct_mean 0.04 irq/s 52.53 wake/s 0.0 gpu 0.0
+  n_intervals 30 external_power_values [] last_display {'connector': 'card0-DSI-1', 'status': 'connected', 'enabled': 'disabled', 'dpms': 'Off', 'active_mode': None, 'refresh_hz': None, 'brightness': 307, 'max_brightness': 4095, 'bl_power': 4}
+FILE /var/tmp/phase60_scenario_a/phase60_A_lpm_usb_off_run2.json
+  summary_keys ['intervals', 'total_duration_s', 'battery_power_mW', 'battery_voltage_mV_mean', 'battery_current_uA_mean', 'battery_soc_pct_mean', 'battery_temp_C_mean', 'cpu_util_pct_mean', 'cpu_freq_kHz_mean', 'frequency_residency', 'cpuidle_residency', 'wakeups_per_s_mean', 'interrupts_per_s_mean', 'gpu_busy_pct_mean', 'gpu_freq_kHz_mean', 'display_refresh_hz', 'display_brightness', 'soc_sleep', 'pm_qos', 'remoteproc', 'thermal_max_mC']
+  battery_power_mW {'valid_samples': 30, 'discharge_samples': 30, 'mean_all_mW': 582.18, 'mean_discharge_mW': 582.18, 'min_discharge_mW': 534.1, 'max_discharge_mW': 660.02}
+  cpu_util_pct_mean 0.04 irq/s 52.77 wake/s 0.0 gpu 0.0
+  n_intervals 30 external_power_values [] last_display {'connector': 'card0-DSI-1', 'status': 'connected', 'enabled': 'disabled', 'dpms': 'Off', 'active_mode': None, 'refresh_hz': None, 'brightness': 307, 'max_brightness': 4095, 'bl_power': 4}
+FILE /var/tmp/phase60_scenario_a/phase60_A_lpm_usb_off_run3.json
+  summary_keys ['intervals', 'total_duration_s', 'battery_power_mW', 'battery_voltage_mV_mean', 'battery_current_uA_mean', 'battery_soc_pct_mean', 'battery_temp_C_mean', 'cpu_util_pct_mean', 'cpu_freq_kHz_mean', 'frequency_residency', 'cpuidle_residency', 'wakeups_per_s_mean', 'interrupts_per_s_mean', 'gpu_busy_pct_mean', 'gpu_freq_kHz_mean', 'display_refresh_hz', 'display_brightness', 'soc_sleep', 'pm_qos', 'remoteproc', 'thermal_max_mC']
+  battery_power_mW {'valid_samples': 30, 'discharge_samples': 30, 'mean_all_mW': 593.33, 'mean_discharge_mW': 593.33, 'min_discharge_mW': 552.49, 'max_discharge_mW': 711.74}
+  cpu_util_pct_mean 0.04 irq/s 51.02 wake/s 0.0 gpu 0.0
+  n_intervals 30 external_power_values [] last_display {'connector': 'card0-DSI-1', 'status': 'connected', 'enabled': 'disabled', 'dpms': 'Off', 'active_mode': None, 'refresh_hz': None, 'brightness': 307, 'max_brightness': 4095, 'bl_power': 4}
+/var/tmp/phase60_scenario_a/phase60_A_lpm_usb_off_run4.json PARSE_ERR Expecting value: line 1 column 1 (char 0)
+VALID_MEANS [584.9, 582.18, 593.33]
+mean 586.8033333333333 median 584.9 min 582.18 max 593.33
+=== conditions before
+timestamp=2026-04-13T19:44:14Z uptime=403.87 3185.20
+battery_vbatt=3710 ibatt=158000 rsoc=13 temp=340
+display bl_power=4 brightness=307
+drm: 
+wifi: oper=down link=0 ps=Power save: on
+rfkill: 0: bt_power: Bluetooth| Soft blocked: yes|      Hard blocked: no|1: phy0: Wireless LAN| Soft blocked: yes|      Hard blocked: no|
+bt: hci=0 mouse=0
+ttyHS0: status=suspended control=auto usage=0 active_ms=127296 suspended_ms=240861
+usb: udc=[a600000.dwc3] state=not attached usb0=down carrier=0 dwc3_runtime=suspended/auto/0 ssusb_runtime=suspended/auto/0
+typec: port0  data_role=host [device] power_supplies=ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1=0 
+remoteproc adsp=running cdsp=offline wpss=running
+qcom_lpm: sleep_disabled=0 prediction_disabled=0 cluster_pd=D0=0 D1=0 D2=0 
+governors=performance/performance/performance/performance/
+cpuidle=psci_idle/qcom-cpu-lpm
+pm_qos_cpu=0/0/0/0/0/0/0/0/ usb_pm_qos=0x00000000
+cnss_runtime_pm:
+subsystem_sleep_state:
+apss:
+Count = 696
+Last Entered At = 7875864560
+Last Exited At = 7876070526
+Accumulated Duration = 177365412
+subsystem modem stats is not support.
+subsystem wpss stats is not support.
+adsp:
+Count = 64
+Last Entered At = 7913541348
+Last Exited At = 7913532852
+Accumulated Duration = 6824497440
+adsp_island:
+Count = 0
+Last Entered At = 0
+Last Exited At = 0
+Accumulated Duration = 0
+subsystem cdsp stats is not support.
+subsystem slpi stats is not support.
+subsystem gpu stats is not support.
+subsystem display stats is not support.
+subsystem slpi_island stats is not support.
+aosd:aosd

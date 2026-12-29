@@ -1,0 +1,7 @@
+FROM debian:13
+RUN dpkg --add-architecture arm64 && apt-get update && apt-get install -y --no-install-recommends \
+        build-essential gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
+        autoconf automake libtool libtool-bin pkg-config cmake meson ninja-build \
+        git python3 ca-certificates file xz-utils bzip2 cpio \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work

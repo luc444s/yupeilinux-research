@@ -1,0 +1,9 @@
+#!/bin/sh
+# Short power-key press from yupei-powerkey. $1 is the panel state sampled
+# before the press: "on" (blank it) or "off" (ensure it is on/wakes).
+set -eu
+. /usr/lib/yupei/screen-power
+case "${1:-on}" in
+    off) panel_power on ;;
+    *)   panel_power off ;;
+esac

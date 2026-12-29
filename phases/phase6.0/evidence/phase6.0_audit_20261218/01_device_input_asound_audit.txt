@@ -1,0 +1,514 @@
+root@yupei:/# root@yupei:/# === identity
+2026-04-13T19:43:40Z
+367.27 2855.92
+7a3081b2-dc74-4043-a25f-cb7a50f61d2d
+Linux yupei 6.6.118-4k #20 SMP PREEMPT Thu Dec 17 15:06:36 -05 2026 aarch64 GNU/Linux
+profile=profile=phase5.8-qcom-lpm-persist-v1 baseline_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a 
+systemd=running failed=0
+lpm module=qcom_lpm 65536 0 [permanent], Live 0xffffffd460f2f000 sleep=0 pred=0 gov=qcom-cpu-lpm
+=== input devices
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="NVTCapacitiveTouchScreen"
+P: Phys=input/ts
+S: Sysfs=/devices/virtual/input/input0
+U: Uniq=
+H: Handlers=event0 cpufreq xiaomitouch kgsl 
+B: PROP=2
+B: EV=b
+B: KEY=420 0 0 8000 10000000000000 0
+B: ABS=661800000000000
+
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="NVTCapacitivePenM80p"
+P: Phys=input/pen
+S: Sysfs=/devices/virtual/input/input1
+U: Uniq=
+H: Handlers=event1 cpufreq xiaomitouch 
+B: PROP=2
+B: EV=b
+B: KEY=401 0 0 8000 0 0
+B: ABS=f000003
+
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="NVTCapacitivePenP81c"
+P: Phys=input/pen_p81c
+S: Sysfs=/devices/virtual/input/input2
+U: Uniq=
+H: Handlers=event2 cpufreq xiaomitouch 
+B: PROP=2
+B: EV=b
+B: KEY=401 100000000 0 8000 0 0
+B: ABS=f000403
+
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="NVTCapacitivePenQ83c"
+P: Phys=input/pen_q83c
+S: Sysfs=/devices/virtual/input/input3
+U: Uniq=
+H: Handlers=event3 cpufreq xiaomitouch 
+B: PROP=2
+B: EV=b
+B: KEY=401 0 0 8000 0 0
+B: ABS=f000003
+
+I: Bus=0006 Vendor=15d9 Product=00a3 Version=0000
+N: Name="Xiaomi Keyboard"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A3.0001/input/input4
+U: Uniq=
+H: Handlers=sysrq leds event4 cpufreq xiaomitouch xiaomi_keyboard 
+B: PROP=0
+B: EV=120013
+B: KEY=1000000000007 ff800000000007ff febeffdfffefffff fffffffffffffffe
+B: MSC=10
+B: LED=1f
+
+I: Bus=0006 Vendor=15d9 Product=00a2 Version=0000
+N: Name="Xiaomi Mouse"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A2.0002/input/input5
+U: Uniq=
+H: Handlers=event5 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=17
+B: KEY=1f0000 0 0 0 0
+B: REL=903
+B: MSC=10
+
+I: Bus=0006 Vendor=15d9 Product=00a1 Version=0000
+N: Name="Xiaomi Touch"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A1.0003/input/input6
+U: Uniq=
+H: Handlers=event6 cpufreq xiaomitouch kgsl xiaomi_keyboard 
+B: PROP=1
+B: EV=b
+B: KEY=e520 10000 0 0 0 0
+B: ABS=ee0800001000003
+
+I: Bus=0006 Vendor=15d9 Product=00a4 Version=0000
+N: Name="Xiaomi Consumer"
+P: Phys=
+S: Sysfs=/devices/0006:15D9:00A4.0004/input/input7
+U: Uniq=
+H: Handlers=event7 cpufreq xiaomitouch xiaomi_keyboard 
+B: PROP=0
+B: EV=1f
+B: KEY=3f00033fff 0 0 483ffff17aff32d bfd4444600000000 1 130ff38b17d000 677bfad9415fed 19ed68000004400 10000002
+B: REL=1040
+B: ABS=100000000
+B: MSC=10
+
+I: Bus=0000 Vendor=0827 Product=0094 Version=0000
+N: Name="xiaomi keyboard WakeUp"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input8
+U: Uniq=
+H: Handlers=event8 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=8000 0 0
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="gpio-keys"
+P: Phys=gpio-keys/input0
+S: Sysfs=/devices/platform/soc/soc:gpio_key/input/input9
+U: Uniq=
+H: Handlers=event9 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=8000000000000 0
+
+I: Bus=0006 Vendor=2717 Product=8820 Version=0000
+N: Name="yupei-thp-touch"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input10
+U: Uniq=
+H: Handlers=event10 cpufreq xiaomitouch kgsl 
+B: PROP=2
+B: EV=b
+B: KEY=420 0 0 0 0 0
+B: ABS=261800000000003
+
+I: Bus=0005 Vendor=046d Product=b03f Version=0008
+N: Name="Logi M196 Mouse"
+P: Phys=a4:c3:be:1a:05:e5
+S: Sysfs=/devices/virtual/misc/uhid/0005:046D:B03F.0005/input/input11
+U: Uniq=d1:14:d8:81:02:bc
+H: Handlers=event11 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=17
+B: KEY=70000 0 0 0 0
+B: REL=903
+B: MSC=10
+
+=== event nodes
+ls: cannot access '/dev/input/by-id': No such file or directory
+/dev/input:
+total 0
+drwxr-xr-x 2 root root      60 Apr 13 19:38 by-path
+crw-rw---- 1 root input 13, 64 Apr 13 19:38 event0
+crw-rw---- 1 root input 13, 65 Apr 13 19:38 event1
+crw-rw---- 1 root input 13, 74 Apr 13 19:38 event10
+crw-rw---- 1 root input 13, 75 Apr 13 19:39 event11
+crw-rw---- 1 root input 13, 66 Apr 13 19:38 event2
+crw-rw---- 1 root input 13, 67 Apr 13 19:38 event3
+crw-rw---- 1 root input 13, 68 Apr 13 19:38 event4
+crw-rw---- 1 root input 13, 69 Apr 13 19:38 event5
+crw-rw---- 1 root input 13, 70 Apr 13 19:38 event6
+crw-rw---- 1 root input 13, 71 Apr 13 19:38 event7
+crw-rw---- 1 root input 13, 72 Apr 13 19:38 event8
+crw-rw---- 1 root input 13, 73 Apr 13 19:38 event9
+
+/dev/input/by-path:
+total 0
+lrwxrwxrwx 1 root root 9 Apr 13 19:38 platform-soc:gpio_key-event -> ../event9
+=== input tools
+evtest=/usr/bin/evtest
+libinput=absent
+udevadm=/usr/bin/udevadm
+aplay=absent
+arecord=absent
+amixer=absent
+alsactl=absent
+pw-cli=/usr/bin/pw-cli
+wpctl=/usr/bin/wpctl
+pactl=absent
+pipewire=/usr/bin/pipewire
+wireplumber=/usr/bin/wireplumber
+=== asound
+/dev/snd:
+total 0
+drwxr-xr-x  2 root root       60 Jan  1  1970 .
+drwxr-xr-x 16 root root     5060 Apr 13 19:39 ..
+crw-rw----  1 root audio 116, 33 Apr 13 19:38 timer
+
+/proc/asound:
+total 0
+dr-xr-xr-x   8 root root 0 Apr 13 19:43 .
+dr-xr-xr-x 430 root root 0 Jan  1  1970 ..
+-r--r--r--   1 root root 0 Apr 13 19:43 cards
+-r--r--r--   1 root root 0 Apr 13 19:43 devices
+-r--r--r--   1 root root 0 Apr 13 19:43 hwdep
+-r--r--r--   1 root root 0 Apr 13 19:43 pcm
+-r--r--r--   1 root root 0 Apr 13 19:43 timers
+-r--r--r--   1 root root 0 Apr 13 19:43 version
+--- no soundcards ---
+---pcm
+---timers
+G0: system timer : 4000.000us (10000000 ticks)
+G3: HR timer : 0.001us (1000000000 ticks)
+---devices
+ 33:        : timer
+=== aplay/arecord
+/tmp/_yupei.sh: 16: aplay: not found
+/tmp/_yupei.sh: 16: arecord: not found
+=== modules audio/display/input/remoteproc
+bluetooth 720896 26 hci_uart,btqca,btbcm, Live 0xffffffd461c93000 (O)
+xiaomi_wifi_gpio 20480 0 - Live 0xffffffd460ec8000
+btpower 69632 0 - Live 0xffffffd460eb4000 (O)
+cnss_utils 28672 2 qca_cld3_wcn7750,btpower, Live 0xffffffd460eaa000 (O)
+rfkill 36864 6 bluetooth,cfg80211,btpower, Live 0xffffffd460e8f000 (O)
+pinctrl_spmi_gpio 36864 7 - Live 0xffffffd45e7fe000
+xiaomi_keyboard_driver 40960 1 nanosic_driver, Live 0xffffffd45e7c6000 (O)
+nt36532_touch 536576 0 - Live 0xffffffd45e69e000 (O)
+mca_wireless_revchg 53248 1 nt36532_touch, Live 0xffffffd45e68e000
+xiaomi_touch 172032 2 nt36532_touch, Live 0xffffffd45e5db000 (O)
+msm_drm 3293184 7 nt36532_touch, Live 0xffffffd45e2b3000 (O)
+panel_event_notifier 16384 3 nanosic_driver,xiaomi_touch,msm_drm, Live 0xffffffd45e284000
+qcom_va_minidump 24576 3 qca_cld3_wcn7750,msm_kgsl,msm_drm, Live 0xffffffd45e1f3000
+qcom_q6v5_pas 65536 3 msm_kgsl,msm_hw_fence, Live 0xffffffd45e18b000
+qcom_q6v5 98304 1 qcom_q6v5_pas, Live 0xffffffd45e16f000
+qcom_sysmon 32768 2 qcom_q6v5_pas,qcom_q6v5, Live 0xffffffd45e163000
+qcom_ramdump 20480 2 icnss2,qcom_q6v5_pas, Live 0xffffffd45e15b000
+qcom_pil_info 16384 1 qcom_q6v5_pas, Live 0xffffffd45e154000
+pmic_glink_debug 16384 0 - Live 0xffffffd45e0d4000
+repeater_qti_pmic_eusb2 24576 1 - Live 0xffffffd45e0cb000
+wcd_usbss_i2c 53248 2 msm_drm,dwc3_msm, Live 0xffffffd45e061000
+ucsi_qti_glink 24576 2 fsa4480_i2c,wcd_usbss_i2c, Live 0xffffffd45e058000
+qti_pmic_glink 24576 3 altmode_glink,pmic_glink_debug,ucsi_qti_glink, Live 0xffffffd45e04f000
+pdr_interface 24576 2 icnss2,qti_pmic_glink, Live 0xffffffd45e046000
+rproc_qcom_common 45056 9 qca_cld3_wcn7750,icnss2,synx_driver,msm_hw_fence,qcom_q6v5_pas,qcom_q6v5,qcom_sysmon,qti_pmic_glink,pdr_interface, Live 0xffffffd45e037000
+repeater 20480 4 repeater_qti_pmic_eusb2,phy_msm_snps_eusb2,phy_msm_m31_eusb2,dwc3_msm, Live 0xffffffd45e000000
+miev 24576 6 msm_kgsl,mca_charge_mievent,xiaomi_touch,msm_drm,wcd_usbss_i2c,ufs_qcom, Live 0xffffffd45dc94000 (C)
+bcl_pmic5 32768 0 - Live 0xffffffd45dc48000
+spmi_pmic_arb 36864 1 msm_drm, Live 0xffffffd45dc00000
+qcom_spmi_pmic 20480 0 - Live 0xffffffd45dbe5000
+hwid 20480 9 qca_cld3_wcn7750,icnss2,xiaomi_wifi_gpio,msm_drm,repeater_qti_pmic_eusb2,dwc3_msm,phy_msm_ssusb_qmp,wcd_usbss_i2c,ufs_qcom, Live 0xffffffd45dbd5000
+mi_power 45056 1 qcom_spmi_pmic, Live 0xffffffd45db08000
+qti_regmap_debugfs 24576 3 fsa4480_i2c,wcd_usbss_i2c,qcom_spmi_pmic, Live 0xffffffd45dad0000
+pmic_pon_log 24576 0 - Live 0xffffffd45da6b000
+mdt_loader 16384 3 msm_kgsl,qcom_q6v5_pas,gunyah_loader, Live 0xffffffd45d9f0000
+qcom_aoss 24576 5 icnss2,btpower,msm_kgsl,qcom_q6v5,msm_qmp, Live 0xffffffd45d9e7000
+evacc_sun 24576 0 - Live 0xffffffd45d9a2000
+pinctrl_msm 40960 65 icnss2,btpower,msm_drm,sdhci_msm,mi_power,pinctrl_sun,pinctrl_kera,pinctrl_tuna, Live 0xffffffd45d848000
+clk_qcom 249856 27 msm_kgsl,msm_drm,msm_mmrm,dwc3_msm,ufs_qcom,sdhci_msm,mi_power,videocc_sun,tcsrcc_sun,cambistmclkcc_sun,dispcc_sun,gpucc_sun,evacc_sun,camcc_sun,camcc_kera,tcsrcc_tuna,camcc_tuna,cambistmclkcc_tuna,gpucc_kera,gpucc_tuna,gcc_tuna,gcc_kera,gcc_sun,dispcc_tuna,clk_rpmh,clk_dummy,mist, Live 0xffffffd45d652000
+qcom_ipc_logging 36864 26 icnss2,smp2p,msm_drm,altmode_glink,spi_msm_geni,msm_geni_serial,bam_dma,i2c_msm_geni,msm_gpi,dwc3_msm,ucsi_qti_glink,qti_pmic_glink,qcom_glink_smem,qcom_glink,qrtr,msm_qmp,ufs_qcom,sdhci_msm,bcl_pmic5,qcom_tsens,rpmh_regulator,pmic_pon_log,qcom_aoss,qcom_pdc,qcom_rpmh,crm_v2,[permanent], Live 0xffffffd45d617000
+minidump 1134592 10 msm_kgsl,qcom_va_minidump,ufs_qcom,qcom_dload_mode,qcom_logbuf_boot_log,qcom_logbuf_vendor_hooks,memory_dump_v2,qcom_wdt_core,dcc_v2,qcom_ipc_logging, Live 0xffffffd45d4fe000
+smem 24576 11 smem_mailbox,smp2p,msm_drm,qcom_q6v5,rproc_qcom_common,qcom_glink_smem,qcom_smd,msm_qmp,mi_power,socinfo,minidump, Live 0xffffffd45d497000
+qcom_scm 98304 26 msm_kgsl,governor_msm_adreno_tz,msm_drm,hdcp_qseecom_dlkm,smcinvoke_dlkm,mem_object,si_core_module,msm_hw_fence,qcom_q6v5_pas,phy_msm_snps_eusb2,phy_msm_m31_eusb2,eud,qrtr_gunyah,gunyah_loader,qcom_dload_mode,mi_power,arm_smmu,qcom_iommu_util,qcom_ice,memory_dump_v2,qcom_wdt_core,mdt_loader,pinctrl_msm,qcom_pdc,qcom_dma_heaps,secure_buffer, Live 0xffffffd45d475000
+pm8941_pwrkey 20480 2 msm_drm,mtdoops, Live 0xffffffd45d344000
+=== remoteproc
+/sys/class/remoteproc/remoteproc0 name=3000000.remoteproc-adsp state=offline
+/sys/class/remoteproc/remoteproc1 name=32300000.remoteproc-cdsp state=offline
+/sys/class/remoteproc/remoteproc2 name=97000000.remoteproc-wpss state=running
+=== device tree audio/gpio/keys
+#address-cells
+#size-cells
+__symbols__
+aliases
+chosen
+compatible
+cpus
+ddr-regions
+firmware
+hypervisor
+idle-states
+interrupt-parent
+memory
+model
+name
+qcom,board-id
+qcom,msm-id
+reserved-memory
+soc
+/sys/firmware/devicetree/base/soc/pmic-pon-log
+/sys/firmware/devicetree/base/soc/adsp-sleepmon
+/sys/firmware/devicetree/base/soc/vote_lpass_core_hw/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/ipcc-self-ping-adsp
+/sys/firmware/devicetree/base/soc/qcom,msm-adsp-notify
+/sys/firmware/devicetree/base/soc/vote_lpass_audio_hw
+/sys/firmware/devicetree/base/soc/vote_lpass_audio_hw/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/qcom,audio-pkt-core-platform
+/sys/firmware/devicetree/base/soc/wsa_core_clk
+/sys/firmware/devicetree/base/soc/wsa_core_clk/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/wsa_core_clk/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/wsa_core_clk/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/tmc-modem/qcom,secure-component
+/sys/firmware/devicetree/base/soc/wsa_spkr_en2_pinctrl
+/sys/firmware/devicetree/base/soc/va_core_clk/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/va_core_clk/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/va_core_clk/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/qcom,smp2p-adsp
+/sys/firmware/devicetree/base/soc/usb_audio_qmi_dev
+/sys/firmware/devicetree/base/soc/usb_audio_qmi_dev/qcom,usb-audio-intr-num
+/sys/firmware/devicetree/base/soc/usb_audio_qmi_dev/qcom,usb-audio-stream-id
+/sys/firmware/devicetree/base/soc/qcom,msm-adsprpc-mem
+/sys/firmware/devicetree/base/soc/audio-qmi
+/sys/firmware/devicetree/base/soc/qcom,pmic_glink/mca,adsp_glink
+/sys/firmware/devicetree/base/soc/tx_core_clk/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/tx_core_clk/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/tx_core_clk/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/gpio_key
+/sys/firmware/devicetree/base/soc/remoteproc-adsp@03000000
+/sys/firmware/devicetree/base/soc/modem-etm0/qcom,secure-component
+/sys/firmware/devicetree/base/soc/rx_core_tx_clk/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/rx_core_tx_clk/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/rx_core_tx_clk/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/qcom,msm-adsp-loader
+/sys/firmware/devicetree/base/soc/rx_core_clk/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/rx_core_clk/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/rx_core_clk/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/audio_etm0
+/sys/firmware/devicetree/base/soc/bt_swr_mclk_clk
+/sys/firmware/devicetree/base/soc/bt_swr_mclk_clk/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/bt_swr_mclk_clk/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/bt_swr_mclk_clk/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/wsa_spkr_en1_pinctrl
+/sys/firmware/devicetree/base/soc/spf_core_platform/wsa_swr_clk_data_pinctrl
+/sys/firmware/devicetree/base/soc/spf_core_platform/bt_swr_clk_data_pinctrl
+/sys/firmware/devicetree/base/soc/spf_core_platform/lpass_bt_swr@6CA0000
+/sys/firmware/devicetree/base/soc/spf_core_platform/qcom,msm-audio-ion
+/sys/firmware/devicetree/base/soc/spf_core_platform/qcom,msm-audio-ion-cma
+/sys/firmware/devicetree/base/soc/spf_core_platform/tx_swr_clk_data_pinctrl
+/sys/firmware/devicetree/base/soc/spf_core_platform/sound
+/sys/firmware/devicetree/base/soc/spf_core_platform/rx_swr_clk_data_pinctrl
+/sys/firmware/devicetree/base/soc/wsa_core_tx_clk
+/sys/firmware/devicetree/base/soc/wsa_core_tx_clk/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/wsa_core_tx_clk/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/wsa_core_tx_clk/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/qcom,msm-stub-codec
+/sys/firmware/devicetree/base/soc/ssusb@a600000/qcom,wcd_usbss
+/sys/firmware/devicetree/base/soc/bt_swr_mclk_clk_2x
+/sys/firmware/devicetree/base/soc/bt_swr_mclk_clk_2x/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/bt_swr_mclk_clk_2x/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/bt_swr_mclk_clk_2x/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/rx_mclk2_2x_clk/qcom,codec-ext-clk-src
+/sys/firmware/devicetree/base/soc/rx_mclk2_2x_clk/qcom,codec-lpass-clk-id
+/sys/firmware/devicetree/base/soc/rx_mclk2_2x_clk/qcom,codec-lpass-ext-clk-freq
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/wcd_reset_active
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/nanosic_keyboard_mcu
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/wcd_reset_sleep
+/sys/firmware/devicetree/base/soc/qcom,msm-ext-disp/qcom,msm-ext-disp-audio-codec-rx
+/sys/firmware/devicetree/base/aliases/swr4
+/sys/firmware/devicetree/base/aliases/swr2
+/sys/firmware/devicetree/base/aliases/swr0
+/sys/firmware/devicetree/base/aliases/swr1
+/sys/firmware/devicetree/base/__symbols__/audio_etm0_out_funnel_lpass_lpi_0
+/sys/firmware/devicetree/base/__symbols__/audio_etm0_out_qmi
+/sys/firmware/devicetree/base/__symbols__/swr4
+/sys/firmware/devicetree/base/__symbols__/fmd_chg_pon
+/sys/firmware/devicetree/base/__symbols__/adsp_smp2p_in
+/sys/firmware/devicetree/base/__symbols__/tpdm_lpass_audio_out_funnel_lpass_lpi_1
+/sys/firmware/devicetree/base/__symbols__/swr2
+/sys/firmware/devicetree/base/__symbols__/adsp_smp2p_out
+/sys/firmware/devicetree/base/__symbols__/lpass_bt_swr
+/sys/firmware/devicetree/base/__symbols__/qmi_in_lpass_audio
+/sys/firmware/devicetree/base/__symbols__/swr0
+/sys/firmware/devicetree/base/__symbols__/q6_adsp_dtb_mem
+/sys/firmware/devicetree/base/__symbols__/adsp_notify
+/sys/firmware/devicetree/base/__symbols__/funnel_lpass_lpi_1_in_tpdm_lpass_audio
+/sys/firmware/devicetree/base/__symbols__/qmi_in_audio_etm0
+/sys/firmware/devicetree/base/__symbols__/adspslpi_mem
+/sys/firmware/devicetree/base/__symbols__/adsp_pas
+/sys/firmware/devicetree/base/__symbols__/fmd_cont_after_pon
+/sys/firmware/devicetree/base/__symbols__/tpdm_lpass_audio
+/sys/firmware/devicetree/base/__symbols__/adsp_mem_heap
+/sys/firmware/devicetree/base/__symbols__/wcd_reset_active
+/sys/firmware/devicetree/base/__symbols__/msm_audio_ion_cma
+/sys/firmware/devicetree/base/__symbols__/lpass_audio_out_qmi
+/sys/firmware/devicetree/base/__symbols__/audio_gpr
+/sys/firmware/devicetree/base/__symbols__/wcd_usbss
+/sys/firmware/devicetree/base/__symbols__/swr1
+/sys/firmware/devicetree/base/__symbols__/ipcc_self_ping_adsp
+/sys/firmware/devicetree/base/__symbols__/adsp_mhi_mem
+/sys/firmware/devicetree/base/__symbols__/audio_pkt_core_platform
+/sys/firmware/devicetree/base/__symbols__/lpass_audio_hw_vote
+/sys/firmware/devicetree/base/__symbols__/mca_adsp_glink
+/sys/firmware/devicetree/base/__symbols__/wcd_reset_sleep
+/sys/firmware/devicetree/base/__symbols__/audio_cnss_resv_region
+/sys/firmware/devicetree/base/__symbols__/adsp_loader
+/sys/firmware/devicetree/base/__symbols__/msm_audio_ion
+/sys/firmware/devicetree/base/__symbols__/stub_codec
+/sys/firmware/devicetree/base/__symbols__/remoteproc_adsp_glink
+/sys/firmware/devicetree/base/__symbols__/adsp_sleepmon
+/sys/firmware/devicetree/base/__symbols__/audio_prm
+/sys/firmware/devicetree/base/__symbols__/wsa_macro
+/sys/firmware/devicetree/base/__symbols__/funnel_lpass_lpi_0_in_audio_etm0
+/sys/firmware/devicetree/base/__symbols__/ext_disp_audio_codec
+/sys/firmware/devicetree/base/__symbols__/key_vol_up_default
+/sys/firmware/devicetree/base/reserved-memory/q6_adsp_dtb_region@99d80000
+/sys/firmware/devicetree/base/reserved-memory/adspslpi_region@99e00000
+/sys/firmware/devicetree/base/reserved-memory/adsp_heap_region
+/sys/firmware/devicetree/base/reserved-memory/adsp_mhi_region@82380000
+=== dmesg audio/input/pon errors
+[   33.504143] [   T8029] BPF: [141977] Invalid name_offset:2548690
+[   33.529527] [   T8067] BPF: [141977] Invalid name_offset:2548690
+[   33.550821] [     T11] fsa4480_update_reg_defaults: audioswitch type is default
+[   33.596401] [   T8119] [xiaomi p82 42 02 0a vid mode dualdsi dsc panel] deemph eq_strength default value = 0
+[   33.596909] [   T8119] hw_item_add_child: pingpong_timeout_times:0
+[   33.597240] [   T8119] [mi_disp:mi_dsi_panel_parse_config [msm_drm]] [I]local hbm lhbm_hbm_mode_bl_value is 2047 
+[   33.604392] [   T8119] [drm:dsi_display_init [msm_drm]] [msm-dsi-info]: component add success: qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid
+[   33.669713] [   T8244] BPF: [141977] Invalid name_offset:2548690
+[   33.701327] [   T8301] BPF: [141977] Invalid name_offset:2548690
+[   33.723449] [   T8326] BPF: [141977] Invalid name_offset:2548690
+[   33.738185] [   T8348] BPF: [141977] Invalid name_offset:2548690
+[   33.767882] [   T8393] BPF: [141977] Invalid name_offset:2548690
+[   33.783370] [   T8412] BPF: [141976] Invalid name_offset:2548690
+[   33.796832] [   T8431] BPF: [141977] Invalid name_offset:2548690
+[   33.812465] [   T8454] BPF: [141977] Invalid name_offset:2548690
+[   33.818750] [   T8457] BPF: [141977] Invalid name_offset:2548690
+[   33.825977] [   T8460] SPI driver NVT-ts has no spi_device_id for novatek,NVT-ts-spi
+[   33.826129] [   T8460] [19:38:07.098] [NVT-ts] nvt_parse_dt 2245: novatek,irq-gpio=590
+[   33.826131] [   T8460] [19:38:07.098] [NVT-ts] nvt_parse_dt 2248: novatek,pen-support=1
+[   33.826134] [   T8460] [19:38:07.098] [NVT-ts] nvt_parse_dt 2251: novatek,lcd_id-gpio=539
+[   33.826139] [   T8460] [19:38:07.099] [NVT-ts] nvt_parse_dt 2255: lcd_id_value = 0, this panel is CSOT
+[   33.826140] [   T8460] [19:38:07.099] [NVT-ts] nvt_parse_dt 2259: not support novatek,spi-rd-fast-addr
+[   33.843095] [   T8460] [19:38:07.115] [NVT-ts] nvt_ts_check_chip_ver_trim 3292: check chip ver trim with chip_ver_trim_addr=0x1fb104, swrst_sif_addr=0x1fb43e, bld_spe_pups_addr=0x1fb535
+[   33.850824] [   T8460] [19:38:07.123] [NVT-ts] nvt_ts_check_chip_ver_trim 3368: set reg chip_ver_trim_addr=0x1fb104, swrst_sif_addr=0x1fb43e, bld_spe_pups_addr=0x1fb535
+[   33.851357] [   T8460] input: NVTCapacitiveTouchScreen as /devices/virtual/input/input0
+[   33.851399] [   T8460] input: NVTCapacitivePenM80p as /devices/virtual/input/input1
+[   33.851426] [   T8460] input: NVTCapacitivePenP81c as /devices/virtual/input/input2
+[   33.851450] [   T8460] input: NVTCapacitivePenQ83c as /devices/virtual/input/input3
+[   33.852581] [   T8460] [19:38:07.125] [NVT-ts] nvt_ts_probe 5352: hardware_param.config_file_name=yupei_nova_csot_thp_config.ini
+[   33.852734] [   T8460] [MI_TP_I][register_touch_panel:532]: x_resolution=2136, y_resolution=3200, rx_num=40, tx_num=60, super_resolution_factor=100, frame_data_page_size=2, frame_data_buf_size=10, raw_data_page_size=8, raw_data_buf_size=5, config_file_name=yupei_nova_csot_thp_config.ini, driver_version=nvt_version_2026.07.28-001, fw_version=, lockdown={0x53, 0x42, 0x32, 0x91, 0x50, 0x81, 0x32, 0x00}
+[   33.953980] [   T8642] BPF: [141977] Invalid name_offset:2548690
+[   33.996289] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu (ops kgsl_mmu_component_ops [msm_kgsl])
+[   33.996536] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.996668] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_lpac (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.996785] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_secure (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.998484] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d37000.qcom,gmu (ops gen8_gmu_component_ops [msm_kgsl])
+[   34.020377] [   T8702] input: failed to attach handler xiaomi_keyboard to device input0, error: -22
+[   34.020383] [   T8702] input: failed to attach handler xiaomi_keyboard to device input1, error: -22
+[   34.020386] [   T8702] input: failed to attach handler xiaomi_keyboard to device input2, error: -22
+[   34.020389] [   T8702] input: failed to attach handler xiaomi_keyboard to device input3, error: -22
+[   34.040123] [   T8725] input: Xiaomi Keyboard as /devices/0006:15D9:00A3.0001/input/input4
+[   34.040282] [   T8725] input: Xiaomi Mouse as /devices/0006:15D9:00A2.0002/input/input5
+[   34.040294] [   T8725] input: failed to attach handler xiaomi_keyboard to device input5, error: -22
+[   34.040422] [   T8725] input: Xiaomi Touch as /devices/0006:15D9:00A1.0003/input/input6
+[   34.040544] [   T8725] input: Xiaomi Consumer as /devices/0006:15D9:00A4.0004/input/input7
+[   36.083987] [   T8725] input: xiaomi keyboard WakeUp as /devices/virtual/input/input8
+[   36.084028] [   T8725] input: failed to attach handler xiaomi_keyboard to device input8, error: -22
+[   36.110399] [     T83] input: gpio-keys as /devices/platform/soc/soc:gpio_key/input/input9
+[   36.110438] [     T83] [19:38:09.383] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: gpio-keys
+[   36.110440] [     T83] input: failed to attach handler xiaomi_keyboard to device input9, error: -22
+[   36.147807] [     T83] qcom_q6v5_pas 3000000.remoteproc-adsp: Low SVS vote for ICC is not set.
+[   36.150560] [     T83] remoteproc remoteproc0: 3000000.remoteproc-adsp is available
+[   36.150592] [   T2333] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[   36.150599] [   T2333] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[   36.150607] [   T2333] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[   36.152737] [     T83] qcom_q6v5_pas 32300000.remoteproc-cdsp: Low SVS vote for ICC is not set.
+[   36.153925] [     T83] remoteproc remoteproc1: 32300000.remoteproc-cdsp is available
+[   36.155281] [     T83] qcom_q6v5_pas 97000000.remoteproc-wpss: Low SVS vote for ICC is not set.
+[   36.156423] [     T83] remoteproc remoteproc2: 97000000.remoteproc-wpss is available
+[   36.234565] [   T9009] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[   36.755664] [   T8134] [drm:dsi_display_set_mode [msm_drm]] [msm-dsi-info]: mdp_transfer_time=0, clk_rate=1197500000, hactive=3200, vactive=2136, fps=120,ddic_mode=normal, sf_fps=120, ddic_min_fps=120
+[   36.763725] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   36.788928] [   T8126] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:38:10.061793] [I][primary] feature: dimming, value: 1
+[   36.805806] [   T8126] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:38:10.078671] [I][primary] feature: dimming, value: 1
+[   37.087126] [     T11] [19:38:10.359] [NVT-ts] update_firmware_request 333: filename is novatek_nt36532_yupei_fw_csot.bin
+[   37.163919] [  T11199] input: yupei-thp-touch as /devices/virtual/input/input10
+[   37.163950] [  T11199] input: failed to attach handler xiaomi_keyboard to device input10, error: -22
+[   37.191767] [     T11] [19:38:10.464] [NVT-ts] nvt_set_extend_custom_cmd 1016: ++, cmd: 0xBF, sub_cmd: 0x04, value: 0
+[   38.814478] [   T8134] [19:38:12.087] [NVT-ts] nvt_set_extend_custom_cmd 1016: ++, cmd: 0xBF, sub_cmd: 0x1E, value: 0
+[   38.886199] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   38.909986] [      T1] systemd[1]: yupei-display-prime.service: Deactivated successfully.
+[   47.302801] [     T83] [kworke][0x3fc036ec][19:38:20.575666] wcn7750: [83:E:REGULATORY] reg_set_keep_6ghz_sta_cli_connection: pdev reg component is NULL
+[   47.302965] [     T83] [kworke][0x3fc0432b][19:38:20.575830] wcn7750: [83:E:HDD] __wlan_hdd_validate_mac_address: MAC is all zero (via hdd_update_tgt_cfg)
+[   47.304173] [     T11] [kworke][0x3fc09dc7][19:38:20.577038] wcn7750: [11:E:WMI] send_action_oui_cmd_tlv: Invalid action id
+[   47.304184] [     T11] [kworke][0x3fc09e67][19:38:20.577046] wcn7750: [11:E:WMI] send_action_oui_cmd_tlv: Invalid action id
+[   47.897843] [  T12476] bt-reset-gpio(731) value(0)
+[   47.951116] [  T12476] bt-reset-gpio(731) value(0)
+[   47.951120] [  T12476] BTON:Turn Bt OFF bt-sw-ctrl-gpio(592) value(1)
+[   47.951121] [  T12476] BTON:Turn Bt ON wl-reset-gpio(547) value(1)
+[   48.007108] [  T12476] BTON: Turn BT ON bt-reset-gpio(731) value(1)
+[   48.007110] [  T12476] BTON: Turn BT ON bt-sw-ctrl-gpio(592) value(1)
+[   48.031814] [  T12377] [Networ][0x4095cad4][19:38:21.304679] wcn7750: [12377:E:HDD] wlan_hdd_is_mlo_connection: invalid vdev
+[   48.111118] [  T12378] BT-OFF:bt-reset-gpio(731) value(0)
+[   48.111125] [  T12378] BT-OFF:bt-sw-ctrl-gpio(592) value(1)
+[   48.650837] [   T4530] systemd-journald[4530]: Failed to set ACL on /var/log/journal/3a46b54bb9024d7b9f89ed1f1fe81e52/user-1000.journal, ignoring: Operation not supported
+[   50.114467] [  T12378] bt-reset-gpio(731) value(0)
+[   50.167109] [  T12378] bt-reset-gpio(731) value(0)
+[   50.167113] [  T12378] BTON:Turn Bt OFF bt-sw-ctrl-gpio(592) value(1)
+[   50.167114] [  T12378] BTON:Turn Bt ON wl-reset-gpio(547) value(1)
+[   50.224723] [  T12378] BTON: Turn BT ON bt-reset-gpio(731) value(1)
+[   50.224729] [  T12378] BTON: Turn BT ON bt-sw-ctrl-gpio(592) value(1)
+[   51.936033] [    T181] PowerDet:dump_top5_task:2026-04-13 19:38:25.208898(android time)
+[   52.680397] [      T1] systemd[1]: session-1.scope: Deactivated successfully.
+[   53.531205] [   T8134] [drm:dsi_display_set_mode [msm_drm]] [msm-dsi-info]: mdp_transfer_time=0, clk_rate=1197500000, hactive=3200, vactive=2136, fps=120,ddic_mode=normal, sf_fps=120, ddic_min_fps=120
+[   53.577932] [   T8134] [mi_disp:mi_dsi_print_register_value_log [msm_drm]][2026-04-13 19:38:26.850797] [I][primary] set 51 backlight 65295
+[   53.710799] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   53.735415] [   T8126] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:38:27.008280] [I][primary] feature: dimming, value: 1
+[   53.751790] [   T8126] [mi_disp:mi_dsi_panel_set_disp_param [msm_drm]][2026-04-13 19:38:27.024655] [I][primary] feature: dimming, value: 1
+[   53.770393] [   T2460] [19:38:27.043] [NVT-ts] update_firmware_request 333: filename is novatek_nt36532_yupei_fw_csot.bin
+[   53.895427] [   T2460] [19:38:27.168] [NVT-ts] nvt_set_extend_custom_cmd 1016: ++, cmd: 0xBF, sub_cmd: 0x04, value: 0
+[   57.883360] [      T1] systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[   81.887528] [    T181] PowerDet:dump_top5_task:2026-04-13 19:38:55.160393(android time)
+[   82.726519] [      T1] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[   92.102116] [   T2333] input: Logi M196 Mouse as /devices/virtual/misc/uhid/0005:046D:B03F.0005/input/input11
+[   92.102142] [   T2333] input: failed to attach handler xiaomi_keyboard to device input11, error: -22
+[  111.839506] [    T181] PowerDet:dump_top5_task:2026-04-13 19:39:25.112371(android time)
+[  141.791512] [    T181] PowerDet:dump_top5_task:2026-04-13 19:39:55.64377(android time)
+[  171.743508] [    T181] PowerDet:dump_top5_task:2026-04-13 19:40:25.16373(android time)
+[  191.967495] [    T181] PowerDet:dump_top5_task:2026-04-13 19:40:45.240359(android time)
+[  221.919497] [    T181] PowerDet:dump_top5_task:2026-04-13 19:41:15.192361(android time)
+[  242.655139] [     T77] INFO: task adci_thread:7892 blocked for more than 120 seconds.
+[  242.655148] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  242.655150] [     T77] task:adci_thread     state:D stack:0     pid:7892  ppid:2      flags:0x00000008
+[  251.871503] [    T181] PowerDet:dump_top5_task:2026-04-13 19:41:45.144368(android time)
+[  281.823507] [    T181] PowerDet:dump_top5_task:2026-04-13 19:42:15.96371(android time)
+[  311.775510] [    T181] PowerDet:dump_top5_task:2026-04-13 19:42:45.48374(android time)
+[  341.983483] [    T181] PowerDet:dump_top5_task:2026-04-13 19:43:15.256347(android time)
+[  363.487137] [     T77] INFO: task adci_thread:7892 blocked for more than 241 seconds.
+[  363.487146] [     T77] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  363.487148] [     T77] task:adci_thread     state:D stack:0     pid:7892  ppid:2      flags:0x00000008

@@ -1,0 +1,17 @@
+[Unit]
+Description=ADSP audio PD listener (adsprpcd audiopd adsp)
+After=yupei-firmware.service yupei-vendor-modules.service yupei-pd-mapper.service
+Before=yupei-dsp.service yupei-audio-modules.service
+
+[Service]
+Type=simple
+Environment="ADSP_LIBRARY_PATH=/vendor/dsp/adsp;/vendor/dsp;/vendor/lib/rfsa/adsp;/usr/lib/rfsa/adsp"
+# FastRPC kernel module provides /dev/fastrpc-adsp-secure once the ADSP boots;
+# adsprpcd waits for that node (inotify) before opening its static audio PD.
+ExecStartPre=/usr/local/sbin/yupei-modload.sh frpc-adsprpc
+ExecStart=/usr/local/sbin/adsprpcd audiopd adsp
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=graphical.target

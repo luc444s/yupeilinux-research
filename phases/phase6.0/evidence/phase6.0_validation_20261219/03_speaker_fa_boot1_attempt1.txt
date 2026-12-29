@@ -1,0 +1,64 @@
+root@yupei:/# [1;93mW 19:38:44.330772 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 19:38:44.330872 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:995:do_rtkit_setup:[0m RTKit does not give us MaxRealtimePriority, using 1
+[1;93mW 19:38:44.330971 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 19:38:44.331000 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:1000:do_rtkit_setup:[0m RTKit does not give us MinNiceLevel, using 0
+[1;93mW 19:38:44.331086 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 19:38:44.331098 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:1005:do_rtkit_setup:[0m RTKit does not give us RTTimeUSecMax, using -1
+Volume: 1.00
+pwplay_rc=0
+[1;93mW 19:38:45.085706 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 19:38:45.085779 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:995:do_rtkit_setup:[0m RTKit does not give us MaxRealtimePriority, using 1
+Volume: 0.50 [MUTED]
+Apr 13 19:38:44 yupei pipewire[18223]: gsl - gsl_graph.c:gsl_graph_set_custom_config:1858 Graph set custom cfg failed 3
+Apr 13 19:38:44 yupei pipewire[18223]: gsl - gsl_main.c:gsl_set_custom_config:1503 graph set custom config failed: 3
+Apr 13 19:38:44 yupei pipewire[18223]: configure_spr_session_time_reset_info: 2199 failed for PARAM_ID_SPR_SESSION_TIME_RESET_INFO: -95
+Apr 13 19:38:44 yupei pipewire[18223]: graph_prepare: 866 exit, ret 0
+Apr 13 19:38:44 yupei pipewire[18223]: graph_start: 880 entry graph_handle 0x47534c
+Apr 13 19:38:44 yupei pipewire[18223]: graph_start: 895 exit, ret 0
+Apr 13 19:38:44 yupei pipewire[18223]: pal_stream_start: 499: Exit. status 0 type 2 stream_handle 0x55a4114f70K
+Apr 13 19:38:44 yupei pipewire[18223]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Apr 13 19:38:44 yupei pipewire[18223]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Apr 13 19:38:44 yupei pipewire[18223]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Apr 13 19:38:44 yupei pipewire[18223]: setVolume: 837: Volume payload mask:16 vol:1.000000
+Apr 13 19:38:44 yupei pipewire[18223]: ACDB - acdb_command.c:AcdbComputeDeltaCKV:5922 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+Apr 13 19:38:44 yupei pipewire[18223]: ACDB - acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:6139 Error[19]: Failed to get the delta CKV
+Apr 13 19:38:44 yupei pipewire[18223]: pal_stream_stop: 524: Enter. Stream handle :0x55a4114f70K
+Apr 13 19:38:44 yupei pipewire[18223]: graph_stop: 911 entry graph_handle 0x47534c
+Apr 13 19:38:44 yupei pipewire[18223]: graph_stop: 961 exit, ret 0
+Apr 13 19:38:44 yupei pipewire[18223]: pal_stream_stop: 590: Exit. status 0
+Apr 13 19:38:44 yupei pipewire[18223]: pal_stream_close: 346: Enter. Stream handle :0x55a4114f70K
+Apr 13 19:38:44 yupei pipewire[18223]: graph_stop: 911 entry graph_handle 0x47534c
+Apr 13 19:38:44 yupei pipewire[18223]: graph_stop: 961 exit, ret 0
+Apr 13 19:38:44 yupei pipewire[18223]: graph_close: 741 entry handle 0x47534c
+Apr 13 19:38:44 yupei pipewire[18223]: graph_close: 764 exit, ret 0
+Apr 13 19:38:44 yupei pipewire[18223]: pal_stream_close: 398: Exit. status 0
+[   68.286978] [     T72] [19:38:39:060-E][   72][qcom_subpmic]qcom_subpmic_sync_cfg_work:214 Failed to get cp state, rc=-1
+[   69.310986] [     T72] [19:38:40:084-E][   72][qcom_subpmic]qcom_subpmic_sync_cfg_work:214 Failed to get cp state, rc=-1
+[   70.334982] [     T72] [19:38:41:108-E][   72][qcom_subpmic]qcom_subpmic_sync_cfg_work:214 Failed to get cp state, rc=-1
+[   71.358982] [     T72] [19:38:42:132-E][   72][qcom_subpmic]qcom_subpmic_sync_cfg_work:214 Failed to get cp state, rc=-1
+[   72.382983] [     T72] [19:38:43:156-E][   72][qcom_subpmic]qcom_subpmic_sync_cfg_work:214 Failed to get cp state, rc=-1
+[   73.406982] [     T72] [19:38:44:180-E][   72][qcom_subpmic]qcom_subpmic_sync_cfg_work:214 Failed to get cp state, rc=-1
+[   73.588897] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 0 
+[   73.588903] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 2 
+[   73.588905] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 1 
+[   73.588907] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 3 
+[   73.597148] [  T18596] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[   73.606018] [  T18596] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[   73.614238] [  T18596] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[   73.622541] [  T18596] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[   73.656629] [  T18596] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 0
+[   73.656632] [  T18596] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 0
+[   73.656633] [  T18596] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 0
+[   73.656634] [  T18596] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 0
+[   74.112675] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[   74.115012] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[   74.115014] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[   74.116337] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[   74.116338] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[   74.117658] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[   74.117659] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[   74.118981] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[   74.121368] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 3 
+[   74.121371] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 1 
+[   74.121372] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 2 
+[   74.121374] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 0 

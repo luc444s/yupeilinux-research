@@ -1,0 +1,13 @@
+[Unit]
+Description=Load Yupei audio vendor modules (before ADSP start)
+After=yupei-vendor-modules.service yupei-pd-mapper.service yupei-audiopd.service
+Before=yupei-dsp.service yupei-gnome-shell.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yupei/load-audio-modules
+TimeoutStartSec=45
+
+[Install]
+WantedBy=graphical.target

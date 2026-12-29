@@ -1,0 +1,41 @@
+root@yupei:/# === input names
+input0 NVTCapacitiveTouchScreen
+input1 NVTCapacitivePenM80p
+input10 pmic_pwrkey
+input11 pmic_resin
+input12 pmic_pwrkey_bark
+input13 pmic_pwrkey_resin_bark
+input14 yupei-thp-touch
+input2 NVTCapacitivePenP81c
+input3 NVTCapacitivePenQ83c
+input4 Xiaomi Keyboard
+input5 Xiaomi Mouse
+input6 Xiaomi Touch
+input7 Xiaomi Consumer
+input8 xiaomi keyboard WakeUp
+input9 gpio-keys
+=== event links
+/dev/input/event9 present
+/dev/input/event13 present
+/dev/input/event14 present
+=== procs
+  10410 root     /usr/local/bin/yupei-powerkey
+  18286 yupei    dbus-run-session -- sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  18294 yupei    sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  18295 yupei    sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  18297 yupei    gjs -m /usr/lib/yupei/yupei-session-manager.js
+  18325 yupei    sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  18327 yupei    gnome-shell --wayland --mode=user
+  18423 yupei    /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+  18521 yupei    /usr/libexec/gsd-media-keys
+=== set initial volume 0.2 unmuted
+[1;93mW 20:02:06.095958 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 20:02:06.096031 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:995:do_rtkit_setup:[0m RTKit does not give us MaxRealtimePriority, using 1
+Volume: 0.20
+=== display state
+On
+0
+=== powerkey journal now
+Apr 13 19:38:10 yupei yupei-modload.sh[10212]: loaded: reboot-mode (/opt/yupei/mods/vendor_dlkm/reboot-mode.ko)
+Apr 13 19:38:10 yupei yupei-modload.sh[10212]: loaded: qcom-pon (/opt/yupei/mods/vendor_dlkm/qcom-pon.ko)
+Apr 13 19:38:10 yupei yupei-powerkey[10410]: yupei-powerkey: ready on pmic_pwrkey

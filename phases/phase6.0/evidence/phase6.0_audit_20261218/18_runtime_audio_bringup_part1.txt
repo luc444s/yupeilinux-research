@@ -1,0 +1,236 @@
+root@yupei:/# root@yupei:/# p6-fastrpc-runtime.tar.gz 2135489
+p6-pd-mapper 112392
+p6-configs.tar.gz 1470948
+p6-rfsa-adsp.tar.gz 35670804
+6c2141a89bbdddd1687f53d0c31addb5ad2dd8f2f9b56a53d5ae6c77030f57c4  /tmp/p6/p6-configs.tar.gz
+6577083a76cc687631fb029698fd0ea18c88603844146177309068b42d72c2ae  /tmp/p6/p6-fastrpc-runtime.tar.gz
+f9ec006c1816704096e06dd9c2b417989999982112dd17e5d2bb0f5495e060bc  /tmp/p6/p6-pd-mapper
+3c5502ed8e5ae2ca2284dc6b466a66f7be81c0c45483e974fb87a08dc41223b4  /tmp/p6/p6-rfsa-adsp.tar.gz
+tar: ./usr/local/sbin/adsprpcd: time stamp 2026-12-19 01:18:10 is 21527938.10450669 s in the future
+tar: ./usr/local/sbin: time stamp 2026-12-19 01:26:24 is 21528432.104448669 s in the future
+tar: ./usr/local/lib/libadsp_default_listener.so.1.0.0: time stamp 2026-12-19 01:18:10 is 21527938.103915909 s in the future
+tar: ./usr/local/lib/libcdsp_default_listener.so.1.0.0: time stamp 2026-12-19 01:18:10 is 21527938.103180232 s in the future
+tar: ./usr/local/lib/libadsp_default_listener.so.1: time stamp 2026-12-19 01:18:10 is 21527938.10314945 s in the future
+tar: ./usr/local/lib/libsdsp_default_listener.so.1: time stamp 2026-12-19 01:18:10 is 21527938.10311445 s in the future
+tar: ./usr/local/lib/libsdsp_default_listener.so: time stamp 2026-12-19 01:18:10 is 21527938.103089971 s in the future
+tar: ./usr/local/lib/libcdsprpc.so.1.0.0: time stamp 2026-12-19 01:18:10 is 21527938.091737471 s in the future
+tar: ./usr/local/lib/libadsprpc.so: time stamp 2026-12-19 01:18:09 is 21527937.091688461 s in the future
+tar: ./usr/local/lib/libadsp_default_listener.so: time stamp 2026-12-19 01:18:10 is 21527938.091658877 s in the future
+tar: ./usr/local/lib/libcdsp_default_listener.so: time stamp 2026-12-19 01:18:10 is 21527938.091635804 s in the future
+tar: ./usr/local/lib/libsdsprpc.so.1: time stamp 2026-12-19 01:18:10 is 21527938.091567679 s in the future
+tar: ./usr/local/lib/libcdsprpc.so.1: time stamp 2026-12-19 01:18:10 is 21527938.091542888 s in the future
+tar: ./usr/local/lib/libcdsprpc.so: time stamp 2026-12-19 01:18:10 is 21527938.091526065 s in the future
+tar: ./usr/local/lib/libsdsprpc.so: time stamp 2026-12-19 01:18:10 is 21527938.091517627 s in the future
+tar: ./usr/local/lib/libcdsp_default_listener.so.1: time stamp 2026-12-19 01:18:10 is 21527938.09150945 s in the future
+tar: ./usr/local/lib/libadsprpc.so.1: time stamp 2026-12-19 01:18:09 is 21527937.091501742 s in the future
+tar: ./usr/local/lib/libsdsp_default_listener.so.1.0.0: time stamp 2026-12-19 01:18:10 is 21527938.090997002 s in the future
+tar: ./usr/local/lib/libsdsprpc.so.1.0.0: time stamp 2026-12-19 01:18:10 is 21527938.079271169 s in the future
+tar: ./usr/local/lib/libadsprpc.so.1.0.0: time stamp 2026-12-19 01:18:09 is 21527937.067810179 s in the future
+tar: ./usr/local/lib: time stamp 2026-12-19 01:26:24 is 21528432.067653773 s in the future
+tar: ./usr/local: time stamp 2026-12-19 01:26:24 is 21528432.067575596 s in the future
+tar: etc/card-defs.xml: time stamp 2026-12-19 00:42:20 is 21525788.064739242 s in the future
+tar: etc/resourcemanager_tuna_mtp.xml: time stamp 2026-12-19 00:42:20 is 21525788.064293669 s in the future
+tar: etc/usecaseKvManager.xml: time stamp 2026-12-19 00:42:19 is 21525787.063697732 s in the future
+tar: etc/mixer_paths_tuna_mtp.xml: time stamp 2026-12-19 00:42:19 is 21525787.063426273 s in the future
+tar: etc/acdbdata/tuna_mtp/Mi_workspaceFileXml.qwsp: time stamp 2026-12-19 00:42:20 is 21525788.058170857 s in the future
+tar: etc/acdbdata/tuna_mtp/Mi_acdb_cal.acdb: time stamp 2026-12-19 00:42:20 is 21525788.044154398 s in the future
+tar: etc/acdbdata/tuna_mtp: time stamp 2026-12-19 00:42:20 is 21525788.044136482 s in the future
+tar: etc/acdbdata: time stamp 2026-12-19 00:42:18 is 21525786.044075179 s in the future
+tar: etc/backend_conf.xml: time stamp 2026-12-19 00:42:20 is 21525788.043957367 s in the future
+tar: etc: time stamp 2026-12-19 00:42:20 is 21525788.043883929 s in the future
+-rwxr-xr-x 1 root  root  3307014 Dec 19  2026 /etc/acdbdata/tuna_mtp/Mi_acdb_cal.acdb
+-rwxr-xr-x 1 root  root    12171 Dec 19  2026 /etc/card-defs.xml
+lrwxrwxrwx 1 root  root       35 Apr 13 21:19 /lib/firmware/adsp.mdt -> /vendor/firmware_mnt/image/adsp.mdt
+lrwxrwxrwx 1 root  root       39 Apr 13 21:19 /lib/firmware/adsp_dtb.mdt -> /vendor/firmware_mnt/image/adsp_dtb.mdt
+-rwxr-xr-x 1 root  root   112392 Apr 13 21:19 /usr/local/bin/pd-mapper
+-rwxr-xr-x 1 yupei yupei   77840 Dec 19  2026 /usr/local/sbin/adsprpcd
+=== listeners
+22614 /usr/local/sbin/adsprpcd audiopd adsp
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+no pd maps available
+=== devices before adsp
+ls: cannot access '/dev/fastrpc*': No such file or directory
+ls: cannot access '/dev/apr_apps2': No such file or directory
+ls: cannot access '/dev/msm_audio_ion*': No such file or directory
+crw-rw---- 1 root audio 480, 0 Apr 13 20:35  /dev/aud_pasthru_adsp
+ls: cannot access '/dev/fastrpc*': No such file or directory
+ls: cannot access '/dev/apr_apps2': No such file or directory
+ls: cannot access '/dev/msm_audio_ion*': No such file or directory
+crw-rw---- 1 root audio 480, 0 Apr 13 20:35  /dev/aud_pasthru_adsp
+=== start adsp
+yupei-dsp: ADSP running
+running
+=== after adsp listeners
+22614 /usr/local/sbin/adsprpcd audiopd adsp
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+no pd maps available
+=== nodes after adsp
+ls: cannot access '/dev/apr_apps2': No such file or directory
+ls: cannot access '/dev/msm_audio_ion*': No such file or directory
+crw-rw---- 1 root audio 480,   0 Apr 13 20:35  /dev/aud_pasthru_adsp
+crw-rw---- 1 root audio  10, 274 Apr 13 21:19  /dev/fastrpc-adsp-secure
+
+/dev/snd:
+total 0
+crw-rw---- 1 root audio 116, 33 Apr 13 19:38 timer
+=== card
+--- no soundcards ---
+=== dmesg tail audio/fastrpc/adsp
+[ 6032.735126] [  T22016] [21:18:06:007-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6034.751126] [  T22016] [21:18:08:023-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6036.767138] [  T22016] [21:18:10:039-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6038.783235] [  T22016] [21:18:12:056-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6040.799138] [  T22016] [21:18:14:071-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6041.823880] [    T181] PowerDet:start 
+[ 6041.823893] [    T181] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 5993815 ms , active_count: 1
+[ 6041.823896] [    T181] PowerDet:active wake lock: a600000.ssusb, active_since: 6039231 ms , active_count: 1
+[ 6041.824040] [    T181] PowerDet:dump_top5_task:2026-04-13 21:18:15.96885(android time)
+[ 6041.824043] [    T181] PowerDet:Cpu usage:0% user + 9% kernel, comm:irq/240-xiaomi_, pid:8461, pcomm:irq/240-xiaomi_, ppid:8461
+[ 6041.824044] [    T181] PowerDet:Cpu usage:2% user + 5% kernel, comm:yupei-touchd, pid:11199, pcomm:yupei-touchd, ppid:11199
+[ 6041.824046] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u16:0, pid:16246, pcomm:kworker/u16:0, ppid:16246
+[ 6041.824047] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 6041.824049] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcu_preempt, pid:16, pcomm:rcu_preempt, ppid:16
+[ 6042.815117] [  T22016] [21:18:16:087-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6044.831128] [  T22016] [21:18:18:103-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6046.847133] [  T22016] [21:18:20:119-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6048.863132] [  T22016] [21:18:22:135-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6050.879125] [  T22016] [21:18:24:151-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6051.807392] [    T181] PowerDet:start 
+[ 6051.807407] [    T181] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 6003799 ms , active_count: 1
+[ 6051.807410] [    T181] PowerDet:active wake lock: a600000.ssusb, active_since: 6049215 ms , active_count: 1
+[ 6052.895123] [  T22016] [21:18:26:167-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6053.021127] [  T22016] [kworke][0x1b18bffff9][21:18:26.293971] wcn7750: [22016:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[ 6053.041285] [  T11306] [schedu][0x1b18c5e7c8][21:18:26.314129] wcn7750: [11306:I:OSIF] scan start scan id 41138
+[ 6054.911148] [  T22016] [21:18:28:183-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6056.227036] [  T11306] [schedu][0x1b1c6b3b20][21:18:29.499880] wcn7750: [11306:I:OSIF] vdev 0, scan id 41138 type COMPLETED(1) reason COMPLETED(1) scan found 31 bss
+[ 6056.927118] [  T22016] [21:18:30:199-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6058.943128] [  T22016] [21:18:32:215-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6060.959132] [  T22016] [21:18:34:231-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6061.023898] [    T181] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 6061.791894] [    T181] PowerDet:start 
+[ 6061.791910] [    T181] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 6013783 ms , active_count: 1
+[ 6061.791913] [    T181] PowerDet:active wake lock: a600000.ssusb, active_since: 6059199 ms , active_count: 1
+[ 6062.975134] [  T22016] [21:18:36:247-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6064.991137] [  T22016] [21:18:38:263-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6067.007130] [  T22016] [21:18:40:279-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6069.023116] [  T22016] [21:18:42:295-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6071.039133] [  T22016] [21:18:44:311-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6071.775876] [    T181] PowerDet:start 
+[ 6071.775890] [    T181] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 6023767 ms , active_count: 1
+[ 6071.775892] [    T181] PowerDet:active wake lock: a600000.ssusb, active_since: 6069183 ms , active_count: 1
+[ 6071.776040] [    T181] PowerDet:dump_top5_task:2026-04-13 21:18:45.48884(android time)
+[ 6071.776043] [    T181] PowerDet:Cpu usage:0% user + 9% kernel, comm:irq/240-xiaomi_, pid:8461, pcomm:irq/240-xiaomi_, ppid:8461
+[ 6071.776045] [    T181] PowerDet:Cpu usage:2% user + 5% kernel, comm:yupei-touchd, pid:11199, pcomm:yupei-touchd, ppid:11199
+[ 6071.776046] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u17:2, pid:13016, pcomm:kworker/u17:2, ppid:13016
+[ 6071.776047] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:rcuog/4, pid:52, pcomm:rcuog/4, ppid:52
+[ 6071.776048] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:12568, pcomm:gnome-shell, ppid:12568
+[ 6073.055130] [  T22016] [21:18:46:327-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6075.071131] [  T22016] [21:18:48:343-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6077.087130] [  T22016] [21:18:50:359-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6079.103133] [  T22016] [21:18:52:375-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6081.119116] [  T22016] [21:18:54:391-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6081.759917] [    T181] PowerDet:start 
+[ 6081.759932] [    T181] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 6033751 ms , active_count: 1
+[ 6081.759934] [    T181] PowerDet:active wake lock: a600000.ssusb, active_since: 6079167 ms , active_count: 1
+[ 6083.135124] [  T22016] [21:18:56:407-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6085.151129] [  T22016] [21:18:58:423-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6087.167166] [  T22016] [21:19:00:440-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6089.183138] [  T22016] [21:19:02:455-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6091.199138] [  T22016] [21:19:04:471-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6091.743390] [    T181] [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed
+[ 6091.743402] [    T181] PowerDet:start 
+[ 6091.743413] [    T181] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 6043735 ms , active_count: 1
+[ 6091.743415] [    T181] PowerDet:active wake lock: a600000.ssusb, active_since: 6089151 ms , active_count: 1
+[ 6093.215131] [  T22016] [21:19:06:487-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6095.231132] [  T22016] [21:19:08:503-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6097.247122] [  T22016] [21:19:10:519-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6099.263126] [  T22016] [21:19:12:535-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6100.601288] [  T23067] [21:19:13.874] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[ 6100.601297] [  T23067] [21:19:13.874] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[ 6100.850784] [  T23715] remoteproc remoteproc0: powering up 3000000.remoteproc-adsp
+[ 6100.852660] [  T23715] remoteproc remoteproc0: Booting fw image adsp.mdt, size 8044
+[ 6100.870005] [  T23715] qcom_q6v5_pas 97000000.remoteproc-wpss: subsystem event accepted
+[ 6101.279117] [  T22016] [21:19:14:551-E][22016][qcom_subpmic]qcom_subpmic_update_usb_type_work:159 Failed to read usb_online rc=-1
+[ 6101.321111] [  T23715] qcom_q6v5_pas 97000000.remoteproc-wpss: subsystem event accepted
+[ 6101.321120] [  T23715] remoteproc remoteproc0: remote processor 3000000.remoteproc-adsp is now up
+[ 6101.359007] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_rpmsg_probe started
+[ 6101.359015] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp_heap_region
+[ 6101.359024] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Lowest capacity core count: 2
+[ 6101.359652] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1: Adding to iommu group 14
+[ 6101.360047] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1
+[ 6101.360412] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2: Adding to iommu group 15
+[ 6101.360712] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2
+[ 6101.361359] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3: Adding to iommu group 16
+[ 6101.361637] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3
+[ 6101.362014] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4: Adding to iommu group 17
+[ 6101.362303] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4
+[ 6101.362916] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5: Adding to iommu group 18
+[ 6101.363539] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5
+[ 6101.363867] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6: Adding to iommu group 19
+[ 6101.364151] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6
+[ 6101.364416] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for avs/audio (audio_pdr_adsp, msm/adsp/audio_pd)
+[ 6101.364518] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for tms/servreg (sensors_pdr_adsp, msm/adsp/sensor_pd)
+[ 6101.364630] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for tms/servreg (ois_pdr_adsprpc, msm/adsp/ois_pd)
+[ 6101.364664] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Opened rpmsg channel for adsp
+[ 6101.365068] [      T7] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:spf_core:2:3
+[ 6101.365703] [      T7] spf_core_probe
+[ 6101.365762] [      T7] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:audio-pkt:2:17
+[ 6101.365855] [      T7] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:q6prm:2:7
+[ 6101.365899] [  T23723] spf_core_add_child_devices:enumarate machine driver
+[ 6101.365905] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.365909] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.366128] [      T7] audio_notifier_reg_service: service PDR_ADSP is in use
+[ 6101.366131] [      T7] audio_prm_service_cb: Service opcode 0x0
+[ 6101.366133] [      T7] audio_prm_probe: prm probe success, Sleep API supported :1
+[ 6101.366433] [  T10401] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: gpr_notifier_register: registered via subsys_notif_register for domain id(2)
+[ 6101.366532] [      T7] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: gpr_probe: gpr-lite probe success
+[ 6101.368098] [  T22614] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[ 6101.395825] [  T22614] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[ 6101.395928] [  T22614] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[ 6101.415981] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.415987] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.466060] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.466066] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.516136] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.516140] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.566207] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.566212] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.616282] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.616291] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.666395] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.666407] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.716514] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.716525] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.766604] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.766616] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.795516] [  T24213] [21:19:15.068] <5> [nanodev] Nanosic_chardev_devnode 494: change devnode
+[ 6101.795524] [  T24213] [21:19:15.068] <5> [nanodev] Nanosic_chardev_devnode 499: change devnode to 666
+[ 6101.816696] [  T23723] spf-core-platform soc:spf_core_platform: __spf_core_is_apm_ready: send_command ret
+[ 6101.816707] [  T23723] gpr_send_pkt: q6 state is down
+[ 6101.983386] [    T181] PowerDet:start 
+[ 6101.983400] [    T181] PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 6053975 ms , active_count: 1
+[ 6101.983404] [    T181] PowerDet:active wake lock: a600000.ssusb, active_since: 6099391 ms , active_count: 1
+[ 6101.983567] [    T181] PowerDet:dump_top5_task:2026-04-13 21:19:15.256411(android time)
+[ 6101.983570] [    T181] PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/240-xiaomi_, pid:8461, pcomm:irq/240-xiaomi_, ppid:8461
+[ 6101.983572] [    T181] PowerDet:Cpu usage:1% user + 4% kernel, comm:yupei-touchd, pid:11199, pcomm:yupei-touchd, ppid:11199
+[ 6101.983573] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:irq/210-dwc3, pid:4052, pcomm:irq/210-dwc3, ppid:4052
+[ 6101.983575] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:kworker/u16:0, pid:16246, pcomm:kworker/u16:0, ppid:16246
+[ 6101.983576] [    T181] PowerDet:Cpu usage:0% user + 0% kernel, comm:yupei-devnode, pid:23764, pcomm:yupei-devnode, ppid:23764

@@ -1,0 +1,161 @@
+root@yupei:/# === runtime dirs and sockets
+srw-rw-rw- 1 yupei yupei   0 Apr 13 19:38 /run/user/1000/pipewire-0
+srw-rw-rw- 1 yupei yupei   0 Apr 13 19:38 /run/user/1000/pipewire-0-manager
+-rw-rw---- 1 yupei yupei   0 Apr 13 19:38 /run/user/1000/pipewire-0-manager.lock
+-rw-rw---- 1 yupei yupei   0 Apr 13 19:38 /run/user/1000/pipewire-0.lock
+
+/run/user/1000:
+total 0
+drwx------ 9 yupei yupei 280 Apr 13 19:54 .
+drwxr-xr-x 3 root  root   60 Apr 13 19:38 ..
+srw-rw-rw- 1 yupei yupei   0 Apr 13 19:38 bus
+drwx------ 3 yupei yupei  60 Apr 13 19:38 dbus-1
+drwx------ 2 yupei yupei  60 Apr 13 19:54 dconf
+drwx------ 2 yupei yupei  60 Apr 13 19:38 gcr
+drwx------ 2 yupei yupei 160 Apr 13 19:38 gnupg
+drwx------ 2 yupei yupei  60 Apr 13 19:38 keyring
+srw-rw-rw- 1 yupei yupei   0 Apr 13 19:38 pipewire-0
+srw-rw-rw- 1 yupei yupei   0 Apr 13 19:38 pipewire-0-manager
+-rw-rw---- 1 yupei yupei   0 Apr 13 19:38 pipewire-0-manager.lock
+-rw-rw---- 1 yupei yupei   0 Apr 13 19:38 pipewire-0.lock
+drwxr-xr-x 2 yupei yupei  80 Apr 13 19:38 pulse
+drwxr-xr-x 6 yupei yupei 160 Apr 13 19:38 systemd
+
+/run/user/1000/pulse:
+total 4
+drwxr-xr-x 2 yupei yupei  80 Apr 13 19:38 .
+drwx------ 9 yupei yupei 280 Apr 13 19:54 ..
+srw-rw-rw- 1 yupei yupei   0 Apr 13 19:38 native
+-rw-rw-r-- 1 yupei yupei   6 Apr 13 19:38 pid
+
+/run/yupei-desktop:
+total 0
+drwx------  8 yupei yupei 200 Apr 13 19:39 .
+drwxr-xr-x 18 root  root  540 Apr 13 19:38 ..
+drwx------  3 yupei yupei  60 Apr 13 19:38 dbus-1
+drwx------  2 yupei yupei  60 Apr 13 19:44 dconf
+drwx------  3 yupei yupei  60 Apr 13 19:38 gnome-shell
+drwx------  2 yupei yupei  40 Apr 13 19:38 gvfs
+drwx------  2 yupei yupei  40 Apr 13 19:38 gvfsd
+drwx------  2 yupei yupei  40 Apr 13 19:38 pulse
+srwxr-xr-x  1 yupei yupei   0 Apr 13 19:38 wayland-0
+-rw-r-----  1 yupei yupei   0 Apr 13 19:38 wayland-0.lock
+=== user manager env/processes
+   6979       1 message+ /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+  12483       1 yupei    /usr/lib/systemd/systemd --user
+  12504   12483 yupei    /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+  12505   12483 yupei    /usr/bin/pipewire
+  12506   12483 yupei    /usr/bin/pipewire -c filter-chain.conf
+  12507   12483 yupei    /usr/bin/wireplumber
+  12509   12483 yupei    /usr/bin/pipewire-pulse
+  12559       1 yupei    dbus-run-session -- sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  12565   12559 yupei    dbus-daemon --nofork --print-address 4 --session
+  12566   12559 yupei    sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  12567   12566 yupei    /usr/libexec/gsd-rfkill
+  12568   12566 yupei    gnome-shell --wayland --mode=user
+  12669       1 yupei    /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+=== gnome-shell env
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-CSeafy8Sjc,guid=740353de433a3e288665b5c569dd4631
+GALLIUM_DRIVER=zink
+GI_TYPELIB_PATH=/usr/lib/aarch64-linux-gnu/mutter-16:/usr/lib/aarch64-linux-gnu/girepository-1.0
+GLYCIN_DISABLE_SANDBOX=1
+GSETTINGS_SCHEMA_DIR=/usr/share/glib-2.0/schemas
+HOME=/home/yupei
+INVOCATION_ID=9ae482fba8b84368b7d2d883e46541b5
+JOURNAL_STREAM=7:33241
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+LD_LIBRARY_PATH=/opt/yupei/graphics/mutter/lib:/opt/yupei/graphics/mesa/lib
+LOGNAME=yupei
+MESA_LOADER_DRIVER_OVERRIDE=zink
+MESA_SHADER_CACHE_DIR=/home/yupei/.cache/yupei-mesa
+PATH=/opt/yupei/graphics/mutter/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+PWD=/
+RUNTIME_DIRECTORY=/run/yupei-desktop
+SHELL=/bin/bash
+SYSTEMD_EXEC_PID=12559
+USER=yupei
+VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+XDG_CURRENT_DESKTOP=GNOME
+XDG_RUNTIME_DIR=/run/yupei-desktop
+XDG_SEAT=seat0
+XDG_SESSION_CLASS=user
+XDG_SESSION_DESKTOP=gnome
+XDG_SESSION_ID=3
+XDG_SESSION_TYPE=wayland
+__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+=== gsd-rfkill env
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-CSeafy8Sjc,guid=740353de433a3e288665b5c569dd4631
+GALLIUM_DRIVER=zink
+GI_TYPELIB_PATH=/usr/lib/aarch64-linux-gnu/mutter-16:/usr/lib/aarch64-linux-gnu/girepository-1.0
+GLYCIN_DISABLE_SANDBOX=1
+GSETTINGS_SCHEMA_DIR=/usr/share/glib-2.0/schemas
+HOME=/home/yupei
+INVOCATION_ID=9ae482fba8b84368b7d2d883e46541b5
+JOURNAL_STREAM=7:33241
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+LD_LIBRARY_PATH=/opt/yupei/graphics/mutter/lib:/opt/yupei/graphics/mesa/lib
+LOGNAME=yupei
+MESA_LOADER_DRIVER_OVERRIDE=zink
+MESA_SHADER_CACHE_DIR=/home/yupei/.cache/yupei-mesa
+PATH=/opt/yupei/graphics/mutter/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+PWD=/
+RUNTIME_DIRECTORY=/run/yupei-desktop
+SHELL=/bin/bash
+SYSTEMD_EXEC_PID=12559
+USER=yupei
+VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+XDG_CURRENT_DESKTOP=GNOME
+XDG_RUNTIME_DIR=/run/yupei-desktop
+XDG_SEAT=seat0
+XDG_SESSION_CLASS=user
+XDG_SESSION_DESKTOP=gnome
+XDG_SESSION_ID=3
+XDG_SESSION_TYPE=wayland
+__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+=== pipewire env
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+GALLIUM_DRIVER=zink
+GPG_AGENT_INFO=/run/user/1000/gnupg/S.gpg-agent:0:1
+HOME=/home/yupei
+INVOCATION_ID=cc0d33438e3441f68b541847fc96b636
+JOURNAL_STREAM=7:33194
+LANG=C.UTF-8
+LISTEN_FDNAMES=pipewire.socket:pipewire.socket
+LISTEN_FDS=2
+LISTEN_PID=12505
+LOGNAME=yupei
+MANAGERPID=12483
+MESA_LOADER_DRIVER_OVERRIDE=zink
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+SHELL=/bin/bash
+SSH_AUTH_SOCK=/run/user/1000/gcr/ssh
+SYSTEMD_EXEC_PID=12505
+USER=yupei
+XDG_RUNTIME_DIR=/run/user/1000
+=== systemd user env
+HOME=/home/yupei
+INVOCATION_ID=b8bc9cbb5a474926aa77f20522873d8b
+JOURNAL_STREAM=7:32288
+LANG=C.UTF-8
+LOGNAME=yupei
+NOTIFY_SOCKET=/run/systemd/notify
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+SHELL=/bin/bash
+SYSTEMD_EXEC_PID=12483
+USER=yupei
+XDG_RUNTIME_DIR=/run/user/1000
+XDG_SESSION_CLASS=manager
+XDG_SESSION_ID=2
+XDG_SESSION_TYPE=unspecified
+=== session bus names root? list via gnome shell private bus
+bus=unix:path=/tmp/dbus-CSeafy8Sjc,guid=740353de433a3e288665b5c569dd4631
+Failed to list names: Transport endpoint is not connected
+=== gsettings from private session bus
+'nothing'
+=== gsd media keys unit files
+Cannot remotely cat units.
+=== pipewire service env
+ExecStart={ path=/usr/bin/pipewire ; argv[]=/usr/bin/pipewire ; ignore_errors=no ; start_time=[Mon 2026-04-13 19:38:21 UTC] ; stop_time=[n/a] ; pid=12505 ; code=(null) ; status=0/0 }
+Environment=

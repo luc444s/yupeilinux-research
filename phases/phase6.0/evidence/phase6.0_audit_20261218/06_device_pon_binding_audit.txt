@@ -1,0 +1,489 @@
+root@yupei:/# === spmi/platform hierarchy
+d /sys/devices/platform/soc/c42d000.qcom,spmi -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pmic-ecid@100
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/power/control -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/driver_override -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/subsystem -> ../../../../../../../bus/platform
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/waiting_for_supplier -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100/modalias -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/of_node -> ../../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/power/control -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/dev -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/subsystem -> ../../../../../../../../bus/gpio
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/gpiochip3/waiting_for_supplier -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pinctrl@8800
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/power/control -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/driver -> ../../../../../../../bus/platform/drivers/qcom-spmi-gpio
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/driver_override -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/subsystem -> ../../../../../../../bus/platform
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800/modalias -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power/control -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/driver -> ../../../../../../bus/spmi/drivers/pmic-spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/supplier:platform:c42d000.qcom,spmi -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi--platform:c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3/pm8550vs-d-temp-alarm@a00
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/power/control -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/driver_override -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/subsystem -> ../../../../../../../bus/platform
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/waiting_for_supplier -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/supplier:platform:c42d000.qcom,spmi:qcom,pmk8550@0:vadc@9000 -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi:qcom,pmk8550@0:vadc@9000--platform:c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00/modalias -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/subsystem -> ../../../../../../bus/spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/supplier:platform:c42d000.qcom,spmi -> ../../../../../virtual/devlink/platform:c42d000.qcom,spmi--spmi:0-0a
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmr735d@a
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power/control -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/subsystem -> ../../../../../../bus/spmi
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/waiting_for_supplier -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/supplier:platform:c42d000.qcom,spmi -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi--platform:c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1/qcom,flash_led@ee00
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/power/control -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/driver_override -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/subsystem -> ../../../../../../../bus/platform
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/waiting_for_supplier -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00/modalias -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power/control -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/supplier:platform:c42d000.qcom,spmi -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi--platform:c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1/bcl@4700
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/power/control -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/driver -> ../../../../../../../bus/platform/drivers/bcl_pmic5
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/driver_override -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/subsystem -> ../../../../../../../bus/platform
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700/modalias -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/driver -> ../../../../../../bus/spmi/drivers/pmic-spmi
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/subsystem -> ../../../../../../bus/spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/supplier:platform:c42d000.qcom,spmi -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi--platform:c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1/pmxr2230-temp-alarm@a00
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/power/control -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/driver_override -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/subsystem -> ../../../../../../../bus/platform
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/waiting_for_supplier -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/supplier:platform:c42d000.qcom,spmi:qcom,pmk8550@0:vadc@9000 -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi:qcom,pmk8550@0:vadc@9000--platform:c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00/modalias -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1/pinctrl@8800
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/power/control -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/consumer:platform:c42d000.qcom,spmi:qcom,pmk8550@0:vadc@9000 -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800--platform:c42d000.qcom,spmi:qcom,pmk8550@0:vadc@9000
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/driver -> ../../../../../../../bus/platform/drivers/qcom-spmi-gpio
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/of_node -> ../../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1/pinctrl@8800
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/power/control -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/dev -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/subsystem -> ../../../../../../../../bus/gpio
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/gpiochip2/waiting_for_supplier -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/consumer:platform:soc:connector_antiburn -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800--platform:soc:connector_antiburn
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/driver_override -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/subsystem -> ../../../../../../../bus/platform
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/consumer:platform:soc:gpio_key -> ../../../../../../virtual/devlink/platform:c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800--platform:soc:gpio_key
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/modalias -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/of_node -> ../../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1/led-controller
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/power/control -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/driver_override -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/subsystem -> ../../../../../../../bus/platform
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/waiting_for_supplier -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller/modalias -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/of_node -> ../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/control -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/c42d000.qcom,spmi:qcom,pm8550vs@6:pinctrl@8800 -> 
+=== pon node actual
+ls: cannot access '/sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/driver': No such file or directory
+lrwxrwxrwx 1 root root 0 Apr 13 19:45 /sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300 -> ../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/subsystem -> ../../../../../../../bus/platform
+OF_NAME=pon_hlos
+OF_FULLNAME=/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300
+OF_COMPATIBLE_0=qcom,pm8998-pon
+OF_COMPATIBLE_N=1
+MODALIAS=of:Npon_hlosT(null)Cqcom,pm8998-pon
+=== all platform devices matching pwr/pon/resin/hall
+/sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300 -> ../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+/sys/bus/platform/devices/soc:pmic-pon-log -> ../../../devices/platform/soc/soc:pmic-pon-log
+/sys/bus/platform/devices/soc:xiaomi_hall -> ../../../devices/platform/soc/soc:xiaomi_hall
+=== driver symlinks/bindings
+--- /sys/bus/platform/drivers/pm8941-pwrkey
+total 0
+drwxr-xr-x   2 root root    0 Apr 13 19:44 .
+drwxr-xr-x 226 root root    0 Apr 13 19:44 ..
+--w-------   1 root root 4096 Apr 13 19:44 bind
+lrwxrwxrwx   1 root root    0 Apr 13 19:44 module -> ../../../../module/pm8941_pwrkey
+--w-------   1 root root 4096 Apr 13 19:44 uevent
+--w-------   1 root root 4096 Apr 13 19:44 unbind
+--- /sys/bus/platform/drivers/xiaomi-hall
+ls: cannot access '/sys/bus/platform/drivers/xiaomi-hall': No such file or directory
+--- /sys/bus/platform/drivers/xiaomi_hall
+ls: cannot access '/sys/bus/platform/drivers/xiaomi_hall': No such file or directory
+--- /sys/bus/platform/drivers/qcom-spmi-pmic
+ls: cannot access '/sys/bus/platform/drivers/qcom-spmi-pmic': No such file or directory
+=== spmi devices
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pmic-ecid@100 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pinctrl@8800 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@3
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/power -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/driver -> ../../../../../../bus/spmi/drivers/pmic-spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pm8550vs@3:pm8550vs-d-temp-alarm@a00 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/subsystem -> ../../../../../../bus/spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/supplier:platform:c42d000.qcom,spmi -> ../../../../../virtual/devlink/platform:c42d000.qcom,spmi--spmi:0-0a
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmr735d@a
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/power -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/subsystem -> ../../../../../../bus/spmi
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0a/waiting_for_supplier -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,flash_led@ee00 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/power -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:bcl@4700 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/driver -> ../../../../../../bus/spmi/drivers/pmic-spmi
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/subsystem -> ../../../../../../bus/spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pmxr2230-temp-alarm@a00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:led-controller -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/of_node -> ../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_active_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_active_kids -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_usage -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_status -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/autosuspend_delay_ms -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/async -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_suspended_time -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/runtime_enabled -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/power/control -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/c42d000.qcom,spmi:qcom,pm8550vs@6:pinctrl@8800 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550vs@6
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/power -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/c42d000.qcom,spmi:qcom,pm8550vs@6:pmic-ecid@100 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/driver -> ../../../../../../bus/spmi/drivers/pmic-spmi
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/subsystem -> ../../../../../../bus/spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-06/c42d000.qcom,spmi:qcom,pm8550vs@6:pm8550vs-g-temp-alarm@a00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0d -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0d/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0d/supplier:platform:c42d000.qcom,spmi -> ../../../../../virtual/devlink/platform:c42d000.qcom,spmi--spmi:0-0d
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0d/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8010@d
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0d/power -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0d/subsystem -> ../../../../../../bus/spmi
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-0d/waiting_for_supplier -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-04 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-04/uevent -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-04/supplier:platform:c42d000.qcom,spmi -> ../../../../../virtual/devlink/platform:c42d000.qcom,spmi--spmi:0-04
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-04/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmd802x@4
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-04/power -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-04/subsystem -> ../../../../../../bus/spmi
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-04/waiting_for_supplier -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/subsystem -> ../../../../../bus/spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7500 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7d00 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7100 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@b600 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/power -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7400 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pmk8550-pwm -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@9a00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@9800 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7c00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@9d00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@7000 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/driver -> ../../../../../../bus/spmi/drivers/pmic-spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/subsystem -> ../../../../../../bus/spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@8500 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pmic-ecid@100 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:vadc@9000 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pinctrl@b800 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:sdam@8400 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:sdam@7000 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm7550ba@7
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:sdam@7300 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/power -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:bcl@4700 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:qcom,temp-alarm@a00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:sdam@7200 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/driver -> ../../../../../../bus/spmi/drivers/pmic-spmi
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/subsystem -> ../../../../../../bus/spmi
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:qcom,vibrator@df00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:sdam@7100 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:bcl-soc -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-07/c42d000.qcom,spmi:qcom,pm7550ba@7:pinctrl@8800 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05 -> 
+f /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/uevent -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/c42d000.qcom,spmi:qcom,pm8550ve@5:pinctrl@8800 -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/of_node -> ../../../../../../firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pm8550ve@5
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/c42d000.qcom,spmi:qcom,pm8550ve@5:pmic-ecid@100 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/c42d000.qcom,spmi:qcom,pm8550ve@5:pm8550ve-f-temp-alarm@a00 -> 
+d /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/power -> 
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/driver -> ../../../../../../bus/spmi/drivers/pmic-spmi
+l /sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/subsystem -> ../../../../../../bus/spmi
+=== dmesg spmi/pmic/pon/pwrkey/hall
+[    0.263029] [      T1] yupei-init: loaded pm8941-pwrkey
+[    0.805467] [    T797] /soc/rsc@17a00000/drv@2/rpmh-regulator-ldob2: Fixed dependency cycle(s) with /soc/rsc@17a00000/drv@2/rpmh-regulator-ldob2/vreg-pmxr2230-l2
+[    0.805535] [    T797] /soc/rsc@17a00000/drv@2/rpmh-regulator-ldob4: Fixed dependency cycle(s) with /soc/rsc@17a00000/drv@2/rpmh-regulator-ldob4/vreg-pmxr2230-l4
+[    0.805631] [    T797] /soc/rsc@17a00000/drv@2/rpmh-regulator-ldob8: Fixed dependency cycle(s) with /soc/rsc@17a00000/drv@2/rpmh-regulator-ldob8/vreg-pmxr2230-l8
+[    0.805949] [    T797] /soc/rsc@17a00000/drv@2/rpmh-regulator-ldob19: Fixed dependency cycle(s) with /soc/rsc@17a00000/drv@2/rpmh-regulator-ldob19/vreg-pmxr2230-l19
+[    1.341293] [      T1] yupei-init: loaded pmic-pon-log
+[    1.358691] [   T1589] pmxr2230_l22: Bringing 3200000uV into 3300000-3300000uV
+[    1.486795] [      T1] yupei-init: loaded qcom-spmi-pmic
+[    1.505577] [     T83] spmi spmi-0: PMIC arbiter version v7 (0x70020000)
+[    1.509366] [     T83] /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800: Fixed dependency cycle(s) with /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default
+[    1.510819] [     T83] spmi spmi-0: pmic_arb_wait_for_done: 0xa 0x104: transaction failed (0x3)
+[    1.510838] [     T83] WARNING: CPU: 7 PID: 83 at drivers/spmi/spmi-pmic-arb.c:313 pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb]
+[    1.510848] [     T83] Modules linked in: spmi_pmic_arb sg qcom_spmi_pmic mi_sw_sync hwid perf_helper mi_power zram qti_regmap_debugfs arm_smmu iommu_logger qcom_iommu_util stub_regulator rpmh_regulator pmic_pon_log qcom_cpu_vendor_hooks mem_buf mem_buf_msgq cpucp_fast qcom_ice gic_intr_routing qcom_logbuf_boot_log qcom_logbuf_vendor_hooks memory_dump_v2 llcc_qcom qcom_wdt_core dcc_v2 mdt_loader qcom_aoss videocc_sun tcsrcc_sun cambistmclkcc_sun dispcc_sun gpucc_sun evacc_sun camcc_sun camcc_kera tcsrcc_tuna camcc_tuna cambistmclkcc_tuna gpucc_kera gpucc_tuna gcc_tuna gcc_kera gcc_sun dispcc_tuna clk_rpmh clk_dummy pinctrl_sun pinctrl_kera pinctrl_tuna pinctrl_msm phy_qcom_ufs_qrbtc_sdm845 phy_qcom_ufs_qmp_v4_sun phy_qcom_ufs_qmp_v4_niobe phy_qcom_ufs qcom_pdc cpq dynamic_readahead zsmalloc sched_penalty mi_game sched_walt mist qcom_dcvs dcvs_fp qcom_rpmh cmd_db qcom_pmu_lib qcom_llcc_pmu socinfo clk_qcom gdsc_regulator debug_regulator proxy_consumer crm_v2 qcom_ipc_logging minidump qcom_dma_heaps msm_dma_iommu_mapping
+[    1.510885] [     T83]  mem_buf_dev secure_buffer debug_symbol smem qcom_hwspinlock qcom_scm gh_rm_drv gh_dbl gh_msgq cpu_phys_log_map qcom_scmi_client qcom_scmi_vendor qcom_cpucp xr_qs xr_qi vip_sched rtg perf_actuator plat_common gh_arm_drv mtdoops mtdblock mtd_blkdevs block2mtd mtd pm8941_pwrkey
+[    1.510916] [     T83] pc : pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb]
+[    1.510922] [     T83] lr : pmic_arb_wait_for_done+0x134/0x17c [spmi_pmic_arb]
+[    1.510960] [     T83]  pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb 769ea04a5cacd1f816f1231effa8e98a5f9b488f]
+[    1.510966] [     T83]  pmic_arb_read_cmd+0x148/0x23c [spmi_pmic_arb 769ea04a5cacd1f816f1231effa8e98a5f9b488f]
+[    1.510971] [     T83]  spmi_read_cmd+0x94/0x240
+[    1.510976] [     T83]  spmi_ext_register_readl+0x40/0x50
+[    1.510978] [     T83]  regmap_spmi_ext_read+0xa0/0xd8
+[    1.510997] [     T83]  pmic_spmi_probe+0x148/0x344 [qcom_spmi_pmic f6ba9bd568fbbc47fc96167ba0f086855ce1df4b]
+[    1.511003] [     T83]  spmi_drv_probe+0x60/0x108
+[    1.511034] [     T83]  spmi_controller_add+0x180/0x20c
+[    1.511036] [     T83]  spmi_pmic_arb_probe+0x470/0x5f8 [spmi_pmic_arb 769ea04a5cacd1f816f1231effa8e98a5f9b488f]
+[    1.511081] [     T83] pmic-spmi: probe of 0-0a failed with error -5
+[    1.511449] [     T83] spmi spmi-0: pmic_arb_wait_for_done: 0xd 0x104: transaction failed (0x3)
+[    1.511451] [     T83] pmic-spmi: probe of 0-0d failed with error -5
+[    1.512364] [     T83] spmi spmi-0: pmic_arb_wait_for_done: 0x4 0x104: transaction failed (0x3)
+[    1.512366] [     T83] pmic-spmi: probe of 0-04 failed with error -5
+[    1.512786] [      T1] yupei-init: loaded spmi-pmic-arb
+[    1.522894] [   T1806] rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100: registered as rtc0
+[    1.522926] [   T1806] rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100: setting system clock to 1970-09-10T00:07:28 UTC (21773248)
+[    1.809932] [      T1] yupei-init: loaded nvmem_qcom-spmi-sdam
+[    1.821929] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.821943] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.821979] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.821992] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822062] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822075] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822111] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822123] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822193] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822205] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822252] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822264] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822335] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822347] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822382] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822394] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822464] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822477] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822512] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822524] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    2.396035] [   T3448] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: Sysfs nodes created under /sys/class/usb_enhance/usb_enhance
+[    2.595332] [   T2336] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[    2.595468] [   T2336] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[    2.595502] [   T2336] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: eUSB2 repeater status:OK
+[    2.598550] [   T2336] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[    2.598685] [   T2336] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: HI MI init device!
+[    2.598719] [   T2336] eusb2-repeater c42d000.qcom,spmi:qcom,pm7550ba@7:eusb2-repeater@fd00: eUSB2 repeater status:OK
+[   33.596909] [   T8119] hw_item_add_child: pingpong_timeout_times:0
+[   33.597641] [   T8119] mi_display_pwrkey_callback_set: func 00000000e7d61b4d is set.
+[   33.604392] [   T8119] [drm:dsi_display_init [msm_drm]] [msm-dsi-info]: component add success: qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid
+[   33.996289] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu (ops kgsl_mmu_component_ops [msm_kgsl])
+[   33.996536] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.996668] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_lpac (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.996785] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_secure (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.998484] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d37000.qcom,gmu (ops gen8_gmu_component_ops [msm_kgsl])
+[   36.092112] [   T8796] [19:38:09.364] <5> [nanodev] Nanosic_i2c_specified_packets_detect 163: Connected=[0] Power=[0] POGOPIN=[OK] HALL_HOLSTER=[FAR]
+[   36.234565] [   T9009] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[   36.763725] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   38.886199] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   47.302801] [     T83] [kworke][0x3fc036ec][19:38:20.575666] wcn7750: [83:E:REGULATORY] reg_set_keep_6ghz_sta_cli_connection: pdev reg component is NULL
+[   47.897786] [  T12476] pmxr2230_s2: unsupportable voltage range: 1330000-1256000uV
+[   50.114417] [  T12378] pmxr2230_s2: unsupportable voltage range: 1330000-1256000uV
+[   53.710799] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+=== modules load list lines around pm8941/xiaomi_hall
+--- /opt/yupei/mods/vendor_boot/modules.load
+73:pmic-pon-log.ko
+--- /opt/yupei/mods/vendor_dlkm/modules.load
+116:pm8941-pwrkey.ko
+124:qcom-pon.ko
+565:xiaomi_hall.ko
+=== modinfo via sysfs parameters
+--- pm8941_pwrkey
+ls: cannot access '/sys/module/pm8941_pwrkey/parameters': No such file or directory
+/sys/module/pm8941_pwrkey:
+total 0
+drwxr-xr-x   6 root root    0 Apr 13 19:45 .
+drwxr-xr-x 404 root root    0 Apr 13 19:45 ..
+-r--r--r--   1 root root 4096 Apr 13 19:45 coresize
+drwxr-xr-x   2 root root    0 Apr 13 19:45 drivers
+drwxr-xr-x   2 root root    0 Apr 13 19:45 holders
+-r--r--r--   1 root root 4096 Apr 13 19:45 initsize
+-r--r--r--   1 root root 4096 Apr 13 19:45 initstate
+drwxr-xr-x   2 root root    0 Apr 13 19:45 notes
+-r--r--r--   1 root root 4096 Apr 13 19:45 refcnt
+-r--r--r--   1 root root 4096 Apr 13 19:45 scmversion
+drwxr-xr-x   2 root root    0 Apr 13 19:45 sections
+-r--r--r--   1 root root 4096 Apr 13 19:45 taint
+--w-------   1 root root 4096 Apr 13 19:45 uevent
+--- xiaomi_hall
+ls: cannot access '/sys/module/xiaomi_hall': No such file or directory
+ls: cannot access '/sys/module/xiaomi_hall/parameters': No such file or directory

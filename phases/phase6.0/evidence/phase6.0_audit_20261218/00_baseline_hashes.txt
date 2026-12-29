@@ -1,0 +1,5 @@
+phase6.0 baseline verification 2026-12-19T00:37:10Z
+d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a  /mnt/no-tocar/yupei-archive-20261217/phase5.0/baseline/rootfs-v22.tar.gz
+d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc  /mnt/no-tocar/yupei-archive-20261217/phase5.0/baseline/boot-p30-ram4.img
+01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556  /mnt/no-tocar/yupei-archive-20261217/phase5.0/phase5.8-qcom-lpm-persist-v1/rootfs-phase5.8-qcom-lpm-persist-v1.tar.gz
+01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556  /tmp/opencode/phase4/http/rootfs.tar.gz

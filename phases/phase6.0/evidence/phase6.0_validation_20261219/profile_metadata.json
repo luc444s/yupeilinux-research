@@ -1,0 +1,17 @@
+{
+  "profile": "phase6.0-hardware-audio-v1",
+  "parent_profile": "phase5.8-qcom-lpm-persist-v1",
+  "parent_profile_sha256": "01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556",
+  "baseline_v22_sha256": "d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a",
+  "stable_boot_image_sha256": "d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc",
+  "artifact": "/home/lucas/yupei-phase6-work/phase6.0-hardware-audio-v1/rootfs-phase6.0-hardware-audio-v1.tar.gz",
+  "artifact_sha256": "e97a3da0a79a0049984b3aa9d1b39be0d55057145250e781733abb889e48ec60",
+  "artifact_bytes": 635470056,
+  "audio_artifacts": {
+    "fastrpc_sha256": "38a31408bd579826ca5f0785b0a41c8a930ab9e3a0807c1e7ac434ecff5b68dc",
+    "pd-mapper_sha256": "918563c7429183f98d666dd71163ce273d1ef76ceb692a652d61f31a4c648e98",
+    "audioreach_sha256": "6f8a7650634d5533749d1ba8f4b88e6381311fc8fbceb61ee8391b0567d11367",
+    "audioreach_configs_sha256": "6c2141a89bbdddd1687f53d0c31addb5ad2dd8f2f9b56a53d5ae6c77030f57c4"
+  },
+  "note": "Derived from immutable 5.8 profile; v22, 5.8 and boot-p30-ram4.img untouched. Full system suspend remains unvalidated."
+}

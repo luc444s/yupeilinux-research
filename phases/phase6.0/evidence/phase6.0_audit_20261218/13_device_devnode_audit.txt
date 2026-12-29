@@ -1,0 +1,431 @@
+root@yupei:/# === yupei-devnode
+#!/bin/sh
+# Create the device nodes needed by the native desktop when CONFIG_DEVTMPFS=n.
+# udev invokes "one" for new devices; "scan" recovers devices announced before
+# udev started. Device numbers and names always come from sysfs/uevents.
+set -eu
+
+apply_node() {
+    local devname major minor kind group mode path
+    devname=$1
+    # sysfs uevent files use input/eventN; udev exports /dev/input/eventN.
+    devname=${devname#/dev/}
+    major=$2
+    minor=$3
+    kind=${4:-c}
+    case "$devname" in
+        dri/card*)       group=video;  mode=0660 ;;
+        dri/renderD*)    group=render; mode=0660 ;;
+        kgsl-3d0|dma_heap/*|udmabuf)
+                         group=render; mode=0660 ;;
+        input/event*|uinput|xiaomi-touch)
+                         group=input;  mode=0660 ;;
+        fb[0-9]*)        group=video;  mode=0660 ;;
+        ttyHS*|ttyMSM*)  group=dialout; mode=0660 ;;
+        wlan)            group=root;   mode=0660 ;;
+        rfkill)          group=input;  mode=0660 ;;
+        uhid|hidraw*)    group=input;  mode=0660 ;;
+        *) return 0 ;;
+    esac
+
+    case "$devname" in /*|*../*|*/..|..|*//* ) return 1 ;; esac
+    path=/dev/$devname
+    mkdir -p "${path%/*}"
+    if [ ! -e "$path" ]; then
+        mknod "$path" "$kind" "$major" "$minor"
+    fi
+    chown root:"$group" "$path"
+    chmod "$mode" "$path"
+}
+
+scan_tree() {
+    local kind tree link uevent devname numbers major minor
+    kind=$1
+    tree=$2
+    for link in "$tree"/*; do
+        [ -e "$link" ] || continue
+        uevent=$link/uevent
+        [ -r "$uevent" ] || continue
+        devname=$(sed -n 's/^DEVNAME=//p' "$uevent" | head -n1)
+        [ -n "$devname" ] || continue
+        numbers=${link##*/}
+        major=${numbers%:*}
+        minor=${numbers#*:}
+        apply_node "$devname" "$major" "$minor" "$kind"
+    done
+}
+
+ensure_core_node() {
+    local name major minor
+    name=$1
+    major=$2
+    minor=$3
+    if [ ! -c "/dev/$name" ]; then
+        rm -f "/dev/$name"
+        mknod "/dev/$name" c "$major" "$minor"
+    fi
+    chown root:root "/dev/$name"
+    chmod 0666 "/dev/$name"
+}
+
+case "${1:-scan}" in
+    one)
+        [ "$#" -ge 4 ] || exit 0
+        apply_node "$2" "$3" "$4" "${5:-c}"
+        ;;
+    scan)
+        # BusyBox mdev in the Phase 3 initramfs creates these without the
+        # standard devtmpfs modes. These are the conventional Linux modes,
+        # not a blanket permission change for hardware nodes.
+        ensure_core_node null 1 3
+        ensure_core_node zero 1 5
+        ensure_core_node full 1 7
+        ensure_core_node random 1 8
+        ensure_core_node urandom 1 9
+        scan_tree c /sys/dev/char
+        scan_tree b /sys/dev/block
+        ;;
+    *) exit 2 ;;
+esac
+=== current /dev top
+total 0
+drwxr-xr-x 16 root root        5060 Apr 13 19:39 .
+drwxrwxr-x 19 root root         440 Sep 10  1970 ..
+crw-rw----  1 root root     10, 259 Apr 13 19:38 ashmem
+drwxr-xr-x  3 root root        3420 Apr 13 19:38 block
+drwxr-xr-x  2 root root         240 Sep 10  1970 bsg
+drwxr-xr-x  2 root root        3000 Apr 13 19:58 char
+crw-rw----  1 root root      5,   1 Apr 13 19:38 console
+crw-rw----  1 root root     10, 262 Apr 13 19:38 cpu_dma_latency
+crw-rw----  1 root root    502,   0 Apr 13 19:38 dcc_sram
+drwxr-xr-x  9 root root         180 Apr 13 19:38 disk
+drwxr-xr-x  2 root root         200 Sep 10  1970 dma_heap
+drwxr-xr-x  3 root root         100 Apr 13 19:38 dri
+lrwxrwxrwx  1 root root          13 Apr 13 19:38 fd -> /proc/self/fd
+crw-rw-rw-  1 root root      1,   7 Apr 13 19:38 full
+crw-rw-rw-  1 root root     10, 229 Apr 13 19:38 fuse
+crw-rw----  1 root root    254,   0 Apr 13 19:38 gpiochip0
+crw-rw----  1 root root     10, 260 Apr 13 19:38 gunyah
+crw-rw----  1 root input   508,   0 Apr 13 19:38 hidraw0
+crw-rw----  1 root input   508,   1 Apr 13 19:38 hidraw1
+crw-rw----  1 root input   508,   2 Apr 13 19:38 hidraw2
+crw-rw----  1 root input   508,   3 Apr 13 19:38 hidraw3
+crw-rw----  1 root input   508,   4 Apr 13 19:58 hidraw4
+crw-rw----  1 root root     10, 183 Apr 13 19:38 hwrng
+lrwxrwxrwx  1 root root          12 Apr 13 19:38 initctl -> /run/initctl
+drwxr-xr-x  3 root root         400 Apr 13 19:51 input
+crw-rw-rw-  1 root root     10, 269 Apr 13 19:38 io_monitor
+crw-rw----  1 root render  488,   0 Apr 13 19:38 kgsl-3d0
+crw-r--r--  1 root root      1,  11 Apr 13 19:38 kmsg
+lrwxrwxrwx  1 root root          28 Apr 13 19:38 log -> /run/systemd/journal/dev-log
+crw-rw----  1 root disk     10, 237 Apr 13 19:38 loop-control
+brw-rw----  1 root disk      7,   0 Apr 13 19:38 loop0
+brw-rw----  1 root disk      7,   8 Apr 13 19:38 loop1
+brw-rw----  1 root disk      7,  80 Apr 13 19:38 loop10
+brw-rw----  1 root disk      7,  88 Apr 13 19:38 loop11
+brw-rw----  1 root disk      7,  96 Apr 13 19:38 loop12
+brw-rw----  1 root disk      7, 104 Apr 13 19:38 loop13
+brw-rw----  1 root disk      7, 112 Apr 13 19:38 loop14
+brw-rw----  1 root disk      7, 120 Apr 13 19:38 loop15
+brw-rw----  1 root disk      7,  16 Apr 13 19:38 loop2
+brw-rw----  1 root disk      7,  24 Apr 13 19:38 loop3
+brw-rw----  1 root disk      7,  32 Apr 13 19:38 loop4
+brw-rw----  1 root disk      7,  40 Apr 13 19:38 loop5
+brw-rw----  1 root disk      7,  48 Apr 13 19:38 loop6
+brw-rw----  1 root disk      7,  56 Apr 13 19:38 loop7
+brw-rw----  1 root disk      7,  64 Apr 13 19:38 loop8
+brw-rw----  1 root disk      7,  72 Apr 13 19:38 loop9
+drwxr-xr-x  2 root root          60 Jan  1  1970 mapper
+drwxr-xr-x  2 root root         360 Sep 10  1970 mem_buf_vm
+crw-rw----  1 root root    501,   0 Apr 13 19:38 membuf
+crw-rw----  1 root root    498,   1 Apr 13 19:38 mi_memory_device
+crw-rw----  1 root root    500,   1 Apr 13 19:38 mi_power_device
+crw-rw----  1 root root     10, 267 Apr 13 19:38 mi_sw_sync
+crw-rw----  1 root root    499,   0 Apr 13 19:38 miev
+crw-rw----  1 root root     10, 265 Apr 13 19:38 migt
+crw-rw----  1 root root    503,   0 Apr 13 19:38 migt_reset
+drwxrwxrwt  2 root root          40 Jan  1  1970 mqueue
+drwxr-xr-x  2 root root          60 Jan  1  1970 net
+crw-rw-rw-  1 root root      1,   3 Apr 13 19:38 null
+c-w--w----  1 root root    252,   0 Apr 13 19:38 pmsg0
+crw-rw-rw-  1 root tty       5,   2 Apr 13  2026 ptmx
+drwxr-xr-x  2 root root           0 Jan  1  1970 pts
+crw-rw----  1 root root     10, 268 Apr 13 19:38 qgunyah
+brw-rw----  1 root disk      1,   0 Apr 13 19:38 ram0
+brw-rw----  1 root disk      1,   1 Apr 13 19:38 ram1
+brw-rw----  1 root disk      1,  10 Apr 13 19:38 ram10
+brw-rw----  1 root disk      1,  11 Apr 13 19:38 ram11
+brw-rw----  1 root disk      1,  12 Apr 13 19:38 ram12
+brw-rw----  1 root disk      1,  13 Apr 13 19:38 ram13
+brw-rw----  1 root disk      1,  14 Apr 13 19:38 ram14
+brw-rw----  1 root disk      1,  15 Apr 13 19:38 ram15
+brw-rw----  1 root disk      1,   2 Apr 13 19:38 ram2
+brw-rw----  1 root disk      1,   3 Apr 13 19:38 ram3
+brw-rw----  1 root disk      1,   4 Apr 13 19:38 ram4
+brw-rw----  1 root disk      1,   5 Apr 13 19:38 ram5
+brw-rw----  1 root disk      1,   6 Apr 13 19:38 ram6
+brw-rw----  1 root disk      1,   7 Apr 13 19:38 ram7
+brw-rw----  1 root disk      1,   8 Apr 13 19:38 ram8
+brw-rw----  1 root disk      1,   9 Apr 13 19:38 ram9
+crw-rw-rw-  1 root root      1,   8 Apr 13 19:38 random
+crw-rw----  1 root input    10, 242 Apr 13 19:38 rfkill
+crw-rw----  1 root root     10, 270 Apr 13 19:38 rt_load
+lrwxrwxrwx  1 root root           4 Apr 13 19:38 rtc -> rtc0
+crw-rw----  1 root root    247,   0 Apr 13 19:38 rtc0
+brw-rw----  1 root disk      8,   0 Apr 13 19:38 sda
+brw-rw----  1 root disk      8,   1 Apr 13 19:38 sda1
+brw-rw----  1 root disk      8,  10 Apr 13 19:38 sda10
+brw-rw----  1 root disk      8,  11 Apr 13 19:38 sda11
+brw-rw----  1 root disk      8,  12 Apr 13 19:38 sda12
+brw-rw----  1 root disk      8,  13 Apr 13 19:38 sda13
+brw-rw----  1 root disk      8,  14 Apr 13 19:38 sda14
+brw-rw----  1 root disk      8,  15 Apr 13 19:38 sda15
+brw-rw----  1 root disk    259,   0 Apr 13 19:38 sda16
+brw-rw----  1 root disk    259,   1 Apr 13 19:38 sda17
+brw-rw----  1 root disk    259,   2 Apr 13 19:38 sda18
+brw-rw----  1 root disk    259,   3 Apr 13 19:38 sda19
+brw-rw----  1 root disk      8,   2 Apr 13 19:38 sda2
+brw-rw----  1 root disk    259,   4 Apr 13 19:38 sda20
+brw-rw----  1 root disk    259,   5 Apr 13 19:38 sda21
+brw-rw----  1 root disk    259,   6 Apr 13 19:38 sda22
+brw-rw----  1 root disk    259,   7 Apr 13 19:38 sda23
+brw-rw----  1 root disk    259,   8 Apr 13 19:38 sda24
+brw-rw----  1 root disk    259,   9 Apr 13 19:38 sda25
+brw-rw----  1 root disk    259,  10 Apr 13 19:38 sda26
+brw-rw----  1 root disk    259,  11 Apr 13 19:38 sda27
+brw-rw----  1 root disk    259,  12 Apr 13 19:38 sda28
+brw-rw----  1 root disk    259,  13 Apr 13 19:38 sda29
+brw-rw----  1 root disk      8,   3 Apr 13 19:38 sda3
+brw-rw----  1 root disk    259,  14 Apr 13 19:38 sda30
+brw-rw----  1 root disk    259,  15 Apr 13 19:38 sda31
+brw-rw----  1 root disk    259,  16 Apr 13 19:38 sda32
+brw-rw----  1 root disk    259,  17 Apr 13 19:38 sda33
+brw-rw----  1 root disk    259,  18 Apr 13 19:38 sda34
+brw-rw----  1 root disk      8,   4 Apr 13 19:38 sda4
+brw-rw----  1 root disk      8,   5 Apr 13 19:38 sda5
+brw-rw----  1 root disk      8,   6 Apr 13 19:38 sda6
+brw-rw----  1 root disk      8,   7 Apr 13 19:38 sda7
+brw-rw----  1 root disk      8,   8 Apr 13 19:38 sda8
+brw-rw----  1 root disk      8,   9 Apr 13 19:38 sda9
+brw-rw----  1 root disk      8,  16 Apr 13 19:38 sdb
+brw-rw----  1 root disk      8,  17 Apr 13 19:38 sdb1
+brw-rw----  1 root disk      8,  18 Apr 13 19:38 sdb2
+brw-rw----  1 root disk      8,  19 Apr 13 19:38 sdb3
+brw-rw----  1 root disk      8,  20 Apr 13 19:38 sdb4
+brw-rw----  1 root disk      8,  21 Apr 13 19:38 sdb5
+brw-rw----  1 root disk      8,  32 Apr 13 19:38 sdc
+brw-rw----  1 root disk      8,  33 Apr 13 19:38 sdc1
+brw-rw----  1 root disk      8,  34 Apr 13 19:38 sdc2
+brw-rw----  1 root disk      8,  35 Apr 13 19:38 sdc3
+brw-rw----  1 root disk      8,  36 Apr 13 19:38 sdc4
+brw-rw----  1 root disk      8,  37 Apr 13 19:38 sdc5
+brw-rw----  1 root disk      8,  48 Apr 13 19:38 sdd
+brw-rw----  1 root disk      8,  49 Apr 13 19:38 sdd1
+brw-rw----  1 root disk      8,  50 Apr 13 19:38 sdd2
+brw-rw----  1 root disk      8,  51 Apr 13 19:38 sdd3
+brw-rw----  1 root disk      8,  64 Apr 13 19:38 sde
+brw-rw----  1 root disk      8,  65 Apr 13 19:38 sde1
+brw-rw----  1 root disk      8,  74 Apr 13 19:38 sde10
+brw-rw----  1 root disk      8,  75 Apr 13 19:38 sde11
+brw-rw----  1 root disk      8,  76 Apr 13 19:38 sde12
+brw-rw----  1 root disk      8,  77 Apr 13 19:38 sde13
+brw-rw----  1 root disk      8,  78 Apr 13 19:38 sde14
+brw-rw----  1 root disk      8,  79 Apr 13 19:38 sde15
+brw-rw----  1 root disk    259,  19 Apr 13 19:38 sde16
+brw-rw----  1 root disk    259,  20 Apr 13 19:38 sde17
+brw-rw----  1 root disk    259,  21 Apr 13 19:38 sde18
+brw-rw----  1 root disk    259,  22 Apr 13 19:38 sde19
+brw-rw----  1 root disk      8,  66 Apr 13 19:38 sde2
+brw-rw----  1 root disk    259,  23 Apr 13 19:38 sde20
+brw-rw----  1 root disk    259,  24 Apr 13 19:38 sde21
+brw-rw----  1 root disk    259,  25 Apr 13 19:38 sde22
+brw-rw----  1 root disk    259,  26 Apr 13 19:38 sde23
+brw-rw----  1 root disk    259,  27 Apr 13 19:38 sde24
+brw-rw----  1 root disk    259,  28 Apr 13 19:38 sde25
+brw-rw----  1 root disk    259,  29 Apr 13 19:38 sde26
+brw-rw----  1 root disk    259,  30 Apr 13 19:38 sde27
+brw-rw----  1 root disk    259,  31 Apr 13 19:38 sde28
+brw-rw----  1 root disk    259,  32 Apr 13 19:38 sde29
+brw-rw----  1 root disk      8,  67 Apr 13 19:38 sde3
+brw-rw----  1 root disk    259,  33 Apr 13 19:38 sde30
+=== /dev relevant
+drwxr-xr-x 2 root root 60 Jan  1  1970 /dev/snd
+drwxr-xr-x 2 root root 200 Sep 10  1970 /dev/dma_heap
+crw-rw---- 1 root render 10, 258 Apr 13 19:38 /dev/udmabuf
+crw-rw---- 1 root input 10, 223 Apr 13 19:38 /dev/uinput
+=== /proc/devices char/block (recent)
+Character devices:
+  1 mem
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+ 10 misc
+ 13 input
+ 21 sg
+ 81 video4linux
+ 90 mtd
+116 alsa
+128 ptm
+136 pts
+180 usb
+189 usb_device
+226 drm
+234 nvme-generic
+235 nvme
+236 ublk-char
+237 ttynull
+238 ttyHS
+239 ttyMSM
+240 bsg
+241 watchdog
+242 iio
+243 remoteproc
+244 cec
+245 lirc
+246 media
+247 rtc
+248 dma_heap
+249 dax
+250 dimmctl
+251 ndctl
+252 pmsg
+253 rpmsg_char
+254 gpiochip
+481 hall
+482 qcwlanstate
+483 icnss_ramdump
+484 bt
+485 ramdump
+486 nanodev
+487 xiaomi_keyboard
+488 kgsl
+489 msm_hdcp
+490 disp_feature
+491 disp_log
+492 spec_sync
+493 qti-smmu-proxy
+494 smcinvoke
+495 synx_device
+496 ttyHS
+497 ttyEUD
+498 mi_memory_module
+499 miev
+500 mi_power_module
+501 membuf
+502 dcc_sram
+503 migt_reset
+504 mem_buf_vm
+505 gnss
+506 binder
+507 roccat
+508 hidraw
+509 rpmb
+510 ttyGS
+511 uio
+
+Block devices:
+  1 ramdisk
+  7 loop
+  8 sd
+ 31 mtdblock
+ 65 sd
+ 66 sd
+ 67 sd
+ 68 sd
+ 69 sd
+ 70 sd
+ 71 sd
+128 sd
+129 sd
+130 sd
+131 sd
+132 sd
+133 sd
+134 sd
+135 sd
+179 mmc
+253 zram
+254 device-mapper
+259 blkext
+=== udev rules devnodes
+# CONFIG_DEVTMPFS is intentionally unchanged to preserve the Phase 3 KMI.
+# Create only the explicitly permitted desktop nodes from kernel uevent data.
+ACTION=="add|change", ENV{DEVNAME}!="", SUBSYSTEM=="block", RUN+="/usr/local/sbin/yupei-devnode one $env{DEVNAME} $major $minor b"
+ACTION=="add|change", ENV{DEVNAME}!="", SUBSYSTEM!="block", RUN+="/usr/local/sbin/yupei-devnode one $env{DEVNAME} $major $minor c"
+=== sysfs misc devices
+/sys/class/misc:
+total 0
+drwxr-xr-x   2 root root 0 Apr 13 20:02 .
+drwxr-xr-x 103 root root 0 Jan  1  1970 ..
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 ashmem -> ../../devices/virtual/misc/ashmem
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 cpu_dma_latency -> ../../devices/virtual/misc/cpu_dma_latency
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 device-mapper -> ../../devices/virtual/misc/device-mapper
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 fuse -> ../../devices/virtual/misc/fuse
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 gunyah -> ../../devices/platform/hypervisor/hypervisor:qcom,resource-manager-rpc@bea0d2e6477261dc/misc/gunyah
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 hw_random -> ../../devices/virtual/misc/hw_random
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 io_monitor -> ../../devices/virtual/misc/io_monitor
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 loop-control -> ../../devices/virtual/misc/loop-control
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 mi_sw_sync -> ../../devices/virtual/misc/mi_sw_sync
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 migt -> ../../devices/virtual/misc/migt
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 qgunyah -> ../../devices/virtual/misc/qgunyah
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 rfkill -> ../../devices/virtual/misc/rfkill
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 rt_load -> ../../devices/virtual/misc/rt_load
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 snapshot -> ../../devices/virtual/misc/snapshot
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 tun -> ../../devices/virtual/misc/tun
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 ublk-control -> ../../devices/virtual/misc/ublk-control
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 udmabuf -> ../../devices/virtual/misc/udmabuf
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 uhid -> ../../devices/virtual/misc/uhid
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 uinput -> ../../devices/virtual/misc/uinput
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 userfaultfd -> ../../devices/virtual/misc/userfaultfd
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 vhost-vsock -> ../../devices/virtual/misc/vhost-vsock
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 vsock -> ../../devices/virtual/misc/vsock
+lrwxrwxrwx   1 root root 0 Apr 13 20:02 xiaomi-touch -> ../../devices/virtual/misc/xiaomi-touch
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 xr_fbt -> ../../devices/virtual/misc/xr_fbt
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 xr_perf_actuator -> ../../devices/virtual/misc/xr_perf_actuator
+lrwxrwxrwx   1 root root 0 Apr 13 19:38 zram-control -> ../../devices/virtual/misc/zram-control
+
+/sys/devices/virtual/misc:
+total 0
+drwxr-xr-x 27 root root 0 Apr 13 20:02 .
+drwxr-xr-x 42 root root 0 Jan  1  1970 ..
+drwxr-xr-x  3 root root 0 Jan  1  1970 ashmem
+drwxr-xr-x  3 root root 0 Jan  1  1970 cpu_dma_latency
+drwxr-xr-x  3 root root 0 Jan  1  1970 device-mapper
+drwxr-xr-x  3 root root 0 Jan  1  1970 fuse
+drwxr-xr-x  3 root root 0 Jan  1  1970 hw_random
+drwxr-xr-x  3 root root 0 Sep 10  1970 io_monitor
+drwxr-xr-x  3 root root 0 Jan  1  1970 loop-control
+drwxr-xr-x  3 root root 0 Sep 10  1970 mi_sw_sync
+drwxr-xr-x  3 root root 0 Sep 10  1970 migt
+drwxr-xr-x  3 root root 0 Sep 10  1970 qgunyah
+drwxr-xr-x  3 root root 0 Apr 13 19:38 rfkill
+drwxr-xr-x  3 root root 0 Sep 10  1970 rt_load
+drwxr-xr-x  3 root root 0 Jan  1  1970 snapshot
+drwxr-xr-x  3 root root 0 Jan  1  1970 tun
+drwxr-xr-x  3 root root 0 Jan  1  1970 ublk-control
+drwxr-xr-x  3 root root 0 Jan  1  1970 udmabuf
+drwxr-xr-x  4 root root 0 Jan  1  1970 uhid
+drwxr-xr-x  3 root root 0 Jan  1  1970 uinput
+drwxr-xr-x  3 root root 0 Jan  1  1970 userfaultfd
+drwxr-xr-x  3 root root 0 Jan  1  1970 vhost-vsock
+drwxr-xr-x  3 root root 0 Jan  1  1970 vsock
+drwxr-xr-x  3 root root 0 Apr 13 19:38 xiaomi-touch
+drwxr-xr-x  3 root root 0 Sep 10  1970 xr_fbt
+drwxr-xr-x  3 root root 0 Sep 10  1970 xr_perf_actuator
+drwxr-xr-x  3 root root 0 Sep 10  1970 zram-control
+=== qrtr/remoteproc/snd dev candidates sysfs
+/sys/class/devlink/platform:soc:audio-qmi--platform:soc:lpass-stm
+/sys/class/devlink/platform:soc:audio_etm0--platform:soc:audio-qmi
+/sys/class/devlink/platform:15000000.apps-smmu--platform:soc:usb_audio_qmi_dev
+/sys/class/devlink/platform:soc:tpdm@10b34000--platform:soc:audio-qmi
+/sys/class/devlink/platform:soc:audio-qmi--platform:soc:tpdm@10b34000
+/sys/class/devlink/platform:soc:tpdm@10b46000--platform:soc:audio-qmi
+/sys/class/devlink/platform:soc:vote_lpass_audio_hw--platform:soc:spf_core_platform
+/sys/class/devlink/platform:soc:lpass-stm--platform:soc:audio-qmi
+/sys/class/devlink/platform:soc:audio_etm0--platform:soc:funnel@10b44000
+/sys/class/devlink/platform:soc:audio-qmi--platform:soc:tpdm@10b52000
+/sys/class/devlink/platform:soc:audio-qmi--platform:soc:audio_etm0
+/sys/class/devlink/platform:soc:tpdm@10b52000--platform:soc:audio-qmi
+/sys/class/devlink/platform:soc:audio-qmi--platform:soc:tpdm@10b46000
+/sys/class/devlink/platform:soc:funnel@10b44000--platform:soc:audio_etm0
+/sys/class/sound

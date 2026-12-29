@@ -1,0 +1,31 @@
+root@yupei:/# === date=2026-04-13T20:06:21Z boot_id=09062974-e9aa-4706-aa8f-79a4faaaea61
+=== powerkey journal
+Apr 13 19:38:10 yupei yupei-modload.sh[10212]: loaded: reboot-mode (/opt/yupei/mods/vendor_dlkm/reboot-mode.ko)
+Apr 13 19:38:10 yupei yupei-modload.sh[10212]: loaded: qcom-pon (/opt/yupei/mods/vendor_dlkm/qcom-pon.ko)
+Apr 13 19:38:10 yupei yupei-powerkey[10410]: yupei-powerkey: ready on pmic_pwrkey
+Apr 13 20:06:05 yupei yupei-powerkey[10410]: yupei-powerkey: run /usr/lib/yupei/power-short on
+Apr 13 20:06:06 yupei yupei-powerkey[10410]: yupei-powerkey: run /usr/lib/yupei/power-short off
+Apr 13 20:06:07 yupei yupei-powerkey[10410]: yupei-powerkey: run /usr/lib/yupei/power-long
+=== display state
+dpms=On
+bl_power=0
+=== volume after user keys
+[1;93mW 20:06:21.214865 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Volume: 1.00
+=== gsd-media-keys alive
+18521 /usr/libexec/gsd-media-keys
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+18327 gnome-shell --wayland --mode=user
+=== session manager log tail
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.321: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.350: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.380: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.410: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.440: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.470: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.500: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.530: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.561: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): Gvc-CRITICAL **: 20:06:03.590: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+(gsd-media-keys:18521): media-keys-plugin-WARNING **: 20:06:05.010: Virtual machines only honor the 'nothing' power-button-action, and will shutdown otherwise

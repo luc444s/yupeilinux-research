@@ -1,0 +1,46 @@
+root@yupei:/# === powerkey log
+yupei-powerkey: ready on pmic_pwrkey
+yupei-powerkey: run /usr/lib/yupei/power-short on
+yupei-powerkey: run /usr/lib/yupei/power-short off
+=== session manager log
+yupei-session-manager: owns org.gnome.SessionManager
+yupei-session-manager: registered client media-keys at /org/gnome/SessionManager/Client1
+=== gsd media log
+
+(gsd-media-keys:15899): dbind-WARNING **: 20:04:33.153: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+(gsd-media-keys:15899): media-keys-plugin-WARNING **: 20:04:33.163: Unable to inhibit keypresses: GDBus.Error:org.freedesktop.DBus.Error.AccessDenied: Permission denied
+
+(gsd-media-keys:15899): media-keys-plugin-WARNING **: 20:04:33.201: Failed to grab accelerator for keybinding settings:playback-repeat
+
+(gsd-media-keys:15899): media-keys-plugin-WARNING **: 20:04:33.201: Failed to grab accelerator for keybinding settings:hibernate
+
+(gsd-media-keys:15899): Gvc-CRITICAL **: 20:11:03.153: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+
+(gsd-media-keys:15899): Gvc-CRITICAL **: 20:11:05.381: gvc_mixer_stream_get_port: assertion 'stream->priv->ports != NULL' failed
+
+(gsd-media-keys:15899): media-keys-plugin-WARNING **: 20:11:14.822: Virtual machines only honor the 'nothing' power-button-action, and will shutdown otherwise
+=== current state
+dpms=On bl_power=0
+(<0>,)
+  12559 yupei    dbus-run-session -- sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  12566 yupei    sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  12568 yupei    gnome-shell --wayland --mode=user
+  12669 yupei    /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+  15884 yupei    gjs -m /tmp/yupei-session-manager.js
+  15899 yupei    /usr/libexec/gsd-media-keys
+  16020 root     /usr/local/bin/yupei-powerkey
+=== recent journal powerkey/session errors
+Apr 13 20:11:16 yupei kernel: [20:11:16.791] [NVT-ts] nvt_set_charge_state 4272: Power supply state:1
+Apr 13 20:11:16 yupei kernel: [20:11:16.794] [NVT-ts] nvt_set_charge_state 4272: Power supply state:1
+Apr 13 20:11:25 yupei kernel: PowerDet:start 
+Apr 13 20:11:25 yupei kernel: PowerDet:active wake lock: 5-004c, active_since: 10102 ms , active_count: 2
+Apr 13 20:11:25 yupei kernel: PowerDet:active wake lock: 898000.qcom,qup_uart, active_since: 1983831 ms , active_count: 1
+Apr 13 20:11:25 yupei kernel: PowerDet:active wake lock: a600000.ssusb, active_since: 2029247 ms , active_count: 1
+Apr 13 20:11:25 yupei kernel: PowerDet:dump_top5_task:2026-04-13 20:11:25.112363(android time)
+Apr 13 20:11:25 yupei kernel: PowerDet:Cpu usage:0% user + 8% kernel, comm:irq/240-xiaomi_, pid:8461, pcomm:irq/240-xiaomi_, ppid:8461
+Apr 13 20:11:25 yupei kernel: PowerDet:Cpu usage:2% user + 5% kernel, comm:yupei-touchd, pid:11199, pcomm:yupei-touchd, ppid:11199
+Apr 13 20:11:25 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-shell, pid:12568, pcomm:gnome-shell, ppid:12568
+Apr 13 20:11:25 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:gnome-control-c, pid:12850, pcomm:gnome-control-c, ppid:12850
+Apr 13 20:11:25 yupei kernel: PowerDet:Cpu usage:0% user + 0% kernel, comm:crtc_commit:181, pid:8134, pcomm:crtc_commit:181, ppid:8134
+Apr 13 20:11:29 yupei kernel: [xiaomi_power] pm_get_batt_current_now:  get battery power supply failed

@@ -1,0 +1,837 @@
+root@yupei:/# root@yupei:/# === DT gpio_key
+d /sys/firmware/devicetree/base/soc/gpio_key
+f /sys/firmware/devicetree/base/soc/gpio_key/pinctrl-names
+f /sys/firmware/devicetree/base/soc/gpio_key/pinctrl-0
+f /sys/firmware/devicetree/base/soc/gpio_key/label
+d /sys/firmware/devicetree/base/soc/gpio_key/vol_up
+f /sys/firmware/devicetree/base/soc/gpio_key/vol_up/linux,can-disable
+f /sys/firmware/devicetree/base/soc/gpio_key/vol_up/label
+f /sys/firmware/devicetree/base/soc/gpio_key/vol_up/linux,input-type
+f /sys/firmware/devicetree/base/soc/gpio_key/vol_up/gpio-key,wakeup
+f /sys/firmware/devicetree/base/soc/gpio_key/vol_up/linux,code
+f /sys/firmware/devicetree/base/soc/gpio_key/vol_up/name
+f /sys/firmware/devicetree/base/soc/gpio_key/vol_up/debounce-interval
+f /sys/firmware/devicetree/base/soc/gpio_key/vol_up/gpios
+f /sys/firmware/devicetree/base/soc/gpio_key/compatible
+f /sys/firmware/devicetree/base/soc/gpio_key/name
+--- compatible
+ 67 70 69 6f 2d 6b 65 79 73 00
+--- label
+ 67 70 69 6f 2d 6b 65 79 73 00
+--- name
+ 67 70 69 6f 5f 6b 65 79 00
+--- pinctrl-0
+ 00 00 02 e8
+--- pinctrl-names
+ 64 65 66 61 75 6c 74 00
+=== DT pwrkey/pon/keys nodes
+/sys/firmware/devicetree/base/soc/pmic-pon-log
+/sys/firmware/devicetree/base/soc/bcm_voter@2/qcom,crm-pwr-states
+/sys/firmware/devicetree/base/soc/bcm_voter@0/qcom,crm-pwr-states
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_P82
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-chg-pon@9f
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/sdam@7100/fmd-cont-after-pon@9c
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-bark
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey-resin-bark
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pm7550ba_vph_pwr
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmk8550@0/vadc@9000/pmxr2230_vph_pwr
+/sys/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1/pinctrl@8800/key_vol_up
+/sys/firmware/devicetree/base/soc/cache-controller@24800000/cap-based-alloc-and-pwr-collapse
+/sys/firmware/devicetree/base/soc/tmc-modem/qcom,secure-component
+/sys/firmware/devicetree/base/soc/bcm_voter@7/qcom,crm-pwr-states
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_lcd
+/sys/firmware/devicetree/base/soc/bcm_voter@5/qcom,crm-pwr-states
+/sys/firmware/devicetree/base/soc/gpio_key
+/sys/firmware/devicetree/base/soc/gpio_key/vol_up/gpio-key,wakeup
+/sys/firmware/devicetree/base/soc/bcm_voter@3/qcom,crm-pwr-states
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000/sc96231@38/keyboard-front-gpio
+/sys/firmware/devicetree/base/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000/sc96231@38/keyboard-back-gpio
+/sys/firmware/devicetree/base/soc/modem-etm0/qcom,secure-component
+/sys/firmware/devicetree/base/soc/bcm_voter@1/qcom,crm-pwr-states
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@1
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,initial-pwrlevel
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@8
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@6
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@4
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@2
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@0
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@9
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@7
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@10
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@5
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-2/qcom,gpu-pwrlevel@3
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@1
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,initial-pwrlevel
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@8
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@6
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@4
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@2
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@0
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@9
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@7
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@10
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@5
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-0/qcom,gpu-pwrlevel@3
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@1
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,initial-pwrlevel
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@8
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@6
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@4
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@2
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@0
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@7
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@5
+/sys/firmware/devicetree/base/soc/qcom,kgsl-3d0@3d00000/qcom,gpu-pwrlevel-bins/qcom,gpu-pwrlevels-1/qcom,gpu-pwrlevel@3
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply
+/sys/firmware/devicetree/base/soc/bcm_voter@6/qcom,crm-pwr-states
+/sys/firmware/devicetree/base/soc/bcm_voter@4/qcom,crm-pwr-states
+/sys/firmware/devicetree/base/soc/dsi_panel_pwr_supply_sim
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/nanosic_keyboard_mcu
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/nanosic_keyboard_mcu/xiaomi_keyboard_default
+/sys/firmware/devicetree/base/soc/pinctrl@f000000/nanosic_keyboard_mcu/xiaomi_keyboard_sleep_default
+/sys/firmware/devicetree/base/__symbols__/fmd_chg_pon
+/sys/firmware/devicetree/base/__symbols__/fmd_cont_after_pon
+/sys/firmware/devicetree/base/__symbols__/CLUSTER_PWR_DN
+/sys/firmware/devicetree/base/__symbols__/key_vol_up_default
+=== symbols keys/power/audio
+=== DT property grep key/vol/pwr
+=== input event headers all
+--- /dev/input/event0
+Input driver version is 1.0.1
+Input device ID: bus 0x1c vendor 0x0 product 0x0 version 0x0
+Input device name: "NVTCapacitiveTouchScreen"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 116 (KEY_POWER)
+    Event code 143 (KEY_WAKEUP)
+    Event code 325 (BTN_TOOL_FINGER)
+    Event code 330 (BTN_TOUCH)
+  Event type 3 (EV_ABS)
+    Event code 47 (ABS_MT_SLOT)
+      Value      0
+      Min        0
+      Max        9
+    Event code 48 (ABS_MT_TOUCH_MAJOR)
+      Value      0
+      Min        0
+      Max      255
+    Event code 53 (ABS_MT_POSITION_X)
+      Value      0
+      Min        0
+      Max   213599
+    Event code 54 (ABS_MT_POSITION_Y)
+      Value      0
+--- /dev/input/event1
+Input driver version is 1.0.1
+Input device ID: bus 0x1c vendor 0x0 product 0x0 version 0x0
+Input device name: "NVTCapacitivePenM80p"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 143 (KEY_WAKEUP)
+    Event code 320 (BTN_TOOL_PEN)
+    Event code 330 (BTN_TOUCH)
+  Event type 3 (EV_ABS)
+    Event code 0 (ABS_X)
+      Value      0
+      Min        0
+      Max   213599
+    Event code 1 (ABS_Y)
+      Value      0
+      Min        0
+      Max   319999
+    Event code 24 (ABS_PRESSURE)
+      Value      0
+      Min        0
+      Max     8191
+    Event code 25 (ABS_DISTANCE)
+      Value      0
+      Min        0
+--- /dev/input/event10
+Input driver version is 1.0.1
+Input device ID: bus 0x6 vendor 0x2717 product 0x8820 version 0x0
+Input device name: "yupei-thp-touch"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 325 (BTN_TOOL_FINGER)
+    Event code 330 (BTN_TOUCH)
+  Event type 3 (EV_ABS)
+    Event code 0 (ABS_X)
+      Value   1138
+      Min        0
+      Max     3199
+      Resolution      12
+    Event code 1 (ABS_Y)
+      Value    389
+      Min        0
+      Max     2135
+      Resolution      12
+    Event code 47 (ABS_MT_SLOT)
+      Value      0
+      Min        0
+      Max        9
+    Event code 48 (ABS_MT_TOUCH_MAJOR)
+      Value      0
+--- /dev/input/event11
+Input driver version is 1.0.1
+Input device ID: bus 0x5 vendor 0x46d product 0xb03f version 0x8
+Input device name: "Logi M196 Mouse"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 272 (BTN_LEFT)
+    Event code 273 (BTN_RIGHT)
+    Event code 274 (BTN_MIDDLE)
+  Event type 2 (EV_REL)
+    Event code 0 (REL_X)
+    Event code 1 (REL_Y)
+    Event code 8 (REL_WHEEL)
+    Event code 11 (REL_WHEEL_HI_RES)
+  Event type 4 (EV_MSC)
+    Event code 4 (MSC_SCAN)
+Properties:
+Testing ... (interrupt to exit)
+--- /dev/input/event2
+Input driver version is 1.0.1
+Input device ID: bus 0x1c vendor 0x0 product 0x0 version 0x0
+Input device name: "NVTCapacitivePenP81c"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 143 (KEY_WAKEUP)
+    Event code 288 (BTN_TRIGGER)
+    Event code 320 (BTN_TOOL_PEN)
+    Event code 330 (BTN_TOUCH)
+  Event type 3 (EV_ABS)
+    Event code 0 (ABS_X)
+      Value      0
+      Min        0
+      Max   213599
+    Event code 1 (ABS_Y)
+      Value      0
+      Min        0
+      Max   319999
+    Event code 10 (ABS_BRAKE)
+      Value      0
+      Min        0
+      Max      360
+    Event code 24 (ABS_PRESSURE)
+      Value      0
+--- /dev/input/event3
+Input driver version is 1.0.1
+Input device ID: bus 0x1c vendor 0x0 product 0x0 version 0x0
+Input device name: "NVTCapacitivePenQ83c"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 143 (KEY_WAKEUP)
+    Event code 320 (BTN_TOOL_PEN)
+    Event code 330 (BTN_TOUCH)
+  Event type 3 (EV_ABS)
+    Event code 0 (ABS_X)
+      Value      0
+      Min        0
+      Max   213599
+    Event code 1 (ABS_Y)
+      Value      0
+      Min        0
+      Max   319999
+    Event code 24 (ABS_PRESSURE)
+      Value      0
+      Min        0
+      Max     4095
+    Event code 25 (ABS_DISTANCE)
+      Value      0
+      Min        0
+--- /dev/input/event4
+Input driver version is 1.0.1
+Input device ID: bus 0x6 vendor 0x15d9 product 0xa3 version 0x0
+Input device name: "Xiaomi Keyboard"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 1 (KEY_ESC)
+    Event code 2 (KEY_1)
+    Event code 3 (KEY_2)
+    Event code 4 (KEY_3)
+    Event code 5 (KEY_4)
+    Event code 6 (KEY_5)
+    Event code 7 (KEY_6)
+    Event code 8 (KEY_7)
+    Event code 9 (KEY_8)
+    Event code 10 (KEY_9)
+    Event code 11 (KEY_0)
+    Event code 12 (KEY_MINUS)
+    Event code 13 (KEY_EQUAL)
+    Event code 14 (KEY_BACKSPACE)
+    Event code 15 (KEY_TAB)
+    Event code 16 (KEY_Q)
+    Event code 17 (KEY_W)
+    Event code 18 (KEY_E)
+    Event code 19 (KEY_R)
+--- /dev/input/event5
+Input driver version is 1.0.1
+Input device ID: bus 0x6 vendor 0x15d9 product 0xa2 version 0x0
+Input device name: "Xiaomi Mouse"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 272 (BTN_LEFT)
+    Event code 273 (BTN_RIGHT)
+    Event code 274 (BTN_MIDDLE)
+    Event code 275 (BTN_SIDE)
+    Event code 276 (BTN_EXTRA)
+  Event type 2 (EV_REL)
+    Event code 0 (REL_X)
+    Event code 1 (REL_Y)
+    Event code 8 (REL_WHEEL)
+    Event code 11 (REL_WHEEL_HI_RES)
+  Event type 4 (EV_MSC)
+    Event code 4 (MSC_SCAN)
+Properties:
+Testing ... (interrupt to exit)
+--- /dev/input/event6
+Input driver version is 1.0.1
+Input device ID: bus 0x6 vendor 0x15d9 product 0xa1 version 0x0
+Input device name: "Xiaomi Touch"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 272 (BTN_LEFT)
+    Event code 325 (BTN_TOOL_FINGER)
+    Event code 328 (BTN_TOOL_QUINTTAP)
+    Event code 330 (BTN_TOUCH)
+    Event code 333 (BTN_TOOL_DOUBLETAP)
+    Event code 334 (BTN_TOOL_TRIPLETAP)
+    Event code 335 (BTN_TOOL_QUADTAP)
+  Event type 3 (EV_ABS)
+    Event code 0 (ABS_X)
+      Value      0
+      Min        0
+      Max     3199
+      Resolution      34
+    Event code 1 (ABS_Y)
+      Value      0
+      Min        0
+      Max     2135
+      Resolution      51
+    Event code 24 (ABS_PRESSURE)
+--- /dev/input/event7
+Input driver version is 1.0.1
+Input device ID: bus 0x6 vendor 0x15d9 product 0xa4 version 0x0
+Input device name: "Xiaomi Consumer"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 1 (KEY_ESC)
+    Event code 28 (KEY_ENTER)
+    Event code 74 (KEY_KPMINUS)
+    Event code 78 (KEY_KPPLUS)
+    Event code 103 (KEY_UP)
+    Event code 105 (KEY_LEFT)
+    Event code 106 (KEY_RIGHT)
+    Event code 108 (KEY_DOWN)
+    Event code 110 (KEY_INSERT)
+    Event code 111 (KEY_DELETE)
+    Event code 113 (KEY_MUTE)
+    Event code 114 (KEY_VOLUMEDOWN)
+    Event code 115 (KEY_VOLUMEUP)
+    Event code 116 (KEY_POWER)
+    Event code 119 (KEY_PAUSE)
+    Event code 120 (KEY_SCALE)
+    Event code 128 (KEY_STOP)
+    Event code 130 (KEY_PROPS)
+    Event code 131 (KEY_UNDO)
+--- /dev/input/event8
+Input driver version is 1.0.1
+Input device ID: bus 0x0 vendor 0x827 product 0x94 version 0x0
+Input device name: "xiaomi keyboard WakeUp"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 143 (KEY_WAKEUP)
+Properties:
+Testing ... (interrupt to exit)
+--- /dev/input/event9
+Input driver version is 1.0.1
+Input device ID: bus 0x19 vendor 0x1 product 0x1 version 0x100
+Input device name: "gpio-keys"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 115 (KEY_VOLUMEUP)
+Properties:
+Testing ... (interrupt to exit)
+=== pwrkey module/bindings
+-r--r--r-- 1 root root 4096 Apr 13 19:45 /sys/module/pm8941_pwrkey/coresize
+-r--r--r-- 1 root root 4096 Apr 13 19:45 /sys/module/pm8941_pwrkey/initsize
+-r--r--r-- 1 root root 4096 Apr 13 19:45 /sys/module/pm8941_pwrkey/initstate
+-r--r--r-- 1 root root 4096 Apr 13 19:45 /sys/module/pm8941_pwrkey/refcnt
+-r--r--r-- 1 root root 4096 Apr 13 19:45 /sys/module/pm8941_pwrkey/scmversion
+-r--r--r-- 1 root root 4096 Apr 13 19:45 /sys/module/pm8941_pwrkey/taint
+--w------- 1 root root 4096 Apr 13 19:38 /sys/module/pm8941_pwrkey/uevent
+
+/sys/module/pm8941_pwrkey:
+total 0
+drwxr-xr-x   6 root root    0 Apr 13 19:45 .
+drwxr-xr-x 404 root root    0 Jan  1  1970 ..
+-r--r--r--   1 root root 4096 Apr 13 19:45 coresize
+drwxr-xr-x   2 root root    0 Apr 13 19:45 drivers
+drwxr-xr-x   2 root root    0 Apr 13 19:45 holders
+-r--r--r--   1 root root 4096 Apr 13 19:45 initsize
+-r--r--r--   1 root root 4096 Apr 13 19:45 initstate
+drwxr-xr-x   2 root root    0 Apr 13 19:45 notes
+-r--r--r--   1 root root 4096 Apr 13 19:45 refcnt
+-r--r--r--   1 root root 4096 Apr 13 19:45 scmversion
+drwxr-xr-x   2 root root    0 Apr 13 19:45 sections
+-r--r--r--   1 root root 4096 Apr 13 19:45 taint
+--w-------   1 root root 4096 Apr 13 19:45 uevent
+
+/sys/module/pm8941_pwrkey/drivers:
+total 0
+drwxr-xr-x 2 root root 0 Apr 13 19:45 .
+drwxr-xr-x 6 root root 0 Apr 13 19:45 ..
+lrwxrwxrwx 1 root root 0 Apr 13 19:45 platform:pm8941-pwrkey -> ../../../bus/platform/drivers/pm8941-pwrkey
+
+/sys/module/pm8941_pwrkey/holders:
+total 0
+drwxr-xr-x 2 root root 0 Apr 13 19:45 .
+drwxr-xr-x 6 root root 0 Apr 13 19:45 ..
+lrwxrwxrwx 1 root root 0 Apr 13 19:45 msm_drm -> ../../msm_drm
+lrwxrwxrwx 1 root root 0 Apr 13 19:45 mtdoops -> ../../mtdoops
+
+/sys/module/pm8941_pwrkey/notes:
+total 0
+drwxr-xr-x 2 root root  0 Apr 13 19:45 .
+drwxr-xr-x 6 root root  0 Apr 13 19:45 ..
+-r--r--r-- 1 root root 48 Apr 13 19:45 .note.Linux
+-r--r--r-- 1 root root 36 Apr 13 19:45 .note.gnu.build-id
+-r--r--r-- 1 root root 32 Apr 13 19:45 .note.gnu.property
+
+/sys/module/pm8941_pwrkey/sections:
+total 0
+drwxr-xr-x 2 root root  0 Apr 13 19:45 .
+drwxr-xr-x 6 root root  0 Apr 13 19:45 ..
+-r-------- 1 root root 19 Apr 13 19:45 .altinstructions
+-r-------- 1 root root 19 Apr 13 19:45 .bss
+-r-------- 1 root root 19 Apr 13 19:45 .data
+-r-------- 1 root root 19 Apr 13 19:45 .exit.data
+-r-------- 1 root root 19 Apr 13 19:45 .exit.text
+-r-------- 1 root root 19 Apr 13 19:45 .gnu.linkonce.this_module
+-r-------- 1 root root 19 Apr 13 19:45 .init.data
+-r-------- 1 root root 19 Apr 13 19:45 .init.eh_frame
+-r-------- 1 root root 19 Apr 13 19:45 .init.plt
+-r-------- 1 root root 19 Apr 13 19:45 .init.text
+-r-------- 1 root root 19 Apr 13 19:45 .note.Linux
+-r-------- 1 root root 19 Apr 13 19:45 .note.gnu.build-id
+-r-------- 1 root root 19 Apr 13 19:45 .note.gnu.property
+-r-------- 1 root root 19 Apr 13 19:45 .plt
+-r-------- 1 root root 19 Apr 13 19:45 .rodata
+-r-------- 1 root root 19 Apr 13 19:45 .strtab
+-r-------- 1 root root 19 Apr 13 19:45 .symtab
+-r-------- 1 root root 19 Apr 13 19:45 .text
+-r-------- 1 root root 19 Apr 13 19:45 .text.ftrace_trampoline
+-r-------- 1 root root 19 Apr 13 19:45 __kcrctab
+-r-------- 1 root root 19 Apr 13 19:45 __kcrctab_gpl
+-r-------- 1 root root 19 Apr 13 19:45 __ksymtab
+-r-------- 1 root root 19 Apr 13 19:45 __ksymtab_gpl
+-r-------- 1 root root 19 Apr 13 19:45 __ksymtab_strings
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300 -> ../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/bus/platform/devices/soc:pmic-pon-log -> ../../../devices/platform/soc/soc:pmic-pon-log
+
+/sys/bus/platform/drivers/pm8941-pwrkey:
+total 0
+--w------- 1 root root 4096 Apr 13 19:44 bind
+lrwxrwxrwx 1 root root    0 Apr 13 19:44 module -> ../../../../module/pm8941_pwrkey
+--w------- 1 root root 4096 Apr 13 19:44 uevent
+--w------- 1 root root 4096 Apr 13 19:44 unbind
+--- /sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+lrwxrwxrwx 1 root root 0 Apr 13 19:45 /sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300 -> ../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+--- /sys/bus/platform/devices/soc:pmic-pon-log
+lrwxrwxrwx 1 root root 0 Apr 13 19:45 /sys/bus/platform/devices/soc:pmic-pon-log -> ../../../devices/platform/soc/soc:pmic-pon-log
+--- /sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+lrwxrwxrwx 1 root root 0 Apr 13 19:45 /sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300 -> ../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+filename:       /opt/yupei/mods/vendor_dlkm/pm8941-pwrkey.ko
+description:    PM8941 Power Key driver
+license:        GPL v2
+vermagic:       6.6.57-android15-8-gac38060c57b2-4k SMP preempt mod_unload modversions aarch64
+name:           pm8941_pwrkey
+intree:         Y
+scmversion:     gac38060c57b2
+depends:        
+alias:          of:N*T*Cqcom,pm8941-pwrkey
+alias:          of:N*T*Cqcom,pm8941-pwrkeyC*
+alias:          of:N*T*Cqcom,pm8941-resin
+alias:          of:N*T*Cqcom,pm8941-resinC*
+alias:          of:N*T*Cqcom,pmk8350-pwrkey
+alias:          of:N*T*Cqcom,pmk8350-pwrkeyC*
+alias:          of:N*T*Cqcom,pmk8350-resin
+alias:          of:N*T*Cqcom,pmk8350-resinC*
+alias:          of:N*T*Cqcom,pmk8350-pwrkey-bark
+alias:          of:N*T*Cqcom,pmk8350-pwrkey-barkC*
+alias:          of:N*T*Cqcom,pmk8350-pwrkey-resin-bark
+alias:          of:N*T*Cqcom,pmk8350-pwrkey-resin-barkC*
+=== dmesg pwrkey/pon
+[    0.263029] [      T1] yupei-init: loaded pm8941-pwrkey
+[    1.509366] [     T83] /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800: Fixed dependency cycle(s) with /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default
+[    1.510885] [     T83]  mem_buf_dev secure_buffer debug_symbol smem qcom_hwspinlock qcom_scm gh_rm_drv gh_dbl gh_msgq cpu_phys_log_map qcom_scmi_client qcom_scmi_vendor qcom_cpucp xr_qs xr_qi vip_sched rtg perf_actuator plat_common gh_arm_drv mtdoops mtdblock mtd_blkdevs block2mtd mtd pm8941_pwrkey
+[    1.522894] [   T1806] rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100: registered as rtc0
+[    1.522926] [   T1806] rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100: setting system clock to 1970-09-10T00:07:28 UTC (21773248)
+[   33.597641] [   T8119] mi_display_pwrkey_callback_set: func 00000000e7d61b4d is set.
+[   36.110399] [     T83] input: gpio-keys as /devices/platform/soc/soc:gpio_key/input/input9
+[   36.110438] [     T83] [19:38:09.383] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: gpio-keys
+=== vendor/firmware audio files
+/vendor:
+total 32
+drwxrwxr-x  5 root root   120 Sep 10  1970 .
+drwxrwxr-x 19 root root   440 Sep 10  1970 ..
+drwxr-xr-x  3 root root 16384 Jan  1  1970 bt_firmware
+drwxr-xr-x  3 root root    60 Sep 10  1970 etc
+lrwxrwxrwx  1 root root    13 Sep 10  1970 firmware -> /lib/firmware
+drwxr-xr-x  3 root root 16384 Jan  1  1970 firmware_mnt
+
+/vendor/firmware_mnt:
+total 48
+drwxr-xr-x 3 root root 16384 Jan  1  1970 .
+drwxrwxr-x 5 root root   120 Sep 10  1970 ..
+drwxr-xr-x 5 root root 32768 Jul  5  2011 image
+
+/vendor/firmware_mnt/image:
+total 56816
+drwxr-xr-x 5 root root    32768 Jul  5  2011 .
+drwxr-xr-x 3 root root    16384 Jan  1  1970 ..
+-rwxr-xr-x 1 root root      568 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b00
+-rwxr-xr-x 1 root root    54270 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b01
+-rwxr-xr-x 1 root root      260 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b02
+-rwxr-xr-x 1 root root      728 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b03
+-rwxr-xr-x 1 root root     3792 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b04
+-rwxr-xr-x 1 root root      304 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b05
+-rwxr-xr-x 1 root root    10005 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b06
+-rwxr-xr-x 1 root root      728 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b07
+-rwxr-xr-x 1 root root     4184 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.b08
+-rwxr-xr-x 1 root root     4752 Nov 18  2026 05B04A44-BF30-42DF-9E2F-B366B980ED19.mdt
+-rwxr-xr-x 1 root root      568 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b00
+-rwxr-xr-x 1 root root    69233 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b01
+-rwxr-xr-x 1 root root      266 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b02
+-rwxr-xr-x 1 root root      848 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b03
+-rwxr-xr-x 1 root root     1536 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b04
+-rwxr-xr-x 1 root root      304 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b05
+-rwxr-xr-x 1 root root     8834 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b06
+-rwxr-xr-x 1 root root      848 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b07
+-rwxr-xr-x 1 root root     4184 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.b08
+-rwxr-xr-x 1 root root     4752 Nov 18  2026 32552B22-89FE-42B4-8A45-A0C4E2DB0326.mdt
+-rwxr-xr-x 1 root root      568 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b00
+-rwxr-xr-x 1 root root    44627 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b01
+-rwxr-xr-x 1 root root      258 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b02
+-rwxr-xr-x 1 root root      600 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b03
+-rwxr-xr-x 1 root root     1144 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b04
+-rwxr-xr-x 1 root root      304 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b05
+-rwxr-xr-x 1 root root     7821 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b06
+-rwxr-xr-x 1 root root      600 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b07
+-rwxr-xr-x 1 root root     4184 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.b08
+-rwxr-xr-x 1 root root     4752 Nov 18  2026 3D08821C-33A6-11E6-A1FA-089E01C83AA2.mdt
+-rwxr-xr-x 1 root root      568 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b00
+-rwxr-xr-x 1 root root    87481 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b01
+-rwxr-xr-x 1 root root      276 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b02
+-rwxr-xr-x 1 root root      528 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b03
+-rwxr-xr-x 1 root root     3744 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b04
+-rwxr-xr-x 1 root root      304 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b05
+-rwxr-xr-x 1 root root    10191 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b06
+-rwxr-xr-x 1 root root      528 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b07
+-rwxr-xr-x 1 root root     4184 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.b08
+-rwxr-xr-x 1 root root     4752 Nov 18  2026 8AAAF201-2460-0010-AABB-CCDD00000006.mdt
+-rwxr-xr-x 1 root root      568 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b00
+-rwxr-xr-x 1 root root    57831 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b01
+-rwxr-xr-x 1 root root      263 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b02
+-rwxr-xr-x 1 root root      720 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b03
+-rwxr-xr-x 1 root root     2272 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b04
+-rwxr-xr-x 1 root root      304 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b05
+-rwxr-xr-x 1 root root    10078 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b06
+-rwxr-xr-x 1 root root      720 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b07
+-rwxr-xr-x 1 root root     4184 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.b08
+-rwxr-xr-x 1 root root     4752 Nov 18  2026 FD719D50-FFFB-11EB-9A03-0242AC130003.mdt
+-rwxr-xr-x 1 root root  1404776 Nov 18  2026 MiTEEProxyService
+-rwxr-xr-x 1 root root     1748 Nov 18  2026 adsp.b00
+-rwxr-xr-x 1 root root    20832 Nov 18  2026 adsp.b01
+-rwxr-xr-x 1 root root    38796 Nov 18  2026 adsp.b02
+-rwxr-xr-x 1 root root   110659 Nov 18  2026 adsp.b03
+-rwxr-xr-x 1 root root    32820 Nov 18  2026 adsp.b04
+-rwxr-xr-x 1 root root    84180 Nov 18  2026 adsp.b05
+-rwxr-xr-x 1 root root   716800 Nov 18  2026 adsp.b06
+-rwxr-xr-x 1 root root      368 Nov 18  2026 adsp.b07
+-rwxr-xr-x 1 root root     8692 Nov 18  2026 adsp.b08
+-rwxr-xr-x 1 root root  3080692 Nov 18  2026 adsp.b09
+/vendor/firmware_mnt/image/adsp.b00
+/vendor/firmware_mnt/image/adsp.b01
+/vendor/firmware_mnt/image/adsp.b02
+/vendor/firmware_mnt/image/adsp.b03
+/vendor/firmware_mnt/image/adsp.b04
+/vendor/firmware_mnt/image/adsp.b05
+/vendor/firmware_mnt/image/adsp.b06
+/vendor/firmware_mnt/image/adsp.b07
+/vendor/firmware_mnt/image/adsp.b08
+/vendor/firmware_mnt/image/adsp.b09
+/vendor/firmware_mnt/image/adsp.b10
+/vendor/firmware_mnt/image/adsp.b11
+/vendor/firmware_mnt/image/adsp.b12
+/vendor/firmware_mnt/image/adsp.b13
+/vendor/firmware_mnt/image/adsp.b14
+/vendor/firmware_mnt/image/adsp.b15
+/vendor/firmware_mnt/image/adsp.b16
+/vendor/firmware_mnt/image/adsp.b17
+/vendor/firmware_mnt/image/adsp.b18
+/vendor/firmware_mnt/image/adsp.b19
+/vendor/firmware_mnt/image/adsp.b20
+/vendor/firmware_mnt/image/adsp.b21
+/vendor/firmware_mnt/image/adsp.b22
+/vendor/firmware_mnt/image/adsp.b23
+/vendor/firmware_mnt/image/adsp.b24
+/vendor/firmware_mnt/image/adsp.b25
+/vendor/firmware_mnt/image/adsp.b27
+/vendor/firmware_mnt/image/adsp.b28
+/vendor/firmware_mnt/image/adsp.b29
+/vendor/firmware_mnt/image/adsp.b30
+/vendor/firmware_mnt/image/adsp.b31
+/vendor/firmware_mnt/image/adsp.b32
+/vendor/firmware_mnt/image/adsp.b33
+/vendor/firmware_mnt/image/adsp.b34
+/vendor/firmware_mnt/image/adsp.b35
+/vendor/firmware_mnt/image/adsp.b36
+/vendor/firmware_mnt/image/adsp.b37
+/vendor/firmware_mnt/image/adsp.b38
+/vendor/firmware_mnt/image/adsp.b39
+/vendor/firmware_mnt/image/adsp.b40
+/vendor/firmware_mnt/image/adsp.b41
+/vendor/firmware_mnt/image/adsp.b42
+/vendor/firmware_mnt/image/adsp.b43
+/vendor/firmware_mnt/image/adsp.b44
+/vendor/firmware_mnt/image/adsp.b45
+/vendor/firmware_mnt/image/adsp.b46
+/vendor/firmware_mnt/image/adsp.b47
+/vendor/firmware_mnt/image/adsp.b48
+/vendor/firmware_mnt/image/adsp.b49
+/vendor/firmware_mnt/image/adsp.b50
+/vendor/firmware_mnt/image/adsp.b52
+/vendor/firmware_mnt/image/adsp.mdt
+/vendor/firmware_mnt/image/adsp_dtb.b00
+/vendor/firmware_mnt/image/adsp_dtb.b01
+/vendor/firmware_mnt/image/adsp_dtb.b02
+/vendor/firmware_mnt/image/adsp_dtb.mdt
+/vendor/firmware_mnt/image/adspr.jsn
+/vendor/firmware_mnt/image/adsps.jsn
+/vendor/firmware_mnt/image/adspua.jsn
+=== /lib/firmware adsp links
+ls: cannot access '/lib/firmware/adsp*': No such file or directory
+ls: cannot access '/lib/firmware/*wsa*': No such file or directory
+ls: cannot access '/lib/firmware/*wcd*': No such file or directory
+ls: cannot access '/lib/firmware/*bolero*': No such file or directory
+ls: cannot access '/lib/firmware/*tplg*': No such file or directory
+=== /etc /usr audio configs
+/etc/alsa
+/etc/alsa/conf.d/50-pipewire.conf
+/etc/alsa/conf.d/99-pipewire-default.conf
+/etc/systemd/user/pipewire.service.wants
+/etc/systemd/user/pipewire.service.wants/wireplumber.service
+/etc/systemd/user/default.target.wants/pipewire.service
+/etc/systemd/user/default.target.wants/pipewire-pulse.service
+/etc/systemd/user/sockets.target.wants/pipewire.socket
+/etc/systemd/user/sockets.target.wants/pipewire-pulse.socket
+/usr/share/wireplumber
+/usr/share/wireplumber/wireplumber.conf
+/usr/share/wireplumber/wireplumber.conf.d
+/usr/share/wireplumber/wireplumber.conf.d/alsa-vm.conf
+/usr/share/wireplumber/scripts/monitors/alsa.lua
+/usr/share/wireplumber/scripts/monitors/alsa-midi.lua
+/usr/share/lintian/overrides/libasound2t64
+/usr/share/lintian/overrides/pipewire-bin
+/usr/share/lintian/overrides/libpipewire-0.3-modules
+/usr/share/lintian/overrides/pipewire-pulse
+/usr/share/alsa-card-profile
+/usr/share/pipewire
+/usr/share/pipewire/pipewire-avb.conf
+/usr/share/pipewire/pipewire.conf
+/usr/share/pipewire/pipewire-pulse.conf
+/usr/share/pipewire/pipewire.conf.avail
+/usr/share/pipewire/pipewire-aes67.conf
+/usr/share/pipewire/pipewire-pulse.conf.avail
+/usr/share/man/man7/libpipewire-module-spa-device-factory.7.gz
+/usr/share/man/man7/libpipewire-module-vban-recv.7.gz
+/usr/share/man/man7/libpipewire-module-jackdbus-detect.7.gz
+/usr/share/man/man7/pipewire-pulse-module-loopback.7.gz
+/usr/share/man/man7/pipewire-pulse-module-virtual-source.7.gz
+/usr/share/man/man7/libpipewire-module-combine-stream.7.gz
+/usr/share/man/man7/pipewire-pulse-module-ladspa-source.7.gz
+/usr/share/man/man7/pipewire-pulse-module-remap-sink.7.gz
+/usr/share/man/man7/libpipewire-module-client-device.7.gz
+/usr/share/man/man7/libpipewire-module-session-manager.7.gz
+/usr/share/man/man7/libpipewire-module-link-factory.7.gz
+/usr/share/man/man7/pipewire-pulse-module-ladspa-sink.7.gz
+/usr/share/man/man7/libpipewire-module-rtp-source.7.gz
+/usr/share/man/man7/pipewire-pulse-module-x11-bell.7.gz
+/usr/share/man/man7/pipewire-pulse-module-device-manager.7.gz
+/usr/share/man/man7/libpipewire-module-raop-discover.7.gz
+/usr/share/man/man7/pipewire-pulse-module-native-protocol-tcp.7.gz
+/usr/share/man/man7/libpipewire-module-example-filter.7.gz
+/usr/share/man/man7/libpipewire-modules.7.gz
+/usr/share/man/man7/libpipewire-module-netjack2-manager.7.gz
+/usr/share/man/man7/libpipewire-module-portal.7.gz
+/usr/share/man/man7/pipewire-pulse-module-rtp-recv.7.gz
+/usr/share/man/man7/pipewire-pulse-module-raop-discover.7.gz
+/usr/share/man/man7/pipewire-pulse-module-simple-protocol-tcp.7.gz
+/usr/share/man/man7/libpipewire-module-spa-device.7.gz
+/usr/share/man/man7/pipewire-pulse-module-device-restore.7.gz
+/usr/share/man/man7/pipewire-pulse-module-tunnel-sink.7.gz
+/usr/share/man/man7/pipewire-props.7.gz
+/usr/share/man/man7/libpipewire-module-protocol-native.7.gz
+/usr/share/man/man7/pipewire-pulse-module-combine-sink.7.gz
+/usr/share/man/man7/libpipewire-module-protocol-simple.7.gz
+/usr/share/man/man7/libpipewire-module-parametric-equalizer.7.gz
+/usr/share/man/man7/pipewire-pulse-module-stream-restore.7.gz
+/usr/share/man/man7/libpipewire-module-roc-source.7.gz
+/usr/share/man/man7/pipewire-pulse-module-pipe-sink.7.gz
+/usr/share/man/man7/libpipewire-module-echo-cancel.7.gz
+/usr/share/man/man7/pipewire-pulse-module-roc-sink.7.gz
+/usr/share/man/man7/libpipewire-module-zeroconf-discover.7.gz
+/usr/share/man/man7/libpipewire-module-netjack2-driver.7.gz
+/usr/share/man/man7/pipewire-pulse-module-zeroconf-publish.7.gz
+/usr/share/man/man7/libpipewire-module-rtp-sap.7.gz
+/usr/share/man/man7/pipewire-pulse-module-alsa-source.7.gz
+/usr/share/man/man7/libpipewire-module-rtp-sink.7.gz
+/usr/share/man/man7/pipewire-pulse-modules.7.gz
+/usr/share/man/man7/libpipewire-module-loopback.7.gz
+/usr/share/man/man7/pipewire-pulse-module-roc-source.7.gz
+/usr/share/man/man7/libpipewire-module-avb.7.gz
+/usr/share/man/man7/pipewire-pulse-module-jackdbus-detect.7.gz
+/usr/share/man/man7/pipewire-pulse-module-alsa-sink.7.gz
+/usr/share/man/man7/libpipewire-module-rt.7.gz
+/usr/share/man/man7/libpipewire-module-fallback-sink.7.gz
+/usr/share/man/man7/libpipewire-module-spa-node.7.gz
+/usr/share/man/man7/libpipewire-module-pipe-tunnel.7.gz
+/usr/share/man/man7/libpipewire-module-vban-send.7.gz
+/usr/share/man/man7/libpipewire-module-x11-bell.7.gz
+/usr/share/man/man7/libpipewire-module-adapter.7.gz
+/usr/share/man/man7/pipewire-pulse-module-rtp-send.7.gz
+/usr/share/man/man7/libpipewire-module-rtp-session.7.gz
+/usr/share/man/man7/pipewire-pulse-module-tunnel-source.7.gz
+/usr/share/man/man7/libpipewire-module-raop-sink.7.gz
+/usr/share/man/man7/libpipewire-module-access.7.gz
+/usr/share/man/man7/libpipewire-module-filter-chain.7.gz
+/usr/share/man/man7/pipewire-pulse-module-zeroconf-discover.7.gz
+/usr/share/man/man7/libpipewire-module-metadata.7.gz
+/usr/share/man/man7/libpipewire-module-protocol-pulse.7.gz
+/usr/share/man/man7/pipewire-pulse-module-pipe-source.7.gz
+/usr/share/man/man7/libpipewire-module-profiler.7.gz
+/usr/share/man/man7/libpipewire-module-client-node.7.gz
+/usr/share/man/man7/pipewire-pulse-module-remap-source.7.gz
+/usr/share/man/man7/libpipewire-module-ffado-driver.7.gz
+/usr/share/man/man7/pipewire-pulse-module-gsettings.7.gz
+/usr/share/man/man7/pipewire-pulse-module-null-sink.7.gz
+/usr/share/man/man7/libpipewire-module-snapcast-discover.7.gz
+/usr/share/man/man7/pipewire-pulse-module-always-sink.7.gz
+/usr/share/man/man7/libpipewire-module-jack-tunnel.7.gz
+/usr/share/man/man7/pipewire-pulse-module-switch-on-connect.7.gz
+/usr/share/man/man7/pipewire-pulse-module-echo-cancel.7.gz
+/usr/share/man/man7/libpipewire-module-example-sink.7.gz
+/usr/share/man/man7/libpipewire-module-spa-node-factory.7.gz
+/usr/share/man/man7/libpipewire-module-pulse-tunnel.7.gz
+/usr/share/man/man7/libpipewire-module-example-source.7.gz
+/usr/share/man/man7/libpipewire-module-roc-sink.7.gz
+/usr/share/man/man7/pipewire-pulse-module-roc-sink-input.7.gz
+/usr/share/man/man7/pipewire-pulse-module-virtual-sink.7.gz
+/usr/share/man/man5/pipewire.conf.5.gz
+/usr/share/man/man5/pipewire-client.conf.5.gz
+/usr/share/man/man5/pipewire-jack.conf.5.gz
+/usr/share/man/man5/pipewire-filter-chain.conf.5.gz
+/usr/share/man/man5/pipewire-pulse.conf.5.gz
+/usr/share/man/man1/pipewire.1.gz
+/usr/share/man/man1/pipewire-pulse.1.gz
+/usr/share/man/man1/pipewire-aes67.1.gz
+/usr/share/man/man1/pipewire-avb.1.gz
+/usr/share/alsa
+/usr/share/alsa/alsa.conf.d
+/usr/share/alsa/alsa.conf.d/50-pipewire.conf
+/usr/share/alsa/alsa.conf.d/99-pipewire-default.conf
+/usr/share/alsa/alsa.conf
+/usr/share/doc/wireplumber
+/usr/share/doc/libasound2t64
+/usr/share/doc/libasound2t64/examples/asoundrc.txt
+/usr/share/doc/pipewire-bin
+/usr/share/doc/pipewire
+/usr/share/doc/libpipewire-0.3-modules
+/usr/share/doc/libpipewire-0.3-0t64
+/usr/share/doc/libasound2-data
+/usr/share/doc/libwireplumber-0.5-0
+/usr/share/doc/pipewire-audio
+/usr/share/doc/pipewire-pulse
+/usr/share/doc/gstreamer1.0-pipewire
+/usr/share/doc/pipewire-alsa
+/usr/share/locale/as/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/my/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/sr@latin/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/lt/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/ro/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/sr/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/or/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/ml/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/nl/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/sl/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/ta/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/ca/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/he/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/te/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/mr/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/sk/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/ru/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/it/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/af/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/zh_TW/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/kk/LC_MESSAGES/wireplumber.mo
+/usr/share/locale/fr/LC_MESSAGES/wireplumber.mo
+=== user/system services and binaries
+speaker-test=absent
+pw-cat=/usr/bin/pw-cat
+pw-play=/usr/bin/pw-play
+pw-record=/usr/bin/pw-record
+gst-launch-1.0=absent
+ffmpeg=absent
+alsactl=absent
+aplay=absent
+arecord=absent
+amixer=absent
+sox=absent
+play=absent
+rec=absent
+soundwire=absent
+-rw-r--r--  1 root root  767 Apr 24  2025 org.gnome.SettingsDaemon.Sound.service
+-rw-r--r--  1 root root  356 Apr 24  2025 org.gnome.SettingsDaemon.Sound.target
+-rw-r--r--  1 root root 1227 Apr 14  2025 pipewire-pulse.service
+-rw-r--r--  1 root root  172 Apr 14  2025 pipewire-pulse.socket
+-rw-r--r--  1 root root 1036 Apr 14  2025 pipewire.service
+-rw-r--r--  1 root root  192 Apr 14  2025 pipewire.socket
+-rw-r--r--  1 root root  428 Mar 13 18:36 sound.target
+-rw-r--r--  1 root root  434 Apr 19  2025 wireplumber.service
+-rw-r--r--  1 root root  744 Apr 19  2025 wireplumber@.service
+total 0
+drwxr-xr-x 8 root root 180 Sep 10  1970 .
+drwxrwxr-x 6 root root 260 Sep 10  1970 ..
+lrwxrwxrwx 1 root root  34 Sep 10  1970 dbus-org.bluez.obex.service -> /usr/lib/systemd/user/obex.service
+drwxr-xr-x 2 root root 120 Sep 10  1970 default.target.wants
+drwxr-xr-x 2 root root  60 Sep 10  1970 gnome-session.target.wants
+drwxr-xr-x 2 root root  80 Sep 10  1970 graphical-session-pre.target.wants
+drwxr-xr-x 2 root root  80 Sep 10  1970 graphical-session.target.wants
+drwxr-xr-x 2 root root  60 Sep 10  1970 pipewire.service.wants
+drwxr-xr-x 2 root root 240 Sep 10  1970 sockets.target.wants
+Failed to read server status: Transport endpoint is not connected
+SESSION  UID USER  SEAT  LEADER CLASS   TTY IDLE SINCE
+      2 1000 yupei -     12483  manager -   no   -
+      3 1000 yupei seat0 12559  user    -   no   -
+
+2 sessions listed.

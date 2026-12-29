@@ -1,0 +1,204 @@
+root@yupei:/# === logind dropin
+[Login]
+HandlePowerKey=ignore
+HandlePowerKeyLongPress=ignore
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+RemoveIPC=no
+=== yupei units/scripts
+-rw-r--r-- 1 root root  333 Dec 18  2026 /etc/systemd/system/yupei-bluetooth.service
+-rw-r--r-- 1 root root  343 Dec 17  2026 /etc/systemd/system/yupei-devnodes.service
+-rw-r--r-- 1 root root  339 Dec 18  2026 /etc/systemd/system/yupei-display-prime.service
+-rw-r--r-- 1 root root  287 Dec 17  2026 /etc/systemd/system/yupei-display-quirks.service
+-rw-r--r-- 1 root root  416 Dec 18  2026 /etc/systemd/system/yupei-firmware.service
+-rw-r--r-- 1 root root 1182 Dec 18  2026 /etc/systemd/system/yupei-gnome-shell.service
+-rw-r--r-- 1 root root  485 Dec 18  2026 /etc/systemd/system/yupei-mutter-test.service
+-rw-r--r-- 1 root root  305 Dec 18  2026 /etc/systemd/system/yupei-qcom-lpm.service
+-rw-rw-r-- 1 root root  294 Dec 17  2026 /etc/systemd/system/yupei-recovery.service
+-rw-r--r-- 1 root root  335 Dec 17  2026 /etc/systemd/system/yupei-touchd.service
+-rw-r--r-- 1 root root  882 Dec 18  2026 /etc/systemd/system/yupei-vendor-modules.service
+-rw-r--r-- 1 root root  370 Dec 18  2026 /etc/systemd/system/yupei-wifi.service
+
+/usr/lib/yupei:
+total 16
+drwxr-xr-x  2 root root  120 Sep 10  1970 .
+drwxrwxr-x 45 root root  940 Sep 10  1970 ..
+-rwxr-xr-x  1 root root 3304 Dec 18  2026 bluetooth-up
+-rwxr-xr-x  1 root root  282 Dec 17  2026 display-quirks
+-rwxr-xr-x  1 root root 1651 Dec 18  2026 mount-firmware
+-rwxr-xr-x  1 root root  902 Dec 18  2026 wifi-up
+
+/usr/local/bin:
+total 4804
+drwxrwxr-x  2 root root     220 Sep 10  1970 .
+drwxrwxr-x 11 root root     240 Sep 10  1970 ..
+-rwxr-xr-x  1 root root   71712 Dec 17  2026 gpu-bench
+-rwxr-xr-x  1 root root  709096 Dec 17  2026 kgsl-info
+-rwxr-xr-x  1 root root  702680 Apr 13 19:46 kmsatomic-archpad
+-rwxr-xr-x  1 root root 1975064 Dec 17  2026 yupei-busybox
+-rwxr-xr-x  1 root root   12560 Apr 13 19:40 yupei-drm-test
+-rwxr-xr-x  1 root root    1213 Dec 18  2026 yupei-gnome-shell
+-rwxr-xr-x  1 root root    1856 Dec 18  2026 yupei-mutter-test
+-rwxr-xr-x  1 root root  711016 Dec 17  2026 yupei-touchd
+-rwxr-xr-x  1 root root  711016 Apr 13 19:47 yupei-touchd-archpad
+
+/usr/local/sbin:
+total 20
+drwxrwxr-x  2 root root  140 Sep 10  1970 .
+drwxrwxr-x 11 root root  240 Sep 10  1970 ..
+-rwxr-xr-x  1 root root 2705 Dec 18  2026 yupei-devnode
+-rwxr-xr-x  1 root root 2274 Dec 18  2026 yupei-modload.sh
+-rwxr-xr-x  1 root root  737 Dec 18  2026 yupei-qcom-lpm-enable.sh
+-rwxr-xr-x  1 root root 1746 Dec 17  2026 yupei-recovery.sh
+-rwxr-xr-x  1 root root  995 Dec 17  2026 yupei-save-rootfs.sh
+=== desktop unit
+No files found for yupei-desktop.service.
+Unit yupei-desktop.service could not be found.
+=== session process tree
+  12505   12483 yupei    /usr/bin/pipewire
+  12506   12483 yupei    /usr/bin/pipewire -c filter-chain.conf
+  12507   12483 yupei    /usr/bin/wireplumber
+  12509   12483 yupei    /usr/bin/pipewire-pulse
+  12559       1 yupei    dbus-run-session -- sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  12566   12559 yupei    sh -c      /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  12568   12566 yupei    gnome-shell --wayland --mode=user
+  12669       1 yupei    /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+=== session-manager script
+sed: can't read /usr/lib/yupei/yupei-session-manager.js: No such file or directory
+=== start-gnome / screen helpers
+--- /usr/lib/yupei/display-quirks
+#!/bin/sh
+# Qualcomm SDE exposes connected writeback connectors which must not be used as
+# physical outputs. The real dual-DSI panel remains untouched.
+for connector in /sys/class/drm/card*-Virtual-*; do
+    [ -w "$connector/status" ] && echo off > "$connector/status"
+done
+exit 0
+=== audio packages/version
+pipewire
+Compiled with libpipewire 1.4.2
+Linked with libpipewire 1.4.2
+wireplumber
+Compiled with libwireplumber 0.5.8
+Linked with libwireplumber 0.5.8
+libpipewire-0.3-0  
+pipewire 1.4.2-1 arm64
+pipewire-bin 1.4.2-1 arm64
+wireplumber 0.5.8-2 arm64
+ls: cannot access '/usr/lib/aarch64-linux-gnu/libpipewire-0.3': No such file or directory
+ls: cannot access '/etc/pipewire': No such file or directory
+ls: cannot access '/etc/wireplumber': No such file or directory
+/usr/lib/aarch64-linux-gnu/pipewire-0.3:
+total 5364
+drwxr-xr-x  2 root root    920 Sep 10  1970 .
+drwxr-xr-x 54 root root  26460 Sep 10  1970 ..
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-access.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-adapter.so
+-rw-r--r--  1 root root 133248 Apr 14  2025 libpipewire-module-avb.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-client-device.so
+-rw-r--r--  1 root root 264312 Apr 14  2025 libpipewire-module-client-node.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-combine-stream.so
+-rw-r--r--  1 root root 133688 Apr 14  2025 libpipewire-module-echo-cancel.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-fallback-sink.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-ffado-driver.so
+-rw-r--r--  1 root root  67736 Apr 14  2025 libpipewire-module-filter-chain.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-jack-tunnel.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-jackdbus-detect.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-link-factory.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-loopback.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-metadata.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-netjack2-driver.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-netjack2-manager.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-parametric-equalizer.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-pipe-tunnel.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-portal.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-profiler.so
+-rw-r--r--  1 root root 395408 Apr 14  2025 libpipewire-module-protocol-native.so
+-rw-r--r--  1 root root 596096 Apr 14  2025 libpipewire-module-protocol-pulse.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-protocol-simple.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-pulse-tunnel.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-raop-discover.so
+-rw-r--r--  1 root root 198776 Apr 14  2025 libpipewire-module-raop-sink.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-roc-sink.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-roc-source.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-rt.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-rtkit.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-rtp-sap.so
+-rw-r--r--  1 root root 133352 Apr 14  2025 libpipewire-module-rtp-session.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-rtp-sink.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-rtp-source.so
+-rw-r--r--  1 root root 329656 Apr 14  2025 libpipewire-module-session-manager.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-snapcast-discover.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-spa-device-factory.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-spa-device.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-spa-node-factory.so
+-rw-r--r--  1 root root  67704 Apr 14  2025 libpipewire-module-spa-node.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-vban-recv.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-vban-send.so
+-rw-r--r--  1 root root 133240 Apr 14  2025 libpipewire-module-zeroconf-discover.so
+
+/usr/share/pipewire:
+total 76
+drwxr-xr-x   6 root root   280 Sep 10  1970 .
+drwxr-xr-x 112 root root  2240 Sep 10  1970 ..
+-rw-r--r--   1 root root  4538 Apr 14  2025 client.conf
+drwxr-xr-x   2 root root    60 Sep 10  1970 client.conf.avail
+drwxr-xr-x   2 root root   260 Sep 10  1970 filter-chain
+-rw-r--r--   1 root root  1925 Apr 14  2025 filter-chain.conf
+-rw-r--r--   1 root root  4505 Apr 14  2025 jack.conf
+-rw-r--r--   1 root root 16879 Apr 14  2025 minimal.conf
+-rw-r--r--   1 root root  5973 Apr 14  2025 pipewire-aes67.conf
+-rw-r--r--   1 root root  2163 Apr 14  2025 pipewire-avb.conf
+-rw-r--r--   1 root root  6872 Apr 14  2025 pipewire-pulse.conf
+drwxr-xr-x   2 root root    60 Sep 10  1970 pipewire-pulse.conf.avail
+-rw-r--r--   1 root root 14192 Apr 14  2025 pipewire.conf
+drwxr-xr-x   2 root root    80 Sep 10  1970 pipewire.conf.avail
+=== wireplumber status as user
+PipeWire 'pipewire-0' [1.4.2, yupei@yupei, cookie:3921249567]
+ └─ Clients:
+        33. WirePlumber                         [1.4.2, yupei@yupei, pid:12507]
+        37. pipewire                            [1.4.2, yupei@yupei, pid:12509]
+        47. WirePlumber [export]                [1.4.2, yupei@yupei, pid:12507]
+        48. wpctl                               [1.4.2, yupei@yupei, pid:15136]
+
+Audio
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  *   38. Dummy Output                        [vol: 1.00]
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+=== user gsettings power
+org.gnome.settings-daemon.plugins.power ambient-enabled true
+org.gnome.settings-daemon.plugins.power idle-brightness 30
+org.gnome.settings-daemon.plugins.power idle-dim true
+org.gnome.settings-daemon.plugins.power power-button-action 'nothing'
+org.gnome.settings-daemon.plugins.power power-saver-profile-on-low-battery true
+org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout 900
+org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
+org.gnome.settings-daemon.plugins.power sleep-inactive-battery-timeout 900
+org.gnome.settings-daemon.plugins.power sleep-inactive-battery-type 'nothing'
+=== gdm/user sessions
+2 1000 yupei -     12483 manager - no -
+3 1000 yupei seat0 12559 user    - no -
+ActiveSession=3
+IdleHint=no

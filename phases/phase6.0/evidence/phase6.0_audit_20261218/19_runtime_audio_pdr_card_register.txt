@@ -1,0 +1,181 @@
+root@yupei:/# [ 6155.474953] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474956] [  T12507]  TDM-LPAIF-RX-PRIMARY: ASoC: error at __soc_pcm_hw_params on TDM-LPAIF-RX-PRIMARY: -5
+[ 6155.474958] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[ 6155.474958] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474959] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[ 6155.474960] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474960] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[ 6155.474961] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474962] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[ 6155.474962] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474984] [  T12507] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6c subdevice #0 i2s rate: 48000 !!! 
+[ 6155.474984] [  T12507] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 64 !!! 
+[ 6155.474985] [  T12507] [  err][sipa_91xx] sia91xx_hw_params: i2s channel not match !!! 
+[ 6155.474986] [  T12507] sipa 15-006c: ASoC: error at snd_soc_dai_hw_params on sia91xx-aif-f-6c: -5
+[ 6155.474988] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[ 6155.474989] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474990] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[ 6155.474990] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474991] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[ 6155.474992] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474992] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[ 6155.474993] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474996] [  T12507]  TDM-LPAIF-RX-PRIMARY: ASoC: error at __soc_pcm_hw_params on TDM-LPAIF-RX-PRIMARY: -5
+[ 6155.474998] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[ 6155.474998] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.474999] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[ 6155.475000] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.475001] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[ 6155.475002] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.475002] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[ 6155.475003] [  T12507] [debug][sipa_91xx] sia91xx_mute: si_pa->power_mode is false, direct return!
+[ 6155.476398] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 1
+[ 6155.476401] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 1
+[ 6155.476403] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 1
+[ 6155.476405] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 1
+[ 6155.476573] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 1
+[ 6155.476576] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 1
+[ 6155.476577] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 1
+[ 6155.476578] [  T12507] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 1
+[ 6155.481328] [  T12507] msm_ext_disp_update_audio_ops: Display not found (EXT_DISPLAY_TYPE_DP) ctld (0) stream (0)
+[ 6155.481333] [  T12507] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: msm_ext_disp_audio_codec_rx_dai_startup() cable_status is null
+[ 6155.481336] [  T12507] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: ASoC: error at snd_soc_dai_startup on msm_dp_audio_codec_rx_dai: -22
+[ 6155.481338] [  T12507]  DISPLAY_PORT-RX-0: ASoC: error at __soc_pcm_open on DISPLAY_PORT-RX-0: -22
+[ 6155.481370] [  T12507] msm_ext_disp_update_audio_ops: Display not found (EXT_DISPLAY_TYPE_DP) ctld (0) stream (0)
+[ 6155.481373] [  T12507] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: msm_ext_disp_audio_codec_rx_dai_startup() cable_status is null
+[ 6155.481375] [  T12507] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: ASoC: error at snd_soc_dai_startup on msm_dp_audio_codec_rx1_dai: -22
+[ 6155.481377] [  T12507]  DISPLAY_PORT-RX-1: ASoC: error at __soc_pcm_open on DISPLAY_PORT-RX-1: -22
+[ 6155.481410] [  T12507] btfm_get_bt_soc_index: no BT SOC id defined, returning GANGES
+[ 6155.481412] [  T12507] btfm_swr_hw_init: chipset soc version:0, soc index: 1
+[ 6155.481651] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.483768] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.485880] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.487994] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.490105] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.492218] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.494329] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.496443] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.498555] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.500667] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.502778] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.504891] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.507001] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.509114] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.511226] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.513333] [  T12507] btfm_swr_hw_init: error getting logical device num after retry 15
+[ 6155.513336] [  T12507] btfmcodec-driver btfmcodec_dev: ASoC: error at snd_soc_dai_startup on btaudio_rx: -22
+[ 6155.513339] [  T12507]  BTFM_PROXY-RX-0: ASoC: error at __soc_pcm_open on BTFM_PROXY-RX-0: -22
+[ 6155.513403] [  T12507] btfm_get_bt_soc_index: no BT SOC id defined, returning GANGES
+[ 6155.513405] [  T12507] btfm_swr_hw_init: chipset soc version:0, soc index: 1
+[ 6155.513409] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.515522] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.517635] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.519747] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.521858] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.523970] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.526082] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.528194] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.530305] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.532416] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.534529] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.536641] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.538751] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.540863] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.542975] [  T12507] swr-mgr bt_swr_mstr: swrm_get_logical_dev_num: device 0x208170220 is not ready
+[ 6155.545083] [  T12507] btfm_swr_hw_init: error getting logical device num after retry 15
+[ 6155.545085] [  T12507] btfmcodec-driver btfmcodec_dev: ASoC: error at snd_soc_dai_startup on btaudio_tx: -22
+[ 6155.545088] [  T12507]  BTFM_PROXY-TX-0: ASoC: error at __soc_pcm_open on BTFM_PROXY-TX-0: -22
+[ 6155.775490] [  T24869] swr-mgr va_swr_ctrl: swrm_cmd_fifo_wr_cmd: reg: 0x44, cmd_id: 0xf,wcmd_id: 0x0,                       dev_num: 0xf, cmd_data: 0x2
+[ 6155.775535] [  T25018] swr-mgr va_swr_ctrl: swr_mstr_interrupt: status: 0x400 
+[ 6155.775540] [  T25018] swr-mgr va_swr_ctrl: swr_mstr_interrupt: SWR cmd id finished
+[ 6155.775565] [  T24999] swr-mgr rx_swr_ctrl: swrm_cmd_fifo_wr_cmd: reg: 0x44, cmd_id: 0xf,wcmd_id: 0x0,                       dev_num: 0xf, cmd_data: 0x2
+[ 6155.775596] [  T25019] swr-mgr rx_swr_ctrl: swr_mstr_interrupt: status: 0x400 
+[ 6155.775600] [  T25019] swr-mgr rx_swr_ctrl: swr_mstr_interrupt: SWR cmd id finished
+[ 6155.827733] [  T24869] swr-mgr va_swr_ctrl: swrm_check_link_status: link status not disconnected
+[ 6155.828074] [  T25018] swr-mgr va_swr_ctrl: swr_mstr_interrupt: status: 0x80 
+[ 6155.828080] [  T25018] swr-mgr va_swr_ctrl: swr_mstr_interrupt: SWR CMD error, fifo status 0x4600c00f, flushing fifo
+[ 6155.828195] [  T24999] swr-mgr rx_swr_ctrl: swrm_check_link_status: link status not disconnected
+[ 6155.828606] [  T25019] swr-mgr rx_swr_ctrl: swr_mstr_interrupt: status: 0x80 
+[ 6155.828612] [  T25019] swr-mgr rx_swr_ctrl: swr_mstr_interrupt: SWR CMD error, fifo status 0x4600c00f, flushing fifo
+[ 6156.131240] [  T23721] swr-mgr bt_swr_mstr: swrm_runtime_suspend: clk stop mode not supported or SSR entry
+=== dmesg 6101-6156 fastrpc/adsprpc/audio_pdr/apm/PD
+[  461.667203] [      T1] systemd[1]: Started run-r621810b5f4294ff39a5ea5fce1a76152.service - [systemd-run] systemd-stdio-bridge "-punix:path=\${XDG_RUNTIME_DIR}/bus".
+[  461.671624] [  T13460] (o-bridge)[13460]: run-r621810b5f4294ff39a5ea5fce1a76152.service: Failed to determine user credentials: No such process
+[  461.671645] [  T13460] (o-bridge)[13460]: run-r621810b5f4294ff39a5ea5fce1a76152.service: Failed at step USER spawning systemd-stdio-bridge: No such process
+[  461.672420] [      T1] systemd[1]: run-r621810b5f4294ff39a5ea5fce1a76152.service: Main process exited, code=exited, status=217/USER
+[  461.672494] [      T1] systemd[1]: run-r621810b5f4294ff39a5ea5fce1a76152.service: Failed with result 'exit-code'.
+[ 6101.321111] [  T23715] qcom_q6v5_pas 97000000.remoteproc-wpss: subsystem event accepted
+[ 6101.321120] [  T23715] remoteproc remoteproc0: remote processor 3000000.remoteproc-adsp is now up
+[ 6101.359007] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_rpmsg_probe started
+[ 6101.359015] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp_heap_region
+[ 6101.359024] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Lowest capacity core count: 2
+[ 6101.359652] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1: Adding to iommu group 14
+[ 6101.360047] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@1
+[ 6101.360412] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2: Adding to iommu group 15
+[ 6101.360712] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@2
+[ 6101.361359] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3: Adding to iommu group 16
+[ 6101.361637] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@3
+[ 6101.362014] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4: Adding to iommu group 17
+[ 6101.362303] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@4
+[ 6101.362916] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5: Adding to iommu group 18
+[ 6101.363539] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@5
+[ 6101.363867] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6: Adding to iommu group 19
+[ 6101.364151] [      T7] qcom,fastrpc-cb 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6: Successfully added 3000000.remoteproc-adsp:glink-edge:qcom,fastrpc:compute-cb@6
+[ 6101.364416] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for avs/audio (audio_pdr_adsp, msm/adsp/audio_pd)
+[ 6101.364518] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for tms/servreg (sensors_pdr_adsp, msm/adsp/sensor_pd)
+[ 6101.364630] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: fastrpc_setup_service_locator: pdr_add_lookup enabled for tms/servreg (ois_pdr_adsprpc, msm/adsp/ois_pd)
+[ 6101.364664] [      T7] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Opened rpmsg channel for adsp
+[ 6101.365068] [      T7] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:spf_core:2:3
+[ 6101.365762] [      T7] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:audio-pkt:2:17
+[ 6101.365855] [      T7] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: Adding GPR dev: gprsvc:q6prm:2:7
+[ 6101.366128] [      T7] audio_notifier_reg_service: service PDR_ADSP is in use
+[ 6101.366131] [      T7] audio_prm_service_cb: Service opcode 0x0
+[ 6101.366133] [      T7] audio_prm_probe: prm probe success, Sleep API supported :1
+[ 6101.366433] [  T10401] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: gpr_notifier_register: registered via subsys_notif_register for domain id(2)
+[ 6101.366532] [      T7] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: gpr_probe: gpr-lite probe success
+[ 6101.368098] [  T22614] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[ 6101.395825] [  T22614] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[ 6101.395928] [  T22614] qcom,fastrpc 3000000.remoteproc-adsp:glink-edge.fastrpcglink-apps-dsp.-1.-1: Error: Invalid domain id:2000, err:0
+[ 6102.433001] [  T23745] altmode-glink soc:qcom,pmic_glink:qcom,altmode: start to notify dp_altmode registe
+[ 6155.148847] [  T21552] PDR: service lookup for msm/adsp/ois_pd:tms/servreg failed: -6
+[ 6155.150070] [   T2336] fastrpc: fastrpc_pdr_cb: msm/adsp/audio_pd (audio_pdr_adsp) is up for PDR on adsp
+[ 6155.150132] [  T24866] fastrpc: fastrpc_pdr_cb: msm/adsp/sensor_pd (sensors_pdr_adsp) is up for PDR on adsp
+[ 6155.150433] [  T24965] audio_notifier_service_cb: service PDR_ADSP, opcode 0x1
+[ 6155.150436] [  T24965] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: gpr_adsp_up: Q6 is Up
+[ 6155.150438] [  T24965] audio_prm_service_cb: Service opcode 0x1
+[ 6155.197393] [  T23723] spf-core-platform soc:spf_core_platform: spf_core_add_child_devices: apm is up
+[ 6155.197906] [  T23723] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion: Adding to iommu group 20
+[ 6155.198471] [  T23723] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion: msm_audio_ion_probe: msm_audio_ion_probe
+[ 6155.198785] [  T23723] msm-audio-ion soc:spf_core_platform:qcom,msm-audio-ion-cma: msm_audio_ion_probe: msm_audio_ion_probe
+[ 6155.201578] [  T23723] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.202860] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.203371] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.204120] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.204839] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.205409] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.205974] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.206462] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.210359] [  T24866] lpass-bt-swr soc:spf_core_platform:lpass_bt_swr@6CA0000: lpass_bt_swr_probe: Registered SSR ops
+[ 6155.212677] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.217367] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.220110] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.221000] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.221420] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.232680] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.233495] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: populate_snd_card_dailinks(): ext disp audio support present
+[ 6155.237149] [  T24866] qcom,gpr 3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1: msm_audio_ssr_compare: dev->of_node = 0x000000008ba4c336, node = 0x000000008ba4c336
+[ 6155.237151] [  T24866] qcom-lpi-pinctrl soc:spf_core_platform:lpi_pinctrl@07760000: msm_audio_ssr_compare: dev->of_node = 0x000000003b880dd0, node = 0x000000003b880dd0
+[ 6155.237152] [  T24866] lpass-bt-swr soc:spf_core_platform:lpass_bt_swr@6CA0000: msm_audio_ssr_compare: dev->of_node = 0x00000000c46562ca, node = 0x00000000cc8c3a4c
+[ 6155.237153] [  T24866] lpass-cdc soc:spf_core_platform:lpass-cdc: msm_audio_ssr_compare: dev->of_node = 0x00000000cc8c3a4c, node = 0x00000000cc8c3a4c
+[ 6155.237154] [  T24866] lpass-bt-swr soc:spf_core_platform:lpass_bt_swr@6CA0000: msm_audio_ssr_compare: dev->of_node = 0x00000000c46562ca, node = 0x00000000c46562ca
+[ 6155.237752] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: sun_ssr_enable: setting snd_card to ONLINE
+[ 6155.237753] [  T24866] sun-asoc-snd soc:spf_core_platform:sound: sun_ssr_enable: upd- backend_used is NULL
+[ 6155.481328] [  T12507] msm_ext_disp_update_audio_ops: Display not found (EXT_DISPLAY_TYPE_DP) ctld (0) stream (0)
+[ 6155.481333] [  T12507] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: msm_ext_disp_audio_codec_rx_dai_startup() cable_status is null
+[ 6155.481336] [  T12507] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: ASoC: error at snd_soc_dai_startup on msm_dp_audio_codec_rx_dai: -22
+[ 6155.481370] [  T12507] msm_ext_disp_update_audio_ops: Display not found (EXT_DISPLAY_TYPE_DP) ctld (0) stream (0)
+[ 6155.481373] [  T12507] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: msm_ext_disp_audio_codec_rx_dai_startup() cable_status is null
+[ 6155.481375] [  T12507] msm-ext-disp-audio-codec-rx soc:qcom,msm-ext-disp:qcom,msm-ext-disp-audio-codec-rx: ASoC: error at snd_soc_dai_startup on msm_dp_audio_codec_rx1_dai: -22
+[ 6155.513336] [  T12507] btfmcodec-driver btfmcodec_dev: ASoC: error at snd_soc_dai_startup on btaudio_rx: -22
+[ 6155.545085] [  T12507] btfmcodec-driver btfmcodec_dev: ASoC: error at snd_soc_dai_startup on btaudio_tx: -22
+[ 6156.131240] [  T23721] swr-mgr bt_swr_mstr: swrm_runtime_suspend: clk stop mode not supported or SSR entry

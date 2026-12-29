@@ -1,0 +1,716 @@
+root@yupei:/# root@yupei:/# === input capabilities sysfs
+--- input0 name=NVTCapacitiveTouchScreen phys=input/ts
+ev=b key=420 0 0 8000 10000000000000 0 rel=0 abs=661800000000000 sw=0
+--- input1 name=NVTCapacitivePenM80p phys=input/pen
+ev=b key=401 0 0 8000 0 0 rel=0 abs=f000003 sw=0
+--- input10 name=yupei-thp-touch phys=
+ev=b key=420 0 0 0 0 0 rel=0 abs=261800000000003 sw=0
+--- input11 name=Logi M196 Mouse phys=a4:c3:be:1a:05:e5
+ev=17 key=70000 0 0 0 0 rel=903 abs=0 sw=0
+--- input2 name=NVTCapacitivePenP81c phys=input/pen_p81c
+ev=b key=401 100000000 0 8000 0 0 rel=0 abs=f000403 sw=0
+--- input3 name=NVTCapacitivePenQ83c phys=input/pen_q83c
+ev=b key=401 0 0 8000 0 0 rel=0 abs=f000003 sw=0
+--- input4 name=Xiaomi Keyboard phys=
+ev=120013 key=1000000000007 ff800000000007ff febeffdfffefffff fffffffffffffffe rel=0 abs=0 sw=0
+--- input5 name=Xiaomi Mouse phys=
+ev=17 key=1f0000 0 0 0 0 rel=903 abs=0 sw=0
+--- input6 name=Xiaomi Touch phys=
+ev=b key=e520 10000 0 0 0 0 rel=0 abs=ee0800001000003 sw=0
+--- input7 name=Xiaomi Consumer phys=
+ev=1f key=3f00033fff 0 0 483ffff17aff32d bfd4444600000000 1 130ff38b17d000 677bfad9415fed 19ed68000004400 10000002 rel=1040 abs=100000000 sw=0
+--- input8 name=xiaomi keyboard WakeUp phys=
+ev=3 key=8000 0 0 rel=0 abs=0 sw=0
+--- input9 name=gpio-keys phys=gpio-keys/input0
+ev=3 key=8000000000000 0 rel=0 abs=0 sw=0
+=== event9 evtest query keys
+KEY_POWER rc=0 out= 
+KEY_VOLUMEUP rc=0 out= 
+KEY_VOLUMEDOWN rc=0 out= 
+KEY_WAKEUP rc=0 out= 
+KEY_SLEEP rc=0 out= 
+KEY_HOMEPAGE rc=0 out= 
+KEY_MENU rc=0 out= 
+KEY_ENTER rc=0 out= 
+KEY_BACK rc=0 out= 
+KEY_HOMEPAGE rc=0 out= 
+KEY_CAMERA rc=0 out= 
+KEY_F1 rc=0 out= 
+KEY_F2 rc=0 out= 
+KEY_F3 rc=0 out= 
+KEY_F4 rc=0 out= 
+=== event8 evtest query keys
+KEY_POWER rc=0 out= 
+KEY_VOLUMEUP rc=0 out= 
+KEY_VOLUMEDOWN rc=0 out= 
+KEY_WAKEUP rc=0 out= 
+KEY_SLEEP rc=0 out= 
+=== evtest header event9
+Input driver version is 1.0.1
+Input device ID: bus 0x19 vendor 0x1 product 0x1 version 0x100
+Input device name: "gpio-keys"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 115 (KEY_VOLUMEUP)
+Properties:
+Testing ... (interrupt to exit)
+=== evtest header event8
+Input driver version is 1.0.1
+Input device ID: bus 0x0 vendor 0x827 product 0x94 version 0x0
+Input device name: "xiaomi keyboard WakeUp"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 143 (KEY_WAKEUP)
+Properties:
+Testing ... (interrupt to exit)
+=== pmic/pon sysfs
+/sys/kernel/pmic_pon_log
+/sys/kernel/pmic_pon_log/pon_log_full
+/sys/kernel/tracing/events/scmi/scmi_xfer_response_wait
+/sys/kernel/tracing/events/cfg80211/rdev_get_ftm_responder_stats
+/sys/kernel/debug/ipc_logging/pmic_pon
+/sys/kernel/debug/asoc/components
+/sys/kernel/debug/device_component
+/sys/class/devlink/platform:c42d000.qcom,spmi--platform:c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+/sys/class/devlink/platform:c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800--platform:soc:gpio_key
+/sys/class/devlink/platform:hypervisor:qcom,gh-watchdog--platform:soc:pmic-pon-log
+/sys/devices/platform/soc/c42d000.qcom,spmi/consumer:platform:c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+/sys/devices/platform/soc/soc:pmic-pon-log
+/sys/devices/platform/soc/soc:gpio_key
+/sys/devices/platform/hypervisor/hypervisor:qcom,gh-watchdog/consumer:platform:soc:pmic-pon-log
+/sys/devices/virtual/devlink/platform:c42d000.qcom,spmi--platform:c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+/sys/devices/virtual/devlink/platform:c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800--platform:soc:gpio_key
+/sys/devices/virtual/devlink/platform:hypervisor:qcom,gh-watchdog--platform:soc:pmic-pon-log
+/sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+/sys/bus/platform/devices/soc:pmic-pon-log
+/sys/bus/platform/devices/soc:gpio_key
+/sys/bus/platform/drivers/qti-pmic-pon-log
+/sys/bus/platform/drivers/qti-pmic-pon-log/soc:pmic-pon-log
+/sys/bus/platform/drivers/gpio-keys
+/sys/bus/platform/drivers/gpio-keys/soc:gpio_key
+/sys/bus/platform/drivers/pm8941-pwrkey
+/sys/firmware/devicetree/base/soc/pmic-pon-log
+/sys/firmware/devicetree/base/soc/gpio_key
+/sys/firmware/devicetree/base/__symbols__/fmd_chg_pon
+/sys/firmware/devicetree/base/__symbols__/fmd_cont_after_pon
+/sys/module/pmic_pon_log
+/sys/module/pmic_pon_log/drivers/platform:qti-pmic-pon-log
+/sys/module/qcom_ipc_logging/holders/pmic_pon_log
+/sys/module/pm8941_pwrkey
+/sys/module/pm8941_pwrkey/drivers/platform:pm8941-pwrkey
+ls: cannot access '/sys/bus/platform/devices/*pwrkey*': No such file or directory
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/bus/platform/devices/soc:gpio_key -> ../../../devices/platform/soc/soc:gpio_key
+
+/sys/bus/platform/drivers/pm8941-pwrkey:
+total 0
+drwxr-xr-x   2 root root    0 Apr 13 19:44 .
+drwxr-xr-x 226 root root    0 Apr 13 19:38 ..
+--w-------   1 root root 4096 Apr 13 19:44 bind
+lrwxrwxrwx   1 root root    0 Apr 13 19:44 module -> ../../../../module/pm8941_pwrkey
+--w-------   1 root root 4096 Apr 13 19:38 uevent
+--w-------   1 root root 4096 Apr 13 19:44 unbind
+--- /sys/bus/platform/devices/soc:gpio_key
+/sys/bus/platform/devices/soc:gpio_key/uevent
+/sys/bus/platform/devices/soc:gpio_key/supplier:platform:c42d000.qcom,spmi:qcom,pmxr2230@1:pinctrl@8800/uevent
+/sys/bus/platform/devices/soc:gpio_key/driver
+/sys/bus/platform/devices/soc:gpio_key/driver/uevent
+/sys/bus/platform/devices/soc:gpio_key/subsystem/uevent
+=== dmesg input/pon/pwrkey/gpio-keys
+[    0.000000] [      T0] OF: reserved mem: 0x00000000823e0000..0x000000008245ffff (512 KiB) nomap non-reusable pmic_minii_dump_region@823e0000
+[    0.075592] [      T1] /soc/qcom,pmic_glink/qcom,ucsi/connector: Fixed dependency cycle(s) with /soc/ssusb@a600000
+[    0.086560] [      T1] /soc/ssusb@a600000: Fixed dependency cycle(s) with /soc/qcom,pmic_glink/qcom,ucsi/connector
+[    0.089016] [      T1] /soc/qcom,pmic_glink/qcom,ucsi/connector: Fixed dependency cycle(s) with /soc/ssusb@a600000
+[    0.113858] [      T1] /soc/qcom,pmic_glink/qcom,ucsi/connector: Fixed dependency cycle(s) with /soc/ssusb@a600000
+[    0.113864] [      T1] /soc/ssusb@a600000: Fixed dependency cycle(s) with /soc/qcom,pmic_glink/qcom,ucsi/connector
+[    0.263029] [      T1] yupei-init: loaded pm8941-pwrkey
+[    1.341293] [      T1] yupei-init: loaded pmic-pon-log
+[    1.486795] [      T1] yupei-init: loaded qcom-spmi-pmic
+[    1.505577] [     T83] spmi spmi-0: PMIC arbiter version v7 (0x70020000)
+[    1.509366] [     T83] /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800: Fixed dependency cycle(s) with /soc/qcom,spmi@c42d000/qcom,pmk8550@0/pinctrl@b800/alt_sleep_clk/alt_sleep_clk_default
+[    1.510819] [     T83] spmi spmi-0: pmic_arb_wait_for_done: 0xa 0x104: transaction failed (0x3)
+[    1.510838] [     T83] WARNING: CPU: 7 PID: 83 at drivers/spmi/spmi-pmic-arb.c:313 pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb]
+[    1.510848] [     T83] Modules linked in: spmi_pmic_arb sg qcom_spmi_pmic mi_sw_sync hwid perf_helper mi_power zram qti_regmap_debugfs arm_smmu iommu_logger qcom_iommu_util stub_regulator rpmh_regulator pmic_pon_log qcom_cpu_vendor_hooks mem_buf mem_buf_msgq cpucp_fast qcom_ice gic_intr_routing qcom_logbuf_boot_log qcom_logbuf_vendor_hooks memory_dump_v2 llcc_qcom qcom_wdt_core dcc_v2 mdt_loader qcom_aoss videocc_sun tcsrcc_sun cambistmclkcc_sun dispcc_sun gpucc_sun evacc_sun camcc_sun camcc_kera tcsrcc_tuna camcc_tuna cambistmclkcc_tuna gpucc_kera gpucc_tuna gcc_tuna gcc_kera gcc_sun dispcc_tuna clk_rpmh clk_dummy pinctrl_sun pinctrl_kera pinctrl_tuna pinctrl_msm phy_qcom_ufs_qrbtc_sdm845 phy_qcom_ufs_qmp_v4_sun phy_qcom_ufs_qmp_v4_niobe phy_qcom_ufs qcom_pdc cpq dynamic_readahead zsmalloc sched_penalty mi_game sched_walt mist qcom_dcvs dcvs_fp qcom_rpmh cmd_db qcom_pmu_lib qcom_llcc_pmu socinfo clk_qcom gdsc_regulator debug_regulator proxy_consumer crm_v2 qcom_ipc_logging minidump qcom_dma_heaps msm_dma_iommu_mapping
+[    1.510885] [     T83]  mem_buf_dev secure_buffer debug_symbol smem qcom_hwspinlock qcom_scm gh_rm_drv gh_dbl gh_msgq cpu_phys_log_map qcom_scmi_client qcom_scmi_vendor qcom_cpucp xr_qs xr_qi vip_sched rtg perf_actuator plat_common gh_arm_drv mtdoops mtdblock mtd_blkdevs block2mtd mtd pm8941_pwrkey
+[    1.510916] [     T83] pc : pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb]
+[    1.510922] [     T83] lr : pmic_arb_wait_for_done+0x134/0x17c [spmi_pmic_arb]
+[    1.510960] [     T83]  pmic_arb_wait_for_done+0x148/0x17c [spmi_pmic_arb 769ea04a5cacd1f816f1231effa8e98a5f9b488f]
+[    1.510966] [     T83]  pmic_arb_read_cmd+0x148/0x23c [spmi_pmic_arb 769ea04a5cacd1f816f1231effa8e98a5f9b488f]
+[    1.510997] [     T83]  pmic_spmi_probe+0x148/0x344 [qcom_spmi_pmic f6ba9bd568fbbc47fc96167ba0f086855ce1df4b]
+[    1.511036] [     T83]  spmi_pmic_arb_probe+0x470/0x5f8 [spmi_pmic_arb 769ea04a5cacd1f816f1231effa8e98a5f9b488f]
+[    1.511081] [     T83] pmic-spmi: probe of 0-0a failed with error -5
+[    1.511449] [     T83] spmi spmi-0: pmic_arb_wait_for_done: 0xd 0x104: transaction failed (0x3)
+[    1.511451] [     T83] pmic-spmi: probe of 0-0d failed with error -5
+[    1.512364] [     T83] spmi spmi-0: pmic_arb_wait_for_done: 0x4 0x104: transaction failed (0x3)
+[    1.512366] [     T83] pmic-spmi: probe of 0-04 failed with error -5
+[    1.512786] [      T1] yupei-init: loaded spmi-pmic-arb
+[    1.522894] [   T1806] rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100: registered as rtc0
+[    1.522926] [   T1806] rtc-pm8xxx c42d000.qcom,spmi:qcom,pmk8550@0:rtc@6100: setting system clock to 1970-09-10T00:07:28 UTC (21773248)
+[    1.593016] [      T1] yupei-init: loaded bcl_pmic5
+[    1.821929] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.821943] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.821979] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.821992] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822062] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822075] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822111] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822123] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822193] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822205] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822252] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822264] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822335] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822347] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822382] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822394] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822464] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822477] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822512] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822524] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    2.324743] [      T1] yupei-init: loaded qti_pmic_glink
+[    2.396365] [      T1] yupei-init: loaded repeater-qti-pmic-eusb2
+[    2.397807] [   T2336] pmic_glink soc:qcom,pmic_glink: Failed to create device link (0x180) with a600000.ssusb
+[    2.402795] [      T1] yupei-init: loaded pmic-glink-debug
+[   33.596909] [   T8119] hw_item_add_child: pingpong_timeout_times:0
+[   33.597641] [   T8119] mi_display_pwrkey_callback_set: func 00000000e7d61b4d is set.
+[   33.604392] [   T8119] [drm:dsi_display_init [msm_drm]] [msm-dsi-info]: component add success: qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid
+[   33.851357] [   T8460] input: NVTCapacitiveTouchScreen as /devices/virtual/input/input0
+[   33.851399] [   T8460] input: NVTCapacitivePenM80p as /devices/virtual/input/input1
+[   33.851426] [   T8460] input: NVTCapacitivePenP81c as /devices/virtual/input/input2
+[   33.851450] [   T8460] input: NVTCapacitivePenQ83c as /devices/virtual/input/input3
+[   33.996289] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu (ops kgsl_mmu_component_ops [msm_kgsl])
+[   33.996536] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.996668] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_lpac (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.996785] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_secure (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.998484] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d37000.qcom,gmu (ops gen8_gmu_component_ops [msm_kgsl])
+[   34.020305] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_keyboard_init 45: xiaomi_keyboard_probe!
+[   34.020355] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_keypad_sysfs_init 38: xiaomi_keypad_sysfs_init success!
+[   34.020357] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_keypad_init 46: xiaomi_keypad_init success!
+[   34.020368] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_touchpad_sysfs_init 178: xiaomi_touchpad_sysfs_init success!
+[   34.020369] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_touchpad_init 250: xiaomi_touchpad_init success!
+[   34.020376] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitiveTouchScreen
+[   34.020377] [   T8702] input: failed to attach handler xiaomi_keyboard to device input0, error: -22
+[   34.020382] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenM80p
+[   34.020383] [   T8702] input: failed to attach handler xiaomi_keyboard to device input1, error: -22
+[   34.020385] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenP81c
+[   34.020386] [   T8702] input: failed to attach handler xiaomi_keyboard to device input2, error: -22
+[   34.020388] [   T8702] [19:38:07.293] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: NVTCapacitivePenQ83c
+[   34.020389] [   T8702] input: failed to attach handler xiaomi_keyboard to device input3, error: -22
+[   34.037937] [   T8725] [19:38:07.310] <5> [nanodev] keyboard_check_panel 161: panel count=3
+[   34.038064] [   T8725] [19:38:07.310] <5> [nanodev] keyboard_check_panel 175: check panel ok
+[   34.040123] [   T8725] input: Xiaomi Keyboard as /devices/0006:15D9:00A3.0001/input/input4
+[   34.040182] [   T8725] [19:38:07.313] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Keyboard!
+[   34.040196] [   T8725] hid-generic 0006:15D9:00A3.0001: input,hidraw0: VIRTUAL HID v0.00 Keyboard [Xiaomi Keyboard] on 
+[   34.040282] [   T8725] input: Xiaomi Mouse as /devices/0006:15D9:00A2.0002/input/input5
+[   34.040293] [   T8725] [19:38:07.313] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Xiaomi Mouse
+[   34.040294] [   T8725] input: failed to attach handler xiaomi_keyboard to device input5, error: -22
+[   34.040422] [   T8725] input: Xiaomi Touch as /devices/0006:15D9:00A1.0003/input/input6
+[   34.040433] [   T8725] [19:38:07.313] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Touch!
+[   34.040544] [   T8725] input: Xiaomi Consumer as /devices/0006:15D9:00A4.0004/input/input7
+[   34.040562] [   T8725] [19:38:07.313] [xiaomi-keyboard] xiaomi_keyboard_input_connect 489: match device: Xiaomi Consumer!
+[   36.083987] [   T8725] input: xiaomi keyboard WakeUp as /devices/virtual/input/input8
+[   36.084026] [   T8725] [19:38:09.356] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: xiaomi keyboard WakeUp
+[   36.084028] [   T8725] input: failed to attach handler xiaomi_keyboard to device input8, error: -22
+[   36.084422] [   T8725] [19:38:09.357] <5> [nanodev] xiaomi_keyboard_init 523: enter
+[   36.084424] [   T8725] [19:38:09.357] <5> [nanodev] xiaomi_keyboard_init 529: irq:246
+[   36.084605] [   T8725] [19:38:09.357] <5> [nanodev] xiaomi_keyboard_init 560: success. 
+[   36.110399] [     T83] input: gpio-keys as /devices/platform/soc/soc:gpio_key/input/input9
+[   36.110438] [     T83] [19:38:09.383] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: gpio-keys
+[   36.110440] [     T83] input: failed to attach handler xiaomi_keyboard to device input9, error: -22
+[   36.234565] [   T9009] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[   36.317107] [   T8796] [19:38:09.589] <5> [nanodev] Nanosic_i2c_specified_packets_detect 126: KeyboardState=[1] versionKeyboard=[0]
+[   36.402495] [   T8796] [19:38:09.675] [xiaomi-keyboard] xiaomi_touchpad_edge_filter_param_set 212: load nanosic-pid-1294 edge filter param
+[   36.402503] [   T8796] [19:38:09.675] <5> [nanodev] Nanosic_i2c_specified_packets_detect 106: Connected=[1] Power=[1] POGOPIN=[OK] versionKeyboard=[119] versionTouchpad=[0]
+[   36.763725] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   36.805877] [   T8134] [19:38:10.078] <5> [nanodev] keyboard_drm_notifier_callback 209: keyboard resume
+[   36.806604] [     T83] [19:38:10.079] <5> [nanodev] keyboard_resume_work 610: send screen on:66
+[   37.163919] [  T11199] input: yupei-thp-touch as /devices/virtual/input/input10
+[   37.163947] [  T11199] [19:38:10.436] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: yupei-thp-touch
+[   37.163950] [  T11199] input: failed to attach handler xiaomi_keyboard to device input10, error: -22
+[   38.879936] [   T8134] [19:38:12.152] <5> [nanodev] keyboard_drm_notifier_callback 217: early_trigger keyboard suspend
+[   38.881141] [     T83] [19:38:12.154] <5> [nanodev] keyboard_early_suspend_work 629: send screen off:66
+[   38.886199] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   47.302801] [     T83] [kworke][0x3fc036ec][19:38:20.575666] wcn7750: [83:E:REGULATORY] reg_set_keep_6ghz_sta_cli_connection: pdev reg component is NULL
+[   53.710799] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   53.770379] [   T8134] [19:38:27.043] <5> [nanodev] keyboard_drm_notifier_callback 209: keyboard resume
+[   53.772937] [   T2336] [19:38:27.045] <5> [nanodev] keyboard_resume_work 610: send screen on:66
+[   92.102116] [   T2333] input: Logi M196 Mouse as /devices/virtual/misc/uhid/0005:046D:B03F.0005/input/input11
+[   92.102140] [   T2333] [19:39:05.375] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: Logi M196 Mouse
+[   92.102142] [   T2333] input: failed to attach handler xiaomi_keyboard to device input11, error: -22
+=== firmware dirs on device
+ls: cannot access '/opt/yupei/firmware': No such file or directory
+ls: cannot access '/lib/firmware/qcom': No such file or directory
+/lib/firmware:
+total 32116
+drwxr-xr-x  4 root root    3160 Apr 13 19:38 .
+drwxrwxr-x 45 root root     940 Sep 10  1970 ..
+-rw-r--r--  1 root root     724 Jan  1  2009 CAMERA_ICP.b00
+-rw-r--r--  1 root root     412 Jan  1  2009 CAMERA_ICP.b01
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP.b02
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP.b03
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP.b04
+-rw-r--r--  1 root root      12 Jan  1  2009 CAMERA_ICP.b05
+-rw-r--r--  1 root root      24 Jan  1  2009 CAMERA_ICP.b06
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP.b07
+-rw-r--r--  1 root root  473716 Jan  1  2009 CAMERA_ICP.b08
+-rw-r--r--  1 root root   31280 Jan  1  2009 CAMERA_ICP.b09
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP.b10
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP.b11
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP.b12
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP.b13
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP.b14
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP.b15
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP.b16
+-rw-r--r--  1 root root   32720 Jan  1  2009 CAMERA_ICP.b17
+-rw-r--r--  1 root root   25552 Jan  1  2009 CAMERA_ICP.b18
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP.b19
+-rw-r--r--  1 root root    4760 Jan  1  2009 CAMERA_ICP.b20
+-rw-r--r--  1 root root 3036752 Jan  1  2009 CAMERA_ICP.elf
+-rw-r--r--  1 root root  574104 Jan  1  2009 CAMERA_ICP.mbn
+-rw-r--r--  1 root root    5484 Jan  1  2009 CAMERA_ICP.mdt
+-rw-r--r--  1 root root     724 Jan  1  2009 CAMERA_ICP_1.b00
+-rw-r--r--  1 root root     412 Jan  1  2009 CAMERA_ICP_1.b01
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_1.b02
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_1.b03
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_1.b04
+-rw-r--r--  1 root root      12 Jan  1  2009 CAMERA_ICP_1.b05
+-rw-r--r--  1 root root      24 Jan  1  2009 CAMERA_ICP_1.b06
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_1.b07
+-rw-r--r--  1 root root  363476 Jan  1  2009 CAMERA_ICP_1.b08
+-rw-r--r--  1 root root   30448 Jan  1  2009 CAMERA_ICP_1.b09
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1.b10
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1.b11
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1.b12
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1.b13
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1.b14
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1.b15
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1.b16
+-rw-r--r--  1 root root   16852 Jan  1  2009 CAMERA_ICP_1.b17
+-rw-r--r--  1 root root   17088 Jan  1  2009 CAMERA_ICP_1.b18
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1.b19
+-rw-r--r--  1 root root    4760 Jan  1  2009 CAMERA_ICP_1.b20
+-rw-r--r--  1 root root 2420144 Jan  1  2009 CAMERA_ICP_1.elf
+-rw-r--r--  1 root root  438936 Jan  1  2009 CAMERA_ICP_1.mbn
+-rw-r--r--  1 root root    5484 Jan  1  2009 CAMERA_ICP_1.mdt
+-rw-r--r--  1 root root 4179544 Jan  1  2009 CAMERA_ICP_170.elf
+-rw-r--r--  1 root root     724 Jan  1  2009 CAMERA_ICP_1_970.b00
+-rw-r--r--  1 root root     412 Jan  1  2009 CAMERA_ICP_1_970.b01
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_1_970.b02
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_1_970.b03
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_1_970.b04
+-rw-r--r--  1 root root      12 Jan  1  2009 CAMERA_ICP_1_970.b05
+-rw-r--r--  1 root root      24 Jan  1  2009 CAMERA_ICP_1_970.b06
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_1_970.b07
+-rw-r--r--  1 root root  252244 Jan  1  2009 CAMERA_ICP_1_970.b08
+-rw-r--r--  1 root root   25520 Jan  1  2009 CAMERA_ICP_1_970.b09
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1_970.b10
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1_970.b11
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1_970.b12
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1_970.b13
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1_970.b14
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1_970.b15
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1_970.b16
+-rw-r--r--  1 root root   16844 Jan  1  2009 CAMERA_ICP_1_970.b17
+-rw-r--r--  1 root root   16744 Jan  1  2009 CAMERA_ICP_1_970.b18
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_1_970.b19
+-rw-r--r--  1 root root    4760 Jan  1  2009 CAMERA_ICP_1_970.b20
+-rw-r--r--  1 root root 1874120 Jan  1  2009 CAMERA_ICP_1_970.elf
+-rw-r--r--  1 root root  324248 Jan  1  2009 CAMERA_ICP_1_970.mbn
+-rw-r--r--  1 root root    5484 Jan  1  2009 CAMERA_ICP_1_970.mdt
+-rw-r--r--  1 root root     724 Jan  1  2009 CAMERA_ICP_970.b00
+-rw-r--r--  1 root root     412 Jan  1  2009 CAMERA_ICP_970.b01
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_970.b02
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_970.b03
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_970.b04
+-rw-r--r--  1 root root      12 Jan  1  2009 CAMERA_ICP_970.b05
+-rw-r--r--  1 root root      24 Jan  1  2009 CAMERA_ICP_970.b06
+-rw-r--r--  1 root root       8 Jan  1  2009 CAMERA_ICP_970.b07
+-rw-r--r--  1 root root  358756 Jan  1  2009 CAMERA_ICP_970.b08
+-rw-r--r--  1 root root   26288 Jan  1  2009 CAMERA_ICP_970.b09
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_970.b10
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_970.b11
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_970.b12
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_970.b13
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_970.b14
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_970.b15
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_970.b16
+-rw-r--r--  1 root root   32400 Jan  1  2009 CAMERA_ICP_970.b17
+-rw-r--r--  1 root root   25232 Jan  1  2009 CAMERA_ICP_970.b18
+-rw-r--r--  1 root root       0 Jan  1  2009 CAMERA_ICP_970.b19
+-rw-r--r--  1 root root    4760 Jan  1  2009 CAMERA_ICP_970.b20
+-rw-r--r--  1 root root 2497540 Jan  1  2009 CAMERA_ICP_970.elf
+-rw-r--r--  1 root root  455320 Jan  1  2009 CAMERA_ICP_970.mbn
+-rw-r--r--  1 root root    5484 Jan  1  2009 CAMERA_ICP_970.mdt
+-rw-r--r--  1 root root   83436 Jan  1  2009 MCU_Upgrade.bin
+-rw-r--r--  1 root root  159249 Jan  1  2009 MP_Setting_Criteria_59B1.csv
+-rw-r--r--  1 root root  159249 Jan  1  2009 MP_Setting_Criteria_59BC.csv
+-rw-r--r--  1 root root     692 Jan  1  2009 evass.b00
+-rw-r--r--  1 root root     304 Jan  1  2009 evass.b01
+-rw-r--r--  1 root root      24 Jan  1  2009 evass.b02
+-rw-r--r--  1 root root      24 Jan  1  2009 evass.b03
+-rw-r--r--  1 root root      20 Jan  1  2009 evass.b04
+-rw-r--r--  1 root root      20 Jan  1  2009 evass.b05
+-rw-r--r--  1 root root      24 Jan  1  2009 evass.b06
+-rw-r--r--  1 root root      16 Jan  1  2009 evass.b07
+-rw-r--r--  1 root root 1110924 Jan  1  2009 evass.b08
+-rw-r--r--  1 root root   12696 Jan  1  2009 evass.b09
+-rw-r--r--  1 root root       0 Jan  1  2009 evass.b10
+-rw-r--r--  1 root root       0 Jan  1  2009 evass.b11
+-rw-r--r--  1 root root       0 Jan  1  2009 evass.b12
+-rw-r--r--  1 root root       0 Jan  1  2009 evass.b13
+-rw-r--r--  1 root root       0 Jan  1  2009 evass.b14
+-rw-r--r--  1 root root       0 Jan  1  2009 evass.b15
+-rw-r--r--  1 root root       0 Jan  1  2009 evass.b16
+-rw-r--r--  1 root root       0 Jan  1  2009 evass.b17
+-rw-r--r--  1 root root    4096 Jan  1  2009 evass.b18
+-rw-r--r--  1 root root    4712 Jan  1  2009 evass.b19
+-rw-r--r--  1 root root 2183784 Jan  1  2009 evass.mbn
+-rw-r--r--  1 root root    5404 Jan  1  2009 evass.mdt
+-rw-r--r--  1 root root   12720 Jan  1  2009 film_model.tflite
+-rw-r--r--  1 root root    4348 Jan  1  2009 fs19xx.fsm
+-rw-r--r--  1 root root   33176 Jan  1  2009 gen70900_aqe.fw
+-rw-r--r--  1 root root   85364 Jan  1  2009 gen70900_sqe.fw
+-rw-r--r--  1 root root   12088 Jan  1  2009 gen70900_zap.mbn
+-rw-r--r--  1 root root   37300 Jan  1  2009 gen70e00_sqe.fw
+-rw-r--r--  1 root root   12088 Jan  1  2009 gen70e00_zap.mbn
+-rw-r--r--  1 root root   81348 Jan  1  2009 gen71700_gmu.bin
+-rw-r--r--  1 root root   25340 Jan  1  2009 gen80000_aqe.fw
+-rw-r--r--  1 root root   88896 Jan  1  2009 gen80000_gmu.bin
+-rw-r--r--  1 root root  111892 Jan  1  2009 gen80000_sqe.fw
+-rw-r--r--  1 root root   12088 Jan  1  2009 gen80000_zap.mbn
+-rw-r--r--  1 root root   88964 Jan  1  2009 gen80600_gmu.bin
+-rw-r--r--  1 root root   78588 Jan  1  2009 gmu_gen70900.bin
+-rw-r--r--  1 root root  245760 Jan  1  2009 novatek_nt36532_yupei_fw_boe.bin
+-rw-r--r--  1 root root  245760 Jan  1  2009 novatek_nt36532_yupei_fw_csot.bin
+-rw-r--r--  1 root root  245760 Jan  1  2009 novatek_nt36532_yupei_mp_boe.bin
+-rw-r--r--  1 root root  245760 Jan  1  2009 novatek_nt36532_yupei_mp_csot.bin
+-rw-r--r--  1 root root     879 Jan  1  2009 nvt_run_selftest_get_result_data_sample.bat
+lrwxrwxrwx  1 root root       1 Sep 10  1970 o10u -> .
+-rw-r--r--  1 root root   18040 Jan  1  2009 palm_check.tflite
+drwxr-xr-x  2 root root      80 Apr 13 19:38 qca
+-rw-r--r--  1 root root    8060 Jan  1  2009 sipa.bin
+-rw-r--r--  1 root root 2331336 Jan  1  2009 vpu30_2v.mbn
+-rw-r--r--  1 root root 2324688 Jan  1  2009 vpu30_2v_unsigned.mbn
+-rw-r--r--  1 root root 2413256 Jan  1  2009 vpu35_4v.mbn
+-rw-r--r--  1 root root 2406776 Jan  1  2009 vpu35_4v_unsigned.mbn
+-rw-r--r--  1 root root   12200 Jan  1  2009 water_check.tflite
+lrwxrwxrwx  1 root root      34 Apr 13 19:38 wcn7750 -> /vendor/firmware_mnt/image/wcn7750
+-rw-r--r--  1 root root    6650 Jan  1  2009 wigig.ini
+drwxr-xr-x  3 root root      60 Sep 10  1970 wlan
+lrwxrwxrwx  1 root root      34 Sep 10  1970 wlanmdsp.otaupdate -> /data/vendor/firmware/wlanmdsp.mbn
+/lib/firmware/evass.b05
+/lib/firmware/evass.b12
+/lib/firmware/yupei_nova_csot_thp_config.cfg
+/lib/firmware/evass.mdt
+/lib/firmware/novatek_nt36532_yupei_mp_boe.bin
+/lib/firmware/evass.b02
+/lib/firmware/evass.b06
+/lib/firmware/evass.b18
+/lib/firmware/evass.mbn
+/lib/firmware/evass.b14
+/lib/firmware/evass.b00
+/lib/firmware/evass.b11
+/lib/firmware/evass.b07
+/lib/firmware/novatek_nt36532_yupei_fw_boe.bin
+/lib/firmware/evass.b17
+/lib/firmware/evass.b10
+/lib/firmware/evass.b19
+/lib/firmware/evass.b16
+/lib/firmware/novatek_nt36532_yupei_fw_csot.bin
+/lib/firmware/evass.b08
+/lib/firmware/evass.b15
+/lib/firmware/evass.b13
+/lib/firmware/evass.b01
+/lib/firmware/evass.b03
+/lib/firmware/novatek_nt36532_yupei_mp_csot.bin
+/lib/firmware/evass.b04
+/lib/firmware/evass.b09
+/lib/firmware/yupei_nova_boe_thp_config.cfg
+/opt/yupei/mods/vendor_dlkm/wcd938x_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/wcd9378_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/btfm_slim_codec.ko
+/opt/yupei/mods/vendor_dlkm/wsa884x_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/tas25xx_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/evacc-tuna.ko
+/opt/yupei/mods/vendor_dlkm/lpass_cdc_va_macro_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/wsa883x_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/btfmcodec.ko
+/opt/yupei/mods/vendor_dlkm/wcd_core_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/wcd938x_slave_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/wcd9378_slave_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/wcd939x_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/hung_task_enh.ko
+/opt/yupei/mods/vendor_dlkm/snd-soc-hdmi-codec.ko
+/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa_macro_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/msm-eva.ko
+/opt/yupei/mods/vendor_dlkm/wcd9xxx_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/qcom-vadc-common.ko
+/opt/yupei/mods/vendor_dlkm/qcom_va_minidump.ko
+/opt/yupei/mods/vendor_dlkm/wcd939x_slave_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/adsp_loader_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa2_macro_dlkm.ko
+/opt/yupei/mods/vendor_dlkm/aw8697-haptic.ko
+/opt/yupei/mods/vendor_dlkm/adsp_sleepmon.ko
+/opt/yupei/mods/vendor_dlkm/wcd_usbss_i2c.ko
+/opt/yupei/mods/vendor_boot/evacc-tuna.ko
+/opt/yupei/mods/vendor_boot/hung_task_enh.ko
+/opt/yupei/mods/vendor_boot/snd-soc-hdmi-codec.ko
+/opt/yupei/mods/vendor_boot/qcom-vadc-common.ko
+/opt/yupei/mods/vendor_boot/qcom_va_minidump.ko
+/opt/yupei/mods/vendor_boot/evacc-sun.ko
+/opt/yupei/mods/vendor_boot/aw8697-haptic.ko
+/opt/yupei/mods/vendor_boot/adsp_sleepmon.ko
+/opt/yupei/mods/vendor_boot/wcd_usbss_i2c.ko
+=== /opt/yupei/mods all dirs/list
+/opt/yupei/mods
+/opt/yupei/mods/vendor_dlkm
+/opt/yupei/mods/vendor_boot
+/opt/yupei/mods/kernel
+--- /opt/yupei/mods/vendor_boot/modules.load
+--- /opt/yupei/mods/vendor_dlkm/modules.load
+42:qcom_va_minidump.ko
+44:hung_task_enh.ko
+65:adsp_sleepmon.ko
+72:wcd_usbss_i2c.ko
+120:aw8697-haptic.ko
+132:mca_adsp_glink.ko
+149:qcom_adsp_pd_protocol.ko
+216:qcom_q6v5.ko
+217:qcom_q6v5_pas.ko
+281:snd-usb-audio-qmi.ko
+282:snd-soc-hdmi-codec.ko
+283:snd-soc-cs40l26.ko
+304:q6_notifier_dlkm.ko
+305:spf_core_dlkm.ko
+308:audio_pkt_dlkm.ko
+309:q6_dlkm.ko
+310:adsp_loader_dlkm.ko
+311:audio_prm_dlkm.ko
+312:q6_pdr_dlkm.ko
+314:swr_dlkm.ko
+315:swr_ctrl_dlkm.ko
+316:snd_event_dlkm.ko
+317:wcd_core_dlkm.ko
+321:wcd9xxx_dlkm.ko
+325:aw882xx_dlkm.ko
+326:tas25xx_dlkm.ko
+331:swr_dmic_dlkm.ko
+332:swr_haptics_dlkm.ko
+334:lpass_cdc_wsa2_macro_dlkm.ko
+335:lpass_cdc_wsa_macro_dlkm.ko
+336:lpass_cdc_va_macro_dlkm.ko
+337:lpass_cdc_rx_macro_dlkm.ko
+338:lpass_cdc_tx_macro_dlkm.ko
+339:lpass_cdc_dlkm.ko
+340:wsa884x_dlkm.ko
+341:wsa883x_dlkm.ko
+342:wcd938x_dlkm.ko
+343:wcd938x_slave_dlkm.ko
+344:wcd939x_dlkm.ko
+345:wcd939x_slave_dlkm.ko
+346:wcd9378_dlkm.ko
+347:wcd9378_slave_dlkm.ko
+348:lpass_bt_swr_dlkm.ko
+350:q6_notifier_dlkm.ko
+351:spf_core_dlkm.ko
+354:audio_pkt_dlkm.ko
+355:q6_dlkm.ko
+356:adsp_loader_dlkm.ko
+357:audio_prm_dlkm.ko
+358:q6_pdr_dlkm.ko
+360:swr_dlkm.ko
+361:swr_ctrl_dlkm.ko
+362:snd_event_dlkm.ko
+363:wcd_core_dlkm.ko
+367:wcd9xxx_dlkm.ko
+371:aw882xx_dlkm.ko
+372:tas25xx_dlkm.ko
+377:swr_dmic_dlkm.ko
+378:swr_haptics_dlkm.ko
+380:lpass_cdc_wsa2_macro_dlkm.ko
+381:lpass_cdc_wsa_macro_dlkm.ko
+382:lpass_cdc_va_macro_dlkm.ko
+383:lpass_cdc_rx_macro_dlkm.ko
+384:lpass_cdc_tx_macro_dlkm.ko
+385:lpass_cdc_dlkm.ko
+386:wsa884x_dlkm.ko
+387:wsa883x_dlkm.ko
+388:wcd938x_dlkm.ko
+389:wcd938x_slave_dlkm.ko
+390:wcd939x_dlkm.ko
+391:wcd939x_slave_dlkm.ko
+392:wcd9378_dlkm.ko
+393:wcd9378_slave_dlkm.ko
+394:lpass_bt_swr_dlkm.ko
+408:btfmcodec.ko
+409:btfm_slim_codec.ko
+410:bt_fm_swr.ko
+421:q6_notifier_dlkm.ko
+422:spf_core_dlkm.ko
+425:audio_pkt_dlkm.ko
+426:q6_dlkm.ko
+427:adsp_loader_dlkm.ko
+428:audio_prm_dlkm.ko
+429:q6_pdr_dlkm.ko
+431:swr_dlkm.ko
+432:swr_ctrl_dlkm.ko
+433:snd_event_dlkm.ko
+434:wcd_core_dlkm.ko
+438:wcd9xxx_dlkm.ko
+442:aw882xx_dlkm.ko
+443:tas25xx_dlkm.ko
+448:swr_dmic_dlkm.ko
+449:swr_haptics_dlkm.ko
+451:lpass_cdc_wsa2_macro_dlkm.ko
+452:lpass_cdc_wsa_macro_dlkm.ko
+453:lpass_cdc_va_macro_dlkm.ko
+454:lpass_cdc_rx_macro_dlkm.ko
+455:lpass_cdc_tx_macro_dlkm.ko
+456:lpass_cdc_dlkm.ko
+457:wsa884x_dlkm.ko
+458:wsa883x_dlkm.ko
+459:wcd938x_dlkm.ko
+460:wcd938x_slave_dlkm.ko
+461:wcd939x_dlkm.ko
+462:wcd939x_slave_dlkm.ko
+463:wcd9378_dlkm.ko
+464:wcd9378_slave_dlkm.ko
+465:lpass_bt_swr_dlkm.ko
+467:q6_notifier_dlkm.ko
+468:spf_core_dlkm.ko
+471:audio_pkt_dlkm.ko
+472:q6_dlkm.ko
+473:adsp_loader_dlkm.ko
+474:audio_prm_dlkm.ko
+475:q6_pdr_dlkm.ko
+477:swr_dlkm.ko
+478:swr_ctrl_dlkm.ko
+479:snd_event_dlkm.ko
+480:wcd_core_dlkm.ko
+484:wcd9xxx_dlkm.ko
+=== all module files matching audio
+lpass_cdc_tx_macro_dlkm.ko /opt/yupei/mods/vendor_dlkm/lpass_cdc_tx_macro_dlkm.ko
+wcd938x_dlkm.ko /opt/yupei/mods/vendor_dlkm/wcd938x_dlkm.ko
+swr_ctrl_dlkm.ko /opt/yupei/mods/vendor_dlkm/swr_ctrl_dlkm.ko
+audio_pkt_dlkm.ko /opt/yupei/mods/vendor_dlkm/audio_pkt_dlkm.ko
+q6_dlkm.ko /opt/yupei/mods/vendor_dlkm/q6_dlkm.ko
+wcd9378_dlkm.ko /opt/yupei/mods/vendor_dlkm/wcd9378_dlkm.ko
+aw882xx_dlkm.ko /opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko
+btfm_slim_codec.ko /opt/yupei/mods/vendor_dlkm/btfm_slim_codec.ko
+wsa884x_dlkm.ko /opt/yupei/mods/vendor_dlkm/wsa884x_dlkm.ko
+bt_fm_swr.ko /opt/yupei/mods/vendor_dlkm/bt_fm_swr.ko
+lpass_cdc_dlkm.ko /opt/yupei/mods/vendor_dlkm/lpass_cdc_dlkm.ko
+tas25xx_dlkm.ko /opt/yupei/mods/vendor_dlkm/tas25xx_dlkm.ko
+lpass_cdc_va_macro_dlkm.ko /opt/yupei/mods/vendor_dlkm/lpass_cdc_va_macro_dlkm.ko
+wsa883x_dlkm.ko /opt/yupei/mods/vendor_dlkm/wsa883x_dlkm.ko
+btfmcodec.ko /opt/yupei/mods/vendor_dlkm/btfmcodec.ko
+wcd_core_dlkm.ko /opt/yupei/mods/vendor_dlkm/wcd_core_dlkm.ko
+wcd938x_slave_dlkm.ko /opt/yupei/mods/vendor_dlkm/wcd938x_slave_dlkm.ko
+wcd9378_slave_dlkm.ko /opt/yupei/mods/vendor_dlkm/wcd9378_slave_dlkm.ko
+wcd939x_dlkm.ko /opt/yupei/mods/vendor_dlkm/wcd939x_dlkm.ko
+swr_dlkm.ko /opt/yupei/mods/vendor_dlkm/swr_dlkm.ko
+hung_task_enh.ko /opt/yupei/mods/vendor_dlkm/hung_task_enh.ko
+frpc-adsprpc.ko /opt/yupei/mods/vendor_dlkm/frpc-adsprpc.ko
+qcom_adsp_pd_protocol.ko /opt/yupei/mods/vendor_dlkm/qcom_adsp_pd_protocol.ko
+q6_pdr_dlkm.ko /opt/yupei/mods/vendor_dlkm/q6_pdr_dlkm.ko
+snd-soc-hdmi-codec.ko /opt/yupei/mods/vendor_dlkm/snd-soc-hdmi-codec.ko
+lpass_cdc_wsa_macro_dlkm.ko /opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa_macro_dlkm.ko
+snd-soc-cs40l26.ko /opt/yupei/mods/vendor_dlkm/snd-soc-cs40l26.ko
+wcd9xxx_dlkm.ko /opt/yupei/mods/vendor_dlkm/wcd9xxx_dlkm.ko
+qcom_va_minidump.ko /opt/yupei/mods/vendor_dlkm/qcom_va_minidump.ko
+wcd939x_slave_dlkm.ko /opt/yupei/mods/vendor_dlkm/wcd939x_slave_dlkm.ko
+adsp_loader_dlkm.ko /opt/yupei/mods/vendor_dlkm/adsp_loader_dlkm.ko
+swr_haptics_dlkm.ko /opt/yupei/mods/vendor_dlkm/swr_haptics_dlkm.ko
+lpass_cdc_wsa2_macro_dlkm.ko /opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa2_macro_dlkm.ko
+lpass_cdc_rx_macro_dlkm.ko /opt/yupei/mods/vendor_dlkm/lpass_cdc_rx_macro_dlkm.ko
+snd_event_dlkm.ko /opt/yupei/mods/vendor_dlkm/snd_event_dlkm.ko
+swr_dmic_dlkm.ko /opt/yupei/mods/vendor_dlkm/swr_dmic_dlkm.ko
+q6_notifier_dlkm.ko /opt/yupei/mods/vendor_dlkm/q6_notifier_dlkm.ko
+qcom_q6v5_pas.ko /opt/yupei/mods/vendor_dlkm/qcom_q6v5_pas.ko
+qcom_q6v5.ko /opt/yupei/mods/vendor_dlkm/qcom_q6v5.ko
+mca_adsp_glink.ko /opt/yupei/mods/vendor_dlkm/mca_adsp_glink.ko
+lpass_bt_swr_dlkm.ko /opt/yupei/mods/vendor_dlkm/lpass_bt_swr_dlkm.ko
+aw8697-haptic.ko /opt/yupei/mods/vendor_dlkm/aw8697-haptic.ko
+audio_prm_dlkm.ko /opt/yupei/mods/vendor_dlkm/audio_prm_dlkm.ko
+spf_core_dlkm.ko /opt/yupei/mods/vendor_dlkm/spf_core_dlkm.ko
+adsp_sleepmon.ko /opt/yupei/mods/vendor_dlkm/adsp_sleepmon.ko
+wcd_usbss_i2c.ko /opt/yupei/mods/vendor_dlkm/wcd_usbss_i2c.ko
+snd-usb-audio-qmi.ko /opt/yupei/mods/vendor_dlkm/snd-usb-audio-qmi.ko
+hung_task_enh.ko /opt/yupei/mods/vendor_boot/hung_task_enh.ko
+qcom_adsp_pd_protocol.ko /opt/yupei/mods/vendor_boot/qcom_adsp_pd_protocol.ko
+snd-soc-hdmi-codec.ko /opt/yupei/mods/vendor_boot/snd-soc-hdmi-codec.ko
+snd-soc-cs40l26.ko /opt/yupei/mods/vendor_boot/snd-soc-cs40l26.ko
+qcom_va_minidump.ko /opt/yupei/mods/vendor_boot/qcom_va_minidump.ko
+qcom_q6v5_pas.ko /opt/yupei/mods/vendor_boot/qcom_q6v5_pas.ko
+qcom_q6v5.ko /opt/yupei/mods/vendor_boot/qcom_q6v5.ko
+mca_adsp_glink.ko /opt/yupei/mods/vendor_boot/mca_adsp_glink.ko
+aw8697-haptic.ko /opt/yupei/mods/vendor_boot/aw8697-haptic.ko
+adsp_sleepmon.ko /opt/yupei/mods/vendor_boot/adsp_sleepmon.ko
+wcd_usbss_i2c.ko /opt/yupei/mods/vendor_boot/wcd_usbss_i2c.ko
+snd-usb-audio-qmi.ko /opt/yupei/mods/vendor_boot/snd-usb-audio-qmi.ko
+=== asound status modules
+qcom_va_minidump 24576 3 qca_cld3_wcn7750,msm_kgsl,msm_drm, Live 0xffffffd45e1f3000
+qcom_q6v5_pas 65536 3 msm_kgsl,msm_hw_fence, Live 0xffffffd45e18b000
+qcom_q6v5 98304 1 qcom_q6v5_pas, Live 0xffffffd45e16f000
+qcom_sysmon 32768 2 qcom_q6v5_pas,qcom_q6v5, Live 0xffffffd45e163000
+qcom_ramdump 20480 2 icnss2,qcom_q6v5_pas, Live 0xffffffd45e15b000
+qcom_pil_info 16384 1 qcom_q6v5_pas, Live 0xffffffd45e154000
+wcd_usbss_i2c 53248 2 msm_drm,dwc3_msm, Live 0xffffffd45e061000
+ucsi_qti_glink 24576 2 fsa4480_i2c,wcd_usbss_i2c, Live 0xffffffd45e058000
+rproc_qcom_common 45056 9 qca_cld3_wcn7750,icnss2,synx_driver,msm_hw_fence,qcom_q6v5_pas,qcom_q6v5,qcom_sysmon,qti_pmic_glink,pdr_interface, Live 0xffffffd45e037000
+miev 24576 6 msm_kgsl,mca_charge_mievent,xiaomi_touch,msm_drm,wcd_usbss_i2c,ufs_qcom, Live 0xffffffd45dc94000 (C)
+hwid 20480 9 qca_cld3_wcn7750,icnss2,xiaomi_wifi_gpio,msm_drm,repeater_qti_pmic_eusb2,dwc3_msm,phy_msm_ssusb_qmp,wcd_usbss_i2c,ufs_qcom, Live 0xffffffd45dbd5000
+qti_regmap_debugfs 24576 3 fsa4480_i2c,wcd_usbss_i2c,qcom_spmi_pmic, Live 0xffffffd45dad0000
+mdt_loader 16384 3 msm_kgsl,qcom_q6v5_pas,gunyah_loader, Live 0xffffffd45d9f0000
+qcom_aoss 24576 5 icnss2,btpower,msm_kgsl,qcom_q6v5,msm_qmp, Live 0xffffffd45d9e7000
+minidump 1134592 10 msm_kgsl,qcom_va_minidump,ufs_qcom,qcom_dload_mode,qcom_logbuf_boot_log,qcom_logbuf_vendor_hooks,memory_dump_v2,qcom_wdt_core,dcc_v2,qcom_ipc_logging, Live 0xffffffd45d4fe000
+smem 24576 11 smem_mailbox,smp2p,msm_drm,qcom_q6v5,rproc_qcom_common,qcom_glink_smem,qcom_smd,msm_qmp,mi_power,socinfo,minidump, Live 0xffffffd45d497000
+qcom_scm 98304 26 msm_kgsl,governor_msm_adreno_tz,msm_drm,hdcp_qseecom_dlkm,smcinvoke_dlkm,mem_object,si_core_module,msm_hw_fence,qcom_q6v5_pas,phy_msm_snps_eusb2,phy_msm_m31_eusb2,eud,qrtr_gunyah,gunyah_loader,qcom_dload_mode,mi_power,arm_smmu,qcom_iommu_util,qcom_ice,memory_dump_v2,qcom_wdt_core,mdt_loader,pinctrl_msm,qcom_pdc,qcom_dma_heaps,secure_buffer, Live 0xffffffd45d475000
+=== ADSP remoteproc details
+--- /sys/class/remoteproc/remoteproc0
+lrwxrwxrwx 1 root root 0 Apr 13 19:43 /sys/class/remoteproc/remoteproc0 -> ../../devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc0
+3000000.remoteproc-adsp
+offline
+--- /sys/class/remoteproc/remoteproc1
+lrwxrwxrwx 1 root root 0 Apr 13 19:43 /sys/class/remoteproc/remoteproc1 -> ../../devices/platform/soc/32300000.remoteproc-cdsp/remoteproc/remoteproc1
+32300000.remoteproc-cdsp
+offline
+--- /sys/class/remoteproc/remoteproc2
+lrwxrwxrwx 1 root root 0 Apr 13 19:43 /sys/class/remoteproc/remoteproc2 -> ../../devices/platform/soc/97000000.remoteproc-wpss/remoteproc/remoteproc2
+97000000.remoteproc-wpss
+running
+lrwxrwxrwx 1 root root 0 Apr 13 19:38 /sys/bus/platform/devices/3000000.remoteproc-adsp -> ../../../devices/platform/soc/3000000.remoteproc-adsp
+lrwxrwxrwx 1 root root 0 Apr 13 19:44 /sys/bus/platform/devices/3000000.remoteproc-adsp -> ../../../devices/platform/soc/3000000.remoteproc-adsp
+=== pipewire/alsa packages config
+ls: cannot access '/usr/share/alsa/ucm2': No such file or directory
+ls: cannot access '/etc/pipewire': No such file or directory
+ls: cannot access '/etc/wireplumber': No such file or directory
+/etc/alsa:
+total 0
+drwxr-xr-x  3 root root   60 Sep 10  1970 .
+drwxrwxr-x 70 root root 2600 Apr 13 19:38 ..
+drwxr-xr-x  2 root root   80 Sep 10  1970 conf.d
+
+/usr/share/alsa:
+total 12
+drwxr-xr-x   6 root root   140 Sep 10  1970 .
+drwxr-xr-x 112 root root  2240 Sep 10  1970 ..
+-rw-r--r--   1 root root 10117 Jun 19  2026 alsa.conf
+drwxr-xr-x   2 root root    80 Sep 10  1970 alsa.conf.d
+drwxr-xr-x   2 root root  1220 Sep 10  1970 cards
+drwxr-xr-x   2 root root    60 Sep 10  1970 ctl
+drwxr-xr-x   2 root root   380 Sep 10  1970 pcm
+
+/usr/share/wireplumber:
+total 24
+drwxr-xr-x   4 root root   100 Sep 10  1970 .
+drwxr-xr-x 112 root root  2240 Sep 10  1970 ..
+drwxr-xr-x   9 root root   260 Sep 10  1970 scripts
+-rw-r--r--   1 root root 24396 Feb  7  2025 wireplumber.conf
+drwxr-xr-x   2 root root    60 Sep 10  1970 wireplumber.conf.d
+Unit pipewire.service could not be found.
+Unit pipewire-pulse.service could not be found.
+Unit wireplumber.service could not be found.
+sound.target                                 static          -

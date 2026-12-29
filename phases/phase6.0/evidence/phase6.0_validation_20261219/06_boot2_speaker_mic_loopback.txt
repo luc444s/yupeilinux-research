@@ -1,0 +1,38 @@
+root@yupei:/# [1;93mW 19:39:54.834841 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 19:39:54.834915 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:995:do_rtkit_setup:[0m RTKit does not give us MaxRealtimePriority, using 1
+bytes 561152
+overall_rms=638.1 peak=8216
+  t=0.00s rms=20.8 peak=161
+  t=0.25s rms=1536.8 peak=8216
+  t=0.50s rms=587.8 peak=2046
+  t=0.75s rms=722.8 peak=2986
+  t=1.00s rms=678.6 peak=3317
+  t=1.25s rms=319.2 peak=1320
+  t=1.50s rms=547.6 peak=2639
+  t=1.75s rms=608.2 peak=3033
+  t=2.00s rms=436.0 peak=2227
+  t=2.25s rms=228.4 peak=1035
+  t=2.50s rms=200.9 peak=996
+  t=2.75s rms=146.0 peak=629
+=== current volume
+Volume: 0.30 [MUTED]
+=== dmesg mute/power
+[  144.388621] [  T18845] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[  144.396848] [  T18845] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[  144.404980] [  T18845] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[  144.439562] [  T18845] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 0
+[  144.439566] [  T18845] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 0
+[  144.439568] [  T18845] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 0
+[  144.439569] [  T18845] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 0
+[  144.892373] [  T18301] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[  144.893973] [  T18301] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  144.893975] [  T18301] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[  144.895573] [  T18301] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  144.895574] [  T18301] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[  144.896934] [  T18301] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  144.896935] [  T18301] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[  144.898270] [  T18301] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[  144.900694] [  T18301] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 3 
+[  144.900697] [  T18301] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 1 
+[  144.900699] [  T18301] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 2 
+[  144.900700] [  T18301] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 0 

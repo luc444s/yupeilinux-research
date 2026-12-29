@@ -1,0 +1,95 @@
+root@yupei:/# src_line=Microphone
+[1;93mW 20:01:42.516193 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 20:01:42.516245 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:995:do_rtkit_setup:[0m RTKit does not give us MaxRealtimePriority, using 1
+[1;93mW 20:01:42.516346 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 20:01:42.516356 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:1000:do_rtkit_setup:[0m RTKit does not give us MinNiceLevel, using 0
+[1;93mW 20:01:42.516428 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 20:01:42.516445 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:1005:do_rtkit_setup:[0m RTKit does not give us RTTimeUSecMax, using -1
+Error: '@DEFAULT_AUDIO_SOURCE@' is not a valid number
+
+Usage:
+  wpctl [OPTION…] COMMAND [COMMAND_OPTIONS] - WirePlumber Control CLI
+
+Command: set-default ID
+  Sets ID to be the default object of its kind (capture/playback) in its session
+
+Help Options:
+  -h, --help       Show help options
+
+ ├─ Sinks:
+ │  *   45. Speakers                            [vol: 1.00]
+ ├─ Sources:
+ │  *   47. Microphone                          [vol: 1.00]
+             82. input_FL        < Speakers:monitor_FL  [active]
+             83. input_FR        < Speakers:monitor_FR  [active]
+             86. input_RL        < Speakers:monitor_RL  [active]
+             87. input_RR        < Speakers:monitor_RR  [active]
+             93. input_FL        < Microphone:capture_FL        [active]
+             95. input_FR        < Microphone:capture_FR        [active]
+ ├─ Sinks:
+ ├─ Sources:
+ └─ Default Configured Devices:
+[1;93mW 20:01:43.295494 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[1;93mW 20:01:43.295581 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:995:do_rtkit_setup:[0m RTKit does not give us MaxRealtimePriority, using 1
+=== pw-record out
+-rw-r--r-- 1 yupei yupei 765952 Apr 13 20:01 /tmp/mic_test.raw
+bytes 765952
+samples=191488 dur=3.99s rms=360.0 peak=3173 fa_amp=13.8
+  t=0.00s rms=32.8 peak=245
+  t=0.25s rms=374.8 peak=1497
+  t=0.50s rms=551.0 peak=3173
+  t=0.75s rms=76.7 peak=351
+  t=1.00s rms=290.1 peak=1339
+  t=1.25s rms=212.7 peak=1160
+  t=1.50s rms=264.8 peak=1155
+  t=1.75s rms=358.7 peak=1506
+  t=2.00s rms=460.6 peak=2182
+  t=2.25s rms=422.0 peak=1865
+  t=2.50s rms=339.6 peak=1278
+  t=2.75s rms=424.7 peak=1866
+  t=3.00s rms=219.6 peak=1014
+  t=3.25s rms=157.1 peak=721
+  t=3.50s rms=387.3 peak=1629
+  t=3.75s rms=629.8 peak=2591
+Apr 13 20:01:42 yupei pipewire[18223]: pal_stream_open: 324: Exit. Value of stream_handle 0x55a438cd10K, status 0
+Apr 13 20:01:42 yupei pipewire[18223]: pal_stream_start: 422: Enter. Stream handle 0x55a438cd10K
+Apr 13 20:01:42 yupei pipewire[18223]: graph_open: 526 entry
+Apr 13 20:01:42 yupei pipewire[18223]: print_graph_alias: 2408 GKV Alias 5074 | DeviceTX_Speaker_Mic_Instance_Instance_1_DevicePP_Tx_Recording_DualADC_StreamTX_PCM_Record
+Apr 13 20:01:42 yupei pipewire[18223]: graph_open: 654 miid 43ad mid 7001024 tag c0000005
+Apr 13 20:01:42 yupei pipewire[18223]: graph_open: 606 miid 46f5 mid 7001004 tag c000000f
+Apr 13 20:01:42 yupei pipewire[18223]: graph_open: 606 miid 46f4 mid 7001003 tag c0000010
+Apr 13 20:01:42 yupei pipewire[18223]: GPR: - gpr_drv.c:__gpr_cmd_register_v2:926 GPR Register: Source Port is 8209 heap_index: 0
+Apr 13 20:01:42 yupei pipewire[18223]: ACDB - acdb_command.c:BuildCalKeyVectorList:11912 Error[17]: CKV key table and value table offsets
+Apr 13 20:01:42 yupei pipewire[18223]: ACDB - acdb_command.c:GetUsecaseKeyVectorList:12456 Error[17]: Unable to build calibration key vector list
+Apr 13 20:01:42 yupei pipewire[18223]: ACDB - acdb_command.c:AcdbCmdGetGraphCalKeyVectors:12486 Error[17]: An error occured while retrieving CKV list
+Apr 13 20:01:42 yupei pipewire[18223]: gsl - gsl_main.c:gsl_get_graph_ckvs:835 acdb query ACDB_CMD_GET_GRAPH_CAL_KVS failed 17
+Apr 13 20:01:42 yupei pipewire[18223]: gsl - gsl_graph.c:gsl_graph_check_ckvs:773 gsl_get_graph_ckvs failed: 17
+Apr 13 20:01:42 yupei pipewire[18223]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Apr 13 20:01:42 yupei pipewire[18223]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Apr 13 20:01:42 yupei pipewire[18223]: ACDB - acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8766 Error[19]: No calibration found
+Apr 13 20:01:42 yupei pipewire[18223]: graph_open: 688 graph_handle 0x147534c
+Apr 13 20:01:42 yupei pipewire[18223]: graph_open: 724 exit, ret 0
+Apr 13 20:01:42 yupei pipewire[18223]: graph_set_config: 1098 entry graph_handle 0x147534c
+Apr 13 20:01:42 yupei pipewire[18223]: graph_set_config: 1106 exit, graph handle 0x147534c, ret 0
+Apr 13 20:01:42 yupei pipewire[18223]: graph_prepare: 788 entry graph_handle 0x147534c
+Apr 13 20:01:42 yupei pipewire[18223]: graph_prepare: 866 exit, ret 0
+Apr 13 20:01:42 yupei pipewire[18223]: graph_start: 880 entry graph_handle 0x147534c
+Apr 13 20:01:42 yupei pipewire[18223]: graph_start: 895 exit, ret 0
+Apr 13 20:01:42 yupei pipewire[18223]: graph_add: 1518 entry graph_handle 0x147534c
+Apr 13 20:01:42 yupei pipewire[18223]: ACDB - acdb_command.c:AcdbCmdGetGraphAlias:4258 Error[19]: Unable to find the graph key vector
+Apr 13 20:01:42 yupei pipewire[18223]: gsl - gsl_main.c:gsl_get_graph_alias:2245 acdb get graph alias failed 19, len 255
+Apr 13 20:01:42 yupei pipewire[18223]: print_graph_alias: 2405 gsl_get_graph_alias failed: ret = 19
+Apr 13 20:01:42 yupei pipewire[18223]: ACDB - acdb_command.c:AcdbCmdGetGraph:4180 Error[19]: Unable to find the graph key vector
+Apr 13 20:01:42 yupei pipewire[18223]: gsl - gsl_graph.c:gsl_acdb_get_graph:1592 get_graph acdb ioctl for size failed: 19
+Apr 13 20:01:42 yupei pipewire[18223]: gsl - gsl_graph.c:gsl_graph_open_single_gkv:3304 acdb get graph failed 19
+Apr 13 20:01:42 yupei pipewire[18223]: gsl - gsl_graph.c:gsl_graph_add_new:4810 graph open single gkv failed 19
+Apr 13 20:01:42 yupei pipewire[18223]: gsl - gsl_main.c:gsl_ioctl:1861 add graph ioctl failed 19
+Apr 13 20:01:42 yupei pipewire[18223]: graph_add: 1544 graph add failed with error -19
+Apr 13 20:01:42 yupei pipewire[18223]: graph_add: 1659 exit, ret -19
+Apr 13 20:01:42 yupei pipewire[18223]: session_set_ec_ref: 542 Error:-19 graph add failed for session_id: 115
+Apr 13 20:01:42 yupei pipewire[18223]: session_obj_set_ec_ref: 2664 Error:-19 setting ec_ref state:enable for session:115
+Apr 13 20:01:42 yupei pipewire[18223]: agm_session_set_ec_ref: 1017 Error:-19 setting ec_ref for session obj with                        session id=115
+Apr 13 20:01:42 yupei pipewire[18223]: amp_pcm_echoref_put: 1673 amp_pcm_echoref_put: set ecref failed err -19, pcm_idx 115 be_idx 28
+Apr 13 20:01:42 yupei pipewire[18223]: setECRef: 2906: Failed to enable EC Ref, status -19
+Apr 13 20:01:42 yupei pipewire[18223]: setECRef_l: 1418: Failed to set ec ref in session
+Apr 13 20:01:42 yupei pipewire[18223]: pal_stream_start: 499: Exit. status 0 type 2 stream_handle 0x55a438cd10K

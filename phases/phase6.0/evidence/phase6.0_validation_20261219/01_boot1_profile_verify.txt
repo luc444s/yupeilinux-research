@@ -1,0 +1,651 @@
+root@yupei:/# root@yupei:/# === identity
+device_utc=2026-04-13T20:06:31Z
+uptime=1740.92 13832.21
+boot_id=09062974-e9aa-4706-aa8f-79a4faaaea61
+Linux yupei 6.6.118-4k #20 SMP PREEMPT Thu Dec 17 15:06:36 -05 2026 aarch64 GNU/Linux
+=== profile
+profile=phase6.0-hardware-audio-v1
+parent_profile=phase5.8-qcom-lpm-persist-v1
+parent_profile_sha256=01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556
+baseline_v22_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+stable_boot_image_sha256=d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc
+purpose=physical buttons + AudioReach/FastRPC audio + persistent qcom_lpm sleep_disabled=0
+audio_stack=FastRPC+pd-mapper+AudioReach(PAL/AGM/GSL)+Xiaomi ACDB+WirePlumber/PipeWire
+=== systemd
+systemd_state=running
+failed_units=0
+yupei-qcom-lpm.service enabled=enabled active=active
+yupei-powerkey.service enabled=enabled active=active
+yupei-gnome-shell.service enabled=enabled active=active
+yupei-pd-mapper.service enabled=enabled active=active
+yupei-audiopd.service enabled=enabled active=active
+yupei-dsp.service enabled=enabled active=active
+yupei-audio-modules.service enabled=enabled active=active
+=== lpm
+sleep_disabled=0
+prediction_disabled=0
+current_driver=psci_idle
+current_governor=qcom-cpu-lpm
+=== buttons
+sia91xx_dlkm 94208 4 - Live 0xffffffd8be7f0000 (O)
+machine_dlkm 135168 4 tfa98xx_dlkm,fs19xx_dlkm,sia91xx_dlkm,aw882xx_dlkm, Live 0xffffffd8be79e000 (O)
+spf_core_dlkm 24576 8 lpass_bt_swr_dlkm,machine_dlkm,lpass_cdc_dlkm,swr_ctrl_dlkm,pinctrl_lpi_dlkm,audio_prm_dlkm,adsp_loader_dlkm,audio_pkt_dlkm, Live 0xffffffd8bd842000 (O)
+qcom_pon 16384 0 - Live 0xffffffd8bd818000
+frpc_adsprpc 180224 0 - Live 0xffffffd8bd7e1000 (O)
+pm8941_pwrkey 20480 2 msm_drm,mtdoops, Live 0xffffffd8b9be1000
+input_gpio-keys=0
+input_pmic_pwrkey=0
+input_pmic_resin=0
+crw-rw---- 1 root input 13, 64 Apr 13 19:38 /dev/input/event0
+crw-rw---- 1 root input 13, 65 Apr 13 19:38 /dev/input/event1
+crw-rw---- 1 root input 13, 74 Apr 13 19:38 /dev/input/event10
+crw-rw---- 1 root input 13, 75 Apr 13 19:38 /dev/input/event11
+crw-rw---- 1 root input 13, 76 Apr 13 19:38 /dev/input/event12
+crw-rw---- 1 root input 13, 77 Apr 13 19:38 /dev/input/event13
+crw-rw---- 1 root input 13, 78 Apr 13 19:38 /dev/input/event14
+crw-rw---- 1 root input 13, 66 Apr 13 19:38 /dev/input/event2
+crw-rw---- 1 root input 13, 67 Apr 13 19:38 /dev/input/event3
+crw-rw---- 1 root input 13, 68 Apr 13 19:38 /dev/input/event4
+crw-rw---- 1 root input 13, 69 Apr 13 19:38 /dev/input/event5
+crw-rw---- 1 root input 13, 70 Apr 13 19:38 /dev/input/event6
+crw-rw---- 1 root input 13, 71 Apr 13 19:38 /dev/input/event7
+crw-rw---- 1 root input 13, 72 Apr 13 19:38 /dev/input/event8
+crw-rw---- 1 root input 13, 73 Apr 13 19:38 /dev/input/event9
+=== desktop / power
+display bl_power=0 dpms=On drm=active=1
+graphical=active multi_user=active
+  10410 root     /usr/local/bin/yupei-powerkey
+  18223 yupei    /usr/bin/pipewire
+  18224 yupei    /usr/bin/pipewire -c filter-chain.conf
+  18226 yupei    /usr/bin/wireplumber
+  18228 yupei    /usr/bin/pipewire-pulse
+  18286 yupei    dbus-run-session -- sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  18294 yupei    sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  18295 yupei    sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  18297 yupei    gjs -m /usr/lib/yupei/yupei-session-manager.js
+  18325 yupei    sh -c      # Minimal session manager for GNOME Shell power menu + gsd-media-keys.     ( while true; do gjs -m /usr/lib/yupei/yupei-session-manager.js; sleep 2; done ) &     sleep 1     # Native GNOME media-key handling: volume up/down, OSD, PipeWire volume.     ( while true; do /usr/libexec/gsd-media-keys; sleep 2; done ) &     /usr/libexec/gsd-rfkill &     gsd_pid=$!     trap "kill $gsd_pid 2>/dev/null || true" EXIT     gnome-shell --wayland --mode=user 
+  18327 yupei    gnome-shell --wayland --mode=user
+  18423 yupei    /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+  18521 yupei    /usr/libexec/gsd-media-keys
+logind_power=
+=== audio core
+remoteproc remoteproc0 name=3000000.remoteproc-adsp state=running
+remoteproc remoteproc1 name=32300000.remoteproc-cdsp state=offline
+remoteproc remoteproc2 name=97000000.remoteproc-wpss state=running
+--- /proc/asound/cards
+ 0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+                      tuna-mtp-snd-card
+--- /proc/asound/pcm
+00-00: CODEC_DMA-LPAIF_RXTX-RX-0 rx_macro_rx1-0 :  : playback 1
+00-01: CODEC_DMA-LPAIF_RXTX-RX-1 rx_macro_rx2-1 :  : playback 1
+00-02: CODEC_DMA-LPAIF_RXTX-RX-2 rx_macro_rx3-2 :  : playback 1
+00-03: CODEC_DMA-LPAIF_RXTX-RX-3 rx_macro_rx4-3 :  : playback 1
+00-04: CODEC_DMA-LPAIF_RXTX-RX-5 rx_macro_rx5-4 :  : playback 1
+00-05: PCM_RT_PROXY-TX-1 snd-soc-dummy-dai-5 :  : capture 1
+00-06: PCM_RT_PROXY-TX-2 snd-soc-dummy-dai-6 :  : capture 1
+00-07: PCM_RT_PROXY-RX-1 snd-soc-dummy-dai-7 :  : playback 1
+00-08: USB_AUDIO-RX snd-soc-dummy-dai-8 :  : playback 1
+00-09: PCM_RT_PROXY-RX-2 snd-soc-dummy-dai-9 :  : playback 1
+00-10: USB_AUDIO-TX snd-soc-dummy-dai-10 :  : capture 1
+00-11: PCM_DUMMY-TX-0 snd-soc-dummy-dai-11 :  : capture 1
+00-12: PCM_DUMMY-RX-0 snd-soc-dummy-dai-12 :  : playback 1
+00-13: PCM_DUMMY-TX-1 snd-soc-dummy-dai-13 :  : capture 1
+00-14: MI2S-LPAIF-RX-PRIMARY msm-stub-rx-14 :  : playback 1
+00-15: MI2S-LPAIF-TX-PRIMARY msm-stub-tx-15 :  : capture 1
+00-16: MI2S-LPAIF-RX-SECONDARY msm-stub-rx-16 :  : playback 1
+00-17: MI2S-LPAIF-TX-SECONDARY msm-stub-tx-17 :  : capture 1
+00-18: MI2S-LPAIF_AUD-RX-SECONDARY msm-stub-rx-18 :  : playback 1
+00-19: MI2S-LPAIF_AUD-TX-SECONDARY msm-stub-tx-19 :  : capture 1
+00-20: MI2S-LPAIF_RXTX-RX-PRIMARY msm-stub-rx-20 :  : playback 1
+00-21: MI2S-LPAIF_RXTX-TX-PRIMARY msm-stub-tx-21 :  : capture 1
+00-22: MI2S-LPAIF_VA-RX-PRIMARY msm-stub-rx-22 :  : playback 1
+00-23: MI2S-LPAIF_VA-TX-PRIMARY msm-stub-tx-23 :  : capture 1
+00-24: MI2S-LPAIF_WSA-RX-PRIMARY msm-stub-rx-24 :  : playback 1
+00-25: MI2S-LPAIF_WSA-TX-PRIMARY msm-stub-tx-25 :  : capture 1
+00-26: MI2S-LPAIF_AUD-RX-PRIMARY msm-stub-rx-26 :  : playback 1
+00-27: MI2S-LPAIF_AUD-TX-PRIMARY msm-stub-tx-27 :  : capture 1
+00-28: TDM-LPAIF-RX-PRIMARY multicodec-28 :  : playback 1
+00-29: TDM-LPAIF-RX-PRIMARY-VIRT-2 msm-stub-rx-29 :  : playback 1
+00-30: TDM-LPAIF-TX-PRIMARY multicodec-30 :  : capture 1
+00-31: TDM-LPAIF-RX-SECONDARY msm-stub-rx-31 :  : playback 1
+00-32: TDM-LPAIF-TX-SECONDARY msm-stub-tx-32 :  : capture 1
+00-33: TDM-LPAIF_AUD-RX-SECONDARY msm-stub-rx-33 :  : playback 1
+00-34: TDM-LPAIF-RX-SECONDARY-VIRT-2 msm-stub-rx-34 :  : playback 1
+00-35: TDM-LPAIF_AUD-TX-SECONDARY msm-stub-tx-35 :  : capture 1
+00-36: TDM-LPAIF_RXTX-RX-PRIMARY msm-stub-rx-36 :  : playback 1
+00-37: TDM-LPAIF_RXTX-TX-PRIMARY msm-stub-tx-37 :  : capture 1
+00-38: TDM-LPAIF_VA-RX-PRIMARY msm-stub-rx-38 :  : playback 1
+00-39: TDM-LPAIF_VA-RX-PRIMARY-VIRT-2 msm-stub-rx-39 :  : playback 1
+00-40: TDM-LPAIF_VA-TX-PRIMARY msm-stub-tx-40 :  : capture 1
+00-41: TDM-LPAIF_WSA-RX-PRIMARY msm-stub-rx-41 :  : playback 1
+00-42: TDM-LPAIF_WSA-TX-PRIMARY msm-stub-tx-42 :  : capture 1
+00-43: TDM-LPAIF_AUD-RX-PRIMARY msm-stub-rx-43 :  : playback 1
+00-44: TDM-LPAIF_AUD-TX-PRIMARY msm-stub-tx-44 :  : capture 1
+00-45: DISPLAY_PORT-RX-0 msm_dp_audio_codec_rx_dai-45 :  : playback 1
+00-46: DISPLAY_PORT-RX-1 msm_dp_audio_codec_rx1_dai-46 :  : playback 1
+00-47: BTFM_PROXY-RX-0 btaudio_rx-47 :  : playback 1
+00-48: BTFM_PROXY-TX-0 btaudio_tx-48 :  : capture 1
+00-49: CODEC_DMA-LPAIF_RXTX-TX-3 tx_macro_tx1-49 :  : capture 1
+00-50: CODEC_DMA-LPAIF_VA-TX-0 va_macro_tx1-50 :  : capture 1
+00-51: CODEC_DMA-LPAIF_RXTX-TX-4 tx_macro_tx2-51 :  : capture 1
+00-52: CODEC_DMA-LPAIF_VA-TX-1 va_macro_tx2-52 :  : capture 1
+00-53: CODEC_DMA-LPAIF_VA-TX-2 va_macro_tx3-53 :  : capture 1
+--- /dev/snd
+total 0
+drwxr-xr-x  3 root root     1180 Apr 13 19:38 .
+drwxr-xr-x 16 root root     5120 Apr 13 19:38 ..
+drwxr-xr-x  2 root root       60 Apr 13 19:38 by-path
+crw-rw----  1 root audio 116, 58 Apr 13 19:38 controlC0
+crw-rw----  1 root audio 116,  2 Apr 13 19:38 pcmC0D0p
+crw-rw----  1 root audio 116, 12 Apr 13 19:38 pcmC0D10c
+crw-rw----  1 root audio 116, 13 Apr 13 19:38 pcmC0D11c
+crw-rw----  1 root audio 116, 14 Apr 13 19:38 pcmC0D12p
+crw-rw----  1 root audio 116, 15 Apr 13 19:38 pcmC0D13c
+crw-rw----  1 root audio 116, 16 Apr 13 19:38 pcmC0D14p
+crw-rw----  1 root audio 116, 17 Apr 13 19:38 pcmC0D15c
+crw-rw----  1 root audio 116, 18 Apr 13 19:38 pcmC0D16p
+crw-rw----  1 root audio 116, 19 Apr 13 19:38 pcmC0D17c
+crw-rw----  1 root audio 116, 20 Apr 13 19:38 pcmC0D18p
+crw-rw----  1 root audio 116, 21 Apr 13 19:38 pcmC0D19c
+crw-rw----  1 root audio 116,  3 Apr 13 19:38 pcmC0D1p
+crw-rw----  1 root audio 116, 22 Apr 13 19:38 pcmC0D20p
+crw-rw----  1 root audio 116, 23 Apr 13 19:38 pcmC0D21c
+crw-rw----  1 root audio 116, 24 Apr 13 19:38 pcmC0D22p
+crw-rw----  1 root audio 116, 25 Apr 13 19:38 pcmC0D23c
+crw-rw----  1 root audio 116, 26 Apr 13 19:38 pcmC0D24p
+crw-rw----  1 root audio 116, 27 Apr 13 19:38 pcmC0D25c
+crw-rw----  1 root audio 116, 28 Apr 13 19:38 pcmC0D26p
+crw-rw----  1 root audio 116, 29 Apr 13 19:38 pcmC0D27c
+crw-rw----  1 root audio 116, 30 Apr 13 19:38 pcmC0D28p
+crw-rw----  1 root audio 116, 31 Apr 13 19:38 pcmC0D29p
+crw-rw----  1 root audio 116,  4 Apr 13 19:38 pcmC0D2p
+crw-rw----  1 root audio 116, 34 Apr 13 19:38 pcmC0D30c
+crw-rw----  1 root audio 116, 35 Apr 13 19:38 pcmC0D31p
+crw-rw----  1 root audio 116, 36 Apr 13 19:38 pcmC0D32c
+crw-rw----  1 root audio 116, 37 Apr 13 19:38 pcmC0D33p
+crw-rw----  1 root audio 116, 38 Apr 13 19:38 pcmC0D34p
+crw-rw----  1 root audio 116, 39 Apr 13 19:38 pcmC0D35c
+crw-rw----  1 root audio 116, 40 Apr 13 19:38 pcmC0D36p
+crw-rw----  1 root audio 116, 41 Apr 13 19:38 pcmC0D37c
+crw-rw----  1 root audio 116, 42 Apr 13 19:38 pcmC0D38p
+crw-rw----  1 root audio 116, 43 Apr 13 19:38 pcmC0D39p
+crw-rw----  1 root audio 116,  5 Apr 13 19:38 pcmC0D3p
+crw-rw----  1 root audio 116, 44 Apr 13 19:38 pcmC0D40c
+crw-rw----  1 root audio 116, 45 Apr 13 19:38 pcmC0D41p
+crw-rw----  1 root audio 116, 46 Apr 13 19:38 pcmC0D42c
+crw-rw----  1 root audio 116, 47 Apr 13 19:38 pcmC0D43p
+crw-rw----  1 root audio 116, 48 Apr 13 19:38 pcmC0D44c
+crw-rw----  1 root audio 116, 49 Apr 13 19:38 pcmC0D45p
+crw-rw----  1 root audio 116, 50 Apr 13 19:38 pcmC0D46p
+crw-rw----  1 root audio 116, 51 Apr 13 19:38 pcmC0D47p
+crw-rw----  1 root audio 116, 52 Apr 13 19:38 pcmC0D48c
+crw-rw----  1 root audio 116, 53 Apr 13 19:38 pcmC0D49c
+crw-rw----  1 root audio 116,  6 Apr 13 19:38 pcmC0D4p
+crw-rw----  1 root audio 116, 54 Apr 13 19:38 pcmC0D50c
+crw-rw----  1 root audio 116, 55 Apr 13 19:38 pcmC0D51c
+crw-rw----  1 root audio 116, 56 Apr 13 19:38 pcmC0D52c
+crw-rw----  1 root audio 116, 57 Apr 13 19:38 pcmC0D53c
+crw-rw----  1 root audio 116,  7 Apr 13 19:38 pcmC0D5c
+crw-rw----  1 root audio 116,  8 Apr 13 19:38 pcmC0D6c
+crw-rw----  1 root audio 116,  9 Apr 13 19:38 pcmC0D7p
+crw-rw----  1 root audio 116, 10 Apr 13 19:38 pcmC0D8p
+crw-rw----  1 root audio 116, 11 Apr 13 19:38 pcmC0D9p
+crw-rw----  1 root audio 116, 33 Apr 13 19:38 timer
+--- audio nodes
+ls: cannot access '/dev/apr_apps2': No such file or directory
+crw-rw---- 1 root audio 482,   0 Apr 13 19:38 /dev/aud_pasthru_adsp
+crw-rw---- 1 root audio  10, 274 Apr 13 19:38 /dev/fastrpc-adsp-secure
+crw-rw---- 1 root audio 479,   0 Apr 13 19:38 /dev/msm_audio_ion
+crw-rw---- 1 root audio 478,   0 Apr 13 19:38 /dev/msm_audio_ion_cma
+--- audio modules
+sia91xx_tuning_dlkm 20480 0 - Live 0xffffffd8be86d000 (O)
+tas25xx_dlkm 102400 0 - Live 0xffffffd8be81d000 (O)
+sia91xx_dlkm 94208 4 - Live 0xffffffd8be7f0000 (O)
+aw882xx_dlkm 176128 0 - Live 0xffffffd8be7c2000 (O)
+machine_dlkm 135168 4 tfa98xx_dlkm,fs19xx_dlkm,sia91xx_dlkm,aw882xx_dlkm, Live 0xffffffd8be79e000 (O)
+wsa884x_dlkm 106496 1 machine_dlkm, Live 0xffffffd8be6a9000 (O)
+audio_pkt_dlkm 24576 2 - Live 0xffffffd8bd854000 (O)
+audpkt_ion_dlkm 24576 2 audio_pkt_dlkm, Live 0xffffffd8bd84b000 (O)
+spf_core_dlkm 24576 8 lpass_bt_swr_dlkm,machine_dlkm,lpass_cdc_dlkm,swr_ctrl_dlkm,pinctrl_lpi_dlkm,audio_prm_dlkm,adsp_loader_dlkm,audio_pkt_dlkm, Live 0xffffffd8bd842000 (O)
+gpr_dlkm 28672 3 audio_prm_dlkm,audio_pkt_dlkm,spf_core_dlkm, Live 0xffffffd8bd838000 (O)
+frpc_adsprpc 180224 0 - Live 0xffffffd8bd7e1000 (O)
+--- ADSP firmware links
+lrwxrwxrwx  1 root root   35 Apr 13 19:38 /lib/firmware/adsp.mdt -> /vendor/firmware_mnt/image/adsp.mdt
+lrwxrwxrwx  1 root root   39 Apr 13 19:38 /lib/firmware/adsp_dtb.mdt -> /vendor/firmware_mnt/image/adsp_dtb.mdt
+
+/vendor/dsp/adsp:
+total 25620
+-rw-r--r--. 1 root root   82912 Nov 18  2026 AudioSphereModule.so.1
+-rw-r--r--. 1 root root   32984 Nov 18  2026 CFCM.so.1
+-rw-r--r--. 1 root root  127040 Nov 18  2026 SAPlusCmnModule.so.1
+-rw-r--r--. 1 root root  277728 Nov 18  2026 aac_dec_module.so.1
+-rw-r--r--. 1 root root  212712 Nov 18  2026 aac_enc_etsi_module.so.1
+-rw-r--r--. 1 root root   32824 Nov 18  2026 alac_dec_module.so.1
+-rw-r--r--. 1 root root  179304 Nov 18  2026 amrwbplus_dec_module.so.1
+-rw-r--r--. 1 root root  187776 Nov 18  2026 ans_module.so.1
+-rw-r--r--. 1 root root   54528 Nov 18  2026 ape_dec_module.so.1
+-rw-r--r--. 1 root root  175984 Nov 18  2026 aptx_adaptive_enc_module.so.1
+-rw-r--r--. 1 root root  202552 Nov 18  2026 aptx_adaptive_speech_dec_module.so.1
+-rw-r--r--. 1 root root  182168 Nov 18  2026 aptx_adaptive_speech_enc_module.so.1
+-rw-r--r--. 1 root root   41776 Nov 18  2026 aptx_classic_enc_module.so.1
+-rw-r--r--. 1 root root   40976 Nov 18  2026 aptx_hd_enc_module.so.1
+-rw-r--r--. 1 root root  229280 Nov 18  2026 asr_module.so.1
+--- audio user services
+● yupei-pd-mapper.service - Qualcomm protection-domain mapper (DSP service locator)
+     Loaded: loaded (/etc/systemd/system/yupei-pd-mapper.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:10 UTC; 28min ago
+ Invocation: 991d8da15fe245fab9f929c6f0315a71
+   Main PID: 10210 (pd-mapper)
+     Memory: 212K (peak: 1.5M)
+        CPU: 6ms
+     CGroup: /system.slice/yupei-pd-mapper.service
+             └─10210 /usr/local/bin/pd-mapper
+
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+Apr 13 19:38:10 yupei pd-mapper[10210]: WARNING: THIS PROJECT IS DEPRECATED. USE THE IN-KERNEL IMPLEMENTATION (CONFIG_QCOM_PD_MAPPER) INSTEAD.
+
+● yupei-audiopd.service - ADSP audio PD listener (adsprpcd audiopd adsp)
+     Loaded: loaded (/etc/systemd/system/yupei-audiopd.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-04-13 19:38:10 UTC; 28min ago
+ Invocation: d4309bde37c449488ec6ef59ef77d016
+    Process: 10211 ExecStartPre=/usr/local/sbin/yupei-modload.sh frpc-adsprpc (code=exited, status=0/SUCCESS)
+   Main PID: 10355 (adsprpcd)
+     Memory: 1.5M (peak: 2M)
+        CPU: 43ms
+     CGroup: /system.slice/yupei-audiopd.service
+             └─10355 /usr/local/sbin/adsprpcd audiopd adsp
+
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:4147: Info: Created user PD on domain 200000, dbg_trace 0x0, enabled attr=> RPC timeout:0, Dbg Mode:N, CRC:N, Unsigned:N, Signed:Y, Adapt QOS:N, PD dump: (Config:N, Dbg:N), Perf: (Kernel:N, DSP:N), Iregion:N, QTF:N, UAF:N userPD initmem len:0x300000, Log pkt: N
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_cap.c:162: Warning 0xffffffff: fastrpc_get_cap failed to get attribute 6 for domain 200000 (errno Channel number out of range)
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_perf.c:323: fastrpc_perf_init: enabled systrace 0x0 and RPC traces (kernel 0, dsp 0) with frequency 1000
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_cap.c:162: Warning 0xffffffff: fastrpc_get_cap failed to get attribute 129 for domain 200000 (errno Channel number out of range)
+Apr 13 19:38:12 yupei adsprpcd[10355]: log_config.c:448: file_watcher_thread starting for domain 200000
+Apr 13 19:38:12 yupei adsprpcd[10355]: log_config.c:472:file_watcher_thread: Couldn't find file adsprpcd.farf, errno (No such file or directory) at ;/usr/lib/rfsa/adsp;/usr/lib/dsp;
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:1992: remote_handle_open: Successfully opened handle 0x4049390 for adsp_default_listener on domain 200000 (spawn time 27916 us, load time 671 us)
+Apr 13 19:38:12 yupei adsprpcd[10355]: listener_android.c:132: listener thread starting
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:1992: remote_handle_open: Successfully opened handle 0x4049630 for adsp_default_listener on domain 200000 (spawn time 1 us, load time 250 us)
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:2044: remote_handle64_open: Successfully opened handle 0xb (remote 0x0) for '":;./\geteventfd&_dom=adsp on domain 200000 (spawn time 0 us, load time 0 us), num handles 0
+
+● yupei-dsp.service - Start the ADSP remoteproc and wait for the ALSA sound card
+     Loaded: loaded (/etc/systemd/system/yupei-dsp.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-04-13 19:38:14 UTC; 28min ago
+ Invocation: 3aea16a7008042c485cc609bd566fbf6
+    Process: 13301 ExecStart=/usr/lib/yupei/start-adsp (code=exited, status=0/SUCCESS)
+    Process: 15184 ExecStartPost=/usr/lib/yupei/wait-audio-card (code=exited, status=0/SUCCESS)
+    Process: 15188 ExecStartPost=/usr/local/sbin/yupei-devnode scan (code=exited, status=0/SUCCESS)
+   Main PID: 13301 (code=exited, status=0/SUCCESS)
+   Mem peak: 29M
+        CPU: 1.741s
+
+Apr 13 19:38:12 yupei start-adsp[13301]: yupei-dsp: ADSP running
+Apr 13 19:38:13 yupei wait-audio-card[15184]: yupei-audio: sound card ready
+Apr 13 19:38:13 yupei wait-audio-card[15186]:  0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+Apr 13 19:38:13 yupei wait-audio-card[15186]:                       tuna-mtp-snd-card
+
+● yupei-audio-modules.service - Load Yupei audio vendor modules (before ADSP start)
+     Loaded: loaded (/etc/systemd/system/yupei-audio-modules.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-04-13 19:38:11 UTC; 28min ago
+ Invocation: a51a44e7d74349e7b9ace5a97f61f9d9
+    Process: 10359 ExecStart=/usr/lib/yupei/load-audio-modules (code=exited, status=0/SUCCESS)
+   Main PID: 10359 (code=exited, status=0/SUCCESS)
+   Mem peak: 2.5M
+        CPU: 1.438s
+
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: smem-mailbox
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: bt_fm_swr (/opt/yupei/mods/vendor_dlkm/bt_fm_swr.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: lpass_bt_swr_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_bt_swr_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: qmp_dlkm (/opt/yupei/mods/vendor_dlkm/qmp_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: snd-soc-hdmi-codec (/opt/yupei/mods/vendor_dlkm/snd-soc-hdmi-codec.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: cl_dsp-core (/opt/yupei/mods/vendor_dlkm/cl_dsp-core.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: cs40l26-core (/opt/yupei/mods/vendor_dlkm/cs40l26-core.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: snd-soc-cs40l26 (/opt/yupei/mods/vendor_dlkm/snd-soc-cs40l26.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: xhci-sideband (/opt/yupei/mods/vendor_dlkm/xhci-sideband.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: snd-usb-audio-qmi (/opt/yupei/mods/vendor_dlkm/snd-usb-audio-qmi.ko)
+--- audio recent logs
+Apr 13 19:38:10 yupei yupei-modload.sh[10211]: already loaded: rproc_qcom_common
+Apr 13 19:38:10 yupei yupei-modload.sh[10211]: already loaded: qcom_smd
+Apr 13 19:38:10 yupei yupei-modload.sh[10211]: already loaded: qcom_glink_smem
+Apr 13 19:38:10 yupei yupei-modload.sh[10211]: already loaded: qcom_glink
+Apr 13 19:38:10 yupei yupei-modload.sh[10211]: loaded: frpc-adsprpc (/opt/yupei/mods/vendor_dlkm/frpc-adsprpc.ko)
+Apr 13 19:38:10 yupei adsprpcd[10355]: dsprpcd.c:176:ADSP daemon starting
+Apr 13 19:38:10 yupei adsprpcd[10355]: fastrpc_apps_user.c:4788: fastrpc_apps_user_init done. default domain:0 and &fastrpc_trace:0x7fbd712810
+Apr 13 19:38:10 yupei adsprpcd[10355]: fastrpc_apps_user.c:4909: multidsplib_env_init: libadsprpc.so loaded
+Apr 13 19:38:10 yupei adsprpcd[10355]: dsprpcd.c:183:adsp_default_listener_start called
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: qcom_q6v5_pas
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: pdr_interface
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: qmi_helpers
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: rproc_qcom_common
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: qcom_smd
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: qcom_glink_smem
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: qcom_glink
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: q6_pdr_dlkm (/opt/yupei/mods/vendor_dlkm/q6_pdr_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: q6_notifier_dlkm (/opt/yupei/mods/vendor_dlkm/q6_notifier_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: snd_event_dlkm (/opt/yupei/mods/vendor_dlkm/snd_event_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: gpr_dlkm (/opt/yupei/mods/vendor_dlkm/gpr_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: spf_core_dlkm (/opt/yupei/mods/vendor_dlkm/spf_core_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: audpkt_ion_dlkm (/opt/yupei/mods/vendor_dlkm/audpkt_ion_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: audio_pkt_dlkm (/opt/yupei/mods/vendor_dlkm/audio_pkt_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: q6_dlkm (/opt/yupei/mods/vendor_dlkm/q6_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: adsp_loader_dlkm (/opt/yupei/mods/vendor_dlkm/adsp_loader_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: audio_prm_dlkm (/opt/yupei/mods/vendor_dlkm/audio_prm_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: pinctrl_lpi_dlkm (/opt/yupei/mods/vendor_dlkm/pinctrl_lpi_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: swr_dlkm (/opt/yupei/mods/vendor_dlkm/swr_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: swr_ctrl_dlkm (/opt/yupei/mods/vendor_dlkm/swr_ctrl_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: wcd_core_dlkm (/opt/yupei/mods/vendor_dlkm/wcd_core_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: wcd_usbss_i2c
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: ucsi_qti_glink
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: qti_pmic_glink
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: typec_analog_acc_dlkm (/opt/yupei/mods/vendor_dlkm/typec_analog_acc_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: lpass_cdc_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: lpass_cdc_tx_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_tx_macro_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: already loaded: fsa4480-i2c
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: mbhc_dlkm (/opt/yupei/mods/vendor_dlkm/mbhc_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: sdca_registers_dlkm (/opt/yupei/mods/vendor_dlkm/sdca_registers_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: wcd9xxx_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9xxx_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: stub_dlkm (/opt/yupei/mods/vendor_dlkm/stub_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: cs_dsp (/opt/yupei/mods/vendor_dlkm/cs_dsp.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: cs35l43_dlkm (/opt/yupei/mods/vendor_dlkm/cs35l43_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: btfmcodec (/opt/yupei/mods/vendor_dlkm/btfmcodec.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: wsa884x_dlkm (/opt/yupei/mods/vendor_dlkm/wsa884x_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: wsa883x_dlkm (/opt/yupei/mods/vendor_dlkm/wsa883x_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: lpass_cdc_rx_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_rx_macro_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: wcd9378_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9378_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: wcd939x_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd939x_slave_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: wcd939x_dlkm (/opt/yupei/mods/vendor_dlkm/wcd939x_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: machine_dlkm (/opt/yupei/mods/vendor_dlkm/machine_dlkm.ko)
+Apr 13 19:38:10 yupei load-audio-modules[10371]: loaded: aw882xx_dlkm (/opt/yupei/mods/vendor_dlkm/aw882xx_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: sia91xx_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: fs19xx_dlkm (/opt/yupei/mods/vendor_dlkm/fs19xx_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: tas25xx_dlkm (/opt/yupei/mods/vendor_dlkm/tas25xx_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: tfa98xx_dlkm (/opt/yupei/mods/vendor_dlkm/tfa98xx_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: sia91xx_tuning_dlkm (/opt/yupei/mods/vendor_dlkm/sia91xx_tuning_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: swr_dmic_dlkm (/opt/yupei/mods/vendor_dlkm/swr_dmic_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: mca_protocol_class
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: mca_protocol_qc_class (/opt/yupei/mods/vendor_dlkm/mca_protocol_qc_class.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: mca_strategy_class
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: mca_log
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: mca_event
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: mca_sysfs
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: mca_qcom_smem (/opt/yupei/mods/vendor_dlkm/mca_qcom_smem.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: mca_hwid (/opt/yupei/mods/vendor_dlkm/mca_hwid.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: charger_partition (/opt/yupei/mods/vendor_dlkm/charger_partition.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: mca_parse_dts
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: mca_protocol_pd_class (/opt/yupei/mods/vendor_dlkm/mca_protocol_pd_class.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: mca_platform_bc12_class (/opt/yupei/mods/vendor_dlkm/mca_platform_bc12_class.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: mca_platform_cp_class
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: mca_platform_buckchg_class
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: mca_adsp_glink (/opt/yupei/mods/vendor_dlkm/mca_adsp_glink.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: mca_qcom_subpmic_proxy (/opt/yupei/mods/vendor_dlkm/mca_qcom_subpmic_proxy.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: swr_haptics_dlkm (/opt/yupei/mods/vendor_dlkm/swr_haptics_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: msm_ext_display
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: hdmi_dlkm (/opt/yupei/mods/vendor_dlkm/hdmi_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: lpass_cdc_wsa2_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa2_macro_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: lpass_cdc_wsa_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_wsa_macro_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: lpass_cdc_va_macro_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_cdc_va_macro_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: wcd938x_dlkm (/opt/yupei/mods/vendor_dlkm/wcd938x_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: wcd938x_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd938x_slave_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: wcd9378_slave_dlkm (/opt/yupei/mods/vendor_dlkm/wcd9378_slave_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: btpower
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: cnss_utils
+Apr 13 19:38:11 yupei load-audio-modules[10371]: already loaded: smem-mailbox
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: bt_fm_swr (/opt/yupei/mods/vendor_dlkm/bt_fm_swr.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: lpass_bt_swr_dlkm (/opt/yupei/mods/vendor_dlkm/lpass_bt_swr_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: qmp_dlkm (/opt/yupei/mods/vendor_dlkm/qmp_dlkm.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: snd-soc-hdmi-codec (/opt/yupei/mods/vendor_dlkm/snd-soc-hdmi-codec.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: cl_dsp-core (/opt/yupei/mods/vendor_dlkm/cl_dsp-core.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: cs40l26-core (/opt/yupei/mods/vendor_dlkm/cs40l26-core.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: snd-soc-cs40l26 (/opt/yupei/mods/vendor_dlkm/snd-soc-cs40l26.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: xhci-sideband (/opt/yupei/mods/vendor_dlkm/xhci-sideband.ko)
+Apr 13 19:38:11 yupei load-audio-modules[10371]: loaded: snd-usb-audio-qmi (/opt/yupei/mods/vendor_dlkm/snd-usb-audio-qmi.ko)
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:2044: remote_handle64_open: Successfully opened handle 0x101 (remote 0x0) for '":;./\createstaticpd:audiopd&_dom=adsp on domain 0 (spawn time 0 us, load time 0 us), num handles 0
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:3637: open_device_node: opened secure device node /dev/fastrpc-adsp-secure -> fd 9 for domain 0, sess 0
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_cap.c:162: Warning 0xffffffff: fastrpc_get_cap failed to get attribute 131 for domain 0 (errno Invalid argument)
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:3637: open_device_node: opened secure device node /dev/fastrpc-adsp-secure -> fd 9 for domain 0, sess 0
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:3668: close_device_node: closed dev 9 on domain 0
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:4385: Error 0x72: remote_init failed for domain 0, errno Transport endpoint is not connected, ioErr -1
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:4608: Error 0x72: domain_init (-1) failed for domain 0 (errno Transport endpoint is not connected)
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:3637: open_device_node: opened secure device node /dev/fastrpc-adsp-secure -> fd 8 for domain 200000, sess 0
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:2040: Error 0x72: remote_handle64_open failed for file:///libadsp_default_listener1_skel.so?adsp_default_listener1_skel_handle_invoke&_modver=1.0&_dom=adsp (errno Success)
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:3637: open_device_node: opened secure device node /dev/fastrpc-adsp-secure -> fd 8 for domain 200000, sess 0
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_domains.c:656: fastrpc_set_cached_shell_path: cached signed shell path for logical_id 2000: /vendor/dsp/adsp/fastrpc_shell_0
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:4147: Info: Created user PD on domain 200000, dbg_trace 0x0, enabled attr=> RPC timeout:0, Dbg Mode:N, CRC:N, Unsigned:N, Signed:Y, Adapt QOS:N, PD dump: (Config:N, Dbg:N), Perf: (Kernel:N, DSP:N), Iregion:N, QTF:N, UAF:N userPD initmem len:0x300000, Log pkt: N
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_cap.c:162: Warning 0xffffffff: fastrpc_get_cap failed to get attribute 6 for domain 200000 (errno Channel number out of range)
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_perf.c:323: fastrpc_perf_init: enabled systrace 0x0 and RPC traces (kernel 0, dsp 0) with frequency 1000
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_cap.c:162: Warning 0xffffffff: fastrpc_get_cap failed to get attribute 129 for domain 200000 (errno Channel number out of range)
+Apr 13 19:38:12 yupei adsprpcd[10355]: log_config.c:448: file_watcher_thread starting for domain 200000
+Apr 13 19:38:12 yupei adsprpcd[10355]: log_config.c:472:file_watcher_thread: Couldn't find file adsprpcd.farf, errno (No such file or directory) at ;/usr/lib/rfsa/adsp;/usr/lib/dsp;
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:1992: remote_handle_open: Successfully opened handle 0x4049390 for adsp_default_listener on domain 200000 (spawn time 27916 us, load time 671 us)
+Apr 13 19:38:12 yupei adsprpcd[10355]: listener_android.c:132: listener thread starting
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:1992: remote_handle_open: Successfully opened handle 0x4049630 for adsp_default_listener on domain 200000 (spawn time 1 us, load time 250 us)
+Apr 13 19:38:12 yupei adsprpcd[10355]: fastrpc_apps_user.c:2044: remote_handle64_open: Successfully opened handle 0xb (remote 0x0) for '":;./\geteventfd&_dom=adsp on domain 200000 (spawn time 0 us, load time 0 us), num handles 0
+Apr 13 19:38:12 yupei start-adsp[13301]: yupei-dsp: ADSP running
+Apr 13 19:38:13 yupei wait-audio-card[15184]: yupei-audio: sound card ready
+Apr 13 19:38:13 yupei wait-audio-card[15186]:  0 [tunamtpsndcard ]: tuna-mtp-snd-ca - tuna-mtp-snd-card
+Apr 13 19:38:13 yupei wait-audio-card[15186]:                       tuna-mtp-snd-card
+=== PipeWire/WirePlumber (as yupei)
+PipeWire 'pipewire-0' [1.4.2, yupei@yupei, cookie:3026702699]
+ └─ Clients:
+        39. WirePlumber                         [1.4.2, yupei@yupei, pid:18226]
+        40. pipewire                            [1.4.2, yupei@yupei, pid:18228]
+        41. pipewire                            [1.4.2, yupei@yupei, pid:18223]
+        42. pipewire                            [1.4.2, yupei@yupei, pid:18223]
+        43. pipewire                            [1.4.2, yupei@yupei, pid:18223]
+        44. pipewire                            [1.4.2, yupei@yupei, pid:18223]
+        56. WirePlumber [export]                [1.4.2, yupei@yupei, pid:18226]
+        76. GNOME Shell Volume Control          [1.4.2, yupei@yupei, pid:18327]
+        77. GNOME Volume Control Media Keys     [1.4.2, yupei@yupei, pid:18521]
+        78. GNOME Settings                      [1.4.2, yupei@yupei, pid:19145]
+        99. wpctl                               [1.4.2, yupei@yupei, pid:19622]
+
+Audio
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  *   45. Speakers                            [vol: 1.00]
+ │      46. Headphones                          [vol: 1.00]
+ │  
+ ├─ Sources:
+ │  *   47. Microphone                          [vol: 1.00]
+ │      48. Headset microphone                  [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        79. GNOME Settings                                              
+             80. monitor_FL     
+             81. monitor_FR     
+             82. input_FL        < Speakers:monitor_FL  [active]
+             83. input_FR        < Speakers:monitor_FR  [active]
+             84. monitor_RL     
+             85. monitor_RR     
+             86. input_RL        < Speakers:monitor_RL  [active]
+             87. input_RR        < Speakers:monitor_RR  [active]
+        92. GNOME Settings                                              
+             93. input_FL        < Microphone:capture_FL        [active]
+             94. monitor_FL     
+             95. input_FR        < Microphone:capture_FR        [active]
+             96. monitor_FR     
+
+Video
+ ├─ Devices:
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         1. Audio/Source  pal_source_speaker_mic
+=== dmesg audio/button
+[   73.613317] [  T18596] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0001
+[   73.614238] [  T18596] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[   73.617534] [  T18596] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6f, substream:subdevice #0, startup, stream = 0 
+[   73.617536] [  T18596] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 3 
+[   73.621028] [  T18596] [debug][sipa_driver] sipa_get_rst_value: reset pin num:514, value:0 
+[   73.621399] [  T18596] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[   73.621582] [  T18596] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0001
+[   73.622541] [  T18596] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[   73.627029] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6c subdevice #0 i2s rate: 48000 !!! 
+[   73.627030] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[   73.627031] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[   73.627032] [  T18596] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[   73.627034] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6d subdevice #0 i2s rate: 48000 !!! 
+[   73.627035] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[   73.627035] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[   73.627036] [  T18596] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[   73.627037] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6e subdevice #0 i2s rate: 48000 !!! 
+[   73.627038] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[   73.627039] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[   73.627039] [  T18596] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[   73.627040] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6f subdevice #0 i2s rate: 48000 !!! 
+[   73.627041] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[   73.627042] [  T18596] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[   73.627042] [  T18596] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[   73.656629] [  T18596] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 0
+[   73.656632] [  T18596] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 0
+[   73.656633] [  T18596] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 0
+[   73.656634] [  T18596] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 0
+[   74.112675] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[   74.115012] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[   74.115014] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[   74.116337] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[   74.116338] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[   74.117658] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[   74.117659] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[   74.118981] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[   74.121368] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 3 
+[   74.121371] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 1 
+[   74.121372] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 2 
+[   74.121374] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 0 
+[ 1423.730498] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 0 
+[ 1423.730505] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 2 
+[ 1423.730508] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 1 
+[ 1423.730509] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 3 
+[ 1423.731739] [  T19117] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6c, substream:subdevice #0, startup, stream = 0 
+[ 1423.731743] [  T19117] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 0 
+[ 1423.735840] [  T19117] [debug][sipa_driver] sipa_get_rst_value: reset pin num:636, value:0 
+[ 1423.736206] [  T19117] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[ 1423.736388] [  T19117] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0000
+[ 1423.737288] [  T19117] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1423.741045] [  T19117] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6d, substream:subdevice #0, startup, stream = 0 
+[ 1423.741047] [  T19117] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 1 
+[ 1423.744526] [  T19117] [debug][sipa_driver] sipa_get_rst_value: reset pin num:670, value:0 
+[ 1423.744890] [  T19117] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[ 1423.745072] [  T19117] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0000
+[ 1423.745974] [  T19117] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1423.749272] [  T19117] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6e, substream:subdevice #0, startup, stream = 0 
+[ 1423.749274] [  T19117] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 2 
+[ 1423.752724] [  T19117] [debug][sipa_driver] sipa_get_rst_value: reset pin num:660, value:0 
+[ 1423.753088] [  T19117] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[ 1423.753268] [  T19117] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0000
+[ 1423.754169] [  T19117] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1423.757467] [  T19117] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6f, substream:subdevice #0, startup, stream = 0 
+[ 1423.757469] [  T19117] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 3 
+[ 1423.760929] [  T19117] [debug][sipa_driver] sipa_get_rst_value: reset pin num:514, value:0 
+[ 1423.761293] [  T19117] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[ 1423.761476] [  T19117] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0000
+[ 1423.762380] [  T19117] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1423.767273] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6c subdevice #0 i2s rate: 48000 !!! 
+[ 1423.767275] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[ 1423.767275] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[ 1423.767276] [  T19117] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[ 1423.767278] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6d subdevice #0 i2s rate: 48000 !!! 
+[ 1423.767279] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[ 1423.767280] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[ 1423.767280] [  T19117] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[ 1423.767282] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6e subdevice #0 i2s rate: 48000 !!! 
+[ 1423.767283] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[ 1423.767283] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[ 1423.767284] [  T19117] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[ 1423.767285] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6f subdevice #0 i2s rate: 48000 !!! 
+[ 1423.767286] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[ 1423.767286] [  T19117] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[ 1423.767287] [  T19117] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[ 1423.796805] [  T19117] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 0
+[ 1423.796808] [  T19117] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 0
+[ 1423.796809] [  T19117] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 0
+[ 1423.796810] [  T19117] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 0
+[ 1424.253912] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[ 1424.255491] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[ 1424.255493] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[ 1424.256818] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[ 1424.256819] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[ 1424.258145] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[ 1424.258146] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[ 1424.259467] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[ 1424.261080] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 3 
+[ 1424.261083] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 1 
+[ 1424.261084] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 2 
+[ 1424.261086] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 0 
+[ 1447.518998] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 0 
+[ 1447.519008] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 2 
+[ 1447.519011] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 1 
+[ 1447.519013] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 0, channel_num = 3 
+[ 1447.519730] [  T19197] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6c, substream:subdevice #0, startup, stream = 0 
+[ 1447.519737] [  T19197] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 0 
+[ 1447.524014] [  T19197] [debug][sipa_driver] sipa_get_rst_value: reset pin num:636, value:0 
+[ 1447.524398] [  T19197] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[ 1447.524586] [  T19197] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0000
+[ 1447.525541] [  T19197] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1447.528411] [  T19197] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6d, substream:subdevice #0, startup, stream = 0 
+[ 1447.528416] [  T19197] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 1 
+[ 1447.531985] [  T19197] [debug][sipa_driver] sipa_get_rst_value: reset pin num:670, value:0 
+[ 1447.532367] [  T19197] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[ 1447.532556] [  T19197] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0000
+[ 1447.533478] [  T19197] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1447.536534] [  T19197] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6e, substream:subdevice #0, startup, stream = 0 
+[ 1447.536540] [  T19197] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 2 
+[ 1447.540084] [  T19197] [debug][sipa_driver] sipa_get_rst_value: reset pin num:660, value:0 
+[ 1447.540463] [  T19197] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[ 1447.540650] [  T19197] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0000
+[ 1447.541569] [  T19197] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1447.544402] [  T19197] [debug][sipa_91xx] sia91xx_startup: dai:sia91xx-aif-f-6f, substream:subdevice #0, startup, stream = 0 
+[ 1447.544407] [  T19197] [debug][sipa_regmap] sipa_regmap_defaults: running, chip_type = 19, channel_num = 3 
+[ 1447.547946] [  T19197] [debug][sipa_driver] sipa_get_rst_value: reset pin num:514, value:0 
+[ 1447.548356] [  T19197] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x1, val:0x40a0
+[ 1447.548544] [  T19197] [ info][sipa_regmap] sipa_regmap_proc_1_reg: addr:0x8, val:0x0000
+[ 1447.550076] [  T19197] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1447.554609] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6c subdevice #0 i2s rate: 48000 !!! 
+[ 1447.554611] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[ 1447.554612] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[ 1447.554613] [  T19197] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[ 1447.554615] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6d subdevice #0 i2s rate: 48000 !!! 
+[ 1447.554616] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[ 1447.554616] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[ 1447.554617] [  T19197] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[ 1447.554618] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6e subdevice #0 i2s rate: 48000 !!! 
+[ 1447.554619] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[ 1447.554620] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[ 1447.554620] [  T19197] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[ 1447.554622] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: dai:sia91xx-aif-f-6f subdevice #0 i2s rate: 48000 !!! 
+[ 1447.554622] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: i2s channel: 4 !!! 
+[ 1447.554623] [  T19197] [ info][sipa_91xx] sia91xx_hw_params: i2s width: 32 !!! 
+[ 1447.554623] [  T19197] [debug][sipa_91xx] sia91xx_hw_params: stream = 0, requested rate = 48000, sample size = 32,physical size = 32, channel num = 4
+[ 1447.583072] [  T19197] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 0
+[ 1447.583077] [  T19197] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 0
+[ 1447.583079] [  T19197] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 0
+[ 1447.583080] [  T19197] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 0
+[ 1451.780239] [  T18223] lpass-cdc soc:spf_core_platform:lpass-cdc: msm_dmic_event: event 1 DMIC4 dmic_gpio_cnt 0
+[ 1451.780358] [  T18223] lpass-cdc soc:spf_core_platform:lpass-cdc: msm_dmic_event: event 1 DMIC2 dmic_gpio_cnt 0
+[ 1501.919396] [   T1426] PowerDet:Cpu usage:0% user + 0% kernel, comm:GPR_Receiver, pid:18235, pcomm:pipewire, ppid:18223
+[ 1531.871388] [   T1426] PowerDet:Cpu usage:0% user + 0% kernel, comm:GPR_Receiver, pid:18235, pcomm:pipewire, ppid:18223
+[ 1561.823384] [   T1426] PowerDet:Cpu usage:0% user + 0% kernel, comm:GPR_Receiver, pid:18235, pcomm:pipewire, ppid:18223
+[ 1591.775406] [   T1426] PowerDet:Cpu usage:0% user + 0% kernel, comm:GPR_Receiver, pid:18235, pcomm:pipewire, ppid:18223
+[ 1621.983397] [   T1426] PowerDet:Cpu usage:0% user + 0% kernel, comm:GPR_Receiver, pid:18235, pcomm:pipewire, ppid:18223
+[ 1651.935393] [   T1426] PowerDet:Cpu usage:0% user + 0% kernel, comm:GPR_Receiver, pid:18235, pcomm:pipewire, ppid:18223
+[ 1681.887382] [   T1426] PowerDet:Cpu usage:0% user + 0% kernel, comm:GPR_Receiver, pid:18235, pcomm:pipewire, ppid:18223
+[ 1711.839405] [   T1426] PowerDet:Cpu usage:0% user + 0% kernel, comm:GPR_Receiver, pid:18235, pcomm:pipewire, ppid:18223
+[ 1714.975541] [   T8218] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[ 1715.993739] [   T8218] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 

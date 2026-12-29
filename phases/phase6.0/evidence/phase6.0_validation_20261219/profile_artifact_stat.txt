@@ -1,0 +1,7 @@
+path=/home/lucas/yupei-phase6-work/phase6.0-hardware-audio-v1/rootfs-phase6.0-hardware-audio-v1.tar.gz
+bytes=635470056
+sha256=e97a3da0a79a0049984b3aa9d1b39be0d55057145250e781733abb889e48ec60
+built_utc=2026-12-19T03:15:37Z
+parent_profile_sha256=01e946f9b47925672bab0f5db7131a7f9a0c187e6e4d0fed546db72b08f05556
+baseline_v22_sha256=d25ce048fabc5add1683650c9d7e1ef95d765a85f840a448aeb1011f092ccf3a
+stable_boot_image_sha256=d9c216f28b9affa8f7703627601be2ce14ffa4830b0bedf381d3b863742da4bc

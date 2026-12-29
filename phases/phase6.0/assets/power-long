@@ -1,0 +1,10 @@
+#!/bin/sh
+# Long power-key press (>=700 ms) from yupei-powerkey: open GNOME's power
+# dialog through our org.gnome.SessionManager stand-in. Never signals suspend.
+set -eu
+. /usr/lib/yupei/screen-power
+panel_power on || true
+as_session gdbus call --session \
+    --dest org.gnome.SessionManager \
+    --object-path /org/gnome/SessionManager \
+    --method org.gnome.SessionManager.Shutdown >/dev/null

@@ -1,0 +1,297 @@
+root@yupei:/# === load qcom-pon
+loaded: reboot-mode (/opt/yupei/mods/vendor_dlkm/reboot-mode.ko)
+loaded: qcom-pon (/opt/yupei/mods/vendor_dlkm/qcom-pon.ko)
+=== modules
+qcom_pon 16384 0 - Live 0xffffffd461d83000
+reboot_mode 16384 1 qcom_pon, Live 0xffffffd461d7c000
+xiaomi_hall 32768 0 - Live 0xffffffd461d71000 (O)
+pm8941_pwrkey 20480 2 msm_drm,mtdoops, Live 0xffffffd45d344000
+=== drivers
+--- /sys/bus/platform/drivers/pm8941-pwrkey
+total 0
+drwxr-xr-x   2 root root    0 Apr 13 19:51 .
+drwxr-xr-x 228 root root    0 Apr 13 19:51 ..
+--w-------   1 root root 4096 Apr 13 19:44 bind
+lrwxrwxrwx   1 root root    0 Apr 13 19:51 c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey -> ../../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+lrwxrwxrwx   1 root root    0 Apr 13 19:51 c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark -> ../../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark
+lrwxrwxrwx   1 root root    0 Apr 13 19:51 c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark -> ../../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark
+lrwxrwxrwx   1 root root    0 Apr 13 19:51 c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin -> ../../../../devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+lrwxrwxrwx   1 root root    0 Apr 13 19:44 module -> ../../../../module/pm8941_pwrkey
+--w-------   1 root root 4096 Apr 13 19:44 uevent
+--w-------   1 root root 4096 Apr 13 19:44 unbind
+=== platform devices
+/sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300
+/sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey
+/sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark
+/sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark
+/sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin
+/sys/bus/platform/devices/soc:pmic-pon-log
+/sys/bus/platform/devices/soc:xiaomi_hall
+=== input devices tail
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="gpio-keys"
+P: Phys=gpio-keys/input0
+S: Sysfs=/devices/platform/soc/soc:gpio_key/input/input9
+U: Uniq=
+H: Handlers=event9 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=8000000000000 0
+
+I: Bus=0006 Vendor=2717 Product=8820 Version=0000
+N: Name="yupei-thp-touch"
+--
+I: Bus=0019 Vendor=0efa Product=0001 Version=0100
+N: Name="xiaomi-hall"
+P: Phys=xiaomi-hall/input0
+S: Sysfs=/devices/platform/soc/soc:xiaomi_hall/input/input12
+U: Uniq=
+H: Handlers=event12 
+B: PROP=0
+B: EV=21
+B: SW=3
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_pwrkey"
+P: Phys=pmic_pwrkey/input0
+S: Sysfs=/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey/input/input13
+U: Uniq=
+H: Handlers=event13 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_resin"
+P: Phys=pmic_resin/input0
+S: Sysfs=/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin/input/input14
+U: Uniq=
+H: Handlers=event14 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=4000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_pwrkey_bark"
+P: Phys=pmic_pwrkey_bark/input0
+S: Sysfs=/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark/input/input15
+U: Uniq=
+H: Handlers=event15 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pmic_pwrkey_resin_bark"
+P: Phys=pmic_pwrkey_resin_bark/input0
+S: Sysfs=/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark/input/input16
+U: Uniq=
+H: Handlers=event16 cpufreq xiaomitouch 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+=== new event headers
+--- /dev/input/event0
+Input device name: "NVTCapacitiveTouchScreen"
+    Event code 116 (KEY_POWER)
+    Event code 143 (KEY_WAKEUP)
+Properties:
+--- /dev/input/event1
+Input device name: "NVTCapacitivePenM80p"
+    Event code 143 (KEY_WAKEUP)
+Properties:
+--- /dev/input/event10
+Input device name: "yupei-thp-touch"
+Properties:
+--- /dev/input/event11
+Input device name: "Logi M196 Mouse"
+Properties:
+--- /dev/input/event12
+Input device name: "xiaomi-hall"
+    Event code 0 (SW_LID) state 0
+    Event code 1 (SW_TABLET_MODE) state 0
+Properties:
+--- /dev/input/event13
+Input device name: "pmic_pwrkey"
+    Event code 116 (KEY_POWER)
+Properties:
+--- /dev/input/event14
+Input device name: "pmic_resin"
+    Event code 114 (KEY_VOLUMEDOWN)
+Properties:
+--- /dev/input/event15
+Input device name: "pmic_pwrkey_bark"
+    Event code 116 (KEY_POWER)
+Properties:
+--- /dev/input/event16
+Input device name: "pmic_pwrkey_resin_bark"
+    Event code 116 (KEY_POWER)
+Properties:
+--- /dev/input/event2
+Input device name: "NVTCapacitivePenP81c"
+    Event code 143 (KEY_WAKEUP)
+Properties:
+--- /dev/input/event3
+Input device name: "NVTCapacitivePenQ83c"
+    Event code 143 (KEY_WAKEUP)
+Properties:
+--- /dev/input/event4
+Input device name: "Xiaomi Keyboard"
+    Event code 1 (KEY_ESC)
+    Event code 2 (KEY_1)
+    Event code 3 (KEY_2)
+    Event code 4 (KEY_3)
+    Event code 5 (KEY_4)
+    Event code 6 (KEY_5)
+    Event code 7 (KEY_6)
+    Event code 8 (KEY_7)
+    Event code 9 (KEY_8)
+    Event code 10 (KEY_9)
+    Event code 11 (KEY_0)
+    Event code 12 (KEY_MINUS)
+    Event code 13 (KEY_EQUAL)
+    Event code 14 (KEY_BACKSPACE)
+    Event code 15 (KEY_TAB)
+    Event code 16 (KEY_Q)
+    Event code 17 (KEY_W)
+    Event code 18 (KEY_E)
+    Event code 19 (KEY_R)
+    Event code 20 (KEY_T)
+    Event code 21 (KEY_Y)
+    Event code 22 (KEY_U)
+    Event code 23 (KEY_I)
+    Event code 24 (KEY_O)
+--- /dev/input/event5
+Input device name: "Xiaomi Mouse"
+Properties:
+--- /dev/input/event6
+Input device name: "Xiaomi Touch"
+Properties:
+--- /dev/input/event7
+Input device name: "Xiaomi Consumer"
+    Event code 1 (KEY_ESC)
+    Event code 28 (KEY_ENTER)
+    Event code 74 (KEY_KPMINUS)
+    Event code 78 (KEY_KPPLUS)
+    Event code 103 (KEY_UP)
+    Event code 105 (KEY_LEFT)
+    Event code 106 (KEY_RIGHT)
+    Event code 108 (KEY_DOWN)
+    Event code 110 (KEY_INSERT)
+    Event code 111 (KEY_DELETE)
+    Event code 113 (KEY_MUTE)
+    Event code 114 (KEY_VOLUMEDOWN)
+    Event code 115 (KEY_VOLUMEUP)
+    Event code 116 (KEY_POWER)
+    Event code 119 (KEY_PAUSE)
+    Event code 120 (KEY_SCALE)
+    Event code 128 (KEY_STOP)
+    Event code 130 (KEY_PROPS)
+    Event code 131 (KEY_UNDO)
+    Event code 133 (KEY_COPY)
+    Event code 134 (KEY_OPEN)
+    Event code 135 (KEY_PASTE)
+    Event code 136 (KEY_FIND)
+    Event code 137 (KEY_CUT)
+--- /dev/input/event8
+Input device name: "xiaomi keyboard WakeUp"
+    Event code 143 (KEY_WAKEUP)
+Properties:
+--- /dev/input/event9
+Input device name: "gpio-keys"
+    Event code 115 (KEY_VOLUMEUP)
+Properties:
+=== dmesg recent relevant
+[    0.263029] [      T1] yupei-init: loaded pm8941-pwrkey
+[    1.341293] [      T1] yupei-init: loaded pmic-pon-log
+[    1.510848] [     T83] Modules linked in: spmi_pmic_arb sg qcom_spmi_pmic mi_sw_sync hwid perf_helper mi_power zram qti_regmap_debugfs arm_smmu iommu_logger qcom_iommu_util stub_regulator rpmh_regulator pmic_pon_log qcom_cpu_vendor_hooks mem_buf mem_buf_msgq cpucp_fast qcom_ice gic_intr_routing qcom_logbuf_boot_log qcom_logbuf_vendor_hooks memory_dump_v2 llcc_qcom qcom_wdt_core dcc_v2 mdt_loader qcom_aoss videocc_sun tcsrcc_sun cambistmclkcc_sun dispcc_sun gpucc_sun evacc_sun camcc_sun camcc_kera tcsrcc_tuna camcc_tuna cambistmclkcc_tuna gpucc_kera gpucc_tuna gcc_tuna gcc_kera gcc_sun dispcc_tuna clk_rpmh clk_dummy pinctrl_sun pinctrl_kera pinctrl_tuna pinctrl_msm phy_qcom_ufs_qrbtc_sdm845 phy_qcom_ufs_qmp_v4_sun phy_qcom_ufs_qmp_v4_niobe phy_qcom_ufs qcom_pdc cpq dynamic_readahead zsmalloc sched_penalty mi_game sched_walt mist qcom_dcvs dcvs_fp qcom_rpmh cmd_db qcom_pmu_lib qcom_llcc_pmu socinfo clk_qcom gdsc_regulator debug_regulator proxy_consumer crm_v2 qcom_ipc_logging minidump qcom_dma_heaps msm_dma_iommu_mapping
+[    1.510885] [     T83]  mem_buf_dev secure_buffer debug_symbol smem qcom_hwspinlock qcom_scm gh_rm_drv gh_dbl gh_msgq cpu_phys_log_map qcom_scmi_client qcom_scmi_vendor qcom_cpucp xr_qs xr_qi vip_sched rtg perf_actuator plat_common gh_arm_drv mtdoops mtdblock mtd_blkdevs block2mtd mtd pm8941_pwrkey
+[    1.821929] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.821943] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.821979] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.821992] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822062] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822075] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822111] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822123] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822193] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822205] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822252] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822264] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822335] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822347] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822382] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822394] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[    1.822464] [     T10] PMIC PON log: Reset Trigger: PS_HOLD
+[    1.822477] [     T10] PMIC PON log: Reset Type: HARD_RESET
+[    1.822512] [     T10] PMIC PON log: PON Trigger: HARD_RESET
+[    1.822524] [     T10] PMIC PON log: PON Trigger: USB_CHARGER
+[   33.596909] [   T8119] hw_item_add_child: pingpong_timeout_times:0
+[   33.597641] [   T8119] mi_display_pwrkey_callback_set: func 00000000e7d61b4d is set.
+[   33.604392] [   T8119] [drm:dsi_display_init [msm_drm]] [msm-dsi-info]: component add success: qcom,mdss_dsi_p82_42_02_0a_dualdsi_dsc_vid
+[   33.851357] [   T8460] input: NVTCapacitiveTouchScreen as /devices/virtual/input/input0
+[   33.851399] [   T8460] input: NVTCapacitivePenM80p as /devices/virtual/input/input1
+[   33.851426] [   T8460] input: NVTCapacitivePenP81c as /devices/virtual/input/input2
+[   33.851450] [   T8460] input: NVTCapacitivePenQ83c as /devices/virtual/input/input3
+[   33.996289] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu (ops kgsl_mmu_component_ops [msm_kgsl])
+[   33.996536] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.996668] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_lpac (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.996785] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.qcom,kgsl-iommu:gfx3d_secure (ops kgsl_mmu_cb_component_ops [msm_kgsl])
+[   33.998484] [   T8665] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d37000.qcom,gmu (ops gen8_gmu_component_ops [msm_kgsl])
+[   34.020377] [   T8702] input: failed to attach handler xiaomi_keyboard to device input0, error: -22
+[   34.020383] [   T8702] input: failed to attach handler xiaomi_keyboard to device input1, error: -22
+[   34.020386] [   T8702] input: failed to attach handler xiaomi_keyboard to device input2, error: -22
+[   34.020389] [   T8702] input: failed to attach handler xiaomi_keyboard to device input3, error: -22
+[   34.040123] [   T8725] input: Xiaomi Keyboard as /devices/0006:15D9:00A3.0001/input/input4
+[   34.040282] [   T8725] input: Xiaomi Mouse as /devices/0006:15D9:00A2.0002/input/input5
+[   34.040294] [   T8725] input: failed to attach handler xiaomi_keyboard to device input5, error: -22
+[   34.040422] [   T8725] input: Xiaomi Touch as /devices/0006:15D9:00A1.0003/input/input6
+[   34.040544] [   T8725] input: Xiaomi Consumer as /devices/0006:15D9:00A4.0004/input/input7
+[   36.083987] [   T8725] input: xiaomi keyboard WakeUp as /devices/virtual/input/input8
+[   36.084028] [   T8725] input: failed to attach handler xiaomi_keyboard to device input8, error: -22
+[   36.110399] [     T83] input: gpio-keys as /devices/platform/soc/soc:gpio_key/input/input9
+[   36.110440] [     T83] input: failed to attach handler xiaomi_keyboard to device input9, error: -22
+[   36.234565] [   T9009] bt_power_probe: Got fmd_chg_pon nvmem-cells
+[   36.763725] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   37.163919] [  T11199] input: yupei-thp-touch as /devices/virtual/input/input10
+[   37.163950] [  T11199] input: failed to attach handler xiaomi_keyboard to device input10, error: -22
+[   38.886199] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x00 ,exponential brightness 0 
+[   47.302801] [     T83] [kworke][0x3fc036ec][19:38:20.575666] wcn7750: [83:E:REGULATORY] reg_set_keep_6ghz_sta_cli_connection: pdev reg component is NULL
+[   53.710799] [   T8134] ktz8866:[ktz8866_backlight_update_status:179] ktz8866 backlight 0x530 ,exponential brightness 230 
+[   92.102116] [   T2333] input: Logi M196 Mouse as /devices/virtual/misc/uhid/0005:046D:B03F.0005/input/input11
+[   92.102142] [   T2333] input: failed to attach handler xiaomi_keyboard to device input11, error: -22
+[  830.098856] [  T14720] input: xiaomi-hall as /devices/platform/soc/soc:xiaomi_hall/input/input12
+[  830.098887] [  T14720] input: failed to attach handler xiaomi_keyboard to device input12, error: -22
+[  844.670711] [  T14846] input: pmic_pwrkey as /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey/input/input13
+[  844.670746] [  T14846] [19:51:37.943] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: pmic_pwrkey
+[  844.670748] [  T14846] input: failed to attach handler xiaomi_keyboard to device input13, error: -22
+[  844.671458] [  T14846] input: pmic_resin as /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:resin/input/input14
+[  844.671485] [  T14846] [19:51:37.944] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: pmic_resin
+[  844.671488] [  T14846] input: failed to attach handler xiaomi_keyboard to device input14, error: -22
+[  844.671910] [  T14846] input: pmic_pwrkey_bark as /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-bark/input/input15
+[  844.671937] [  T14846] [19:51:37.944] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: pmic_pwrkey_bark
+[  844.671939] [  T14846] input: failed to attach handler xiaomi_keyboard to device input15, error: -22
+[  844.672382] [  T14846] input: pmic_pwrkey_resin_bark as /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300/c42d000.qcom,spmi:qcom,pmk8550@0:pon_hlos@1300:pwrkey-resin-bark/input/input16
+[  844.672406] [  T14846] [19:51:37.945] [xiaomi-keyboard] xiaomi_keyboard_input_connect 497: not match device: pmic_pwrkey_resin_bark
+[  844.672409] [  T14846] input: failed to attach handler xiaomi_keyboard to device input16, error: -22
+=== /dev/input
+total 0
+drwxr-xr-x 2 root root     160 Apr 13 19:51 by-path
+crw-rw---- 1 root input 13, 64 Apr 13 19:38 event0
+crw-rw---- 1 root input 13, 65 Apr 13 19:38 event1
+crw-rw---- 1 root input 13, 74 Apr 13 19:38 event10
+crw-rw---- 1 root input 13, 75 Apr 13 19:39 event11
+crw-rw---- 1 root input 13, 76 Apr 13 19:51 event12
+crw-rw---- 1 root input 13, 77 Apr 13 19:51 event13
+crw-rw---- 1 root input 13, 78 Apr 13 19:51 event14
+crw-rw---- 1 root input 13, 79 Apr 13 19:51 event15
+crw-rw---- 1 root input 13, 80 Apr 13 19:51 event16
+crw-rw---- 1 root input 13, 66 Apr 13 19:38 event2
+crw-rw---- 1 root input 13, 67 Apr 13 19:38 event3
+crw-rw---- 1 root input 13, 68 Apr 13 19:38 event4
+crw-rw---- 1 root input 13, 69 Apr 13 19:38 event5
+crw-rw---- 1 root input 13, 70 Apr 13 19:38 event6
+crw-rw---- 1 root input 13, 71 Apr 13 19:38 event7
+crw-rw---- 1 root input 13, 72 Apr 13 19:38 event8
+crw-rw---- 1 root input 13, 73 Apr 13 19:38 event9

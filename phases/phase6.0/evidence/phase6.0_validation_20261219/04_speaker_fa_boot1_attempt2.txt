@@ -1,0 +1,22 @@
+root@yupei:/# Volume: 1.00
+pwplay_rc=0
+[1;93mW 20:01:15.326126 [1;35m            mod.rt [1;34m../src/modules/module-rt.c:330:translate_error:[0m RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+Volume: 1.00 [MUTED]
+[ 1423.754169] [  T19117] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1423.762380] [  T19117] [debug][sipa_91xx] sia91xx_smartpa_start: device start success! 
+[ 1423.796805] [  T19117] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 0 stream = 0
+[ 1423.796808] [  T19117] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 0 stream = 0
+[ 1423.796809] [  T19117] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 0 stream = 0
+[ 1423.796810] [  T19117] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 0 stream = 0
+[ 1424.253912] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6c,sia91xx-aif-f-6c mute = 1 stream = 0
+[ 1424.255491] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[ 1424.255493] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6d,sia91xx-aif-f-6d mute = 1 stream = 0
+[ 1424.256818] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[ 1424.256819] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6e,sia91xx-aif-f-6e mute = 1 stream = 0
+[ 1424.258145] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[ 1424.258146] [  T18223] [debug][sipa_91xx] sia91xx_mute: dai:sia91xx-aif-f-6f,sia91xx-aif-f-6f mute = 1 stream = 0
+[ 1424.259467] [  T18223] [debug][sipa_91xx] sia91xx_mute: device mute success 
+[ 1424.261080] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 3 
+[ 1424.261083] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 1 
+[ 1424.261084] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 2 
+[ 1424.261086] [  T18223] [debug][sipa_driver] sipa_mute_set: ucontrol = 1, channel_num = 0 

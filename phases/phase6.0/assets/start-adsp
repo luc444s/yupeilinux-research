@@ -1,0 +1,38 @@
+#!/bin/sh
+# Start only the ADSP remoteproc (CDSP stays offline to avoid power regression).
+# Used by yupei-dsp.service after pd-mapper and adsprpcd audiopd are running.
+set -eu
+# The ADSP firmware symlinks are created only now (not in mount-firmware), so
+# qcom_q6v5_pas probe earlier in boot cannot auto-boot ADSP before pd-mapper
+# and adsprpcd audiopd are serving the audio PD.
+for f in /vendor/firmware_mnt/image/adsp.* /vendor/firmware_mnt/image/adsp_dtb.*; do
+    [ -f "$f" ] || continue
+    ln -sfn "$f" "/lib/firmware/$(basename "$f")"
+done
+R=
+for r in /sys/class/remoteproc/remoteproc*; do
+    [ -e "$r/name" ] || continue
+    if [ "$(cat "$r/name" 2>/dev/null)" = "3000000.remoteproc-adsp" ]; then
+        R=$r
+    fi
+done
+[ -n "$R" ] || { echo "yupei-dsp: ADSP remoteproc not found" >&2; exit 1; }
+i=0
+while [ "$i" -lt 80 ]; do
+    state=$(cat "$R/state" 2>/dev/null || echo unknown)
+    if [ "$state" = "running" ]; then
+        echo "yupei-dsp: ADSP running"
+        # Let the qcom,fastrpc rpmsg child probe and create its char device,
+        # then materialize /dev/fastrpc-adsp-secure for adsprpcd's inotify wait.
+        sleep 0.5
+        /usr/local/sbin/yupei-devnode scan || true
+        exit 0
+    fi
+    if [ "$state" = "offline" ]; then
+        echo start > "$R/state" 2>/dev/null || true
+    fi
+    sleep 0.25
+    i=$((i + 1))
+done
+echo "yupei-dsp: ADSP did not reach running (state=$(cat "$R/state" 2>/dev/null || echo missing))" >&2
+exit 1

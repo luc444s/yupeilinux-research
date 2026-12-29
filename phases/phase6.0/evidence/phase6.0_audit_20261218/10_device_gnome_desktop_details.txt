@@ -1,0 +1,287 @@
+root@yupei:/# === yupei-gnome-shell unit/script
+[Unit]
+Description=Yupei GNOME Shell desktop on native Wayland
+After=systemd-user-sessions.service dbus.service yupei-vendor-modules.service yupei-display-quirks.service
+Requires=yupei-vendor-modules.service
+Conflicts=yupei-mutter-test.service
+Wants=yupei-display-quirks.service
+
+[Service]
+Type=simple
+PAMName=yupei-desktop
+User=yupei
+# Wait until the WCN7750 Bluetooth adapter exists and bluetoothd is running,
+# otherwise GNOME's BluetoothClient initialises with no adapter.
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 40); do [ -e /sys/class/bluetooth/hci0 ] && systemctl is-active --quiet bluetooth.service && exit 0; sleep 0.5; done; exit 0'
+RuntimeDirectory=yupei-desktop
+RuntimeDirectoryMode=0700
+Environment=XDG_SESSION_TYPE=wayland XDG_SESSION_CLASS=user XDG_SEAT=seat0 XDG_SESSION_DESKTOP=gnome XDG_CURRENT_DESKTOP=GNOME
+ExecStart=/usr/local/bin/yupei-gnome-shell
+# pam_systemd moves gnome-shell into its own user scope, so KillMode does not
+# reach it on restart; clean up the old shell explicitly.
+ExecStopPost=-/bin/sh -c 'pkill -u yupei -x gnome-shell || true'
+Restart=on-failure
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical.target
+--- /usr/local/bin/yupei-gnome-shell
+#!/bin/sh
+# Native GNOME Shell Wayland session on Yupei, using the patched Mutter/Zink stack.
+set -eu
+
+export XDG_RUNTIME_DIR=/run/yupei-desktop
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=gnome
+export XDG_CURRENT_DESKTOP=GNOME
+export LD_LIBRARY_PATH=/opt/yupei/graphics/mutter/lib:/opt/yupei/graphics/mesa/lib
+export PATH=/opt/yupei/graphics/mutter/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export GI_TYPELIB_PATH=/usr/lib/aarch64-linux-gnu/mutter-16:/usr/lib/aarch64-linux-gnu/girepository-1.0
+export GALLIUM_DRIVER=zink
+export MESA_LOADER_DRIVER_OVERRIDE=zink
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+export GSETTINGS_SCHEMA_DIR=/usr/share/glib-2.0/schemas
+export GLYCIN_DISABLE_SANDBOX=1
+export MESA_SHADER_CACHE_DIR="${HOME:-/tmp}/.cache/yupei-mesa"
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+mkdir -p "$MESA_SHADER_CACHE_DIR" "${HOME:-/tmp}/.cache/dconf"
+
+exec >>/tmp/yupei-gnome.log 2>&1
+
+exec dbus-run-session -- sh -c '
+    /usr/libexec/gsd-rfkill &
+    gsd_pid=$!
+    trap "kill $gsd_pid 2>/dev/null || true" EXIT
+    gnome-shell --wayland --mode=user
+'
+=== other yupei units
+--- /etc/systemd/system/yupei-display-prime.service
+[Unit]
+Description=Prime the WCN panel with a two-plane modeset before GNOME
+After=yupei-vendor-modules.service yupei-display-quirks.service
+Requires=yupei-vendor-modules.service
+Before=yupei-gnome-shell.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kmsatomic-archpad 2 2
+TimeoutStartSec=15
+
+[Install]
+WantedBy=graphical.target
+--- /etc/systemd/system/yupei-firmware.service
+[Unit]
+Description=Mount Yupei firmware and persist partitions read-only
+DefaultDependencies=no
+After=local-fs-pre.target systemd-remount-fs.service
+Before=systemd-udevd.service systemd-modules-load.service yupei-vendor-modules.service yupei-wifi.service yupei-bluetooth.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/yupei/mount-firmware
+
+[Install]
+WantedBy=sysinit.target multi-user.target
+--- /etc/systemd/system/yupei-vendor-modules.service
+[Unit]
+Description=Load Yupei display, GPU and touch modules in stock order
+After=systemd-udevd.service yupei-devnodes.service yupei-firmware.service
+Requires=yupei-devnodes.service
+Before=yupei-touchd.service graphical.target yupei-display-quirks.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Filtered from stock vendor_boot/vendor_dlkm modules.load, preserving order.
+# yupei-modload resolves the same modules.dep and modules.softdep closure.
+ExecStart=/usr/local/sbin/yupei-modload.sh qcom_dma_heaps i2c-msm-geni bam_dma msm_gpi msm_geni_serial spi-msm-geni nt36532_touch xiaomi_touch msm_drm sync_fence msm_hw_fence msm_kgsl xiaomi_keyboard_driver nanosic_driver pinctrl-spmi-gpio pinctrl-spmi-mpp smp2p smp2p_sleepstate rfkill qcom_q6v5_pas qrtr-smd btpower xiaomi_wifi_gpio icnss2
+ExecStartPost=/usr/local/sbin/yupei-devnode scan
+
+[Install]
+WantedBy=multi-user.target
+--- /etc/systemd/system/yupei-mutter-test.service
+[Unit]
+Description=Yupei native Wayland Mutter smoke session
+After=systemd-user-sessions.service dbus.service yupei-vendor-modules.service yupei-display-quirks.service
+Requires=yupei-vendor-modules.service
+
+[Service]
+Type=simple
+PAMName=yupei-desktop
+Environment=XDG_SESSION_TYPE=wayland XDG_SESSION_CLASS=user XDG_SEAT=seat0 XDG_SESSION_DESKTOP=wayland
+ExecStart=/usr/local/bin/yupei-mutter-test
+Restart=no
+KillMode=control-group
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical.target
+--- /etc/systemd/system/yupei-touchd.service
+[Unit]
+Description=Xiaomi THP frames to standard multi-touch input
+Requires=yupei-vendor-modules.service
+After=yupei-vendor-modules.service yupei-devnodes.service
+
+[Service]
+ExecStartPre=/usr/local/sbin/yupei-devnode scan
+ExecStart=/usr/local/bin/yupei-touchd
+Restart=always
+RestartSec=1
+Nice=-10
+
+[Install]
+WantedBy=multi-user.target
+=== display scripts
+--- /usr/lib/yupei/wifi-up
+#!/bin/sh
+# WCN7750 Wi-Fi on the WPSS coprocessor (Debian/Phase 4 adaptation of Yupei
+# Arch's yupei-wifi script): icnss2 boots WPSS, then qca_cld3 is loaded and
+# /dev/wlan receives ON.
+set -eu
+I=/sys/kernel/icnss
+[ -e "$I/wpss_boot" ] || { echo "yupei-wifi: icnss2 not loaded (missing $I/wpss_boot)"; exit 1; }
+
+echo 1000 > "$I/wlan_en_delay"
+echo 1 > "$I/wpss_boot"
+
+i=0
+while [ "$i" -lt 120 ]; do
+    dmesg | grep -q "WLAN FW Initialization done" && break
+    sleep 0.5
+    i=$((i + 1))
+done
+
+/usr/local/sbin/yupei-modload.sh qca_cld3_wcn7750
+for i in $(seq 1 20); do [ -e /dev/wlan ] && break; sleep 0.25; done
+if [ ! -e /dev/wlan ]; then
+    echo "yupei-wifi: /dev/wlan did not appear"
+    exit 1
+fi
+printf ON > /dev/wlan
+for i in $(seq 1 40); do
+    ip link show wlan0 >/dev/null 2>&1 && { echo "yupei-wifi: wlan0 up"; exit 0; }
+    sleep 0.5
+done
+echo "yupei-wifi: wlan0 did not appear"
+exit 1
+--- /usr/lib/yupei/mount-firmware
+#!/bin/sh
+# Mount the active slot's firmware/persist partitions read-only at the paths
+# used by Qualcomm drivers and by the Arch-derived WCN7750 scripts.
+set -u
+
+slot=$(sed -n 's/^androidboot\.slot_suffix = "\(.*\)"$/\1/p' /proc/bootconfig 2>/dev/null)
+[ -n "$slot" ] || slot=$(sed -n 's/.*androidboot\.slot_suffix=\([^ ]*\).*/\1/p' /proc/cmdline)
+# This Phase 3/4 deployment boots from slot _b and the bootconfig currently has
+# no slot_suffix; use _b when present, otherwise _a.
+if [ -z "$slot" ]; then
+    if [ -e /dev/block/by-name/modem_b ]; then slot=_b; else slot=_a; fi
+fi
+
+dev_for() {
+    for u in /sys/class/block/*/uevent; do
+        grep -qx "PARTNAME=$1" "$u" && { echo "/dev/$(basename "$(dirname "$u")")"; return 0; }
+    done
+    return 1
+}
+
+mnt() { # mnt <partition> <fstype> <target> <options>
+    p=$1; fs=$2; target=$3; opts=$4
+    d=$(dev_for "$p$slot") || d=$(dev_for "$p") || { echo "no partition $p$slot"; return 1; }
+    mkdir -p "$target"
+    mountpoint -q "$target" || mount -t "$fs" -o "$opts" "$d" "$target" || {
+        echo "mounting $d on $target failed"; return 1;
+    }
+}
+
+mkdir -p /vendor/firmware_mnt /vendor/bt_firmware /mnt/vendor/persist
+mnt modem vfat /vendor/firmware_mnt ro,shortname=lower
+mnt bluetooth vfat /vendor/bt_firmware ro,shortname=lower
+mnt persist ext4 /mnt/vendor/persist ro,noexec,nosuid,nodev
+
+# The WCN7750 firmware lives under the modem partition; the qcacld driver asks
+# firmware_class for "wcn7750/..." relative to /lib/firmware (the Phase 3
+# cmdline sets firmware_class.path=/lib/firmware).
+mkdir -p /lib/firmware
+ln -sfn /vendor/firmware_mnt/image/wcn7750 /lib/firmware/wcn7750
+exit 0
+--- /usr/local/bin/yupei-mutter-test
+#!/bin/sh
+# First native Wayland compositor smoke test on the Xiaomi Pad 8.
+set -eu
+
+RUNTIME=/run/yupei-mutter
+export XDG_RUNTIME_DIR=$RUNTIME
+mkdir -p "$RUNTIME"
+chmod 700 "$RUNTIME"
+rm -f "$RUNTIME/wayland-0" "$RUNTIME/wayland-0.lock"
+
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=wayland
+export XDG_CURRENT_DESKTOP=yupei
+export LD_LIBRARY_PATH=/opt/yupei/graphics/mutter/lib:/opt/yupei/graphics/mutter/lib/mutter-16:/opt/yupei/graphics/mesa/lib
+export PATH=/opt/yupei/graphics/mutter/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export GALLIUM_DRIVER=zink
+export MESA_LOADER_DRIVER_OVERRIDE=zink
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/yupei_freedreno_kgsl.aarch64.json
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_yupei_mesa.json
+export GSETTINGS_SCHEMA_DIR=/opt/yupei/graphics/mutter/share/glib-2.0/schemas:/usr/share/glib-2.0/schemas
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
+
+/opt/yupei/graphics/mutter/bin/mutter --wayland --display-server \
+  --wayland-display=wayland-0 >/tmp/yupei-mutter.log 2>&1 &
+echo $! > "$RUNTIME/mutter.pid"
+
+i=0
+while [ ! -S "$RUNTIME/wayland-0" ] && [ "$i" -lt 150 ]; do
+  kill -0 "$(cat "$RUNTIME/mutter.pid")" 2>/dev/null || break
+  sleep 0.1
+  i=$((i + 1))
+done
+
+if [ ! -S "$RUNTIME/wayland-0" ]; then
+  echo "mutter did not create $RUNTIME/wayland-0" >&2
+  cat /tmp/yupei-mutter.log >&2 || true
+  exit 1
+fi
+
+export WAYLAND_DISPLAY=wayland-0
+foot -m -T YUPEILINUX -W 100x30 /bin/bash -lc \
+  'printf "\n  YUPEILINUX - Wayland nativo + Adreno 825 (Turnip/Zink)\n  Mesa 27.0.0-devel / Mutter 48.4 (Yupei Arch patches)\n\n"; echo "Primeras letras en la pantalla fisica."; exec /bin/bash' \
+  >/tmp/yupei-foot.log 2>&1 &
+echo $! > "$RUNTIME/foot.pid"
+echo "started mutter pid=$(cat "$RUNTIME/mutter.pid") foot pid=$(cat "$RUNTIME/foot.pid")"
+wait "$(cat "$RUNTIME/foot.pid")"
+=== repo yepei-display.py
+=== env of gnome-shell
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-CSeafy8Sjc,guid=740353de433a3e288665b5c569dd4631
+MESA_LOADER_DRIVER_OVERRIDE=zink
+MESA_SHADER_CACHE_DIR=/home/yupei/.cache/yupei-mesa
+XDG_CURRENT_DESKTOP=GNOME
+XDG_RUNTIME_DIR=/run/yupei-desktop
+XDG_SEAT=seat0
+XDG_SESSION_CLASS=user
+XDG_SESSION_DESKTOP=gnome
+XDG_SESSION_ID=3
+XDG_SESSION_TYPE=wayland
+=== systemd user units active
+  UNIT                   LOAD   ACTIVE SUB     DESCRIPTION
+  dbus.service           loaded active running D-Bus User Message Bus
+  filter-chain.service   loaded active running PipeWire filter chain daemon
+  mpris-proxy.service    loaded active running Bluetooth mpris proxy
+  pipewire-pulse.service loaded active running PipeWire PulseAudio
+  pipewire.service       loaded active running PipeWire Multimedia Service
+  wireplumber.service    loaded active running Multimedia Service Session Manager
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+6 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
+=== dconf/gsettings gnome shell power

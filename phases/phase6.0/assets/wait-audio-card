@@ -1,0 +1,16 @@
+#!/bin/sh
+# Wait for the ALSA card registered by the Xiaomi AudioReach machine driver.
+set -eu
+i=0
+while [ "$i" -lt 240 ]; do
+    if grep -q 'tuna-mtp-snd-card' /proc/asound/cards 2>/dev/null; then
+        echo "yupei-audio: sound card ready"
+        cat /proc/asound/cards
+        exit 0
+    fi
+    sleep 0.25
+    i=$((i + 1))
+done
+echo "yupei-audio: tuna-mtp-snd-card not registered" >&2
+cat /proc/asound/cards 2>&1 || true
+exit 1

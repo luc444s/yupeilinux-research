@@ -1,0 +1,53 @@
+root@yupei:/# STOPPED 2026-04-13T19:56:17Z
+=== phase6_btn_event13.log
+Event: time 1776110161.933906, type 1 (EV_KEY), code 116 (KEY_POWER), value 1
+Event: time 1776110161.933906, -------------- SYN_REPORT ------------
+Event: time 1776110164.704533, type 1 (EV_KEY), code 116 (KEY_POWER), value 0
+Event: time 1776110164.704533, -------------- SYN_REPORT ------------
+=== phase6_btn_event14.log
+Event: time 1776110153.365890, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 1
+Event: time 1776110153.365890, -------------- SYN_REPORT ------------
+Event: time 1776110154.569520, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 0
+Event: time 1776110154.569520, -------------- SYN_REPORT ------------
+Event: time 1776110154.755825, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 1
+Event: time 1776110154.755825, -------------- SYN_REPORT ------------
+Event: time 1776110155.655854, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 0
+Event: time 1776110155.655854, -------------- SYN_REPORT ------------
+Event: time 1776110155.939537, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 1
+Event: time 1776110155.939537, -------------- SYN_REPORT ------------
+Event: time 1776110156.993485, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 0
+Event: time 1776110156.993485, -------------- SYN_REPORT ------------
+Event: time 1776110157.159555, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 1
+Event: time 1776110157.159555, -------------- SYN_REPORT ------------
+Event: time 1776110157.898164, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 0
+Event: time 1776110157.898164, -------------- SYN_REPORT ------------
+Event: time 1776110158.068595, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 1
+Event: time 1776110158.068595, -------------- SYN_REPORT ------------
+Event: time 1776110159.594024, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 0
+Event: time 1776110159.594024, -------------- SYN_REPORT ------------
+Event: time 1776110159.834149, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 1
+Event: time 1776110159.834149, -------------- SYN_REPORT ------------
+Event: time 1776110160.525575, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 0
+Event: time 1776110160.525575, -------------- SYN_REPORT ------------
+Event: time 1776110160.822937, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 1
+Event: time 1776110160.822937, -------------- SYN_REPORT ------------
+Event: time 1776110161.013931, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 0
+Event: time 1776110161.013931, -------------- SYN_REPORT ------------
+=== phase6_btn_event9.log
+Event: time 1776110150.389829, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 1
+Event: time 1776110150.389829, -------------- SYN_REPORT ------------
+Event: time 1776110151.222674, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 0
+Event: time 1776110151.222674, -------------- SYN_REPORT ------------
+Event: time 1776110151.331637, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 1
+Event: time 1776110151.331637, -------------- SYN_REPORT ------------
+Event: time 1776110151.784213, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 0
+Event: time 1776110151.784213, -------------- SYN_REPORT ------------
+Event: time 1776110151.940104, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 1
+Event: time 1776110151.940104, -------------- SYN_REPORT ------------
+Event: time 1776110152.244600, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 0
+Event: time 1776110152.244600, -------------- SYN_REPORT ------------
+Event: time 1776110152.430077, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 1
+Event: time 1776110152.430077, -------------- SYN_REPORT ------------
+Event: time 1776110153.152304, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 0
+Event: time 1776110153.152304, -------------- SYN_REPORT ------------
+=== remaining evtest
