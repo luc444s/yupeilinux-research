@@ -1,0 +1,48 @@
+Prueba de apagado por inactividad (2026-12-21 15:11 UTC):
+- idle-delay configurado temporalmente = 6 s; yupei-auto-suspend detenido.
+- output test:
+  start 15:11:08 dpms=On idle-delay=uint32 300
+  BLANKED after 0s 15:11:10 dpms=Off
+  wait_done 15:11:10 dpms=Off
+  MOVED
+  after_activity 15:11:15 dpms=Off
+  restored 15:11:15 idle-delay=uint32 300 auto=active dpms=Off
+- /tmp/yupei-gnome.log:
+  yupei-session-manager: presence status 3
+  yupei-session-manager: idle 25s >= 6s; blanking panel
+  yupei-session-manager: presence status 0
+  yupei-session-manager: user activity; unblanking panel
+- Después: dpms=On, PowerSaveMode=0, idle-delay=300, auto-suspend active,
+  zramd active, gnome-shell service active.
+- Sesión antigua session-4.scope terminada; loginctl queda: sessions 2,3
+  (manager) y 7 (seat0 user actual).
+
+Refinamiento "toques no despiertan" (2026-12-21 ~15:20-15:21 UTC):
+- SHA-256 actual /usr/lib/yupei/yupei-session-manager.js:
+  d8460ccc7f912d424d52321ee115f912d6e041844a1a8f9deb152bde9b3d3d6e
+- Con idle-delay=6 temporal: blanking por inactividad (presence 3, PowerSaveMode=3, dpms Off).
+- Actividad/toque simulado mientras dpms=Off: dpms siguió Off, presence siguió 3.
+- Despertar externo simulado con /usr/lib/yupei/power-short off:
+  log "panel unblanked externally; idle watch restarted"; dpms=On; presence=0; PowerSaveMode=0.
+- Restaurado idle-delay=60 (ajuste del usuario, 1 min), yupei-auto-suspend active,
+  yupei-zramd active, brillo 307.
+- Nota: el session manager reiniciado quedó como único proceso gjs del manager en
+  session-7.scope; sin tocar gnome-shell ni la sesión.
+
+Corrección final "toques no despiertan" (15:44 UTC):
+- Causa adicional: gsd-power tiene su propio idle monitor; en actividad
+  llamaba backlight_enable() -> DisplayConfig PowerSaveMode=0 y encendía el
+  panel aunque nuestro manager ignorara el toque.
+- Fix: al bloquear por inactividad se envía SIGSTOP a gsd-power
+  (`pkill -STOP -x gsd-power`); en despertar externo (botón de encendido/tapa)
+  se reanuda con SIGCONT tras detectar dpms=On.
+- Hash final /usr/lib/yupei/yupei-session-manager.js:
+  4af7061796ab3a99719b276f7567a894786ebdeacd9a37d614fef4f91a565f8c
+- Prueba con idle-delay=6 temporal:
+  start 15:44:43 dpms=On delay=60 gsd=Sl
+  BLANKED after 0s 15:44:44 dpms=Off gsd=Tl presence=3
+  still_off 15:44:49 dpms=Off gsd=Tl presence=3
+  after_power 15:44:52 dpms=On gsd=Sl presence=0
+  restored 15:44:52 delay=60 auto=active
+- Log: pkill -STOP -x gsd-power; idle 27s >= 6s; blanking panel; luego
+  pkill -CONT -x gsd-power; presence 0; panel unblanked externally.
